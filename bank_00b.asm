@@ -113,7 +113,7 @@ SECTION "ROM Bank $00b", ROMX[$4000], BANK[$b]
 
     sbc  h                                        ; $40CA: $9C
 
-jr_00B_40CB::
+jr_00B_40CB:
     cp   [hl]                                     ; $40CB: $BE
     daa                                           ; $40CC: $27
     jp   $F6E7                                    ; $40CD: $C3 $E7 $F6
@@ -144,7 +144,7 @@ jr_00B_40CB::
 
     jr   nz, jr_00B_4100                          ; $40FE: $20 $00
 
-jr_00B_4100::
+jr_00B_4100:
     ld   [$070C], sp                              ; $4100: $08 $0C $07
 
     DB   $08
@@ -225,7 +225,7 @@ jr_00B_4100::
     ld   a, [hl-]                                 ; $4137: $3A
     ld   a, h                                     ; $4138: $7C
 
-jr_00B_4139::
+jr_00B_4139:
     nop                                           ; $4139: $00
     nop                                           ; $413A: $00
     jr   nc, @+$7A                                ; $413B: $30 $78
@@ -263,7 +263,7 @@ jr_00B_4139::
     rrca                                          ; $4163: $0F
     rrca                                          ; $4164: $0F
 
-jr_00B_4165::
+jr_00B_4165:
     rra                                           ; $4165: $1F
     ld   a, [de]                                  ; $4166: $1A
     dec  a                                        ; $4167: $3D
@@ -304,7 +304,7 @@ jr_00B_4165::
 
     nop                                           ; $41CF: $00
     nop                                           ; $41D0: $00
-    call z, Jump_00B_7FFF                         ; $41D1: $CC $FF $7F
+    call z, Call_00B_7FFF                         ; $41D1: $CC $FF $7F
 
     DB   $06
 
@@ -343,10 +343,8 @@ jr_00B_4165::
 
     DB   $7F
 
-jr_00B_4216::
     nop                                           ; $4216: $00
 
-jr_00B_4217::
     DB   $7F
 
     nop                                           ; $4218: $00
@@ -359,7 +357,6 @@ jr_00B_4217::
 
     nop                                           ; $421C: $00
 
-jr_00B_421D::
     DB   $82
 
     rst  $38                                      ; $421E: $FF
@@ -436,7 +433,6 @@ jr_00B_421D::
     dec  e                                        ; $424B: $1D
     inc  e                                        ; $424C: $1C
 
-jr_00B_424D::
     DB   $03
 
     nop                                           ; $424E: $00
@@ -558,7 +554,6 @@ jr_00B_424D::
 
     DB   $8F
 
-jr_00B_4302::
     DB   $FD                                      ; $4302: $FD
     ld   a, e                                     ; $4303: $7B
     or   a                                        ; $4304: $B7
@@ -588,7 +583,7 @@ jr_00B_4302::
     nop                                           ; $4319: $00
     jr   nz, jr_00B_431C                          ; $431A: $20 $00
 
-jr_00B_431C::
+jr_00B_431C:
     ld   [hl], a                                  ; $431C: $77
 
     DB   $03
@@ -729,8 +724,6 @@ jr_00B_4353:
     ei                                            ; $43A1: $FB
     rst  $38                                      ; $43A2: $FF
     rst  $38                                      ; $43A3: $FF
-
-jr_00B_43A4::
     DB   $FC                                      ; $43A4: $FC
     rst  $38                                      ; $43A5: $FF
     rst  $38                                      ; $43A6: $FF
@@ -1047,7 +1040,6 @@ jr_00B_43A4::
     rst  $00                                      ; $44E4: $C7
     ld   hl, sp+$1F                               ; $44E5: $F8 $1F
 
-jr_00B_44E7::
     DB   $04
 
     rst  $38                                      ; $44E8: $FF
@@ -1178,7 +1170,6 @@ jr_00B_44E7::
 
     DB   $05
 
-jr_00B_45EC::
     rst  $38                                      ; $45EC: $FF
 
     DB   $87
@@ -1255,7 +1246,7 @@ jr_00B_45EC::
 
     DB   $03
 
-jr_00B_465F::
+jr_00B_465F:
     rst  $38                                      ; $465F: $FF
 
     DB   $91
@@ -1637,8 +1628,6 @@ jr_00B_465F::
     DB   $82
 
     DB   $FC                                      ; $48B2: $FC
-
-jr_00B_48B3::
     add  b                                        ; $48B3: $80
 
     DB   $05
@@ -1788,15 +1777,12 @@ jr_00B_48B3::
 
     INCBIN "gfx/image_00b_492d.2bpp"
 
-jr_00B_495D::
     nop                                           ; $495D: $00
     nop                                           ; $495E: $00
     ld   e, $00                                   ; $495F: $1E $00
     ld   h, b                                     ; $4961: $60
     ld   d, b                                     ; $4962: $50
     nop                                           ; $4963: $00
-
-jr_00B_4964::
     nop                                           ; $4964: $00
     ld   d, b                                     ; $4965: $50
 
@@ -1905,7 +1891,7 @@ jr_00B_4964::
     ret  c                                        ; $49D3: $D8
 
     push af                                       ; $49D4: $F5
-    ld   [Jump_00B_7FFF], a                       ; $49D5: $EA $FF $7F
+    ld   [$7FFF], a                               ; $49D5: $EA $FF $7F
 
     DB   $03
 
@@ -2001,7 +1987,6 @@ jr_00B_4964::
 
     nop                                           ; $4A38: $00
 
-jr_00B_4A39::
     DB   $7F
 
     nop                                           ; $4A3A: $00
@@ -2113,7 +2098,7 @@ jr_00B_4A39::
 
     INCBIN "gfx/image_00b_4a83.2bpp"
 
-jr_00B_4A93::
+jr_00B_4A93:
     sbc  b                                        ; $4A93: $98
     cp   b                                        ; $4A94: $B8
     jr   c, @+$72                                 ; $4A95: $38 $70
@@ -2124,7 +2109,6 @@ jr_00B_4A93::
 
     DB   $03
 
-jr_00B_4A9B::
     dec  c                                        ; $4A9B: $0D
 
     DB   $94
@@ -2166,7 +2150,7 @@ jr_00B_4A9B::
 
     inc  l                                        ; $4AC5: $2C
 
-jr_00B_4AC6::
+jr_00B_4AC6:
     xor  h                                        ; $4AC6: $AC
     cp   b                                        ; $4AC7: $B8
 
@@ -2207,8 +2191,6 @@ jr_00B_4AC6::
     INCBIN "gfx/image_00b_4adc.2bpp"
 
     nop                                           ; $4B1C: $00
-
-jr_00B_4B1D::
     nop                                           ; $4B1D: $00
     ret  nz                                       ; $4B1E: $C0
 
@@ -2236,7 +2218,7 @@ jr_00B_4B1D::
 
     DB   $8D
 
-jr_00B_4B3D::
+jr_00B_4B3D:
     ldh  [rNR23], a                               ; $4B3D: $E0 $18
     DB   $E4                                      ; $4B3F: $E4
     DB   $F4                                      ; $4B40: $F4
@@ -2278,7 +2260,7 @@ jr_00B_4B3D::
     add  b                                        ; $4B6F: $80
     ldh  [$FF78], a                               ; $4B70: $E0 $78
 
-jr_00B_4B72::
+jr_00B_4B72:
     rst  $38                                      ; $4B72: $FF
     add  b                                        ; $4B73: $80
 
@@ -2294,8 +2276,6 @@ jr_00B_4B72::
     nop                                           ; $4B7A: $00
     rst  $38                                      ; $4B7B: $FF
     rst  $38                                      ; $4B7C: $FF
-
-jr_00B_4B7D::
     rst  $18                                      ; $4B7D: $DF
     rst  $38                                      ; $4B7E: $FF
     adc  b                                        ; $4B7F: $88
@@ -2346,8 +2326,6 @@ jr_00B_4B7D::
     ld   a, [de]                                  ; $4BAE: $1A
     ld   a, [hl-]                                 ; $4BAF: $3A
     DB   $F4                                      ; $4BB0: $F4
-
-jr_00B_4BB1::
     DB   $E4                                      ; $4BB1: $E4
     jr   @-$1E                                    ; $4BB2: $18 $E0
 
@@ -2458,7 +2436,6 @@ jr_00B_4BB1::
 
     DB   $83
 
-jr_00B_4C53::
     ld   h, b                                     ; $4C53: $60
     ld   a, b                                     ; $4C54: $78
     ld   a, a                                     ; $4C55: $7F
@@ -2512,7 +2489,7 @@ jr_00B_4C53::
 
     DB   $04
 
-Call_00B_4C83::
+Call_00B_4C83:
     nop                                           ; $4C83: $00
 
     DB   $03
@@ -2531,7 +2508,6 @@ Call_00B_4C83::
 
     nop                                           ; $4C8D: $00
 
-jr_00B_4C8E::
     DB   $AB
 
     INCBIN "gfx/image_00b_4c8f.2bpp"
@@ -2709,8 +2685,6 @@ jr_00B_4C8E::
     ld   [hl], c                                  ; $4D78: $71
     add  b                                        ; $4D79: $80
     nop                                           ; $4D7A: $00
-
-jr_00B_4D7B::
     inc  b                                        ; $4D7B: $04
     and  b                                        ; $4D7C: $A0
     adc  b                                        ; $4D7D: $88
@@ -2824,7 +2798,6 @@ jr_00B_4D7B::
     rst  $20                                      ; $4E08: $E7
     add  b                                        ; $4E09: $80
 
-jr_00B_4E0A::
     DB   $05
 
     nop                                           ; $4E0B: $00
@@ -2857,7 +2830,6 @@ jr_00B_4E0A::
 
     INCBIN "gfx/image_00b_4e1f.2bpp"
 
-jr_00B_4E2F::
     DB   $03
 
     nop                                           ; $4E30: $00
@@ -2932,11 +2904,9 @@ jr_00B_4E2F::
     ret  nz                                       ; $4EE8: $C0
 
     rst  $38                                      ; $4EE9: $FF
-
-jr_00B_4EEA::
     ccf                                           ; $4EEA: $3F
 
-jr_00B_4EEB::
+jr_00B_4EEB:
     cp   [hl]                                     ; $4EEB: $BE
 
     DB   $03
@@ -2993,7 +2963,6 @@ jr_00B_4EEB::
 
     nop                                           ; $4F3C: $00
 
-jr_00B_4F3D::
     DB   $99
 
     INCBIN "gfx/image_00b_4f3e.2bpp"
@@ -3119,7 +3088,7 @@ jr_00B_4F3D::
 
     DB   $85
 
-jr_00B_500E::
+jr_00B_500E:
     ldh  a, [c]                                   ; $500E: $F2
     ld   b, l                                     ; $500F: $45
     ld   b, l                                     ; $5010: $45
@@ -3151,7 +3120,6 @@ jr_00B_500E::
 
     nop                                           ; $5024: $00
 
-Jump_00B_5025::
     DB   $81
 
     ld   d, h                                     ; $5026: $54
@@ -3206,7 +3174,6 @@ Jump_00B_5025::
 
     nop                                           ; $5044: $00
 
-jr_00B_5045::
     DB   $82
 
     jr   nz, @+$04                                ; $5046: $20 $02
@@ -3215,7 +3182,6 @@ jr_00B_5045::
 
     nop                                           ; $5049: $00
 
-jr_00B_504A::
     DB   $8D
 
     ld   [bc], a                                  ; $504B: $02
@@ -3444,8 +3410,6 @@ jr_00B_504A::
     INCBIN "gfx/image_00b_51a3.2bpp"
 
     xor  a                                        ; $51B3: $AF
-
-jr_00B_51B4::
     pop  bc                                       ; $51B4: $C1
     ret  nz                                       ; $51B5: $C0
 
@@ -3703,7 +3667,7 @@ jr_00B_51B4::
     pop  hl                                       ; $5353: $E1
     ld   h, c                                     ; $5354: $61
 
-jr_00B_5355::
+jr_00B_5355:
     pop  hl                                       ; $5355: $E1
     pop  hl                                       ; $5356: $E1
 
@@ -3765,7 +3729,6 @@ jr_00B_5355::
 
     DB   $88
 
-jr_00B_53AC::
     ld   d, l                                     ; $53AC: $55
     ld   l, d                                     ; $53AD: $6A
     ld   a, a                                     ; $53AE: $7F
@@ -4020,7 +3983,7 @@ jr_00B_53AC::
 
     ld   bc, $0001                                ; $5528: $01 $01 $00
 
-jr_00B_552B::
+jr_00B_552B:
     ld   a, a                                     ; $552B: $7F
     cp   $BE                                      ; $552C: $FE $BE
     cp   $DC                                      ; $552E: $FE $DC
@@ -4074,7 +4037,6 @@ jr_00B_552B::
 
     and  e                                        ; $5554: $A3
 
-jr_00B_5555::
     DB   $9A
 
     INCBIN "gfx/image_00b_5556.2bpp"
@@ -4203,7 +4165,7 @@ jr_00B_5555::
     rlca                                          ; $5635: $07
     rra                                           ; $5636: $1F
 
-jr_00B_5637::
+jr_00B_5637:
     ld   a, a                                     ; $5637: $7F
 
     DB   $03
@@ -4215,8 +4177,6 @@ jr_00B_5637::
     INCBIN "gfx/image_00b_563b.2bpp"
 
     ld   l, e                                     ; $564B: $6B
-
-jr_00B_564C::
     or   l                                        ; $564C: $B5
     ld   l, e                                     ; $564D: $6B
     push af                                       ; $564E: $F5
@@ -4245,8 +4205,7 @@ jr_00B_564C::
 
     DB   $FF
 
-jr_00B_5663::
-    INCBIN "gfx/jr_00B_5663.2bpp"
+    INCBIN "gfx/image_00b_5663.2bpp"
 
     ccf                                           ; $56D3: $3F
     sbc  a                                        ; $56D4: $9F
@@ -4305,7 +4264,6 @@ jr_00B_5663::
 
     DB   $03
 
-jr_00B_577D::
     nop                                           ; $577D: $00
 
     DB   $8B
@@ -4397,7 +4355,6 @@ jr_00B_577D::
 
     nop                                           ; $57E1: $00
 
-jr_00B_57E2::
     DB   $9B
 
     INCBIN "gfx/image_00b_57e3.2bpp"
@@ -4412,8 +4369,6 @@ jr_00B_57E2::
     DB   $DD                                      ; $57FA: $DD
     nop                                           ; $57FB: $00
     ld   a, e                                     ; $57FC: $7B
-
-jr_00B_57FD::
     rst  $20                                      ; $57FD: $E7
 
     DB   $04
@@ -4443,7 +4398,6 @@ jr_00B_57FD::
 
     DB   $82
 
-jr_00B_581C::
     nop                                           ; $581C: $00
     ld   a, a                                     ; $581D: $7F
 
@@ -4460,7 +4414,6 @@ jr_00B_581C::
     rra                                           ; $5825: $1F
     jr   c, @+$62                                 ; $5826: $38 $60
 
-jr_00B_5828::
     ld   h, b                                     ; $5828: $60
 
     DB   $03
@@ -4829,7 +4782,7 @@ jr_00B_5828::
     inc  bc                                       ; $5970: $03
     rrca                                          ; $5971: $0F
 
-jr_00B_5972::
+jr_00B_5972:
     rra                                           ; $5972: $1F
     rra                                           ; $5973: $1F
     ccf                                           ; $5974: $3F
@@ -5126,7 +5079,7 @@ jr_00B_5972::
 
     INCBIN "gfx/image_00b_5a5b.2bpp"
 
-jr_00B_5A6B::
+jr_00B_5A6B:
     ldh  [$FFF8], a                               ; $5A6B: $E0 $F8
     ld   hl, sp+$38                               ; $5A6D: $F8 $38
     ret  nz                                       ; $5A6F: $C0
@@ -5575,7 +5528,6 @@ jr_00B_5A6B::
 
     DB   $84
 
-jr_00B_5CA4::
     rst  $38                                      ; $5CA4: $FF
     rst  $38                                      ; $5CA5: $FF
     cp   $FF                                      ; $5CA6: $FE $FF
@@ -5639,7 +5591,7 @@ jr_00B_5CA4::
 
     DB   $8E
 
-    ld   bc, Jump_000_0402                        ; $5CDD: $01 $02 $04
+    ld   bc, $0402                                ; $5CDD: $01 $02 $04
     inc  b                                        ; $5CE0: $04
     inc  bc                                       ; $5CE1: $03
     rra                                           ; $5CE2: $1F
@@ -5848,7 +5800,7 @@ jr_00B_5CA4::
     ccf                                           ; $5D90: $3F
     rrca                                          ; $5D91: $0F
 
-jr_00B_5D92::
+jr_00B_5D92:
     ld   bc, $8000                                ; $5D92: $01 $00 $80
 
     DB   $06
@@ -5875,7 +5827,7 @@ jr_00B_5D92::
 
     DB   $05
 
-jr_00B_5DB2::
+jr_00B_5DB2:
     nop                                           ; $5DB2: $00
 
     DB   $93
@@ -6113,7 +6065,7 @@ jr_00B_5DB2::
 
     DB   $85
 
-jr_00B_5F55::
+jr_00B_5F55:
     ldh  a, [c]                                   ; $5F55: $F2
     ld   b, l                                     ; $5F56: $45
     ld   b, l                                     ; $5F57: $45
@@ -6259,8 +6211,6 @@ jr_00B_5F7C:
     rst  $38                                      ; $6016: $FF
     rst  $38                                      ; $6017: $FF
     nop                                           ; $6018: $00
-
-jr_00B_6019::
     rst  $38                                      ; $6019: $FF
     nop                                           ; $601A: $00
 
@@ -6279,8 +6229,7 @@ jr_00B_6019::
 
     DB   $FF
 
-jr_00B_6023::
-    INCBIN "gfx/jr_00B_6023.2bpp"
+    INCBIN "gfx/image_00b_6023.2bpp"
 
     add  hl, bc                                   ; $6093: $09
     DB   $10                                      ; $6094: $10
@@ -6816,7 +6765,7 @@ jr_00B_6023::
 
     INCBIN "gfx/image_00b_6332.2bpp"
 
-jr_00B_6342::
+jr_00B_6342:
     sub  c                                        ; $6342: $91
     ret  nz                                       ; $6343: $C0
 
@@ -6834,7 +6783,7 @@ jr_00B_6342::
 
     ld   h, b                                     ; $634D: $60
 
-jr_00B_634E::
+jr_00B_634E:
     ld   h, b                                     ; $634E: $60
     jr   c, @+$21                                 ; $634F: $38 $1F
 
@@ -6864,7 +6813,6 @@ jr_00B_634E::
     rst  $38                                      ; $636E: $FF
     ld   [hl], a                                  ; $636F: $77
 
-jr_00B_6370::
     DB   $09
 
     nop                                           ; $6371: $00
@@ -6981,7 +6929,7 @@ jr_00B_6370::
     ld   b, b                                     ; $63CE: $40
     add  b                                        ; $63CF: $80
 
-jr_00B_63D0::
+jr_00B_63D0:
     add  b                                        ; $63D0: $80
     rlca                                          ; $63D1: $07
 
@@ -7009,7 +6957,7 @@ jr_00B_63D0::
 
     DB   $84
 
-jr_00B_63EE::
+jr_00B_63EE:
     rra                                           ; $63EE: $1F
     ccf                                           ; $63EF: $3F
     ld   hl, sp-$04                               ; $63F0: $F8 $FC
@@ -7148,8 +7096,6 @@ jr_00B_63EE::
     ldh  [$FFF0], a                               ; $6498: $E0 $F0
     DB   $FC                                      ; $649A: $FC
     rst  $38                                      ; $649B: $FF
-
-Call_00B_649C::
     nop                                           ; $649C: $00
     nop                                           ; $649D: $00
     ld   bc, $0201                                ; $649E: $01 $01 $02
@@ -7219,7 +7165,6 @@ Call_00B_649C::
 
     DB   $03
 
-jr_00B_64CE::
     dec  b                                        ; $64CE: $05
 
     DB   $A3
@@ -7273,7 +7218,7 @@ jr_00B_64CE::
     rst  $28                                      ; $651D: $EF
     xor  $EE                                      ; $651E: $EE $EE
 
-jr_00B_6520::
+jr_00B_6520:
     DB   $ED                                      ; $6520: $ED
     rst  $38                                      ; $6521: $FF
 
@@ -7283,7 +7228,7 @@ jr_00B_6520::
 
     DB   $88
 
-    ld   bc, Jump_000_0402                        ; $6525: $01 $02 $04
+    ld   bc, $0402                                ; $6525: $01 $02 $04
     ld   [$2010], sp                              ; $6528: $08 $10 $20
     ld   b, b                                     ; $652B: $40
     add  b                                        ; $652C: $80
@@ -7347,7 +7292,6 @@ jr_00B_6520::
 
     rst  $38                                      ; $656A: $FF
 
-jr_00B_656B::
     DB   $9D
 
     INCBIN "gfx/image_00b_656c.2bpp"
@@ -7472,7 +7416,7 @@ jr_00B_656B::
 
     jr   c, jr_00B_65FF                           ; $65FD: $38 $00
 
-jr_00B_65FF::
+jr_00B_65FF:
     rra                                           ; $65FF: $1F
     ccf                                           ; $6600: $3F
     ld   a, a                                     ; $6601: $7F
@@ -7480,7 +7424,6 @@ jr_00B_65FF::
 
     DB   $03
 
-jr_00B_6604::
     rst  $38                                      ; $6604: $FF
 
     DB   $81
@@ -7493,7 +7436,7 @@ jr_00B_6604::
 
     DB   $8A
 
-    ld   de, Call_000_0919                        ; $660A: $11 $19 $09
+    ld   de, $0919                                ; $660A: $11 $19 $09
     ld   [$0C08], sp                              ; $660D: $08 $08 $0C
     inc  b                                        ; $6610: $04
     ld   b, $A8                                   ; $6611: $06 $A8
@@ -7517,7 +7460,6 @@ jr_00B_6604::
 
     rra                                           ; $661D: $1F
 
-jr_00B_661E::
     DB   $88
 
     rrca                                          ; $661F: $0F
@@ -7616,8 +7558,6 @@ jr_00B_661E::
     DB   $83
 
     DB   $FD                                      ; $669D: $FD
-
-jr_00B_669E::
     cp   $FB                                      ; $669E: $FE $FB
 
     DB   $03
@@ -7802,8 +7742,6 @@ jr_00B_669E::
     DB   $82
 
     DB   $FC                                      ; $6789: $FC
-
-jr_00B_678A::
     DB   $FE                                      ; $678A: $FE
 
     DB   $06
@@ -7910,7 +7848,6 @@ jr_00B_678A::
 jr_00B_6842:
     DB   $10                                      ; $6842: $10
 
-jr_00B_6843::
     DB   $05
 
     nop                                           ; $6844: $00
@@ -7920,8 +7857,6 @@ jr_00B_6843::
     ld   bc, $0703                                ; $6846: $01 $03 $07
     nop                                           ; $6849: $00
     nop                                           ; $684A: $00
-
-jr_00B_684B::
     inc  bc                                       ; $684B: $03
     rra                                           ; $684C: $1F
     ld   a, a                                     ; $684D: $7F
@@ -7937,7 +7872,6 @@ jr_00B_684B::
 
     ret  nz                                       ; $6854: $C0
 
-jr_00B_6855::
     ldh  a, [$FFF8]                               ; $6855: $F0 $F8
     DB   $FC                                      ; $6857: $FC
     ld   a, a                                     ; $6858: $7F
@@ -7951,8 +7885,6 @@ jr_00B_6855::
     INCBIN "gfx/image_00b_685c.2bpp"
 
     rra                                           ; $686C: $1F
-
-jr_00B_686D::
     rrca                                          ; $686D: $0F
     ccf                                           ; $686E: $3F
     ccf                                           ; $686F: $3F
@@ -8066,7 +7998,6 @@ jr_00B_686D::
 
     rrca                                          ; $68D9: $0F
 
-jr_00B_68DA::
     DB   $83
 
     inc  c                                        ; $68DB: $0C
@@ -8126,7 +8057,7 @@ jr_00B_68DA::
 
     DB   $03
 
-jr_00B_6924::
+jr_00B_6924:
     DB   $FC                                      ; $6924: $FC
 
     DB   $8B
@@ -8432,7 +8363,7 @@ jr_00B_6A0B:
 
     DB   $85
 
-jr_00B_6A23::
+jr_00B_6A23:
     ldh  a, [c]                                   ; $6A23: $F2
     ld   b, l                                     ; $6A24: $45
     ld   b, l                                     ; $6A25: $45
@@ -8608,7 +8539,7 @@ jr_00B_6A23::
 
     inc  l                                        ; $6AE0: $2C
 
-jr_00B_6AE1::
+jr_00B_6AE1:
     xor  h                                        ; $6AE1: $AC
     cp   b                                        ; $6AE2: $B8
 
@@ -8724,7 +8655,6 @@ jr_00B_6AE1::
 
     ld   d, h                                     ; $6B3C: $54
 
-jr_00B_6B3D::
     DB   $04
 
     nop                                           ; $6B3E: $00
@@ -8813,7 +8743,7 @@ jr_00B_6B3D::
 
     add  b                                        ; $6B81: $80
 
-jr_00B_6B82::
+jr_00B_6B82:
     nop                                           ; $6B82: $00
     nop                                           ; $6B83: $00
     DB   $01                                      ; $6B84: $01
@@ -8829,7 +8759,6 @@ jr_00B_6B82::
 
     DB   $04
 
-jr_00B_6B8B::
     inc  bc                                       ; $6B8B: $03
 
     DB   $8B
@@ -8879,7 +8808,7 @@ jr_00B_6B8B::
 
     inc  b                                        ; $6BAE: $04
 
-jr_00B_6BAF::
+jr_00B_6BAF:
     inc  bc                                       ; $6BAF: $03
 
     DB   $06
@@ -9140,7 +9069,7 @@ jr_00B_6BAF::
 
     DB   $FC                                      ; $6C81: $FC
 
-jr_00B_6C82::
+jr_00B_6C82:
     ld   hl, sp+$00                               ; $6C82: $F8 $00
     nop                                           ; $6C84: $00
     rrca                                          ; $6C85: $0F
@@ -9320,7 +9249,7 @@ jr_00B_6C82::
 
     DB   $8A
 
-jr_00B_6D15::
+jr_00B_6D15:
     DB   $FD                                      ; $6D15: $FD
     rst  $38                                      ; $6D16: $FF
     rst  $38                                      ; $6D17: $FF
@@ -9349,7 +9278,7 @@ jr_00B_6D15::
 
     DB   $83
 
-jr_00B_6D2D::
+jr_00B_6D2D:
     ld   a, a                                     ; $6D2D: $7F
     ccf                                           ; $6D2E: $3F
     DB   $E0                                      ; $6D2F: $E0
@@ -9374,7 +9303,7 @@ jr_00B_6D2D::
     ld   bc, $3E03                                ; $6D3D: $01 $03 $3E
     ldh  a, [rP1]                                 ; $6D40: $F0 $00
 
-jr_00B_6D42::
+jr_00B_6D42:
     nop                                           ; $6D42: $00
     rrca                                          ; $6D43: $0F
     ld   a, a                                     ; $6D44: $7F
@@ -9479,7 +9408,7 @@ jr_00B_6D42::
 
     DB   $8C
 
-    ld   bc, Jump_000_1E01                        ; $6D96: $01 $01 $1E
+    ld   bc, $1E01                                ; $6D96: $01 $01 $1E
     jr   c, jr_00B_6E0B                           ; $6D99: $38 $70
 
     ld   h, b                                     ; $6D9B: $60
@@ -9567,7 +9496,6 @@ jr_00B_6D42::
 
     DB   $07
 
-jr_00B_6DE4::
     nop                                           ; $6DE4: $00
 
     DB   $81
@@ -9621,7 +9549,7 @@ jr_00B_6DE4::
     DB   $10                                      ; $6E08: $10
     jr   jr_00B_6E23                              ; $6E09: $18 $18
 
-jr_00B_6E0B::
+jr_00B_6E0B:
     inc  e                                        ; $6E0B: $1C
     DB   $1E                                      ; $6E0C: $1E
 
@@ -9674,12 +9602,11 @@ jr_00B_6E23:
     ld   a, a                                     ; $6E2D: $7F
     rra                                           ; $6E2E: $1F
 
-jr_00B_6E2F::
+jr_00B_6E2F:
     rrca                                          ; $6E2F: $0F
     rlca                                          ; $6E30: $07
     rrca                                          ; $6E31: $0F
 
-jr_00B_6E32::
     DB   $05
 
     rst  $38                                      ; $6E33: $FF
@@ -9711,7 +9638,7 @@ jr_00B_6E32::
     ld   bc, $0001                                ; $6E47: $01 $01 $00
     inc  bc                                       ; $6E4A: $03
 
-jr_00B_6E4B::
+jr_00B_6E4B:
     rst  $38                                      ; $6E4B: $FF
 
     DB   $03
@@ -9780,8 +9707,6 @@ jr_00B_6E4B::
     inc  c                                        ; $6EA2: $0C
     ld   [$FF08], sp                              ; $6EA3: $08 $08 $FF
     rst  $38                                      ; $6EA6: $FF
-
-jr_00B_6EA7::
     adc  b                                        ; $6EA7: $88
 
     DB   $05
@@ -9853,7 +9778,6 @@ jr_00B_6EA7::
 
     nop                                           ; $6EDC: $00
 
-jr_00B_6EDD::
     DB   $92
 
     INCBIN "gfx/image_00b_6ede.2bpp"
@@ -9906,7 +9830,7 @@ jr_00B_6EDD::
     ld   [hl+], a                                 ; $6F33: $22
     nop                                           ; $6F34: $00
 
-jr_00B_6F35::
+jr_00B_6F35:
     add  b                                        ; $6F35: $80
     nop                                           ; $6F36: $00
 
@@ -9941,7 +9865,6 @@ jr_00B_6F35::
 
     DB   $83
 
-jr_00B_6F58::
     add  a                                        ; $6F58: $87
     DB   $08                                      ; $6F59: $08
     DB   $E0                                      ; $6F5A: $E0
@@ -10118,8 +10041,6 @@ jr_00B_6F7A:
     ld   h, c                                     ; $700B: $61
     pop  de                                       ; $700C: $D1
     ei                                            ; $700D: $FB
-
-jr_00B_700E::
     cp   $FE                                      ; $700E: $FE $FE
     ld   [$BCFC], a                               ; $7010: $EA $FC $BC
     cp   $FF                                      ; $7013: $FE $FF
@@ -10274,7 +10195,7 @@ jr_00B_700E::
     ei                                            ; $725D: $FB
     ld   h, a                                     ; $725E: $67
 
-jr_00B_725F::
+jr_00B_725F:
     ld   h, a                                     ; $725F: $67
     ld   l, a                                     ; $7260: $6F
     ld   l, h                                     ; $7261: $6C
@@ -10358,10 +10279,10 @@ jr_00B_725F::
 
     cp   a                                        ; $72A0: $BF
 
-jr_00B_72A1::
+jr_00B_72A1:
     add  c                                        ; $72A1: $81
 
-jr_00B_72A2::
+jr_00B_72A2:
     add  c                                        ; $72A2: $81
     add  e                                        ; $72A3: $83
     add  [hl]                                     ; $72A4: $86
@@ -10441,7 +10362,6 @@ jr_00B_72A2::
 
     nop                                           ; $72D9: $00
 
-jr_00B_72DA::
     DB   $84
 
     ei                                            ; $72DB: $FB
@@ -10457,7 +10377,7 @@ jr_00B_72DA::
 
     INCBIN "gfx/image_00b_72e2.2bpp"
 
-jr_00B_7312::
+jr_00B_7312:
     rst  $38                                      ; $7312: $FF
     ld   a, a                                     ; $7313: $7F
 
@@ -10534,7 +10454,7 @@ jr_00B_7312::
     inc  b                                        ; $736D: $04
     ld   c, $3F                                   ; $736E: $0E $3F
 
-jr_00B_7370::
+jr_00B_7370:
     rst  $38                                      ; $7370: $FF
     add  [hl]                                     ; $7371: $86
     ld   a, b                                     ; $7372: $78
@@ -10621,7 +10541,6 @@ jr_00B_7370::
 
     nop                                           ; $73BC: $00
 
-jr_00B_73BD::
     DB   $8A
 
     ld   e, $3F                                   ; $73BE: $1E $3F
@@ -10681,7 +10600,7 @@ jr_00B_73BD::
 
     DB   $7F
 
-jr_00B_73FE::
+jr_00B_73FE:
     nop                                           ; $73FE: $00
 
     DB   $7F
@@ -10743,7 +10662,7 @@ jr_00B_73FE::
     and  $C6                                      ; $7440: $E6 $C6
     add  [hl]                                     ; $7442: $86
 
-jr_00B_7443::
+jr_00B_7443:
     push bc                                       ; $7443: $C5
     DB   $CD                                      ; $7444: $CD
 
@@ -10788,7 +10707,6 @@ jr_00B_7443::
 
     ld   hl, sp-$05                               ; $745D: $F8 $FB
 
-jr_00B_745F::
     DB   $05
 
     nop                                           ; $7460: $00
@@ -10854,8 +10772,6 @@ jr_00B_745F::
     INCBIN "gfx/image_00b_74b1.2bpp"
 
     add  c                                        ; $7521: $81
-
-jr_00B_7522::
     add  b                                        ; $7522: $80
 
     DB   $03
@@ -10900,12 +10816,8 @@ jr_00B_7522::
 
     inc  bc                                       ; $758A: $03
     rst  $38                                      ; $758B: $FF
-
-jr_00B_758C::
     rrca                                          ; $758C: $0F
     sbc  a                                        ; $758D: $9F
-
-jr_00B_758E::
     ld   b, b                                     ; $758E: $40
 
     DB   $03
@@ -11040,8 +10952,6 @@ jr_00B_758E::
 
     dec  a                                        ; $76AF: $3D
     ld   b, b                                     ; $76B0: $40
-
-jr_00B_76B1::
     jr   c, jr_00B_76B7                           ; $76B1: $38 $04
 
     ld   a, b                                     ; $76B3: $78
@@ -11052,7 +10962,7 @@ jr_00B_76B1::
 
     DB   $85
 
-jr_00B_76B7::
+jr_00B_76B7:
     ldh  a, [c]                                   ; $76B7: $F2
     ld   b, l                                     ; $76B8: $45
     ld   b, l                                     ; $76B9: $45
@@ -11116,8 +11026,6 @@ jr_00B_76B7::
     INCBIN "gfx/image_00b_76e2.2bpp"
 
     nop                                           ; $76F2: $00
-
-jr_00B_76F3::
     adc  $ED                                      ; $76F3: $CE $ED
     ld   l, l                                     ; $76F5: $6D
     ld   l, l                                     ; $76F6: $6D
@@ -11163,7 +11071,6 @@ jr_00B_76F3::
     rst  $38                                      ; $7735: $FF
     rst  $38                                      ; $7736: $FF
 
-jr_00B_7737::
     DB   $06
 
     nop                                           ; $7738: $00
@@ -11173,8 +11080,6 @@ jr_00B_7737::
     rst  $38                                      ; $773A: $FF
     rst  $38                                      ; $773B: $FF
     nop                                           ; $773C: $00
-
-jr_00B_773D::
     rst  $38                                      ; $773D: $FF
     nop                                           ; $773E: $00
 
@@ -11234,13 +11139,13 @@ jr_00B_773D::
 
     inc  l                                        ; $7771: $2C
 
-jr_00B_7772::
+jr_00B_7772:
     xor  h                                        ; $7772: $AC
     cp   b                                        ; $7773: $B8
 
     DB   $04
 
-jr_00B_7775::
+jr_00B_7775:
     nop                                           ; $7775: $00
 
     DB   $81
@@ -11321,7 +11226,7 @@ jr_00B_7775::
 
     ld   a, a                                     ; $77F0: $7F
 
-jr_00B_77F1::
+jr_00B_77F1:
     ld   h, c                                     ; $77F1: $61
     jp   Jump_000_1C06                            ; $77F2: $C3 $06 $1C
 
@@ -11355,7 +11260,7 @@ jr_00B_77F1::
     add  c                                        ; $7804: $81
     ld   bc, $0007                                ; $7805: $01 $07 $00
 
-jr_00B_7808::
+jr_00B_7808:
     add  l                                        ; $7808: $85
     ld   [hl], b                                  ; $7809: $70
     inc  l                                        ; $780A: $2C
@@ -11385,7 +11290,7 @@ jr_00B_7808::
     ld   hl, sp-$02                               ; $7826: $F8 $FE
     dec  b                                        ; $7828: $05
 
-jr_00B_7829::
+jr_00B_7829:
     rst  $38                                      ; $7829: $FF
     and  c                                        ; $782A: $A1
     ld   a, b                                     ; $782B: $78
@@ -11422,12 +11327,12 @@ jr_00B_7829::
     add  a                                        ; $784E: $87
     ld   a, h                                     ; $784F: $7C
 
-jr_00B_7850::
+jr_00B_7850:
     cp   $FF                                      ; $7850: $FE $FF
     cp   $20                                      ; $7852: $FE $20
     add  b                                        ; $7854: $80
 
-jr_00B_7855::
+jr_00B_7855:
     ld   b, b                                     ; $7855: $40
     inc  bc                                       ; $7856: $03
     nop                                           ; $7857: $00
@@ -11605,7 +11510,7 @@ jr_00B_7855::
     ld   b, b                                     ; $7920: $40
     ld   d, $00                                   ; $7921: $16 $00
 
-jr_00B_7923::
+jr_00B_7923:
     adc  h                                        ; $7923: $8C
     rlca                                          ; $7924: $07
     inc  c                                        ; $7925: $0C
@@ -11636,11 +11541,11 @@ jr_00B_7923::
     ldh  [$FFC0], a                               ; $7941: $E0 $C0
     inc  b                                        ; $7943: $04
 
-jr_00B_7944::
+jr_00B_7944:
     nop                                           ; $7944: $00
     add  [hl]                                     ; $7945: $86
 
-jr_00B_7946::
+jr_00B_7946:
     ldh  [$FFF8], a                               ; $7946: $E0 $F8
     inc  e                                        ; $7948: $1C
     ld   c, $03                                   ; $7949: $0E $03
@@ -11656,7 +11561,7 @@ jr_00B_7946::
     ldh  a, [rP1]                                 ; $7955: $F0 $00
     DB   $FC                                      ; $7957: $FC
 
-jr_00B_7958::
+jr_00B_7958:
     inc  bc                                       ; $7958: $03
     ret  nz                                       ; $7959: $C0
 
@@ -11673,14 +11578,14 @@ jr_00B_7958::
     rlca                                          ; $7964: $07
     inc  e                                        ; $7965: $1C
 
-jr_00B_7966::
+jr_00B_7966:
     ccf                                           ; $7966: $3F
     ld   a, a                                     ; $7967: $7F
     inc  b                                        ; $7968: $04
     nop                                           ; $7969: $00
     add  h                                        ; $796A: $84
 
-jr_00B_796B::
+jr_00B_796B:
     ret  nz                                       ; $796B: $C0
 
     ld   [hl], b                                  ; $796C: $70
@@ -11732,7 +11637,7 @@ jr_00B_796B::
     rst  $38                                      ; $79A3: $FF
     rst  $38                                      ; $79A4: $FF
 
-jr_00B_79A5::
+jr_00B_79A5:
     DB   $FC                                      ; $79A5: $FC
     rst  $38                                      ; $79A6: $FF
     rst  $38                                      ; $79A7: $FF
@@ -12000,7 +11905,7 @@ jr_00B_79A5::
     nop                                           ; $7ACA: $00
     add  e                                        ; $7ACB: $83
 
-jr_00B_7ACC::
+jr_00B_7ACC:
     ld   h, b                                     ; $7ACC: $60
     ld   a, b                                     ; $7ACD: $78
     ld   a, a                                     ; $7ACE: $7F
@@ -12025,7 +11930,7 @@ jr_00B_7ACC::
     nop                                           ; $7AE2: $00
     nop                                           ; $7AE3: $00
 
-jr_00B_7AE4::
+jr_00B_7AE4:
     ld   hl, sp-$38                               ; $7AE4: $F8 $C8
     ld   hl, sp-$08                               ; $7AE6: $F8 $F8
     ldh  a, [$FF0B]                               ; $7AE8: $F0 $0B
@@ -12057,7 +11962,7 @@ jr_00B_7AE4::
     inc  b                                        ; $7B05: $04
     nop                                           ; $7B06: $00
 
-jr_00B_7B07::
+jr_00B_7B07:
     xor  e                                        ; $7B07: $AB
     sbc  $78                                      ; $7B08: $DE $78
     ldh  a, [$FF60]                               ; $7B0A: $F0 $60
@@ -12081,7 +11986,7 @@ jr_00B_7B07::
     sub  a                                        ; $7B1D: $97
     rla                                           ; $7B1E: $17
 
-jr_00B_7B1F::
+jr_00B_7B1F:
     rlca                                          ; $7B1F: $07
     nop                                           ; $7B20: $00
     nop                                           ; $7B21: $00
@@ -12203,7 +12108,7 @@ jr_00B_7B1F::
     rst  $38                                      ; $7BA1: $FF
     dec  hl                                       ; $7BA2: $2B
 
-jr_00B_7BA3::
+jr_00B_7BA3:
     ld   d, a                                     ; $7BA3: $57
     and  e                                        ; $7BA4: $A3
     ret  c                                        ; $7BA5: $D8
@@ -12232,7 +12137,7 @@ jr_00B_7BA3::
     ld   l, $2A                                   ; $7BBE: $2E $2A
     ret  nz                                       ; $7BC0: $C0
 
-jr_00B_7BC1::
+jr_00B_7BC1:
     jr   nz, jr_00B_7BA3                          ; $7BC1: $20 $E0
 
     ldh  [$FFE2], a                               ; $7BC3: $E0 $E2
@@ -12244,11 +12149,11 @@ jr_00B_7BC1::
     ld   d, a                                     ; $7BCA: $57
     xor  a                                        ; $7BCB: $AF
 
-jr_00B_7BCC::
+jr_00B_7BCC:
     rst  $18                                      ; $7BCC: $DF
     ld   a, [hl]                                  ; $7BCD: $7E
 
-jr_00B_7BCE::
+jr_00B_7BCE:
     cp   $FD                                      ; $7BCE: $FE $FD
     ld   sp, hl                                   ; $7BD0: $F9
     di                                            ; $7BD1: $F3
@@ -12290,7 +12195,7 @@ jr_00B_7BCE::
     inc  d                                        ; $7BF9: $14
     dec  c                                        ; $7BFA: $0D
 
-Call_00B_7BFB::
+Call_00B_7BFB:
     dec  b                                        ; $7BFB: $05
     ld   b, b                                     ; $7BFC: $40
     pop  bc                                       ; $7BFD: $C1
@@ -12325,7 +12230,7 @@ Call_00B_7BFB::
     nop                                           ; $7C1C: $00
     jr   nz, jr_00B_7C1F                          ; $7C1D: $20 $00
 
-jr_00B_7C1F::
+jr_00B_7C1F:
     DB   $10                                      ; $7C1F: $10
     ld   [$0204], sp                              ; $7C20: $08 $04 $02
     ld   bc, $0005                                ; $7C23: $01 $05 $00
@@ -12417,7 +12322,7 @@ jr_00B_7C1F::
     add  b                                        ; $7C86: $80
     nop                                           ; $7C87: $00
 
-jr_00B_7C88::
+jr_00B_7C88:
     nop                                           ; $7C88: $00
     add  b                                        ; $7C89: $80
     dec  b                                        ; $7C8A: $05
@@ -12449,7 +12354,7 @@ jr_00B_7C88::
     ld   h, b                                     ; $7CAC: $60
     ldh  [$FFC0], a                               ; $7CAD: $E0 $C0
 
-jr_00B_7CAF::
+jr_00B_7CAF:
     DB   $10                                      ; $7CAF: $10
     rst  $38                                      ; $7CB0: $FF
     add  c                                        ; $7CB1: $81
@@ -12494,7 +12399,7 @@ jr_00B_7CAF::
     adc  c                                        ; $7CDF: $89
     ret  nz                                       ; $7CE0: $C0
 
-jr_00B_7CE1::
+jr_00B_7CE1:
     ccf                                           ; $7CE1: $3F
     rra                                           ; $7CE2: $1F
     rra                                           ; $7CE3: $1F
@@ -12530,7 +12435,7 @@ jr_00B_7CE1::
     ccf                                           ; $7D08: $3F
     add  a                                        ; $7D09: $87
 
-jr_00B_7D0A::
+jr_00B_7D0A:
     rra                                           ; $7D0A: $1F
     rrca                                          ; $7D0B: $0F
     rrca                                          ; $7D0C: $0F
@@ -12541,7 +12446,7 @@ jr_00B_7D0A::
     rlca                                          ; $7D11: $07
     nop                                           ; $7D12: $00
 
-jr_00B_7D13::
+jr_00B_7D13:
     adc  d                                        ; $7D13: $8A
     add  b                                        ; $7D14: $80
     ld   b, b                                     ; $7D15: $40
@@ -12580,7 +12485,7 @@ jr_00B_7D13::
     ld   b, b                                     ; $7D39: $40
     add  b                                        ; $7D3A: $80
 
-jr_00B_7D3B::
+jr_00B_7D3B:
     add  b                                        ; $7D3B: $80
     rlca                                          ; $7D3C: $07
     dec  b                                        ; $7D3D: $05
@@ -12608,7 +12513,7 @@ jr_00B_7D3B::
     rrca                                          ; $7D57: $0F
     add  h                                        ; $7D58: $84
 
-jr_00B_7D59::
+jr_00B_7D59:
     rra                                           ; $7D59: $1F
     ccf                                           ; $7D5A: $3F
     ld   hl, sp-$04                               ; $7D5B: $F8 $FC
@@ -12730,7 +12635,7 @@ jr_00B_7D59::
     add  h                                        ; $7DE6: $84
     add  b                                        ; $7DE7: $80
 
-jr_00B_7DE8::
+jr_00B_7DE8:
     nop                                           ; $7DE8: $00
     nop                                           ; $7DE9: $00
     ld   bc, $0303                                ; $7DEA: $01 $03 $03
@@ -12771,7 +12676,7 @@ jr_00B_7DE8::
     add  d                                        ; $7E13: $82
     inc  b                                        ; $7E14: $04
 
-jr_00B_7E15::
+jr_00B_7E15:
     inc  bc                                       ; $7E15: $03
     ld   b, $00                                   ; $7E16: $06 $00
     add  d                                        ; $7E18: $82
@@ -12925,7 +12830,7 @@ jr_00B_7E15::
     rst  $38                                      ; $7EBB: $FF
     rst  $38                                      ; $7EBC: $FF
 
-Jump_00B_7EBD::
+Jump_00B_7EBD:
     rst  $38                                      ; $7EBD: $FF
     rst  $38                                      ; $7EBE: $FF
     rst  $38                                      ; $7EBF: $FF
@@ -12977,8 +12882,6 @@ Jump_00B_7EBD::
     rst  $38                                      ; $7EED: $FF
     rst  $38                                      ; $7EEE: $FF
     rst  $38                                      ; $7EEF: $FF
-
-Jump_00B_7EF0::
     rst  $38                                      ; $7EF0: $FF
     rst  $38                                      ; $7EF1: $FF
     rst  $38                                      ; $7EF2: $FF
@@ -13186,8 +13089,6 @@ Jump_00B_7EF0::
     rst  $38                                      ; $7FBC: $FF
     rst  $38                                      ; $7FBD: $FF
     rst  $38                                      ; $7FBE: $FF
-
-Jump_00B_7FBF::
     rst  $38                                      ; $7FBF: $FF
     rst  $38                                      ; $7FC0: $FF
     rst  $38                                      ; $7FC1: $FF
@@ -13253,5 +13154,5 @@ Jump_00B_7FBF::
     rst  $38                                      ; $7FFD: $FF
     rst  $38                                      ; $7FFE: $FF
 
-Jump_00B_7FFF::
+Call_00B_7FFF:
     rst  $38                                      ; $7FFF: $FF

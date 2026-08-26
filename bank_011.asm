@@ -5,67 +5,13 @@
 
 SECTION "ROM Bank $011", ROMX[$4000], BANK[$11]
 
-    DB   $85
-
-    ld   bc, $0F01                                ; $4001: $01 $01 $0F
-    inc  de                                       ; $4004: $13
-    cpl                                           ; $4005: $2F
-
-    DB   $03
-
-    ld   a, a                                     ; $4007: $7F
-
-    DB   $88
-
-    ld   hl, sp+$7C                               ; $4009: $F8 $7C
-    xor  h                                        ; $400B: $AC
-    or   h                                        ; $400C: $B4
-    DB   $F4                                      ; $400D: $F4
-    cp   $FE                                      ; $400E: $FE $FE
-    ldh  a, [c]                                   ; $4010: $F2
-
-    DB   $07
-
-    nop                                           ; $4012: $00
-
-    DB   $95
+    DB   $85, $01, $01, $0F, $13, $2F, $03, $7F, $88, $F8, $7C, $AC, $B4, $F4, $FE, $FE
+    DB   $F2, $07, $00, $95
 
     INCBIN "gfx/image_011_4014.2bpp"
 
-    DB   $FC                                      ; $4024: $FC
-    ld   [$8F40], sp                              ; $4025: $08 $40 $8F
-    ld   a, b                                     ; $4028: $78
-
-    DB   $09
-
-    nop                                           ; $402A: $00
-
-    DB   $83
-
-    ld   bc, $2F1F                                ; $402C: $01 $1F $2F
-
-    DB   $05
-
-    nop                                           ; $4030: $00
-
-    DB   $83
-
-    add  b                                        ; $4032: $80
-    ldh  a, [$FFF8]                               ; $4033: $F0 $F8
-
-    DB   $07
-
-    nop                                           ; $4036: $00
-
-    DB   $81
-
-    inc  c                                        ; $4038: $0C
-
-    DB   $05
-
-    nop                                           ; $403A: $00
-
-    DB   $9B
+    DB   $FC, $08, $40, $8F, $78, $09, $00, $83, $01, $1F, $2F, $05, $00, $83, $80, $F0
+    DB   $F8, $07, $00, $81, $0C, $05, $00, $9B
 
     INCBIN "gfx/image_011_403c.2bpp"
 
@@ -79,44 +25,21 @@ SECTION "ROM Bank $011", ROMX[$4000], BANK[$11]
     add  $E8                                      ; $4054: $C6 $E8
     rst  $38                                      ; $4056: $FF
 
-    DB   $03
+    DB   $03, $00, $81, $04, $0A, $00
 
-    nop                                           ; $4058: $00
-
-    DB   $81
-
-    inc  b                                        ; $405A: $04
-
-    DB   $0A
-
-    nop                                           ; $405C: $00
-
-    DB   $82
-
+    add  d                                        ; $405D: $82
     ld   l, h                                     ; $405E: $6C
-    DB   $FE                                      ; $405F: $FE
-
-    DB   $05
-
+    cp   $05                                      ; $405F: $FE $05
     nop                                           ; $4061: $00
-
-    DB   $B0
+    or   b                                        ; $4062: $B0
 
     INCBIN "gfx/image_011_4063.2bpp"
 
-    DB   $03
+    DB   $03, $60, $81, $57
 
-    ld   h, b                                     ; $4094: $60
-
-    DB   $81
-
-    ld   d, a                                     ; $4096: $57
-
-    DB   $04
-
+    inc  b                                        ; $4097: $04
     rst  $38                                      ; $4098: $FF
-
-    DB   $93
+    sub  e                                        ; $4099: $93
 
     INCBIN "gfx/image_011_409a.2bpp"
 
@@ -124,70 +47,27 @@ SECTION "ROM Bank $011", ROMX[$4000], BANK[$11]
     DB   $FD                                      ; $40AB: $FD
     DB   $FE                                      ; $40AC: $FE
 
-    DB   $04
+    DB   $04, $3F, $03, $1F, $8C, $0E, $FF, $FF, $F9, $F8, $FD, $F5, $CB, $B7, $80, $80
+    DB   $E4, $03, $FE, $82, $CA, $AC
 
-    ccf                                           ; $40AE: $3F
-
-    DB   $03
-
-    rra                                           ; $40B0: $1F
-
-    DB   $8C
-
-    ld   c, $FF                                   ; $40B2: $0E $FF
-    rst  $38                                      ; $40B4: $FF
-    ld   sp, hl                                   ; $40B5: $F9
-    ld   hl, sp-$03                               ; $40B6: $F8 $FD
-    push af                                       ; $40B8: $F5
-    res  6, a                                     ; $40B9: $CB $B7
-    add  b                                        ; $40BB: $80
-    add  b                                        ; $40BC: $80
-    DB   $E4                                      ; $40BD: $E4
-
-    DB   $03
-
-    DB   $FE                                      ; $40BF: $FE
-
-    DB   $82
-
-    DB   $CA                                      ; $40C1: $CA
-    xor  h                                        ; $40C2: $AC
-
-    DB   $07
-
+    rlca                                          ; $40C3: $07
     nop                                           ; $40C4: $00
-
-    DB   $81
-
+    add  c                                        ; $40C5: $81
     rrca                                          ; $40C6: $0F
-
-    DB   $05
-
+    dec  b                                        ; $40C7: $05
     nop                                           ; $40C8: $00
-
-    DB   $83
-
+    add  e                                        ; $40C9: $83
     ld   l, h                                     ; $40CA: $6C
     cp   $CF                                      ; $40CB: $FE $CF
-
-    DB   $04
-
+    inc  b                                        ; $40CD: $04
     nop                                           ; $40CE: $00
-
-    DB   $03
-
+    inc  bc                                       ; $40CF: $03
     inc  bc                                       ; $40D0: $03
-
-    DB   $81
-
+    add  c                                        ; $40D1: $81
     ld   b, a                                     ; $40D2: $47
-
-    DB   $05
-
+    dec  b                                        ; $40D3: $05
     nop                                           ; $40D4: $00
-
-    DB   $88
-
+    adc  b                                        ; $40D5: $88
     add  b                                        ; $40D6: $80
     ret  nz                                       ; $40D7: $C0
 
@@ -195,14 +75,8 @@ SECTION "ROM Bank $011", ROMX[$4000], BANK[$11]
 
     ld   bc, $0201                                ; $40D9: $01 $01 $02
     ld   [bc], a                                  ; $40DC: $02
-    DB   $01                                      ; $40DD: $01
-
-    DB   $03
-
-    nop                                           ; $40DF: $00
-
-    DB   $8B
-
+    ld   bc, $0003                                ; $40DD: $01 $03 $00
+    adc  e                                        ; $40E0: $8B
     cp   $FF                                      ; $40E1: $FE $FF
     push af                                       ; $40E3: $F5
     ld   a, [de]                                  ; $40E4: $1A
@@ -212,25 +86,15 @@ SECTION "ROM Bank $011", ROMX[$4000], BANK[$11]
     inc  bc                                       ; $40E8: $03
     ld   [hl], b                                  ; $40E9: $70
     ldh  [$FFE0], a                               ; $40EA: $E0 $E0
-
-    DB   $03
-
+    inc  bc                                       ; $40EC: $03
     DB   $10                                      ; $40ED: $10
-
-    DB   $85
-
+    add  l                                        ; $40EE: $85
     ld   h, b                                     ; $40EF: $60
     add  b                                        ; $40F0: $80
     inc  bc                                       ; $40F1: $03
     inc  bc                                       ; $40F2: $03
-    DB   $01                                      ; $40F3: $01
-
-    DB   $05
-
-    nop                                           ; $40F5: $00
-
-    DB   $8D
-
+    ld   bc, $0005                                ; $40F3: $01 $05 $00
+    adc  l                                        ; $40F6: $8D
     rst  $38                                      ; $40F7: $FF
     rst  $18                                      ; $40F8: $DF
     rst  $08                                      ; $40F9: $CF
@@ -243,12 +107,9 @@ SECTION "ROM Bank $011", ROMX[$4000], BANK[$11]
     ldh  [$FFC0], a                               ; $4100: $E0 $C0
     add  b                                        ; $4102: $80
     add  b                                        ; $4103: $80
-
-    DB   $03
-
+    inc  bc                                       ; $4104: $03
     nop                                           ; $4105: $00
-
-    DB   $9C
+    sbc  h                                        ; $4106: $9C
 
     INCBIN "gfx/image_011_4107.2bpp"
 
@@ -263,22 +124,18 @@ SECTION "ROM Bank $011", ROMX[$4000], BANK[$11]
     inc  bc                                       ; $4121: $03
     DB   $01                                      ; $4122: $01
 
-    DB   $04
+    DB   $04, $00
 
-    nop                                           ; $4124: $00
-
-    DB   $92
+    sub  d                                        ; $4125: $92
 
     INCBIN "gfx/image_011_4126.2bpp"
 
     rla                                           ; $4136: $17
     daa                                           ; $4137: $27
 
-    DB   $03
+    DB   $03, $7F
 
-    ld   a, a                                     ; $4139: $7F
-
-    DB   $96
+    sub  [hl]                                     ; $413A: $96
 
     INCBIN "gfx/image_011_413b.2bpp"
 
@@ -288,11 +145,7 @@ SECTION "ROM Bank $011", ROMX[$4000], BANK[$11]
     and  b                                        ; $414F: $A0
     DB   $F0                                      ; $4150: $F0
 
-    DB   $03
-
-    adc  b                                        ; $4152: $88
-
-    DB   $9D
+    DB   $03, $88, $9D
 
     INCBIN "gfx/image_011_4154.2bpp"
 
@@ -9934,20 +9787,12 @@ jr_011_7C52:
     nop                                           ; $7CD0: $00
     DB   $DE                                      ; $7CD1: $DE
 
-    DB   $04
+    DB   $04, $DA, $83, $DE
 
-    DB   $DA                                      ; $7CD3: $DA
-
-    DB   $83
-
-    sbc  $00                                      ; $7CD5: $DE $00
-    DB   $F0                                      ; $7CD7: $F0
-
-    DB   $04
-
+    nop                                           ; $7CD6: $00
+    ldh  a, [rDIV]                                ; $7CD7: $F0 $04
     sub  b                                        ; $7CD9: $90
-
-    DB   $A3
+    and  e                                        ; $7CDA: $A3
 
     INCBIN "gfx/image_011_7cdb.2bpp"
 
@@ -9955,21 +9800,10 @@ jr_011_7C52:
     ld   e, a                                     ; $7CFC: $5F
     DB   $F0                                      ; $7CFD: $F0
 
-    DB   $03
-
-    nop                                           ; $7CFF: $00
-
-    DB   $82
-
-    inc  a                                        ; $7D01: $3C
-    inc  a                                        ; $7D02: $3C
-
-    DB   $03
+    DB   $03, $00, $82, $3C, $3C, $03
 
     nop                                           ; $7D04: $00
-
-    DB   $8A
-
+    adc  d                                        ; $7D05: $8A
     jr   @+$26                                    ; $7D06: $18 $24
 
     rst  $20                                      ; $7D08: $E7
@@ -9981,11 +9815,9 @@ jr_011_7C52:
     ld   a, h                                     ; $7D0E: $7C
     ret  nz                                       ; $7D0F: $C0
 
-    DB   $05
-
+    dec  b                                        ; $7D10: $05
     add  b                                        ; $7D11: $80
-
-    DB   $90
+    sub  b                                        ; $7D12: $90
 
     INCBIN "gfx/image_011_7d13.2bpp"
 

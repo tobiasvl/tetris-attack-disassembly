@@ -113,7 +113,55 @@ GFX_RLE = \
 	gfx/rle/gfx_0B_7B46.rle \
 	gfx/rle/gfx_0B_7CF7.rle \
 	gfx/rle/gfx_0D_5C4B.rle \
+	gfx/rle/tilemap_10_4000.rle \
+	gfx/rle/tilemap_10_4098.rle \
+	gfx/rle/tilemap_10_412F.rle \
+	gfx/rle/tilemap_10_41C4.rle \
+	gfx/rle/tilemap_10_4261.rle \
 	gfx/rle/tilemap_10_42FE.rle \
+	gfx/rle/tilemap_10_4395.rle \
+	gfx/rle/tilemap_10_4432.rle \
+	gfx/rle/tilemap_10_44CB.rle \
+	gfx/rle/tilemap_10_4564.rle \
+	gfx/rle/tilemap_10_4601.rle \
+	gfx/rle/tilemap_10_469E.rle \
+	gfx/rle/tilemap_10_473B.rle \
+	gfx/rle/tilemap_10_47D8.rle \
+	gfx/rle/tilemap_10_4873.rle \
+	gfx/rle/tilemap_10_48FC.rle \
+	gfx/rle/tilemap_10_4999.rle \
+	gfx/rle/tilemap_10_4A30.rle \
+	gfx/rle/tilemap_10_4ACD.rle \
+	gfx/rle/tilemap_10_4B66.rle \
+	gfx/rle/tilemap_10_4BFE.rle \
+	gfx/rle/tilemap_10_4C96.rle \
+	gfx/rle/tilemap_10_4D2F.rle \
+	gfx/rle/tilemap_10_4DC8.rle \
+	gfx/rle/tilemap_10_4E61.rle \
+	gfx/rle/tilemap_10_4EFA.rle \
+	gfx/rle/tilemap_10_4F92.rle \
+	gfx/rle/tilemap_10_5025.rle \
+	gfx/rle/tilemap_10_50BE.rle \
+	gfx/rle/tilemap_10_5154.rle \
+	gfx/rle/tilemap_10_51ED.rle \
+	gfx/rle/tilemap_10_5284.rle \
+	gfx/rle/tilemap_10_531B.rle \
+	gfx/rle/tilemap_10_53AF.rle \
+	gfx/rle/tilemap_10_544C.rle \
+	gfx/rle/tilemap_10_54E9.rle \
+	gfx/rle/tilemap_10_5581.rle \
+	gfx/rle/tilemap_10_5617.rle \
+	gfx/rle/tilemap_10_56A8.rle \
+	gfx/rle/tilemap_10_5739.rle \
+	gfx/rle/tilemap_10_57CB.rle \
+	gfx/rle/tilemap_10_585E.rle \
+	gfx/rle/tilemap_10_58F1.rle \
+	gfx/rle/tilemap_10_5984.rle \
+	gfx/rle/tilemap_10_5A17.rle \
+	gfx/rle/tilemap_10_5AAA.rle \
+	gfx/rle/tilemap_10_5B32.rle \
+	gfx/rle/tilemap_10_5BC5.rle \
+	gfx/rle/tilemap_10_5C52.rle \
 	gfx/rle/tilemap_10_65E5.rle \
 	gfx/rle/gfx_10_6637.rle \
 	gfx/rle/gfx_11_4000.rle \

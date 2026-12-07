@@ -37,6 +37,21 @@ def unrle(o):
         if c==0: return out,o-s
         if c&0x80: n=c&0x7f; out+=n; o+=n
         else: out+=c; o+=1
+LABEL=re.compile(r'^(\w+):')
+def walk_hl(lines, i):
+    """Walk back from line i: (hl, labels passed before hl was set, whether hl was found)"""
+    hl=None; labels=[]; j=i-1; n=0
+    while j>=0 and n<40:
+        lm=LABEL.match(lines[j])
+        if lm and hl is None: labels.append(lm[1])
+        mm=INS.match(lines[j]); j-=1
+        if not mm: continue
+        n+=1; op,arg=mm[1],mm[2]
+        if op in('ret','reti') or (op in('jp','jr') and ',' not in arg): break
+        if op=='ld' and hl is None:
+            if imm16(arg,'hl') is not None: hl=imm16(arg,'hl'); break
+            elif re.match(r'(hl|h|l),',arg): hl='?'; break
+    return hl, labels
 sites=[]; unresolved=[]
 for f in sorted(glob.glob(D+'bank_*.asm')):
     fb=int(f[-7:-4],16); lines=open(f).read().split('\n')
@@ -72,6 +87,16 @@ for f in sorted(glob.glob(D+'bank_*.asm')):
         if not(isinstance(bank,int) and isinstance(hl,int)):
             unresolved.append((site,kind,bank,hl)); continue
         sites.append(dict(site=site,kind=kind,bank=bank,addr=hl,bc=bc,de=de))
+        # Code that sets hl and jumps to a label between here and the ld hl above
+        # (e.g. a list of 'ld hl, $XXXX / jr shared_load') loads more blocks.
+        if bsel=='mbc' and fb:
+            _, labels = walk_hl(lines, i)
+            for k,l2 in enumerate(lines):
+                m2=INS.match(l2)
+                if not m2 or m2[1] not in ('jr','jp') or m2[2].split(',')[-1].strip() not in labels: continue
+                hl2,_=walk_hl(lines, k)
+                if isinstance(hl2,int):
+                    sites.append(dict(site=f'{fb:02X}:{int(m2[3],16):04X}',kind=kind,bank=bank,addr=hl2,bc=bc,de=de))
 blocks={}
 for s in sites:
     key=(s['bank'],s['addr'])

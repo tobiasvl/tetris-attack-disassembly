@@ -373,7 +373,7 @@ jr_00D_5C47:
     nop                                           ; $5C4A: $00
 
 ; RLE, bitplanes separated, unpacks to $0200 bytes
-    asset Gfx_0D_5C4B, "gfx/rle/gfx_0D_5C4B.rle", $01C9, $0D
+    asset Gfx_0D_5C4B, "gfx/rle/gfx_0D_5C4B.rle", $01C9, $1A
 
 ; $21EC bytes of free space start at $5E14.
 ; The first 16 are kept as $FF in case the data above ends with a $FF terminator.

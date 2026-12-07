@@ -6,7 +6,7 @@
 SECTION "ROM Bank $006", ROMX[$4000], BANK[$6]
 
 ; RLE, unpacks to $0400 bytes -> $9C00
-    asset Tilemap_06_4000, "gfx/rle/tilemap_06_4000.rle", $00B4, $06
+    asset Tilemap_06_4000, "gfx/rle/tilemap_06_4000.rle", $00B4, $1B
 
 
 ; RLE, unpacks to $0400 bytes -> $9800
@@ -14,7 +14,7 @@ SECTION "ROM Bank $006", ROMX[$4000], BANK[$6]
 
 
 ; RLE, unpacks to $0400 bytes -> $9C00
-    asset Tilemap_06_41EF, "gfx/rle/tilemap_06_41EF.rle", $00A9, $06
+    asset Tilemap_06_41EF, "gfx/rle/tilemap_06_41EF.rle", $00A9, $1B
 
 
 ; RLE, unpacks to $0400 bytes -> $9800
@@ -22,7 +22,7 @@ SECTION "ROM Bank $006", ROMX[$4000], BANK[$6]
 
 
 ; RLE, unpacks to $0400 bytes -> $9C00
-    asset Tilemap_06_43D9, "gfx/rle/tilemap_06_43D9.rle", $00D0, $06
+    asset Tilemap_06_43D9, "gfx/rle/tilemap_06_43D9.rle", $00D0, $1B
 
 
 ; RLE, unpacks to $0400 bytes -> $9800
@@ -30,7 +30,7 @@ SECTION "ROM Bank $006", ROMX[$4000], BANK[$6]
 
 
 ; RLE, unpacks to $0400 bytes -> $9C00
-    asset Tilemap_06_45FE, "gfx/rle/tilemap_06_45FE.rle", $00C9, $06
+    asset Tilemap_06_45FE, "gfx/rle/tilemap_06_45FE.rle", $00C9, $1B
 
 
 ; RLE, unpacks to $0400 bytes -> $9800
@@ -318,7 +318,7 @@ jr_006_492F:
 
 
 ; RLE, unpacks to $0400 bytes -> $9C00
-    asset Tilemap_06_4A96, "gfx/rle/tilemap_06_4A96.rle", $00C5, $06
+    asset Tilemap_06_4A96, "gfx/rle/tilemap_06_4A96.rle", $00C5, $1B
 
 
 ; RLE, unpacks to $0400 bytes -> $9800

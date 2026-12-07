@@ -18,13 +18,17 @@ tile sets and tilemaps.
 A screen has one or more layers: tile sets loaded into VRAM, each starting at a
 tile index (0 = $8000, $80 = $8800, $100 = $9000). Later layers cover earlier
 ones. Screens that share a tile set form a group and are built together.
+A screen can also list tile index ranges that the game draws into itself (e.g.
+the dialogue text area); those are treated like tiles no layer provides.
 
 How the build turns screens back into tiles (unmodified screens give the original data):
   - Every tile used by a screen gets the image its cells show in the screen PNGs.
   - If the cells that shared a tile now show different images, the largest group
     keeps the tile; each other group reuses a visible tile with the same image or
     gets a free tile (one no screen uses that is a single colour in the tile set
-    PNG and is visible in those screens).
+    PNG and is visible in those screens). The in-game panel tile sets have no
+    free tiles (NO_FREE_TILES), so there, cells that share a tile must be
+    edited the same way in all screens.
   - Cells showing a tile that no layer provides (left in VRAM by earlier code) are
     drawn as blank; they keep their tile while unedited.
   - The screens use the $8800 tile addressing mode: tilemap byte n < $80 means
@@ -47,8 +51,30 @@ HATCH = bytes(b for y in range(8) for b in (
 BLANK = bytes(16)
 
 
-def _s(layers, maps):
-    return {'layers': layers, 'maps': maps}
+def _s(layers, maps, code=()):
+    return {'layers': layers, 'maps': maps, 'code': list(code)}
+
+
+# Per-stage panel tiles, loaded by the table at $1495 (indexed by [$C0A5]): a
+# 25-tile set at $CF and, for some stages, a 45-tile set at $E8. Otherwise those
+# tiles are the playfield set's own. Checked against VRAM in an emulator.
+STAGE_CF = {1: 'gfx_11_69AC', 2: 'gfx_11_6AE5', 3: 'gfx_11_6C66', 4: 'gfx_11_6DDF', 5: 'gfx_11_6F10',
+            6: 'gfx_11_7079', 7: 'gfx_11_71C2', 8: 'gfx_11_7343', 9: 'gfx_11_7444', 10: 'gfx_11_7575',
+            11: 'gfx_11_765E'}
+STAGE_E8 = {1, 3, 7, 9, 10}
+
+
+def _panel(addr, stage, overlay=None):
+    """An in-game window panel in bank $10 (map at $9C00, shown 8 tiles wide),
+    with the tiles of stage [$C0A5] = stage."""
+    layers = [('gfx_02_4000', 0)]
+    if stage in STAGE_CF:
+        layers.append((STAGE_CF[stage], 0xCF))
+    if stage in STAGE_E8:
+        layers.append(('gfx_11_77A7', 0xE8))
+    if overlay:
+        layers.append((overlay, 0x115))
+    return _s(layers, [(f'tilemap_10_{addr:04X}', 0)])
 
 
 # Screens, found by reading the loaders and checking the renders.
@@ -76,7 +102,10 @@ SCREENS = {
     'try_this_3': _s([('gfx_17_6000', 0)], [('tilemap_17_6FBA', 0)]),
     # The 4th hint page (Super Game Boy border) loads its text over tiles $80-$DF.
     'try_this_4': _s([('gfx_17_6000', 0), ('gfx_1C_6A5E', 0x80)], [('tilemap_1C_6FEF', 0)]),
-    'screen_1F_6C5F': _s([('gfx_1E_4000', 0)], [('tilemap_1F_6C5F', 0)]),
+    # Story mode (VS. Com): the background, and the text box (window, $9C00).
+    # The dialogue renderer draws into tiles $150-$16F.
+    'story_background': _s([('gfx_1E_4000', 0)], [('tilemap_1F_6C5F', 0)]),
+    'story_text_box': _s([('gfx_1E_4000', 0)], [('tilemap_05_4DA6', 0)], code=[(0x150, 0x16F)]),
     'pattern_1F_6D35': _s([('gfx_1E_4000', 0)], [('tilemap_1F_6D35', 0)]),
     'congratulations': _s([('gfx_1F_70E1', 0)], [('tilemap_1F_6FC8', 0)]),
     # Result and best scores (bank $12, tiles at $9200-$95FF). Names and scores
@@ -86,8 +115,39 @@ SCREENS = {
     'result_window': _s([('gfx_10_6637', 0x100)], [('tilemap_10_65E5', 0)]),
 }
 
+# In-game window panels (bank $10), chosen by [$C0A5] (the stage) in three
+# selector routines. Map 4000 is also used for stages 3, 6, 8-11 in Endless/Time
+# Trial; it is shown here with stage 0's tiles.
+PANELS = {
+    # 10:6AF8, Endless and Time Trial
+    '6AF8': {0: 0x4000, 1: 0x4098, 2: 0x412F, 4: 0x41C4, 5: 0x4261, 7: 0x42FE},
+    # 10:6B67, Puzzle ([$C0A5] = level - 1, +6 for the second set). Call_002_5221
+    # also loads the 11-tile "COUNT" header at $115.
+    '6B67': dict(enumerate([0x4395, 0x4432, 0x44CB, 0x4564, 0x4601, 0x469E,
+                            0x473B, 0x47D8, 0x4873, 0x48FC, 0x4999, 0x4A30])),
+    # 10:6BC3, called from 2:6F0F. When [$CF60] = 7 the game also copies
+    # 10 tiles from 2:742A to $90E0 and loads other tiles; not modelled here.
+    '6BC3': dict(enumerate([0x4ACD, 0x4B66, 0x4BFE, 0x4C96, 0x4D2F, 0x4DC8,
+                            0x4E61, 0x4EFA, 0x4F92, 0x5025, 0x50BE, 0x5154])),
+}
+# Not screens yet, because their VRAM isn't known well enough: 10:6B31 (by
+# [$CF60], maps 51ED-5581; 2:742A is copied to $90E0 first) and 10:6C27 (by
+# [$C0A6], maps 5617-5C52; tiles from the $14DF table when [$C0A0] = 5).
+for _sel, _maps in PANELS.items():
+    for _k, _a in _maps.items():
+        _ov = None
+        if _sel == '6B67':
+            _ov = 'gfx_02_5240' if _k in (1, 10) else 'gfx_02_52F0'
+        SCREENS[f'panel_10_{_a:04X}'] = _panel(_a, _k, _ov)
+
+# The in-game panel tile sets have no free tiles: the playfield set is drawn
+# from in code, and the few VRAM indices $CC-$11F that no panel map uses hold
+# tiles that code draws into the panels (e.g. NORMAL/HARD over EASY).
+NO_FREE_TILES = {'gfx_02_4000', 'gfx_11_77A7', 'gfx_02_5240', 'gfx_02_52F0'} | set(STAGE_CF.values())
+
+
 # Tilemaps that the game copies uncompressed (FarCopy); all others are RLE.
-UNCOMPRESSED = {'tilemap_0A_58CC'}
+UNCOMPRESSED = {'tilemap_0A_58CC', 'tilemap_05_4DA6'}
 
 
 def p(*parts):
@@ -111,13 +171,22 @@ def out_map_path(name):
     return p('gfx', 'rle', name + ('.tilemap' if name in UNCOMPRESSED else '.rle'))
 
 
+RAW = set()   # uncompressed tile sets (gfx/rle/*.2bpp), filled by tile_counts()
+
+
 def tile_counts():
     counts = {}
     for line in open(p('gfx', 'assets.mk')):
-        m = re.match(r'gfx/rle/(gfx_\w+)\.rle: TILES = (\d+)', line)
+        m = re.match(r'gfx/rle/(gfx_\w+)\.(rle|2bpp): TILES = (\d+)', line)
         if m:
-            counts[m[1]] = int(m[2])
+            counts[m[1]] = int(m[3])
+            if m[2] == '2bpp':
+                RAW.add(m[1])
     return counts
+
+
+def ts_out(ts):
+    return p('gfx', 'rle', ts + ('.2bpp' if ts in RAW else '.rle'))
 
 
 def split(data):
@@ -129,14 +198,27 @@ def screen_rows(maps):
     return -(-end // COLS)
 
 
-def visible_tiles(layers, counts):
-    """tile index -> (tile set, tile number) for the tiles the layers provide"""
+def visible_tiles(layers, counts, code=()):
+    """tile index -> (tile set, tile number) for the tiles the layers provide,
+    leaving out the ranges the game draws into itself"""
     vis = {}
     for ts, base in layers:
         for t in range(counts[ts]):
             if base + t in VISIBLE:
                 vis[base + t] = (ts, t)
+    for first, last in code:
+        for i in range(first, last + 1):
+            vis.pop(i, None)
     return vis
+
+
+def code_drawn(s, counts):
+    """(tile set, tile) pairs that sit in a screen's code-drawn ranges"""
+    out = set()
+    for first, last in s.get('code', ()):
+        for ts, base in s['layers']:
+            out |= {(ts, i - base) for i in range(first, last + 1) if 0 <= i - base < counts[ts]}
+    return out
 
 
 def groups(screens):
@@ -156,7 +238,8 @@ def groups(screens):
 
 def load_manifest():
     m = json.load(open(MANIFEST))
-    return {n: {'layers': [tuple(l) for l in s['layers']], 'maps': [tuple(x) for x in s['maps']]}
+    return {n: {'layers': [tuple(l) for l in s['layers']], 'maps': [tuple(x) for x in s['maps']],
+                'code': [tuple(c) for c in s.get('code', [])]}
             for n, s in m.items()}
 
 
@@ -178,14 +261,18 @@ def write_png(path, cells, rows):
 
 def built_tiles(ts, count):
     """The tile set as built in gfx/rle/, i.e. including screen edits."""
-    path = p('gfx', 'rle', ts + '.rle')
+    path = ts_out(ts)
     if not os.path.exists(path):
         sys.exit(f'{path} is missing; run make first')
+    if ts in RAW:
+        return split(open(path, 'rb').read())
     raw, _ = rle.decompress(open(path, 'rb').read(), 0)
     return split(rle.merge_planes(raw, count * 16))
 
 
 def built_map(m):
+    if not os.path.exists(out_map_path(m)):   # not built by a screen rule yet
+        return open(map_path(m), 'rb').read()
     data = open(out_map_path(m), 'rb').read()
     return data if m in UNCOMPRESSED else rle.decompress(data, 0)[0]
 
@@ -194,7 +281,7 @@ def used_tiles(screens, counts):
     """(tile set, tile) pairs that the original tilemaps of the screens show"""
     used = set()
     for s in screens.values():
-        vis = visible_tiles(s['layers'], counts)
+        vis = visible_tiles(s['layers'], counts, s.get('code', ()))
         for m, _ in s['maps']:
             for b in open(map_path(m), 'rb').read():
                 if vram_index(b) in vis:
@@ -215,7 +302,7 @@ def extract(force):
         png = os.path.join(DIR, name + '.png')
         if os.path.exists(png) and not force:
             continue
-        vis = visible_tiles(s['layers'], counts)
+        vis = visible_tiles(s['layers'], counts, s['code'])
         rows = screen_rows(s['maps'])
         cells = [BLANK] * (rows * COLS)
         for m, off in s['maps']:
@@ -233,7 +320,8 @@ def extract(force):
         new = [HATCH if (ts, t) in used else cur[t] for t in range(len(cur))]
         if new != cur:
             gfx.tiles_to_png(b''.join(new), sheet)
-    manifest = {n: {'layers': [list(l) for l in s['layers']], 'maps': [list(x) for x in s['maps']]}
+    manifest = {n: {'layers': [list(l) for l in s['layers']], 'maps': [list(x) for x in s['maps']],
+                    **({'code': [list(c) for c in s['code']]} if s['code'] else {})}
                 for n, s in SCREENS.items()}
     json.dump(manifest, open(MANIFEST, 'w'), indent=1)
     write_makefile(SCREENS)
@@ -246,7 +334,7 @@ def write_makefile(screens):
     targets = []
     for tss, names in groups(screens):
         maps = sorted({m for n in names for m, _ in screens[n]['maps']})
-        outs = [f'gfx/rle/{ts}.rle' for ts in tss] + [os.path.relpath(out_map_path(m), ROOT) for m in maps]
+        outs = [os.path.relpath(ts_out(ts), ROOT) for ts in tss] + [os.path.relpath(out_map_path(m), ROOT) for m in maps]
         deps = [f'gfx/tiles/{ts}.png' for ts in tss] + [f'gfx/screens/{n}.png' for n in names] + \
                [f'gfx/tilemaps/{m}.tilemap' for m in maps]
         lines.append(f'{" ".join(outs)} &: {" ".join(deps)} gfx/screens/screens.json gfx/assets.mk '
@@ -274,7 +362,7 @@ def build(tileset):
     tss, names = group
 
     sheets = {ts: split(gfx.png_to_tiles(p('gfx', 'tiles', ts + '.png'), counts[ts])) for ts in tss}
-    vis = {n: visible_tiles(screens[n]['layers'], counts) for n in names}
+    vis = {n: visible_tiles(screens[n]['layers'], counts, screens[n]['code']) for n in names}
     index_in = {n: {k: idx for idx, k in v.items()} for n, v in vis.items()}
 
     # Collect, for every tile the screens use, the image each using cell wants.
@@ -311,10 +399,19 @@ def build(tileset):
             final[key[0]][key[1]] = order[0]
             pending += [(img, by_img[img]) for img in order[1:]]
         else:
+            code = [(n, m, i) for img, cells in by_img.items() if img != BLANK for n, m, i in cells
+                    if any(f <= key[1] <= l for f, l in screens[n]['code'])]
+            if code:
+                n, m, i = code[0]
+                off = dict(screens[n]['maps'])[m]
+                sys.exit(f'gfx/screens/{n}.png: the cell at x={(off + i) % COLS * 8}, y={(off + i) // COLS * 8} '
+                         f'is drawn by the game (e.g. dialogue text); leave it blank')
             # A tile no layer provides is shown blank: unedited cells keep it.
             pending += [(img, c) for img, c in by_img.items() if img != BLANK]
     owned = {k for k in users if k[0]}
-    free = [(ts, t) for ts in tss for t in range(counts[ts]) if (ts, t) not in owned and solid(sheets[ts][t])]
+    reserved = set().union(*(code_drawn(screens[n], counts) for n in names))
+    free = [(ts, t) for ts in tss if ts not in NO_FREE_TILES for t in range(counts[ts])
+            if (ts, t) not in owned and (ts, t) not in reserved and solid(sheets[ts][t])]
 
     def common_index(key, cells):
         """tile index at which key is visible in all the cells' screens, or None"""
@@ -335,9 +432,15 @@ def build(tileset):
                 pending[:0] = [(img, [c for c in cells if c[0] == sn]) for sn in in_screens]
                 continue
             short = len({im for im, _ in pending} | {img})
+            offs = {(n, m): off for n in names for m, off in screens[n]['maps']}
+            where = ', '.join(f'{n}.png at x={(offs[n, m] + i) % COLS * 8}, y={(offs[n, m] + i) // COLS * 8}'
+                              for n, m, i in cells[:4]) + (' ...' if len(cells) > 4 else '')
+            print(f'An 8x8 tile edited differently from other cells that share it: {where}', file=sys.stderr)
             sys.exit(f'{tss[0]}: the edited screens need about {short} more different 8x8 tiles '
                      f'than these tile sets have room for. Simplify the edits, or reuse identical '
-                     f'8x8 tiles more, in: {", ".join(n + ".png" for n in names)}')
+                     f'8x8 tiles more, in: {", ".join(n + ".png" for n in names)}'
+                     + ('. The in-game panels have no free tiles: edit cells that share a tile '
+                        'the same way in every panel PNG.' if set(tss) & NO_FREE_TILES else ''))
         k, idx = choice
         if k in free:
             free.remove(k)
@@ -348,7 +451,8 @@ def build(tileset):
 
     for ts in tss:
         tiles = [BLANK if t == HATCH else t for t in final[ts]]  # hatched tile no screen uses any more
-        open(p('gfx', 'rle', ts + '.rle'), 'wb').write(rle.compress_planar(b''.join(tiles)))
+        data = b''.join(tiles)
+        open(ts_out(ts), 'wb').write(data if ts in RAW else rle.compress_planar(data))
     for m, data in maps.items():
         open(out_map_path(m), 'wb').write(bytes(data) if m in UNCOMPRESSED else rle.compress(bytes(data)))
 

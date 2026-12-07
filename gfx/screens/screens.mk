@@ -49,7 +49,7 @@ gfx/rle/gfx_17_6000.rle gfx/rle/gfx_1C_6A5E.rle gfx/rle/tilemap_17_6EC9.rle gfx/
 	@mkdir -p gfx/rle
 	python3 tools/screens.py build gfx_17_6000
 
-gfx/rle/gfx_1E_4000.rle gfx/rle/tilemap_1F_6C5F.rle gfx/rle/tilemap_1F_6D35.rle &: gfx/tiles/gfx_1E_4000.png gfx/screens/screen_1F_6C5F.png gfx/screens/pattern_1F_6D35.png gfx/tilemaps/tilemap_1F_6C5F.tilemap gfx/tilemaps/tilemap_1F_6D35.tilemap gfx/screens/screens.json gfx/assets.mk tools/screens.py tools/gfx.py tools/rle.py
+gfx/rle/gfx_1E_4000.rle gfx/rle/tilemap_05_4DA6.tilemap gfx/rle/tilemap_1F_6C5F.rle gfx/rle/tilemap_1F_6D35.rle &: gfx/tiles/gfx_1E_4000.png gfx/screens/story_background.png gfx/screens/story_text_box.png gfx/screens/pattern_1F_6D35.png gfx/tilemaps/tilemap_05_4DA6.tilemap gfx/tilemaps/tilemap_1F_6C5F.tilemap gfx/tilemaps/tilemap_1F_6D35.tilemap gfx/screens/screens.json gfx/assets.mk tools/screens.py tools/gfx.py tools/rle.py
 	@mkdir -p gfx/rle
 	python3 tools/screens.py build gfx_1E_4000
 
@@ -64,6 +64,10 @@ gfx/rle/gfx_12_5D7B.rle gfx/rle/tilemap_12_5D45.rle &: gfx/tiles/gfx_12_5D7B.png
 gfx/rle/gfx_10_6637.rle gfx/rle/tilemap_10_65E5.rle &: gfx/tiles/gfx_10_6637.png gfx/screens/result_window.png gfx/tilemaps/tilemap_10_65E5.tilemap gfx/screens/screens.json gfx/assets.mk tools/screens.py tools/gfx.py tools/rle.py
 	@mkdir -p gfx/rle
 	python3 tools/screens.py build gfx_10_6637
+
+gfx/rle/gfx_02_4000.rle gfx/rle/gfx_02_5240.2bpp gfx/rle/gfx_02_52F0.2bpp gfx/rle/gfx_11_69AC.rle gfx/rle/gfx_11_6AE5.rle gfx/rle/gfx_11_6C66.rle gfx/rle/gfx_11_6DDF.rle gfx/rle/gfx_11_6F10.rle gfx/rle/gfx_11_7079.rle gfx/rle/gfx_11_71C2.rle gfx/rle/gfx_11_7343.rle gfx/rle/gfx_11_7444.rle gfx/rle/gfx_11_7575.rle gfx/rle/gfx_11_765E.rle gfx/rle/gfx_11_77A7.rle gfx/rle/tilemap_10_4000.rle gfx/rle/tilemap_10_4098.rle gfx/rle/tilemap_10_412F.rle gfx/rle/tilemap_10_41C4.rle gfx/rle/tilemap_10_4261.rle gfx/rle/tilemap_10_42FE.rle gfx/rle/tilemap_10_4395.rle gfx/rle/tilemap_10_4432.rle gfx/rle/tilemap_10_44CB.rle gfx/rle/tilemap_10_4564.rle gfx/rle/tilemap_10_4601.rle gfx/rle/tilemap_10_469E.rle gfx/rle/tilemap_10_473B.rle gfx/rle/tilemap_10_47D8.rle gfx/rle/tilemap_10_4873.rle gfx/rle/tilemap_10_48FC.rle gfx/rle/tilemap_10_4999.rle gfx/rle/tilemap_10_4A30.rle gfx/rle/tilemap_10_4ACD.rle gfx/rle/tilemap_10_4B66.rle gfx/rle/tilemap_10_4BFE.rle gfx/rle/tilemap_10_4C96.rle gfx/rle/tilemap_10_4D2F.rle gfx/rle/tilemap_10_4DC8.rle gfx/rle/tilemap_10_4E61.rle gfx/rle/tilemap_10_4EFA.rle gfx/rle/tilemap_10_4F92.rle gfx/rle/tilemap_10_5025.rle gfx/rle/tilemap_10_50BE.rle gfx/rle/tilemap_10_5154.rle &: gfx/tiles/gfx_02_4000.png gfx/tiles/gfx_02_5240.png gfx/tiles/gfx_02_52F0.png gfx/tiles/gfx_11_69AC.png gfx/tiles/gfx_11_6AE5.png gfx/tiles/gfx_11_6C66.png gfx/tiles/gfx_11_6DDF.png gfx/tiles/gfx_11_6F10.png gfx/tiles/gfx_11_7079.png gfx/tiles/gfx_11_71C2.png gfx/tiles/gfx_11_7343.png gfx/tiles/gfx_11_7444.png gfx/tiles/gfx_11_7575.png gfx/tiles/gfx_11_765E.png gfx/tiles/gfx_11_77A7.png gfx/screens/panel_10_4000.png gfx/screens/panel_10_4098.png gfx/screens/panel_10_412F.png gfx/screens/panel_10_41C4.png gfx/screens/panel_10_4261.png gfx/screens/panel_10_42FE.png gfx/screens/panel_10_4395.png gfx/screens/panel_10_4432.png gfx/screens/panel_10_44CB.png gfx/screens/panel_10_4564.png gfx/screens/panel_10_4601.png gfx/screens/panel_10_469E.png gfx/screens/panel_10_473B.png gfx/screens/panel_10_47D8.png gfx/screens/panel_10_4873.png gfx/screens/panel_10_48FC.png gfx/screens/panel_10_4999.png gfx/screens/panel_10_4A30.png gfx/screens/panel_10_4ACD.png gfx/screens/panel_10_4B66.png gfx/screens/panel_10_4BFE.png gfx/screens/panel_10_4C96.png gfx/screens/panel_10_4D2F.png gfx/screens/panel_10_4DC8.png gfx/screens/panel_10_4E61.png gfx/screens/panel_10_4EFA.png gfx/screens/panel_10_4F92.png gfx/screens/panel_10_5025.png gfx/screens/panel_10_50BE.png gfx/screens/panel_10_5154.png gfx/tilemaps/tilemap_10_4000.tilemap gfx/tilemaps/tilemap_10_4098.tilemap gfx/tilemaps/tilemap_10_412F.tilemap gfx/tilemaps/tilemap_10_41C4.tilemap gfx/tilemaps/tilemap_10_4261.tilemap gfx/tilemaps/tilemap_10_42FE.tilemap gfx/tilemaps/tilemap_10_4395.tilemap gfx/tilemaps/tilemap_10_4432.tilemap gfx/tilemaps/tilemap_10_44CB.tilemap gfx/tilemaps/tilemap_10_4564.tilemap gfx/tilemaps/tilemap_10_4601.tilemap gfx/tilemaps/tilemap_10_469E.tilemap gfx/tilemaps/tilemap_10_473B.tilemap gfx/tilemaps/tilemap_10_47D8.tilemap gfx/tilemaps/tilemap_10_4873.tilemap gfx/tilemaps/tilemap_10_48FC.tilemap gfx/tilemaps/tilemap_10_4999.tilemap gfx/tilemaps/tilemap_10_4A30.tilemap gfx/tilemaps/tilemap_10_4ACD.tilemap gfx/tilemaps/tilemap_10_4B66.tilemap gfx/tilemaps/tilemap_10_4BFE.tilemap gfx/tilemaps/tilemap_10_4C96.tilemap gfx/tilemaps/tilemap_10_4D2F.tilemap gfx/tilemaps/tilemap_10_4DC8.tilemap gfx/tilemaps/tilemap_10_4E61.tilemap gfx/tilemaps/tilemap_10_4EFA.tilemap gfx/tilemaps/tilemap_10_4F92.tilemap gfx/tilemaps/tilemap_10_5025.tilemap gfx/tilemaps/tilemap_10_50BE.tilemap gfx/tilemaps/tilemap_10_5154.tilemap gfx/screens/screens.json gfx/assets.mk tools/screens.py tools/gfx.py tools/rle.py
+	@mkdir -p gfx/rle
+	python3 tools/screens.py build gfx_02_4000
 
 SCREEN_OUTPUTS = \
 	gfx/rle/gfx_04_4D07.rle \
@@ -102,6 +106,7 @@ SCREEN_OUTPUTS = \
 	gfx/rle/tilemap_17_6FBA.rle \
 	gfx/rle/tilemap_1C_6FEF.rle \
 	gfx/rle/gfx_1E_4000.rle \
+	gfx/rle/tilemap_05_4DA6.tilemap \
 	gfx/rle/tilemap_1F_6C5F.rle \
 	gfx/rle/tilemap_1F_6D35.rle \
 	gfx/rle/gfx_1F_70E1.rle \
@@ -110,3 +115,48 @@ SCREEN_OUTPUTS = \
 	gfx/rle/tilemap_12_5D45.rle \
 	gfx/rle/gfx_10_6637.rle \
 	gfx/rle/tilemap_10_65E5.rle \
+	gfx/rle/gfx_02_4000.rle \
+	gfx/rle/gfx_02_5240.2bpp \
+	gfx/rle/gfx_02_52F0.2bpp \
+	gfx/rle/gfx_11_69AC.rle \
+	gfx/rle/gfx_11_6AE5.rle \
+	gfx/rle/gfx_11_6C66.rle \
+	gfx/rle/gfx_11_6DDF.rle \
+	gfx/rle/gfx_11_6F10.rle \
+	gfx/rle/gfx_11_7079.rle \
+	gfx/rle/gfx_11_71C2.rle \
+	gfx/rle/gfx_11_7343.rle \
+	gfx/rle/gfx_11_7444.rle \
+	gfx/rle/gfx_11_7575.rle \
+	gfx/rle/gfx_11_765E.rle \
+	gfx/rle/gfx_11_77A7.rle \
+	gfx/rle/tilemap_10_4000.rle \
+	gfx/rle/tilemap_10_4098.rle \
+	gfx/rle/tilemap_10_412F.rle \
+	gfx/rle/tilemap_10_41C4.rle \
+	gfx/rle/tilemap_10_4261.rle \
+	gfx/rle/tilemap_10_42FE.rle \
+	gfx/rle/tilemap_10_4395.rle \
+	gfx/rle/tilemap_10_4432.rle \
+	gfx/rle/tilemap_10_44CB.rle \
+	gfx/rle/tilemap_10_4564.rle \
+	gfx/rle/tilemap_10_4601.rle \
+	gfx/rle/tilemap_10_469E.rle \
+	gfx/rle/tilemap_10_473B.rle \
+	gfx/rle/tilemap_10_47D8.rle \
+	gfx/rle/tilemap_10_4873.rle \
+	gfx/rle/tilemap_10_48FC.rle \
+	gfx/rle/tilemap_10_4999.rle \
+	gfx/rle/tilemap_10_4A30.rle \
+	gfx/rle/tilemap_10_4ACD.rle \
+	gfx/rle/tilemap_10_4B66.rle \
+	gfx/rle/tilemap_10_4BFE.rle \
+	gfx/rle/tilemap_10_4C96.rle \
+	gfx/rle/tilemap_10_4D2F.rle \
+	gfx/rle/tilemap_10_4DC8.rle \
+	gfx/rle/tilemap_10_4E61.rle \
+	gfx/rle/tilemap_10_4EFA.rle \
+	gfx/rle/tilemap_10_4F92.rle \
+	gfx/rle/tilemap_10_5025.rle \
+	gfx/rle/tilemap_10_50BE.rle \
+	gfx/rle/tilemap_10_5154.rle \

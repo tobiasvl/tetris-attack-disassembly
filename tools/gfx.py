@@ -10,6 +10,9 @@
   python3 tools/gfx.py png2rle IN.png OUT.rle --tiles N
       PNG -> 2bpp -> planar RLE stream for DecompressPlanarRLE.
 
+  python3 tools/gfx.py png2bin IN.png OUT.2bpp --tiles N
+      PNG -> uncompressed 2bpp tiles (for tile sets the game copies as they are).
+
   python3 tools/gfx.py bin2rle IN OUT.rle
       Raw bytes (e.g. a tilemap) -> RLE stream for DecompressRLE.
 
@@ -29,6 +32,14 @@ ROM = os.path.join(ROOT, 'input', 'Tetris Attack (U) (V1.0) [M][!].gb')
 # Shade index -> grey level. Index 0 is the lightest, as with the default BGP ($E4).
 SHADES = [255, 170, 85, 0]
 TOLERANCE = 32  # how far a pixel's brightness may be from one of the 4 shades
+
+# Uncompressed tile sets (bank, address, tiles), not found by find_gfx_blocks.py.
+RAW_TILESETS = [
+    # Puzzle-mode "COUNT" panel header, copied to $9150 by Call_002_5221: the
+    # $5240 variant when [$C0A5] is 1 or $0A, else the $52F0 one.
+    (0x02, 0x5240, 11),
+    (0x02, 0x52F0, 11),
+]
 
 
 def png_width_tiles(ntiles):
@@ -129,9 +140,19 @@ def extract(force):
             if force or not os.path.exists(os.path.join(ROOT, src)):
                 open(os.path.join(ROOT, src), 'wb').write(raw)
         rles.append(f'gfx/rle/{name}.rle')
+    raws = []
+    for b, a, n in RAW_TILESETS:
+        name = f'gfx_{b:02X}_{a:04X}'
+        o = b * 0x4000 + a - 0x4000
+        src = f'gfx/tiles/{name}.png'
+        if force or not os.path.exists(os.path.join(ROOT, src)):
+            tiles_to_png(rom[o:o + n * 16], os.path.join(ROOT, src))
+        mk.append(f'gfx/rle/{name}.2bpp: TILES = {n}')
+        raws.append(f'gfx/rle/{name}.2bpp')
     mk += ['', 'GFX_RLE = \\'] + [f'\t{r} \\' for r in rles] + ['']
+    mk += ['GFX_RAW = \\'] + [f'\t{r} \\' for r in raws] + ['']
     open(os.path.join(ROOT, 'gfx', 'assets.mk'), 'w').write('\n'.join(mk))
-    print(f'{len(rles)} assets')
+    print(f'{len(rles) + len(raws)} assets')
 
 
 def sizes(out):
@@ -152,6 +173,10 @@ def main():
     c.add_argument('src')
     c.add_argument('dst')
     c.add_argument('--tiles', type=int, required=True)
+    c = sub.add_parser('png2bin')
+    c.add_argument('src')
+    c.add_argument('dst')
+    c.add_argument('--tiles', type=int, required=True)
     c = sub.add_parser('bin2rle')
     c.add_argument('src')
     c.add_argument('dst')
@@ -165,6 +190,8 @@ def main():
     elif args.cmd == 'png2rle':
         data = rle.compress_planar(png_to_tiles(args.src, args.tiles))
         open(args.dst, 'wb').write(data)
+    elif args.cmd == 'png2bin':
+        open(args.dst, 'wb').write(png_to_tiles(args.src, args.tiles))
     else:
         open(args.dst, 'wb').write(rle.compress(open(args.src, 'rb').read()))
 

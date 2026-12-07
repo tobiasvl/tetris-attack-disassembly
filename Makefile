@@ -1,4 +1,4 @@
-IMAGE_DEPS = gfx/image_002_5240.2bpp gfx/image_002_5340.2bpp gfx/image_002_742a.2bpp gfx/image_002_7a53.2bpp gfx/image_004_6041.2bpp gfx/image_004_6069.2bpp gfx/image_004_6099.2bpp gfx/image_010_5da5.2bpp gfx/image_010_63a5.2bpp
+IMAGE_DEPS = gfx/image_002_742a.2bpp gfx/image_002_7a53.2bpp gfx/image_004_6041.2bpp gfx/image_004_6069.2bpp gfx/image_004_6099.2bpp gfx/image_010_5da5.2bpp gfx/image_010_63a5.2bpp
 
 all: game.gb
 
@@ -9,6 +9,11 @@ include gfx/screens/screens.mk
 gfx/rle/gfx_%.rle: gfx/tiles/gfx_%.png tools/gfx.py tools/rle.py
 	@mkdir -p gfx/rle
 	python3 tools/gfx.py png2rle $< $@ --tiles $(TILES)
+
+# Uncompressed tile sets (listed in GFX_RAW in gfx/assets.mk).
+gfx/rle/gfx_%.2bpp: gfx/tiles/gfx_%.png tools/gfx.py
+	@mkdir -p gfx/rle
+	python3 tools/gfx.py png2bin $< $@ --tiles $(TILES)
 
 # Compressed tilemaps: gfx/tilemaps/*.tilemap, one byte per tile.
 gfx/rle/tilemap_%.rle: gfx/tilemaps/tilemap_%.tilemap tools/gfx.py tools/rle.py
@@ -27,13 +32,13 @@ $(TEXT_BINS) &: text/dialogue.txt $(wildcard gfx/fonts/*) tools/text.py
 %.1bpp: %.png
 	rgbgfx -d 1 -o $@ $<
 
-ASSET_FILES = $(GFX_RLE) $(SCREEN_OUTPUTS) $(TEXT_BINS) $(wildcard gfx/tilemaps/*.tilemap)
+ASSET_FILES = $(GFX_RLE) $(GFX_RAW) $(SCREEN_OUTPUTS) $(TEXT_BINS) $(wildcard gfx/tilemaps/*.tilemap)
 
 gfx/rle/asset_sizes.inc: $(ASSET_FILES) bank_*.asm tools/gfx.py
 	@mkdir -p gfx/rle
 	python3 tools/gfx.py sizes $@
 
-game.o: gfx/rle/asset_sizes.inc game.asm bank_*.asm macros.asm $(wildcard text/*.asm) hardware.inc $(IMAGE_DEPS) $(GFX_RLE) $(SCREEN_OUTPUTS) $(TEXT_BINS) $(wildcard gfx/tilemaps/*.tilemap)
+game.o: gfx/rle/asset_sizes.inc game.asm bank_*.asm macros.asm $(wildcard text/*.asm) hardware.inc $(IMAGE_DEPS) $(GFX_RLE) $(GFX_RAW) $(SCREEN_OUTPUTS) $(TEXT_BINS) $(wildcard gfx/tilemaps/*.tilemap)
 	@# A character missing from a charmap must stop the build. Some rgbasm
 	@# versions print warnings-as-errors but still exit with 0, so also check
 	@# the messages.

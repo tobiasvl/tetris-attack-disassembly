@@ -17,15 +17,17 @@ Call_002_5221:
     cp   $0A                                      ; $5228: $FE $0A
     jr   z, jr_002_5231                           ; $522A: $28 $05
 
-    ld   hl, $52F0                                ; $522C: $21 $F0 $52
+    ld   hl, Gfx_02_52F0                          ; $522C: $21 $F0 $52
+    ASSERT BANK(Gfx_02_52F0) == BANK(@), "Gfx_02_52F0 must stay in the same bank as this code"
     jr   jr_002_5234                              ; $522F: $18 $03
 
 jr_002_5231:
-    ld   hl, $5240                                ; $5231: $21 $40 $52
+    ld   hl, Gfx_02_5240                          ; $5231: $21 $40 $52
+    ASSERT BANK(Gfx_02_5240) == BANK(@), "Gfx_02_5240 must stay in the same bank as this code"
 
 jr_002_5234:
     ld   de, $9150                                ; $5234: $11 $50 $91
-    ld   c, $B0                                   ; $5237: $0E $B0
+    ld   c, $B0                                   ; $5237: $0E $B0 (11 tiles)
 
 jr_002_5239:
     ld   a, [hl+]                                 ; $5239: $2A
@@ -37,9 +39,11 @@ jr_002_5239:
     ret                                           ; $523F: $C9
 
 
-    INCBIN "gfx/image_002_5240.2bpp"
+; Uncompressed 2bpp, 11 tiles: Puzzle-mode "COUNT" panel header -> $9150
+    asset Gfx_02_5240, "gfx/rle/gfx_02_5240.2bpp", $00B0, $02
 
-    INCBIN "gfx/image_002_5340.2bpp"
+; Uncompressed 2bpp, 11 tiles: the same with a grey background -> $9150
+    asset Gfx_02_52F0, "gfx/rle/gfx_02_52F0.2bpp", $00B0, $02
 
 Call_002_53A0:
     ld   hl, $53CF                                ; $53A0: $21 $CF $53

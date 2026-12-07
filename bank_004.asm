@@ -1586,7 +1586,7 @@ jr_004_66E0:
 
 
 ; RLE, bitplanes separated, unpacks to $0100 bytes
-    asset Gfx_04_6A65, "gfx/rle/gfx_04_6A65.rle", $00D1, $04
+    asset Gfx_04_6A65, "gfx/rle/gfx_04_6A65.rle", $00D1, $1B
 
 
 ; RLE, unpacks to $0240 bytes -> $9800

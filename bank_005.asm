@@ -18,7 +18,7 @@ SECTION "ROM Bank $005", ROMX[$4000], BANK[$5]
 
 
 ; uncompressed -> $9C00
-    asset Tilemap_05_4DA6, "gfx/tilemaps/tilemap_05_4DA6.tilemap", $0100, $05
+    asset Tilemap_05_4DA6, "gfx/rle/tilemap_05_4DA6.tilemap", $0100, $05
 
     DB   $0C, $0C, $0C, $0C, $0C, $0C, $0C, $09, $7F, $7F, $7F, $7F, $7F, $7F, $7F, $7F
     DB   $7F, $7F, $7F, $7F, $7F, $7F, $7F, $7F, $7F, $7F, $7F, $7F, $7F, $7F, $7F, $7F

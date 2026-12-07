@@ -4465,7 +4465,8 @@ jr_00A_56EE:
 
 ; uncompressed -> $98C0
 Tilemap_0A_58CC::
-    INCBIN "gfx/rle/tilemap_0A_58CC.bin"
+    INCBIN "gfx/tilemaps/tilemap_0A_58CC.tilemap"
+    end_asset_slot Tilemap_0A_58CC, $0180
 
     ld   a, a                                     ; $5A4C: $7F
     ld   a, a                                     ; $5A4D: $7F

@@ -9792,24 +9792,25 @@ jr_01C_678F:
 ; RLE, bitplanes separated, unpacks to $0100 bytes
 Gfx_1C_68C4::
     INCBIN "gfx/rle/gfx_1C_68C4.rle"
-    ds   3, 0
+    end_asset_slot Gfx_1C_68C4, $00E9
 
 
 ; RLE, bitplanes separated, unpacks to $0100 bytes
 Gfx_1C_69AD::
     INCBIN "gfx/rle/gfx_1C_69AD.rle"
-    ds   6, 0
+    end_asset_slot Gfx_1C_69AD, $00B1
 
 
 ; RLE, bitplanes separated, unpacks to $0600 bytes
 Gfx_1C_6A5E::
     INCBIN "gfx/rle/gfx_1C_6A5E.rle"
-    ds   5, 0
+    end_asset_slot Gfx_1C_6A5E, $0591
 
 
 ; RLE, unpacks to $023A bytes
 Tilemap_1C_6FEF::
     INCBIN "gfx/rle/tilemap_1C_6FEF.rle"
+    end_asset_slot Tilemap_1C_6FEF, $0093
 
 ; $F7E bytes of free space start at $7082.
 ; The first 16 are kept as $FF in case the data above ends with a $FF terminator.

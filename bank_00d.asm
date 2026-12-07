@@ -382,7 +382,7 @@ jr_00D_5C47:
 ; RLE, bitplanes separated, unpacks to $0200 bytes
 Gfx_0D_5C4B::
     INCBIN "gfx/rle/gfx_0D_5C4B.rle"
-    ds   1, 0
+    end_asset_slot Gfx_0D_5C4B, $01C9
 
 ; $21EC bytes of free space start at $5E14.
 ; The first 16 are kept as $FF in case the data above ends with a $FF terminator.

@@ -104,19 +104,19 @@ jr_004_4089:
 ; RLE, bitplanes separated, unpacks to $1800 bytes -> $8000-9800
 Gfx_04_408E::
     INCBIN "gfx/rle/gfx_04_408E.rle"
-    ds   7, 0
+    end_asset_slot Gfx_04_408E, $0C79
 
 
 ; RLE, bitplanes separated, unpacks to $1800 bytes -> $8000-9800
 Gfx_04_4D07::
     INCBIN "gfx/rle/gfx_04_4D07.rle"
-    ds   1, 0
+    end_asset_slot Gfx_04_4D07, $1061
 
 
 ; RLE, bitplanes separated, unpacks to $0300 bytes -> $9400-9700
 Gfx_04_5D68::
     INCBIN "gfx/rle/gfx_04_5D68.rle"
-    ds   7, 0
+    end_asset_slot Gfx_04_5D68, $02B4
 
     DB   $7C, $CE, $D6, $E6, $7C, $00, $00, $00
     DB   $30, $70, $30, $30, $30, $00, $00, $00
@@ -1578,36 +1578,37 @@ jr_004_66E0:
 ; RLE, bitplanes separated, unpacks to $0100 bytes -> $9300-9400
 Gfx_04_66E9::
     INCBIN "gfx/rle/gfx_04_66E9.rle"
-    ds   3, 0
+    end_asset_slot Gfx_04_66E9, $00E9
 
 
 ; RLE, bitplanes separated, unpacks to $0100 bytes -> $9400-9500
 Gfx_04_67D2::
     INCBIN "gfx/rle/gfx_04_67D2.rle"
-    ds   6, 0
+    end_asset_slot Gfx_04_67D2, $00B1
 
 
 ; RLE, bitplanes separated, unpacks to $0100 bytes -> $9300-9400
 Gfx_04_6883::
     INCBIN "gfx/rle/gfx_04_6883.rle"
-    ds   4, 0
+    end_asset_slot Gfx_04_6883, $00E9
 
 
 ; RLE, bitplanes separated, unpacks to $0100 bytes -> $9400-9500
 Gfx_04_696C::
     INCBIN "gfx/rle/gfx_04_696C.rle"
-    ds   3, 0
+    end_asset_slot Gfx_04_696C, $00F9
 
 
 ; RLE, bitplanes separated, unpacks to $0100 bytes
 Gfx_04_6A65::
     INCBIN "gfx/rle/gfx_04_6A65.rle"
-    ds   3, 0
+    end_asset_slot Gfx_04_6A65, $00D1
 
 
 ; RLE, unpacks to $0240 bytes -> $9800
 Tilemap_04_6B36::
     INCBIN "gfx/rle/tilemap_04_6B36.rle"
+    end_asset_slot Tilemap_04_6B36, $00FE
 
 
     inc  h                                        ; $6C34: $24
@@ -1781,6 +1782,7 @@ jr_004_6CDD:
 ; RLE, unpacks to $00C0 bytes -> $9800
 Tilemap_04_6CF5::
     INCBIN "gfx/rle/tilemap_04_6CF5.rle"
+    end_asset_slot Tilemap_04_6CF5, $001C
 
     DB   $02, $01, $02, $10
     DB   $02, $19, $02, $30, $07, $01, $02, $50, $07, $19, $02, $7F, $03, $02, $02, $10

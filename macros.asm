@@ -19,3 +19,11 @@ MACRO assert_text_bank
     ASSERT BANK(\1) == $05 || BANK(\1) == $09 || BANK(\1) == $0D || BANK(\1) == $0E, \
         "\1 must be in bank 5, 9, D or E (RunTextRenderer_Table)"
 ENDM
+
+; Ends a fixed-size slot for an asset that starts at label \1 and may use \2 bytes.
+; Pads with $00, so edited assets that shrink keep everything after them in place.
+; (Assets can't grow yet: data after them is still referenced by raw addresses.)
+MACRO end_asset_slot
+    ASSERT @ - \1 <= \2, STRFMT("\1 is %d bytes, but only %d bytes fit in its slot", @ - \1, \2)
+    ds \2 - (@ - \1), 0
+ENDM

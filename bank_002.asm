@@ -8,7 +8,7 @@ SECTION "ROM Bank $002", ROMX[$4000], BANK[$2]
 ; RLE, bitplanes separated, unpacks to $1800 bytes -> $8000-9800
 Gfx_02_4000::
     INCBIN "gfx/rle/gfx_02_4000.rle"
-    ds   2, 0
+    end_asset_slot Gfx_02_4000, $1221
 
 
 Call_002_5221:

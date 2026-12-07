@@ -2,13 +2,25 @@ IMAGE_DEPS = gfx/image_002_5240.2bpp gfx/image_002_5340.2bpp gfx/image_002_742a.
 
 all: game.gb
 
+include gfx/assets.mk
+
+# Tile sets: edit gfx/tiles/*.png (4 shades of grey). TILES comes from gfx/assets.mk.
+gfx/rle/gfx_%.rle: gfx/tiles/gfx_%.png tools/gfx.py tools/rle.py
+	@mkdir -p gfx/rle
+	python3 tools/gfx.py png2rle $< $@ --tiles $(TILES)
+
+# Compressed tilemaps: gfx/tilemaps/*.tilemap, one byte per tile.
+gfx/rle/tilemap_%.rle: gfx/tilemaps/tilemap_%.tilemap tools/gfx.py tools/rle.py
+	@mkdir -p gfx/rle
+	python3 tools/gfx.py bin2rle $< $@
+
 %.2bpp: %.png
 	rgbgfx --colors embedded -o $@ $<
 
 %.1bpp: %.png
 	rgbgfx -d 1 -o $@ $<
 
-game.o: game.asm bank_*.asm $(IMAGE_DEPS)
+game.o: game.asm bank_*.asm macros.asm hardware.inc $(IMAGE_DEPS) $(GFX_RLE) $(wildcard gfx/tilemaps/*.tilemap gfx/text/*.bin)
 	rgbasm -o game.o -p 255 game.asm
 
 game.gb: game.o
@@ -20,3 +32,4 @@ game.gb: game.o
 clean:
 	rm -f game.o game.gb game.sym game.map
 	find . \( -iname '*.1bpp' -o -iname '*.2bpp' \) -exec rm {} +
+	rm -rf gfx/rle

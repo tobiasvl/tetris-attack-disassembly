@@ -8,41 +8,49 @@ SECTION "ROM Bank $006", ROMX[$4000], BANK[$6]
 ; RLE, unpacks to $0400 bytes -> $9C00
 Tilemap_06_4000::
     INCBIN "gfx/rle/tilemap_06_4000.rle"
+    end_asset_slot Tilemap_06_4000, $00B4
 
 
 ; RLE, unpacks to $0400 bytes -> $9800
 Tilemap_06_40B4::
     INCBIN "gfx/rle/tilemap_06_40B4.rle"
+    end_asset_slot Tilemap_06_40B4, $013B
 
 
 ; RLE, unpacks to $0400 bytes -> $9C00
 Tilemap_06_41EF::
     INCBIN "gfx/rle/tilemap_06_41EF.rle"
+    end_asset_slot Tilemap_06_41EF, $00A9
 
 
 ; RLE, unpacks to $0400 bytes -> $9800
 Tilemap_06_4298::
     INCBIN "gfx/rle/tilemap_06_4298.rle"
+    end_asset_slot Tilemap_06_4298, $0141
 
 
 ; RLE, unpacks to $0400 bytes -> $9C00
 Tilemap_06_43D9::
     INCBIN "gfx/rle/tilemap_06_43D9.rle"
+    end_asset_slot Tilemap_06_43D9, $00D0
 
 
 ; RLE, unpacks to $0400 bytes -> $9800
 Tilemap_06_44A9::
     INCBIN "gfx/rle/tilemap_06_44A9.rle"
+    end_asset_slot Tilemap_06_44A9, $0155
 
 
 ; RLE, unpacks to $0400 bytes -> $9C00
 Tilemap_06_45FE::
     INCBIN "gfx/rle/tilemap_06_45FE.rle"
+    end_asset_slot Tilemap_06_45FE, $00C9
 
 
 ; RLE, unpacks to $0400 bytes -> $9800
 Tilemap_06_46C7::
     INCBIN "gfx/rle/tilemap_06_46C7.rle"
+    end_asset_slot Tilemap_06_46C7, $013D
 
 
     ld   b, c                                     ; $4804: $41
@@ -324,38 +332,43 @@ jr_006_492F:
 ; RLE, unpacks to $0400 bytes -> $9800
 Tilemap_06_4932::
     INCBIN "gfx/rle/tilemap_06_4932.rle"
+    end_asset_slot Tilemap_06_4932, $0164
 
 
 ; RLE, unpacks to $0400 bytes -> $9C00
 Tilemap_06_4A96::
     INCBIN "gfx/rle/tilemap_06_4A96.rle"
+    end_asset_slot Tilemap_06_4A96, $00C5
 
 
 ; RLE, unpacks to $0400 bytes -> $9800
 Tilemap_06_4B5B::
     INCBIN "gfx/rle/tilemap_06_4B5B.rle"
+    end_asset_slot Tilemap_06_4B5B, $015C
 
 
 ; RLE, unpacks to $0400 bytes -> $9800
 Tilemap_06_4CB7::
     INCBIN "gfx/rle/tilemap_06_4CB7.rle"
+    end_asset_slot Tilemap_06_4CB7, $0106
 
 
 ; RLE, bitplanes separated, unpacks to $1800 bytes -> $8000-9800
 Gfx_06_4DBD::
     INCBIN "gfx/rle/gfx_06_4DBD.rle"
-    ds   4, 0
+    end_asset_slot Gfx_06_4DBD, $0CD1
 
 
 ; RLE, bitplanes separated, unpacks to $1800 bytes -> $8000-9800
 Gfx_06_5A8E::
     INCBIN "gfx/rle/gfx_06_5A8E.rle"
+    end_asset_slot Gfx_06_5A8E, $0F79
 
 
 ; RLE, bitplanes separated, unpacks to $1800 bytes -> $8000-9800
 Gfx_06_6A07::
     INCBIN "gfx/rle/gfx_06_6A07.rle"
-    ds   5, 0
+    end_asset_slot Gfx_06_6A07, $0CA9
 
 ; $950 bytes of free space start at $76B0.
 ; The first 16 are kept as $FF in case the data above ends with a $FF terminator.

@@ -1,0 +1,546 @@
+[
+ {
+  "bank": 5,
+  "addr": 20390,
+  "len": 1883,
+  "callers": [
+   "0C:5522"
+  ]
+ },
+ {
+  "bank": 5,
+  "addr": 22278,
+  "len": 147,
+  "callers": [
+   "0C:55CC"
+  ]
+ },
+ {
+  "bank": 5,
+  "addr": 22430,
+  "len": 99,
+  "callers": [
+   "0C:55E7"
+  ]
+ },
+ {
+  "bank": 5,
+  "addr": 22534,
+  "len": 155,
+  "callers": [
+   "0C:5691"
+  ]
+ },
+ {
+  "bank": 5,
+  "addr": 22694,
+  "len": 155,
+  "callers": [
+   "0C:56AC"
+  ]
+ },
+ {
+  "bank": 5,
+  "addr": 22854,
+  "len": 163,
+  "callers": [
+   "0C:5756"
+  ]
+ },
+ {
+  "bank": 5,
+  "addr": 23022,
+  "len": 171,
+  "callers": [
+   "0C:5771"
+  ]
+ },
+ {
+  "bank": 5,
+  "addr": 23198,
+  "len": 155,
+  "callers": [
+   "0C:581B"
+  ]
+ },
+ {
+  "bank": 5,
+  "addr": 23358,
+  "len": 155,
+  "callers": [
+   "0C:5836"
+  ]
+ },
+ {
+  "bank": 5,
+  "addr": 23518,
+  "len": 179,
+  "callers": [
+   "0C:58E0"
+  ]
+ },
+ {
+  "bank": 5,
+  "addr": 23702,
+  "len": 195,
+  "callers": [
+   "0C:58FB"
+  ]
+ },
+ {
+  "bank": 5,
+  "addr": 23902,
+  "len": 155,
+  "callers": [
+   "0C:59A5"
+  ]
+ },
+ {
+  "bank": 5,
+  "addr": 24062,
+  "len": 163,
+  "callers": [
+   "0C:59C0"
+  ]
+ },
+ {
+  "bank": 5,
+  "addr": 24230,
+  "len": 179,
+  "callers": [
+   "0C:5A6A"
+  ]
+ },
+ {
+  "bank": 5,
+  "addr": 24414,
+  "len": 211,
+  "callers": [
+   "0C:5A85"
+  ]
+ },
+ {
+  "bank": 5,
+  "addr": 24630,
+  "len": 715,
+  "callers": [
+   "0C:5B28"
+  ]
+ },
+ {
+  "bank": 5,
+  "addr": 25350,
+  "len": 627,
+  "callers": [
+   "0C:5B4C"
+  ]
+ },
+ {
+  "bank": 5,
+  "addr": 25982,
+  "len": 155,
+  "callers": [
+   "0C:5BBA"
+  ]
+ },
+ {
+  "bank": 5,
+  "addr": 26142,
+  "len": 643,
+  "callers": [
+   "0C:5BE7"
+  ]
+ },
+ {
+  "bank": 5,
+  "addr": 26790,
+  "len": 283,
+  "callers": [
+   "0C:5C0D"
+  ]
+ },
+ {
+  "bank": 5,
+  "addr": 27078,
+  "len": 435,
+  "callers": [
+   "0C:5C3A"
+  ]
+ },
+ {
+  "bank": 5,
+  "addr": 27518,
+  "len": 259,
+  "callers": [
+   "0C:5C60"
+  ]
+ },
+ {
+  "bank": 5,
+  "addr": 27782,
+  "len": 1019,
+  "callers": [
+   "0C:5C8D"
+  ]
+ },
+ {
+  "bank": 5,
+  "addr": 28806,
+  "len": 147,
+  "callers": [
+   "0C:5CBA"
+  ]
+ },
+ {
+  "bank": 5,
+  "addr": 28958,
+  "len": 379,
+  "callers": [
+   "0C:5CE5"
+  ]
+ },
+ {
+  "bank": 5,
+  "addr": 29342,
+  "len": 1051,
+  "callers": [
+   "0C:5CD8"
+  ]
+ },
+ {
+  "bank": 5,
+  "addr": 30398,
+  "len": 219,
+  "callers": [
+   "0C:5D21"
+  ]
+ },
+ {
+  "bank": 5,
+  "addr": 30622,
+  "len": 371,
+  "callers": [
+   "0C:5D4E"
+  ]
+ },
+ {
+  "bank": 5,
+  "addr": 30998,
+  "len": 251,
+  "callers": [
+   "0C:5D77"
+  ]
+ },
+ {
+  "bank": 9,
+  "addr": 23479,
+  "len": 467,
+  "callers": [
+   "0C:5DA0"
+  ]
+ },
+ {
+  "bank": 9,
+  "addr": 23951,
+  "len": 179,
+  "callers": [
+   "0C:5DC9"
+  ]
+ },
+ {
+  "bank": 9,
+  "addr": 24135,
+  "len": 219,
+  "callers": [
+   "0C:5DF2"
+  ]
+ },
+ {
+  "bank": 9,
+  "addr": 24359,
+  "len": 403,
+  "callers": [
+   "0C:5E1B"
+  ]
+ },
+ {
+  "bank": 9,
+  "addr": 24767,
+  "len": 227,
+  "callers": [
+   "0C:5E44"
+  ]
+ },
+ {
+  "bank": 9,
+  "addr": 24999,
+  "len": 155,
+  "callers": [
+   "0C:5E5D"
+  ]
+ },
+ {
+  "bank": 9,
+  "addr": 25159,
+  "len": 51,
+  "callers": [
+   "0C:5E8B"
+  ]
+ },
+ {
+  "bank": 9,
+  "addr": 25215,
+  "len": 155,
+  "callers": [
+   "0C:5EB7"
+  ]
+ },
+ {
+  "bank": 9,
+  "addr": 25375,
+  "len": 219,
+  "callers": [
+   "0C:5ED8"
+  ]
+ },
+ {
+  "bank": 9,
+  "addr": 25599,
+  "len": 179,
+  "callers": [
+   "0C:5EF4"
+  ]
+ },
+ {
+  "bank": 9,
+  "addr": 25783,
+  "len": 451,
+  "callers": [
+   "0C:5F15"
+  ]
+ },
+ {
+  "bank": 9,
+  "addr": 26239,
+  "len": 243,
+  "callers": [
+   "0C:5F41"
+  ]
+ },
+ {
+  "bank": 9,
+  "addr": 26487,
+  "len": 155,
+  "callers": [
+   "0C:5F6D"
+  ]
+ },
+ {
+  "bank": 9,
+  "addr": 26647,
+  "len": 483,
+  "callers": [
+   "0C:5F99"
+  ]
+ },
+ {
+  "bank": 9,
+  "addr": 27135,
+  "len": 323,
+  "callers": [
+   "0C:5FB5"
+  ]
+ },
+ {
+  "bank": 9,
+  "addr": 27463,
+  "len": 219,
+  "callers": [
+   "0C:5FE1"
+  ]
+ },
+ {
+  "bank": 9,
+  "addr": 27687,
+  "len": 219,
+  "callers": [
+   "0C:600D"
+  ]
+ },
+ {
+  "bank": 9,
+  "addr": 27911,
+  "len": 227,
+  "callers": [
+   "0C:6039"
+  ]
+ },
+ {
+  "bank": 9,
+  "addr": 28143,
+  "len": 195,
+  "callers": [
+   "0C:605A"
+  ]
+ },
+ {
+  "bank": 9,
+  "addr": 28343,
+  "len": 435,
+  "callers": [
+   "0C:60BE"
+  ]
+ },
+ {
+  "bank": 13,
+  "addr": 16803,
+  "len": 939,
+  "callers": [
+   "0C:4101"
+  ]
+ },
+ {
+  "bank": 13,
+  "addr": 17747,
+  "len": 755,
+  "callers": [
+   "0C:41CC"
+  ]
+ },
+ {
+  "bank": 13,
+  "addr": 18507,
+  "len": 923,
+  "callers": [
+   "0C:4296"
+  ]
+ },
+ {
+  "bank": 13,
+  "addr": 19435,
+  "len": 779,
+  "callers": [
+   "0C:436C"
+  ]
+ },
+ {
+  "bank": 13,
+  "addr": 20219,
+  "len": 1683,
+  "callers": [
+   "0C:4435"
+  ]
+ },
+ {
+  "bank": 13,
+  "addr": 21907,
+  "len": 851,
+  "callers": [
+   "0C:4505"
+  ]
+ },
+ {
+  "bank": 13,
+  "addr": 22763,
+  "len": 843,
+  "callers": [
+   "0C:45F8"
+  ]
+ },
+ {
+  "bank": 14,
+  "addr": 16894,
+  "len": 755,
+  "callers": [
+   "0C:60DF"
+  ]
+ },
+ {
+  "bank": 14,
+  "addr": 17654,
+  "len": 851,
+  "callers": [
+   "0C:60AD"
+  ]
+ },
+ {
+  "bank": 14,
+  "addr": 18510,
+  "len": 595,
+  "callers": [
+   "0C:610A"
+  ]
+ },
+ {
+  "bank": 14,
+  "addr": 19110,
+  "len": 763,
+  "callers": [
+   "0C:6126"
+  ]
+ },
+ {
+  "bank": 14,
+  "addr": 19878,
+  "len": 563,
+  "callers": [
+   "0C:6095"
+  ]
+ },
+ {
+  "bank": 14,
+  "addr": 20446,
+  "len": 91,
+  "callers": [
+   "0C:6151"
+  ]
+ },
+ {
+  "bank": 14,
+  "addr": 20542,
+  "len": 843,
+  "callers": [
+   "0C:616D"
+  ]
+ },
+ {
+  "bank": 14,
+  "addr": 21390,
+  "len": 59,
+  "callers": [
+   "0C:6084"
+  ]
+ },
+ {
+  "bank": 14,
+  "addr": 21454,
+  "len": 83,
+  "callers": [
+   "0C:6193"
+  ]
+ },
+ {
+  "bank": 14,
+  "addr": 21542,
+  "len": 819,
+  "callers": [
+   "0C:61B4"
+  ]
+ },
+ {
+  "bank": 14,
+  "addr": 22366,
+  "len": 123,
+  "callers": [
+   "0C:61D0"
+  ]
+ },
+ {
+  "bank": 14,
+  "addr": 22494,
+  "len": 235,
+  "callers": [
+   "0C:61EC"
+  ]
+ }
+]

@@ -1,0 +1,1339 @@
+[
+ {
+  "bank": 2,
+  "addr": 16384,
+  "kind": "PLANAR",
+  "callers": [
+   "02:758D"
+  ],
+  "dests": [
+   "8000-9800"
+  ],
+  "raw": 6146,
+  "clen": 4639
+ },
+ {
+  "bank": 4,
+  "addr": 16526,
+  "kind": "PLANAR",
+  "callers": [
+   "03:4356",
+   "03:5447",
+   "03:54E5"
+  ],
+  "dests": [
+   "8000-9800"
+  ],
+  "raw": 6146,
+  "clen": 3186
+ },
+ {
+  "bank": 4,
+  "addr": 19719,
+  "kind": "PLANAR",
+  "callers": [
+   "03:41A5"
+  ],
+  "dests": [
+   "8000-9800"
+  ],
+  "raw": 6146,
+  "clen": 4192
+ },
+ {
+  "bank": 4,
+  "addr": 23912,
+  "kind": "PLANAR",
+  "callers": [
+   "03:4367",
+   "03:5458",
+   "03:54F6"
+  ],
+  "dests": [
+   "9400-9700"
+  ],
+  "raw": 770,
+  "clen": 685
+ },
+ {
+  "bank": 4,
+  "addr": 26345,
+  "kind": "PLANAR",
+  "callers": [
+   "0C:51E3"
+  ],
+  "dests": [
+   "9300-9400"
+  ],
+  "raw": 258,
+  "clen": 230
+ },
+ {
+  "bank": 4,
+  "addr": 26578,
+  "kind": "PLANAR",
+  "callers": [
+   "0C:51F4",
+   "0C:522E"
+  ],
+  "dests": [
+   "9400-9500"
+  ],
+  "raw": 258,
+  "clen": 171
+ },
+ {
+  "bank": 4,
+  "addr": 26755,
+  "kind": "PLANAR",
+  "callers": [
+   "0C:521D",
+   "0C:5257"
+  ],
+  "dests": [
+   "9300-9400"
+  ],
+  "raw": 258,
+  "clen": 229
+ },
+ {
+  "bank": 4,
+  "addr": 26988,
+  "kind": "PLANAR",
+  "callers": [
+   "0C:5268",
+   "0C:528D"
+  ],
+  "dests": [
+   "9400-9500"
+  ],
+  "raw": 258,
+  "clen": 246
+ },
+ {
+  "bank": 4,
+  "addr": 27237,
+  "kind": "PLANAR",
+  "callers": [
+   "00:1A16"
+  ],
+  "dests": [],
+  "raw": 258,
+  "clen": 206
+ },
+ {
+  "bank": 4,
+  "addr": 27446,
+  "kind": "RLE",
+  "callers": [
+   "03:41B3"
+  ],
+  "dests": [
+   "9800"
+  ],
+  "raw": 576,
+  "clen": 254
+ },
+ {
+  "bank": 4,
+  "addr": 27893,
+  "kind": "RLE",
+  "callers": [
+   "03:4375",
+   "03:5466",
+   "03:5504"
+  ],
+  "dests": [
+   "9800"
+  ],
+  "raw": 192,
+  "clen": 28
+ },
+ {
+  "bank": 5,
+  "addr": 16384,
+  "kind": "PLANAR",
+  "callers": [
+   "03:50E4"
+  ],
+  "dests": [
+   "8000-9800"
+  ],
+  "raw": 6146,
+  "clen": 2999
+ },
+ {
+  "bank": 5,
+  "addr": 19385,
+  "kind": "RLE",
+  "callers": [
+   "03:50F2"
+  ],
+  "dests": [
+   "9800"
+  ],
+  "raw": 576,
+  "clen": 196
+ },
+ {
+  "bank": 5,
+  "addr": 19581,
+  "kind": "RLE",
+  "callers": [
+   "03:523A"
+  ],
+  "dests": [
+   "9800"
+  ],
+  "raw": 576,
+  "clen": 297
+ },
+ {
+  "bank": 5,
+  "addr": 19878,
+  "kind": "COPY",
+  "callers": [
+   "0C:4E6F"
+  ],
+  "dests": [
+   "9C00"
+  ],
+  "clen": 256,
+  "raw": 256
+ },
+ {
+  "bank": 6,
+  "addr": 16384,
+  "kind": "RLE",
+  "callers": [
+   "00:1B16"
+  ],
+  "dests": [
+   "9C00"
+  ],
+  "raw": 1024,
+  "clen": 180
+ },
+ {
+  "bank": 6,
+  "addr": 16564,
+  "kind": "RLE",
+  "callers": [
+   "0C:40A8"
+  ],
+  "dests": [
+   "9800"
+  ],
+  "raw": 1024,
+  "clen": 315
+ },
+ {
+  "bank": 6,
+  "addr": 16879,
+  "kind": "RLE",
+  "callers": [
+   "00:1A86"
+  ],
+  "dests": [
+   "9C00"
+  ],
+  "raw": 1024,
+  "clen": 169
+ },
+ {
+  "bank": 6,
+  "addr": 17048,
+  "kind": "RLE",
+  "callers": [
+   "0C:4170"
+  ],
+  "dests": [
+   "9800"
+  ],
+  "raw": 1024,
+  "clen": 321
+ },
+ {
+  "bank": 6,
+  "addr": 17369,
+  "kind": "RLE",
+  "callers": [
+   "00:1ACE"
+  ],
+  "dests": [
+   "9C00"
+  ],
+  "raw": 1024,
+  "clen": 208
+ },
+ {
+  "bank": 6,
+  "addr": 17577,
+  "kind": "RLE",
+  "callers": [
+   "0C:423A"
+  ],
+  "dests": [
+   "9800"
+  ],
+  "raw": 1024,
+  "clen": 341
+ },
+ {
+  "bank": 6,
+  "addr": 17918,
+  "kind": "RLE",
+  "callers": [
+   "00:1B5E"
+  ],
+  "dests": [
+   "9C00"
+  ],
+  "raw": 1024,
+  "clen": 201
+ },
+ {
+  "bank": 6,
+  "addr": 18119,
+  "kind": "RLE",
+  "callers": [
+   "0C:4304"
+  ],
+  "dests": [
+   "9800"
+  ],
+  "raw": 1024,
+  "clen": 317
+ },
+ {
+  "bank": 6,
+  "addr": 18738,
+  "kind": "RLE",
+  "callers": [
+   "0C:43D9"
+  ],
+  "dests": [
+   "9800"
+  ],
+  "raw": 1024,
+  "clen": 356
+ },
+ {
+  "bank": 6,
+  "addr": 19094,
+  "kind": "RLE",
+  "callers": [
+   "00:1BA6"
+  ],
+  "dests": [
+   "9C00"
+  ],
+  "raw": 1024,
+  "clen": 197
+ },
+ {
+  "bank": 6,
+  "addr": 19291,
+  "kind": "RLE",
+  "callers": [
+   "0C:44A3"
+  ],
+  "dests": [
+   "9800"
+  ],
+  "raw": 1024,
+  "clen": 348
+ },
+ {
+  "bank": 6,
+  "addr": 19639,
+  "kind": "RLE",
+  "callers": [
+   "0C:4576"
+  ],
+  "dests": [
+   "9800"
+  ],
+  "raw": 1024,
+  "clen": 262
+ },
+ {
+  "bank": 6,
+  "addr": 19901,
+  "kind": "PLANAR",
+  "callers": [
+   "00:1AE5",
+   "0C:409A"
+  ],
+  "dests": [
+   "8000-9800"
+  ],
+  "raw": 6146,
+  "clen": 3277
+ },
+ {
+  "bank": 6,
+  "addr": 23182,
+  "kind": "PLANAR",
+  "callers": [
+   "00:1A55",
+   "0C:4162"
+  ],
+  "dests": [
+   "8000-9800"
+  ],
+  "raw": 6146,
+  "clen": 3961
+ },
+ {
+  "bank": 6,
+  "addr": 27143,
+  "kind": "PLANAR",
+  "callers": [
+   "00:1A9D",
+   "0C:422C"
+  ],
+  "dests": [
+   "8000-9800"
+  ],
+  "raw": 6146,
+  "clen": 3236
+ },
+ {
+  "bank": 10,
+  "addr": 22732,
+  "kind": "COPY",
+  "callers": [
+   "03:4386"
+  ],
+  "dests": [
+   "98C0"
+  ],
+  "clen": 384,
+  "raw": 384
+ },
+ {
+  "bank": 11,
+  "addr": 16384,
+  "kind": "PLANAR",
+  "callers": [
+   "00:1B2D",
+   "0C:42F6"
+  ],
+  "dests": [
+   "8000-9800"
+  ],
+  "raw": 6146,
+  "clen": 4138
+ },
+ {
+  "bank": 11,
+  "addr": 20529,
+  "kind": "PLANAR",
+  "callers": [
+   "0C:43CB"
+  ],
+  "dests": [
+   "8000-9800"
+  ],
+  "raw": 6146,
+  "clen": 4081
+ },
+ {
+  "bank": 11,
+  "addr": 24610,
+  "kind": "PLANAR",
+  "callers": [
+   "00:1B75",
+   "0C:4495"
+  ],
+  "dests": [
+   "8000-9800"
+  ],
+  "raw": 6146,
+  "clen": 3750
+ },
+ {
+  "bank": 11,
+  "addr": 28363,
+  "kind": "PLANAR",
+  "callers": [
+   "0C:4568"
+  ],
+  "dests": [
+   "8000-9800"
+  ],
+  "raw": 6146,
+  "clen": 2359
+ },
+ {
+  "bank": 11,
+  "addr": 30724,
+  "kind": "PLANAR",
+  "callers": [
+   "00:1A6C"
+  ],
+  "dests": [],
+  "raw": 514,
+  "clen": 397
+ },
+ {
+  "bank": 11,
+  "addr": 31125,
+  "kind": "PLANAR",
+  "callers": [
+   "00:1B44"
+  ],
+  "dests": [],
+  "raw": 514,
+  "clen": 430
+ },
+ {
+  "bank": 11,
+  "addr": 31558,
+  "kind": "PLANAR",
+  "callers": [
+   "00:1AB4"
+  ],
+  "dests": [],
+  "raw": 514,
+  "clen": 433
+ },
+ {
+  "bank": 11,
+  "addr": 31991,
+  "kind": "PLANAR",
+  "callers": [
+   "00:1B8C"
+  ],
+  "dests": [],
+  "raw": 514,
+  "clen": 378
+ },
+ {
+  "bank": 13,
+  "addr": 23627,
+  "kind": "PLANAR",
+  "callers": [
+   "00:1AFC"
+  ],
+  "dests": [],
+  "raw": 514,
+  "clen": 456
+ },
+ {
+  "bank": 16,
+  "addr": 17150,
+  "kind": "RLE",
+  "callers": [
+   "10:6B2E"
+  ],
+  "dests": [
+   "9C00"
+  ],
+  "raw": 570,
+  "clen": 151
+ },
+ {
+  "bank": 16,
+  "addr": 26085,
+  "kind": "RLE",
+  "callers": [
+   "10:6D53"
+  ],
+  "dests": [
+   "9C00"
+  ],
+  "raw": 320,
+  "clen": 82
+ },
+ {
+  "bank": 16,
+  "addr": 26167,
+  "kind": "PLANAR",
+  "callers": [
+   "10:6D4A"
+  ],
+  "dests": [
+   "9000-9530"
+  ],
+  "raw": 1330,
+  "clen": 1217
+ },
+ {
+  "bank": 17,
+  "addr": 16384,
+  "kind": "PLANAR",
+  "callers": [
+   "11:7D39",
+   "11:7E79"
+  ],
+  "dests": [
+   "8400-8800",
+   "8800-8C00"
+  ],
+  "raw": 1026,
+  "clen": 758
+ },
+ {
+  "bank": 17,
+  "addr": 17145,
+  "kind": "PLANAR",
+  "callers": [
+   "11:7D55",
+   "11:7E7F"
+  ],
+  "dests": [
+   "8400-8800",
+   "8800-8C00"
+  ],
+  "raw": 1026,
+  "clen": 836
+ },
+ {
+  "bank": 17,
+  "addr": 17986,
+  "kind": "PLANAR",
+  "callers": [
+   "11:7D6E",
+   "11:7E85"
+  ],
+  "dests": [
+   "8400-8800",
+   "8800-8C00"
+  ],
+  "raw": 1026,
+  "clen": 916
+ },
+ {
+  "bank": 17,
+  "addr": 18907,
+  "kind": "PLANAR",
+  "callers": [
+   "11:7D8A",
+   "11:7E8B"
+  ],
+  "dests": [
+   "8400-8800",
+   "8800-8C00"
+  ],
+  "raw": 1026,
+  "clen": 751
+ },
+ {
+  "bank": 17,
+  "addr": 19660,
+  "kind": "PLANAR",
+  "callers": [
+   "11:7DA3",
+   "11:7E91"
+  ],
+  "dests": [
+   "8400-8800",
+   "8800-8C00"
+  ],
+  "raw": 1026,
+  "clen": 723
+ },
+ {
+  "bank": 17,
+  "addr": 20389,
+  "kind": "PLANAR",
+  "callers": [
+   "11:7DB9",
+   "11:7E97"
+  ],
+  "dests": [
+   "8400-8800",
+   "8800-8C00"
+  ],
+  "raw": 1026,
+  "clen": 943
+ },
+ {
+  "bank": 17,
+  "addr": 21334,
+  "kind": "PLANAR",
+  "callers": [
+   "11:7DCF",
+   "11:7E9D"
+  ],
+  "dests": [
+   "8400-8800",
+   "8800-8C00"
+  ],
+  "raw": 1026,
+  "clen": 943
+ },
+ {
+  "bank": 17,
+  "addr": 22279,
+  "kind": "PLANAR",
+  "callers": [
+   "11:7DEB",
+   "11:7EA3"
+  ],
+  "dests": [
+   "8400-8800",
+   "8800-8C00"
+  ],
+  "raw": 1026,
+  "clen": 810
+ },
+ {
+  "bank": 17,
+  "addr": 23096,
+  "kind": "PLANAR",
+  "callers": [
+   "11:7E01",
+   "11:7EA9"
+  ],
+  "dests": [
+   "8400-8800",
+   "8800-8C00"
+  ],
+  "raw": 1026,
+  "clen": 969
+ },
+ {
+  "bank": 17,
+  "addr": 24065,
+  "kind": "PLANAR",
+  "callers": [
+   "11:7E1D",
+   "11:7EAF"
+  ],
+  "dests": [
+   "8400-8800",
+   "8800-8C00"
+  ],
+  "raw": 1026,
+  "clen": 980
+ },
+ {
+  "bank": 17,
+  "addr": 25050,
+  "kind": "PLANAR",
+  "callers": [
+   "11:7E39",
+   "11:7EB5"
+  ],
+  "dests": [
+   "8400-8800",
+   "8800-8C00"
+  ],
+  "raw": 1026,
+  "clen": 978
+ },
+ {
+  "bank": 17,
+  "addr": 26035,
+  "kind": "PLANAR",
+  "callers": [
+   "11:7E4F",
+   "11:7EBB"
+  ],
+  "dests": [
+   "8400-8800",
+   "8800-8C00"
+  ],
+  "raw": 1026,
+  "clen": 1013
+ },
+ {
+  "bank": 17,
+  "addr": 27052,
+  "kind": "PLANAR",
+  "callers": [
+   "11:7D49",
+   "11:7EDE"
+  ],
+  "dests": [
+   "8CF0-8E80"
+  ],
+  "raw": 402,
+  "clen": 311
+ },
+ {
+  "bank": 17,
+  "addr": 27365,
+  "kind": "PLANAR",
+  "callers": [
+   "11:7D68",
+   "11:7EF7"
+  ],
+  "dests": [
+   "8CF0-8E80"
+  ],
+  "raw": 402,
+  "clen": 381
+ },
+ {
+  "bank": 17,
+  "addr": 27750,
+  "kind": "PLANAR",
+  "callers": [
+   "11:7D7E",
+   "11:7F10"
+  ],
+  "dests": [
+   "8CF0-8E80"
+  ],
+  "raw": 402,
+  "clen": 370
+ },
+ {
+  "bank": 17,
+  "addr": 28127,
+  "kind": "PLANAR",
+  "callers": [
+   "11:7D9D",
+   "11:7F29"
+  ],
+  "dests": [
+   "8CF0-8E80"
+  ],
+  "raw": 402,
+  "clen": 304
+ },
+ {
+  "bank": 17,
+  "addr": 28432,
+  "kind": "PLANAR",
+  "callers": [
+   "11:7DB3",
+   "11:7F42"
+  ],
+  "dests": [
+   "8CF0-8E80"
+  ],
+  "raw": 402,
+  "clen": 357
+ },
+ {
+  "bank": 17,
+  "addr": 28793,
+  "kind": "PLANAR",
+  "callers": [
+   "11:7DC9",
+   "11:7F5B"
+  ],
+  "dests": [
+   "8CF0-8E80"
+  ],
+  "raw": 402,
+  "clen": 329
+ },
+ {
+  "bank": 17,
+  "addr": 29122,
+  "kind": "PLANAR",
+  "callers": [
+   "11:7DDF",
+   "11:7F74"
+  ],
+  "dests": [
+   "8CF0-8E80"
+  ],
+  "raw": 402,
+  "clen": 381
+ },
+ {
+  "bank": 17,
+  "addr": 29507,
+  "kind": "PLANAR",
+  "callers": [
+   "11:7DFB",
+   "11:7F8D"
+  ],
+  "dests": [
+   "8CF0-8E80"
+  ],
+  "raw": 402,
+  "clen": 250
+ },
+ {
+  "bank": 17,
+  "addr": 29764,
+  "kind": "PLANAR",
+  "callers": [
+   "11:7E11",
+   "11:7FA6"
+  ],
+  "dests": [
+   "8CF0-8E80"
+  ],
+  "raw": 402,
+  "clen": 299
+ },
+ {
+  "bank": 17,
+  "addr": 30069,
+  "kind": "PLANAR",
+  "callers": [
+   "11:7E2D",
+   "11:7FBF"
+  ],
+  "dests": [
+   "8CF0-8E80"
+  ],
+  "raw": 402,
+  "clen": 231
+ },
+ {
+  "bank": 17,
+  "addr": 30302,
+  "kind": "PLANAR",
+  "callers": [
+   "11:7E49",
+   "11:7FD8"
+  ],
+  "dests": [
+   "8CF0-8E80"
+  ],
+  "raw": 402,
+  "clen": 323
+ },
+ {
+  "bank": 17,
+  "addr": 30631,
+  "kind": "PLANAR",
+  "callers": [
+   "11:7D4F",
+   "11:7D84",
+   "11:7DE5",
+   "11:7E17",
+   "11:7E33",
+   "11:7EE4",
+   "11:7F16",
+   "11:7F7A",
+   "11:7FAC",
+   "11:7FC5"
+  ],
+  "dests": [
+   "8E80-9150"
+  ],
+  "raw": 722,
+  "clen": 703
+ },
+ {
+  "bank": 17,
+  "addr": 31336,
+  "kind": "PLANAR",
+  "callers": [
+   "11:7ECB",
+   "11:7EFD",
+   "11:7F2F",
+   "11:7F48",
+   "11:7F61",
+   "11:7F93",
+   "11:7FDE"
+  ],
+  "dests": [
+   "8E80-9150"
+  ],
+  "raw": 722,
+  "clen": 702
+ },
+ {
+  "bank": 18,
+  "addr": 23877,
+  "kind": "RLE",
+  "callers": [
+   "12:5A18"
+  ],
+  "dests": [
+   "9800"
+  ],
+  "raw": 570,
+  "clen": 54
+ },
+ {
+  "bank": 18,
+  "addr": 23931,
+  "kind": "PLANAR",
+  "callers": [
+   "12:5A0F"
+  ],
+  "dests": [
+   "9200-9600"
+  ],
+  "raw": 1026,
+  "clen": 899
+ },
+ {
+  "bank": 18,
+  "addr": 24836,
+  "kind": "PLANAR",
+  "callers": [
+   "12:6F40"
+  ],
+  "dests": [
+   "8000-9800"
+  ],
+  "raw": 6146,
+  "clen": 2828
+ },
+ {
+  "bank": 18,
+  "addr": 27669,
+  "kind": "RLE",
+  "callers": [
+   "12:6F5C"
+  ],
+  "dests": [
+   "9800"
+  ],
+  "raw": 570,
+  "clen": 308
+ },
+ {
+  "bank": 23,
+  "addr": 24576,
+  "kind": "PLANAR",
+  "callers": [
+   "00:1BBD"
+  ],
+  "dests": [
+   "8000-9800"
+  ],
+  "raw": 6146,
+  "clen": 3783
+ },
+ {
+  "bank": 23,
+  "addr": 28361,
+  "kind": "RLE",
+  "callers": [
+   "00:1BD4"
+  ],
+  "dests": [],
+  "raw": 570,
+  "clen": 90
+ },
+ {
+  "bank": 23,
+  "addr": 28451,
+  "kind": "RLE",
+  "callers": [
+   "00:1C02"
+  ],
+  "dests": [],
+  "raw": 570,
+  "clen": 151
+ },
+ {
+  "bank": 23,
+  "addr": 28602,
+  "kind": "RLE",
+  "callers": [
+   "00:1BEB"
+  ],
+  "dests": [],
+  "raw": 570,
+  "clen": 164
+ },
+ {
+  "bank": 28,
+  "addr": 26820,
+  "kind": "PLANAR",
+  "callers": [
+   "00:1C19"
+  ],
+  "dests": [],
+  "raw": 258,
+  "clen": 230
+ },
+ {
+  "bank": 28,
+  "addr": 27053,
+  "kind": "PLANAR",
+  "callers": [
+   "00:1C30"
+  ],
+  "dests": [],
+  "raw": 258,
+  "clen": 171
+ },
+ {
+  "bank": 28,
+  "addr": 27230,
+  "kind": "PLANAR",
+  "callers": [
+   "00:1C6F"
+  ],
+  "dests": [],
+  "raw": 1538,
+  "clen": 1420
+ },
+ {
+  "bank": 28,
+  "addr": 28655,
+  "kind": "RLE",
+  "callers": [
+   "00:1C86"
+  ],
+  "dests": [],
+  "raw": 570,
+  "clen": 147
+ },
+ {
+  "bank": 30,
+  "addr": 16384,
+  "kind": "PLANAR",
+  "callers": [
+   "00:1867"
+  ],
+  "dests": [
+   "8000-9800"
+  ],
+  "raw": 6146,
+  "clen": 4526
+ },
+ {
+  "bank": 30,
+  "addr": 20913,
+  "kind": "PLANAR",
+  "callers": [
+   "00:187E"
+  ],
+  "dests": [],
+  "raw": 514,
+  "clen": 373
+ },
+ {
+  "bank": 30,
+  "addr": 21290,
+  "kind": "PLANAR",
+  "callers": [
+   "00:1895"
+  ],
+  "dests": [],
+  "raw": 514,
+  "clen": 464
+ },
+ {
+  "bank": 30,
+  "addr": 21755,
+  "kind": "PLANAR",
+  "callers": [
+   "00:18AC"
+  ],
+  "dests": [],
+  "raw": 514,
+  "clen": 444
+ },
+ {
+  "bank": 30,
+  "addr": 22204,
+  "kind": "PLANAR",
+  "callers": [
+   "00:18C3"
+  ],
+  "dests": [],
+  "raw": 514,
+  "clen": 395
+ },
+ {
+  "bank": 30,
+  "addr": 22605,
+  "kind": "PLANAR",
+  "callers": [
+   "00:18DA"
+  ],
+  "dests": [],
+  "raw": 514,
+  "clen": 404
+ },
+ {
+  "bank": 30,
+  "addr": 23014,
+  "kind": "PLANAR",
+  "callers": [
+   "00:18F1"
+  ],
+  "dests": [],
+  "raw": 514,
+  "clen": 436
+ },
+ {
+  "bank": 30,
+  "addr": 23455,
+  "kind": "PLANAR",
+  "callers": [
+   "00:1908"
+  ],
+  "dests": [],
+  "raw": 514,
+  "clen": 368
+ },
+ {
+  "bank": 30,
+  "addr": 23824,
+  "kind": "PLANAR",
+  "callers": [
+   "00:191F"
+  ],
+  "dests": [],
+  "raw": 514,
+  "clen": 308
+ },
+ {
+  "bank": 30,
+  "addr": 24137,
+  "kind": "PLANAR",
+  "callers": [
+   "00:1936"
+  ],
+  "dests": [],
+  "raw": 258,
+  "clen": 189
+ },
+ {
+  "bank": 30,
+  "addr": 24330,
+  "kind": "PLANAR",
+  "callers": [
+   "00:194D"
+  ],
+  "dests": [],
+  "raw": 514,
+  "clen": 296
+ },
+ {
+  "bank": 30,
+  "addr": 24627,
+  "kind": "PLANAR",
+  "callers": [
+   "00:1964"
+  ],
+  "dests": [],
+  "raw": 514,
+  "clen": 403
+ },
+ {
+  "bank": 30,
+  "addr": 25036,
+  "kind": "PLANAR",
+  "callers": [
+   "00:197B"
+  ],
+  "dests": [],
+  "raw": 514,
+  "clen": 391
+ },
+ {
+  "bank": 30,
+  "addr": 25429,
+  "kind": "PLANAR",
+  "callers": [
+   "00:1992"
+  ],
+  "dests": [],
+  "raw": 514,
+  "clen": 358
+ },
+ {
+  "bank": 30,
+  "addr": 25790,
+  "kind": "PLANAR",
+  "callers": [
+   "00:19A9"
+  ],
+  "dests": [],
+  "raw": 514,
+  "clen": 486
+ },
+ {
+  "bank": 30,
+  "addr": 26279,
+  "kind": "PLANAR",
+  "callers": [
+   "00:19C0"
+  ],
+  "dests": [],
+  "raw": 2050,
+  "clen": 1385
+ },
+ {
+  "bank": 30,
+  "addr": 27664,
+  "kind": "PLANAR",
+  "callers": [
+   "00:19D7"
+  ],
+  "dests": [],
+  "raw": 2050,
+  "clen": 1563
+ },
+ {
+  "bank": 31,
+  "addr": 27743,
+  "kind": "RLE",
+  "callers": [
+   "1F:40E7",
+   "1F:4BCA",
+   "1F:4F3F"
+  ],
+  "dests": [
+   "9800",
+   "9C00"
+  ],
+  "raw": 320,
+  "clen": 214
+ },
+ {
+  "bank": 31,
+  "addr": 27957,
+  "kind": "RLE",
+  "callers": [
+   "1F:462B",
+   "1F:55C5",
+   "1F:5678"
+  ],
+  "dests": [
+   "9800"
+  ],
+  "raw": 1018,
+  "clen": 659
+ },
+ {
+  "bank": 31,
+  "addr": 28616,
+  "kind": "RLE",
+  "callers": [
+   "1F:5155"
+  ],
+  "dests": [
+   "9800"
+  ],
+  "raw": 576,
+  "clen": 281
+ },
+ {
+  "bank": 31,
+  "addr": 28897,
+  "kind": "PLANAR",
+  "callers": [
+   "1F:514C"
+  ],
+  "dests": [
+   "8000-9800"
+  ],
+  "raw": 6146,
+  "clen": 3141
+ },
+ {
+  "bank": 31,
+  "addr": 32042,
+  "kind": "PLANAR",
+  "callers": [
+   "1F:4F2D"
+  ],
+  "dests": [
+   "9500-9750"
+  ],
+  "raw": 594,
+  "clen": 479
+ }
+]

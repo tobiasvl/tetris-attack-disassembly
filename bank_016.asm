@@ -4609,7 +4609,7 @@ jr_016_527D:
     pop  bc                                       ; $52E6: $C1
     pop  bc                                       ; $52E7: $C1
     rst  $00                                      ; $52E8: $C7
-    call nz, Call_000_383E                        ; $52E9: $C4 $3E $38
+    call nz, $383E                                ; $52E9: $C4 $3E $38
     ld   hl, sp+$10                               ; $52EC: $F8 $10
     pop  hl                                       ; $52EE: $E1
     ldh  [rIE], a                                 ; $52EF: $E0 $FF
@@ -8022,7 +8022,7 @@ jr_016_605D:
     dec  bc                                       ; $608A: $0B
     inc  c                                        ; $608B: $0C
     DB   $D3                                      ; $608C: $D3
-    call c, Call_000_3CE2                         ; $608D: $DC $E2 $3C
+    call c, $3CE2                                 ; $608D: $DC $E2 $3C
     rst  $38                                      ; $6090: $FF
     nop                                           ; $6091: $00
     rst  $38                                      ; $6092: $FF
@@ -13398,7 +13398,7 @@ jr_016_771A:
     ld   a, [hl]                                  ; $7723: $7E
     DB   $FC                                      ; $7724: $FC
     or   $FA                                      ; $7725: $F6 $FA
-    call z, Call_000_38F4                         ; $7727: $CC $F4 $38
+    call z, $38F4                                 ; $7727: $CC $F4 $38
     add  sp, -$10                                 ; $772A: $E8 $F0
     ret  nz                                       ; $772C: $C0
 

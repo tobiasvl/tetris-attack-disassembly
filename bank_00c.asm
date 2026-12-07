@@ -88,15 +88,17 @@ SECTION "ROM Bank $00c", ROMX[$4000], BANK[$c]
     call Call_000_04EA                            ; $4083: $CD $EA $04
     call Call_000_03DC                            ; $4086: $CD $DC $03
     call Call_00C_4819                            ; $4089: $CD $19 $48
-    ld   a, $06                                   ; $408C: $3E $06
+    ld   a, BANK(Gfx_06_4DBD)                     ; $408C: $3E $06
+    assert_far_rle_bank Gfx_06_4DBD
     ld   [$D532], a                               ; $408E: $EA $32 $D5
-    ld   hl, $4DBD                                ; $4091: $21 $BD $4D
+    ld   hl, Gfx_06_4DBD                          ; $4091: $21 $BD $4D
     ld   bc, $8000                                ; $4094: $01 $00 $80
     ld   de, $9800                                ; $4097: $11 $00 $98
     call Call_00C_46CC                            ; $409A: $CD $CC $46
-    ld   a, $06                                   ; $409D: $3E $06
+    ld   a, BANK(Tilemap_06_40B4)                 ; $409D: $3E $06
+    assert_far_rle_bank Tilemap_06_40B4
     ld   [$D532], a                               ; $409F: $EA $32 $D5
-    ld   hl, $40B4                                ; $40A2: $21 $B4 $40
+    ld   hl, Tilemap_06_40B4                      ; $40A2: $21 $B4 $40
     ld   bc, $9800                                ; $40A5: $01 $00 $98
     call Call_00C_46B8                            ; $40A8: $CD $B8 $46
     ld   a, $01                                   ; $40AB: $3E $01
@@ -141,9 +143,10 @@ jr_00C_40E6:
     call Call_00C_47DA                            ; $40F0: $CD $DA $47
     ld   de, $5605                                ; $40F3: $11 $05 $56
     call Call_00C_4809                            ; $40F6: $CD $09 $48
-    ld   hl, $41A3                                ; $40F9: $21 $A3 $41
+    ld   hl, Text_0D_41A3                         ; $40F9: $21 $A3 $41
     ld   de, $8800                                ; $40FC: $11 $00 $88
-    ld   b, $0D                                   ; $40FF: $06 $0D
+    ld   b, BANK(Text_0D_41A3)                    ; $40FF: $06 $0D
+    assert_text_bank Text_0D_41A3
     call Call_00C_46E0                            ; $4101: $CD $E0 $46
     ld   a, $02                                   ; $4104: $3E $02
     ld   [$D70B], a                               ; $4106: $EA $0B $D7
@@ -192,15 +195,17 @@ jr_00C_4133:
     call Call_000_04EA                            ; $414B: $CD $EA $04
     call Call_000_03DC                            ; $414E: $CD $DC $03
     call Call_00C_4819                            ; $4151: $CD $19 $48
-    ld   a, $06                                   ; $4154: $3E $06
+    ld   a, BANK(Gfx_06_5A8E)                     ; $4154: $3E $06
+    assert_far_rle_bank Gfx_06_5A8E
     ld   [$D532], a                               ; $4156: $EA $32 $D5
-    ld   hl, $5A8E                                ; $4159: $21 $8E $5A
+    ld   hl, Gfx_06_5A8E                          ; $4159: $21 $8E $5A
     ld   bc, $8000                                ; $415C: $01 $00 $80
     ld   de, $9800                                ; $415F: $11 $00 $98
     call Call_00C_46CC                            ; $4162: $CD $CC $46
-    ld   a, $06                                   ; $4165: $3E $06
+    ld   a, BANK(Tilemap_06_4298)                 ; $4165: $3E $06
+    assert_far_rle_bank Tilemap_06_4298
     ld   [$D532], a                               ; $4167: $EA $32 $D5
-    ld   hl, $4298                                ; $416A: $21 $98 $42
+    ld   hl, Tilemap_06_4298                      ; $416A: $21 $98 $42
     ld   bc, $9800                                ; $416D: $01 $00 $98
     call Call_00C_46B8                            ; $4170: $CD $B8 $46
     ld   a, $09                                   ; $4173: $3E $09
@@ -246,9 +251,10 @@ jr_00C_41B1:
     call Call_00C_47DA                            ; $41BB: $CD $DA $47
     ld   de, $5636                                ; $41BE: $11 $36 $56
     call Call_00C_4809                            ; $41C1: $CD $09 $48
-    ld   hl, $4553                                ; $41C4: $21 $53 $45
+    ld   hl, Text_0D_4553                         ; $41C4: $21 $53 $45
     ld   de, $8800                                ; $41C7: $11 $00 $88
-    ld   b, $0D                                   ; $41CA: $06 $0D
+    ld   b, BANK(Text_0D_4553)                    ; $41CA: $06 $0D
+    assert_text_bank Text_0D_4553
     call Call_00C_46E0                            ; $41CC: $CD $E0 $46
     ld   a, $0A                                   ; $41CF: $3E $0A
     ld   [$D70B], a                               ; $41D1: $EA $0B $D7
@@ -294,15 +300,17 @@ jr_00C_41FE:
     call Call_000_04EA                            ; $4215: $CD $EA $04
     call Call_000_03DC                            ; $4218: $CD $DC $03
     call Call_00C_4819                            ; $421B: $CD $19 $48
-    ld   a, $06                                   ; $421E: $3E $06
+    ld   a, BANK(Gfx_06_6A07)                     ; $421E: $3E $06
+    assert_far_rle_bank Gfx_06_6A07
     ld   [$D532], a                               ; $4220: $EA $32 $D5
-    ld   hl, $6A07                                ; $4223: $21 $07 $6A
+    ld   hl, Gfx_06_6A07                          ; $4223: $21 $07 $6A
     ld   bc, $8000                                ; $4226: $01 $00 $80
     ld   de, $9800                                ; $4229: $11 $00 $98
     call Call_00C_46CC                            ; $422C: $CD $CC $46
-    ld   a, $06                                   ; $422F: $3E $06
+    ld   a, BANK(Tilemap_06_44A9)                 ; $422F: $3E $06
+    assert_far_rle_bank Tilemap_06_44A9
     ld   [$D532], a                               ; $4231: $EA $32 $D5
-    ld   hl, $44A9                                ; $4234: $21 $A9 $44
+    ld   hl, Tilemap_06_44A9                      ; $4234: $21 $A9 $44
     ld   bc, $9800                                ; $4237: $01 $00 $98
     call Call_00C_46B8                            ; $423A: $CD $B8 $46
     ld   a, $11                                   ; $423D: $3E $11
@@ -348,9 +356,10 @@ jr_00C_427B:
     call Call_00C_47DA                            ; $4285: $CD $DA $47
     ld   de, $5605                                ; $4288: $11 $05 $56
     call Call_00C_4809                            ; $428B: $CD $09 $48
-    ld   hl, $484B                                ; $428E: $21 $4B $48
+    ld   hl, Text_0D_484B                         ; $428E: $21 $4B $48
     ld   de, $8800                                ; $4291: $11 $00 $88
-    ld   b, $0D                                   ; $4294: $06 $0D
+    ld   b, BANK(Text_0D_484B)                    ; $4294: $06 $0D
+    assert_text_bank Text_0D_484B
     call Call_00C_46E0                            ; $4296: $CD $E0 $46
     ld   a, $12                                   ; $4299: $3E $12
     ld   [$D70B], a                               ; $429B: $EA $0B $D7
@@ -396,15 +405,17 @@ jr_00C_42C8:
     call Call_000_04EA                            ; $42DF: $CD $EA $04
     call Call_000_03DC                            ; $42E2: $CD $DC $03
     call Call_00C_4819                            ; $42E5: $CD $19 $48
-    ld   a, $0B                                   ; $42E8: $3E $0B
+    ld   a, BANK(Gfx_0B_4000)                     ; $42E8: $3E $0B
+    assert_far_rle_bank Gfx_0B_4000
     ld   [$D532], a                               ; $42EA: $EA $32 $D5
-    ld   hl, $4000                                ; $42ED: $21 $00 $40
+    ld   hl, Gfx_0B_4000                          ; $42ED: $21 $00 $40
     ld   bc, $8000                                ; $42F0: $01 $00 $80
     ld   de, $9800                                ; $42F3: $11 $00 $98
     call Call_00C_46CC                            ; $42F6: $CD $CC $46
-    ld   a, $06                                   ; $42F9: $3E $06
+    ld   a, BANK(Tilemap_06_46C7)                 ; $42F9: $3E $06
+    assert_far_rle_bank Tilemap_06_46C7
     ld   [$D532], a                               ; $42FB: $EA $32 $D5
-    ld   hl, $46C7                                ; $42FE: $21 $C7 $46
+    ld   hl, Tilemap_06_46C7                      ; $42FE: $21 $C7 $46
     ld   bc, $9800                                ; $4301: $01 $00 $98
     call Call_00C_46B8                            ; $4304: $CD $B8 $46
     ld   a, $19                                   ; $4307: $3E $19
@@ -454,9 +465,10 @@ jr_00C_4351:
     call Call_00C_47DA                            ; $435B: $CD $DA $47
     ld   de, $5605                                ; $435E: $11 $05 $56
     call Call_00C_4809                            ; $4361: $CD $09 $48
-    ld   hl, $4BEB                                ; $4364: $21 $EB $4B
+    ld   hl, Text_0D_4BEB                         ; $4364: $21 $EB $4B
     ld   de, $8800                                ; $4367: $11 $00 $88
-    ld   b, $0D                                   ; $436A: $06 $0D
+    ld   b, BANK(Text_0D_4BEB)                    ; $436A: $06 $0D
+    assert_text_bank Text_0D_4BEB
     call Call_00C_46E0                            ; $436C: $CD $E0 $46
     ld   a, $1A                                   ; $436F: $3E $1A
     ld   [$D70B], a                               ; $4371: $EA $0B $D7
@@ -499,15 +511,17 @@ jr_00C_439E:
     call Call_000_04EA                            ; $43B4: $CD $EA $04
     call Call_000_03DC                            ; $43B7: $CD $DC $03
     call Call_00C_4819                            ; $43BA: $CD $19 $48
-    ld   a, $0B                                   ; $43BD: $3E $0B
+    ld   a, BANK(Gfx_0B_5031)                     ; $43BD: $3E $0B
+    assert_far_rle_bank Gfx_0B_5031
     ld   [$D532], a                               ; $43BF: $EA $32 $D5
-    ld   hl, $5031                                ; $43C2: $21 $31 $50
+    ld   hl, Gfx_0B_5031                          ; $43C2: $21 $31 $50
     ld   bc, $8000                                ; $43C5: $01 $00 $80
     ld   de, $9800                                ; $43C8: $11 $00 $98
     call Call_00C_46CC                            ; $43CB: $CD $CC $46
-    ld   a, $06                                   ; $43CE: $3E $06
+    ld   a, BANK(Tilemap_06_4932)                 ; $43CE: $3E $06
+    assert_far_rle_bank Tilemap_06_4932
     ld   [$D532], a                               ; $43D0: $EA $32 $D5
-    ld   hl, $4932                                ; $43D3: $21 $32 $49
+    ld   hl, Tilemap_06_4932                      ; $43D3: $21 $32 $49
     ld   bc, $9800                                ; $43D6: $01 $00 $98
     call Call_00C_46B8                            ; $43D9: $CD $B8 $46
     ld   a, $21                                   ; $43DC: $3E $21
@@ -553,9 +567,10 @@ jr_00C_441A:
     call Call_00C_47DA                            ; $4424: $CD $DA $47
     ld   de, $5667                                ; $4427: $11 $67 $56
     call Call_00C_4809                            ; $442A: $CD $09 $48
-    ld   hl, $4EFB                                ; $442D: $21 $FB $4E
+    ld   hl, Text_0D_4EFB                         ; $442D: $21 $FB $4E
     ld   de, $8800                                ; $4430: $11 $00 $88
-    ld   b, $0D                                   ; $4433: $06 $0D
+    ld   b, BANK(Text_0D_4EFB)                    ; $4433: $06 $0D
+    assert_text_bank Text_0D_4EFB
     call Call_00C_46E0                            ; $4435: $CD $E0 $46
     ld   a, $22                                   ; $4438: $3E $22
     ld   [$D70B], a                               ; $443A: $EA $0B $D7
@@ -601,15 +616,17 @@ jr_00C_4467:
     call Call_000_04EA                            ; $447E: $CD $EA $04
     call Call_000_03DC                            ; $4481: $CD $DC $03
     call Call_00C_4819                            ; $4484: $CD $19 $48
-    ld   a, $0B                                   ; $4487: $3E $0B
+    ld   a, BANK(Gfx_0B_6022)                     ; $4487: $3E $0B
+    assert_far_rle_bank Gfx_0B_6022
     ld   [$D532], a                               ; $4489: $EA $32 $D5
-    ld   hl, $6022                                ; $448C: $21 $22 $60
+    ld   hl, Gfx_0B_6022                          ; $448C: $21 $22 $60
     ld   bc, $8000                                ; $448F: $01 $00 $80
     ld   de, $9800                                ; $4492: $11 $00 $98
     call Call_00C_46CC                            ; $4495: $CD $CC $46
-    ld   a, $06                                   ; $4498: $3E $06
+    ld   a, BANK(Tilemap_06_4B5B)                 ; $4498: $3E $06
+    assert_far_rle_bank Tilemap_06_4B5B
     ld   [$D532], a                               ; $449A: $EA $32 $D5
-    ld   hl, $4B5B                                ; $449D: $21 $5B $4B
+    ld   hl, Tilemap_06_4B5B                      ; $449D: $21 $5B $4B
     ld   bc, $9800                                ; $44A0: $01 $00 $98
     call Call_00C_46B8                            ; $44A3: $CD $B8 $46
     ld   a, $29                                   ; $44A6: $3E $29
@@ -657,9 +674,10 @@ jr_00C_44EA:
     call Call_00C_47DA                            ; $44F4: $CD $DA $47
     ld   de, $5605                                ; $44F7: $11 $05 $56
     call Call_00C_4809                            ; $44FA: $CD $09 $48
-    ld   hl, $5593                                ; $44FD: $21 $93 $55
+    ld   hl, Text_0D_5593                         ; $44FD: $21 $93 $55
     ld   de, $8800                                ; $4500: $11 $00 $88
-    ld   b, $0D                                   ; $4503: $06 $0D
+    ld   b, BANK(Text_0D_5593)                    ; $4503: $06 $0D
+    assert_text_bank Text_0D_5593
     call Call_00C_46E0                            ; $4505: $CD $E0 $46
     ld   a, $2A                                   ; $4508: $3E $2A
     ld   [$D70B], a                               ; $450A: $EA $0B $D7
@@ -706,15 +724,17 @@ jr_00C_4537:
     call Call_000_04EA                            ; $4551: $CD $EA $04
     call Call_000_03DC                            ; $4554: $CD $DC $03
     call Call_00C_4819                            ; $4557: $CD $19 $48
-    ld   a, $0B                                   ; $455A: $3E $0B
+    ld   a, BANK(Gfx_0B_6ECB)                     ; $455A: $3E $0B
+    assert_far_rle_bank Gfx_0B_6ECB
     ld   [$D532], a                               ; $455C: $EA $32 $D5
-    ld   hl, $6ECB                                ; $455F: $21 $CB $6E
+    ld   hl, Gfx_0B_6ECB                          ; $455F: $21 $CB $6E
     ld   bc, $8000                                ; $4562: $01 $00 $80
     ld   de, $9800                                ; $4565: $11 $00 $98
     call Call_00C_46CC                            ; $4568: $CD $CC $46
-    ld   a, $06                                   ; $456B: $3E $06
+    ld   a, BANK(Tilemap_06_4CB7)                 ; $456B: $3E $06
+    assert_far_rle_bank Tilemap_06_4CB7
     ld   [$D532], a                               ; $456D: $EA $32 $D5
-    ld   hl, $4CB7                                ; $4570: $21 $B7 $4C
+    ld   hl, Tilemap_06_4CB7                      ; $4570: $21 $B7 $4C
     ld   bc, $9800                                ; $4573: $01 $00 $98
     call Call_00C_46B8                            ; $4576: $CD $B8 $46
     ld   a, $31                                   ; $4579: $3E $31
@@ -778,9 +798,10 @@ jr_00C_45DD:
     call Call_00C_47DA                            ; $45E7: $CD $DA $47
     ld   de, $5605                                ; $45EA: $11 $05 $56
     call Call_00C_4809                            ; $45ED: $CD $09 $48
-    ld   hl, $58EB                                ; $45F0: $21 $EB $58
+    ld   hl, Text_0D_58EB                         ; $45F0: $21 $EB $58
     ld   de, $8800                                ; $45F3: $11 $00 $88
-    ld   b, $0D                                   ; $45F6: $06 $0D
+    ld   b, BANK(Text_0D_58EB)                    ; $45F6: $06 $0D
+    assert_text_bank Text_0D_58EB
     call Call_00C_46E0                            ; $45F8: $CD $E0 $46
     ld   a, $32                                   ; $45FB: $3E $32
     ld   [$D70B], a                               ; $45FD: $EA $0B $D7
@@ -931,7 +952,7 @@ Call_00C_46B8:
     ld   [$D530], a                               ; $46C1: $EA $30 $D5
     ld   a, c                                     ; $46C4: $79
     ld   [$D531], a                               ; $46C5: $EA $31 $D5
-    call Call_000_21AF                            ; $46C8: $CD $AF $21
+    call FarDecompressRLE                         ; $46C8: $CD $AF $21
     ret                                           ; $46CB: $C9
 
 
@@ -944,7 +965,7 @@ Call_00C_46CC:
     ld   [$D77A], a                               ; $46D5: $EA $7A $D7
     ld   a, e                                     ; $46D8: $7B
     ld   [$D77B], a                               ; $46D9: $EA $7B $D7
-    call Call_000_20FF                            ; $46DC: $CD $FF $20
+    call FarDecompressPlanarRLE                   ; $46DC: $CD $FF $20
     ret                                           ; $46DF: $C9
 
 
@@ -2349,9 +2370,10 @@ Call_00C_4E13:
     ret                                           ; $4E60: $C9
 
 
-    ld   a, $05                                   ; $4E61: $3E $05
+    ld   a, BANK(Tilemap_05_4DA6)                 ; $4E61: $3E $05
+    assert_far_copy_bank Tilemap_05_4DA6
     ld   [$D532], a                               ; $4E63: $EA $32 $D5
-    ld   hl, $4DA6                                ; $4E66: $21 $A6 $4D
+    ld   hl, Tilemap_05_4DA6                      ; $4E66: $21 $A6 $4D
     ld   bc, $9C00                                ; $4E69: $01 $00 $9C
     ld   de, $0100                                ; $4E6C: $11 $00 $01
     call Call_00C_6499                            ; $4E6F: $CD $99 $64
@@ -3329,15 +3351,17 @@ Call_00C_5158:
 
     xor  a                                        ; $51D1: $AF
     ld   [$C0A5], a                               ; $51D2: $EA $A5 $C0
-    ld   a, $04                                   ; $51D5: $3E $04
+    ld   a, BANK(Gfx_04_66E9)                     ; $51D5: $3E $04
+    assert_far_rle_bank Gfx_04_66E9
     ld   [$D532], a                               ; $51D7: $EA $32 $D5
-    ld   hl, $66E9                                ; $51DA: $21 $E9 $66
+    ld   hl, Gfx_04_66E9                          ; $51DA: $21 $E9 $66
     ld   bc, $9300                                ; $51DD: $01 $00 $93
     ld   de, $9400                                ; $51E0: $11 $00 $94
     call Call_00C_46CC                            ; $51E3: $CD $CC $46
-    ld   a, $04                                   ; $51E6: $3E $04
+    ld   a, BANK(Gfx_04_67D2)                     ; $51E6: $3E $04
+    assert_far_rle_bank Gfx_04_67D2
     ld   [$D532], a                               ; $51E8: $EA $32 $D5
-    ld   hl, $67D2                                ; $51EB: $21 $D2 $67
+    ld   hl, Gfx_04_67D2                          ; $51EB: $21 $D2 $67
     ld   bc, $9400                                ; $51EE: $01 $00 $94
     ld   de, $9500                                ; $51F1: $11 $00 $95
     call Call_00C_46CC                            ; $51F4: $CD $CC $46
@@ -3357,15 +3381,17 @@ Call_00C_5158:
 
     xor  a                                        ; $520B: $AF
     ld   [$C0A5], a                               ; $520C: $EA $A5 $C0
-    ld   a, $04                                   ; $520F: $3E $04
+    ld   a, BANK(Gfx_04_6883)                     ; $520F: $3E $04
+    assert_far_rle_bank Gfx_04_6883
     ld   [$D532], a                               ; $5211: $EA $32 $D5
-    ld   hl, $6883                                ; $5214: $21 $83 $68
+    ld   hl, Gfx_04_6883                          ; $5214: $21 $83 $68
     ld   bc, $9300                                ; $5217: $01 $00 $93
     ld   de, $9400                                ; $521A: $11 $00 $94
     call Call_00C_46CC                            ; $521D: $CD $CC $46
-    ld   a, $04                                   ; $5220: $3E $04
+    ld   a, BANK(Gfx_04_67D2)                     ; $5220: $3E $04
+    assert_far_rle_bank Gfx_04_67D2
     ld   [$D532], a                               ; $5222: $EA $32 $D5
-    ld   hl, $67D2                                ; $5225: $21 $D2 $67
+    ld   hl, Gfx_04_67D2                          ; $5225: $21 $D2 $67
     ld   bc, $9400                                ; $5228: $01 $00 $94
     ld   de, $9500                                ; $522B: $11 $00 $95
     call Call_00C_46CC                            ; $522E: $CD $CC $46
@@ -3385,15 +3411,17 @@ Call_00C_5158:
 
     xor  a                                        ; $5245: $AF
     ld   [$C0A5], a                               ; $5246: $EA $A5 $C0
-    ld   a, $04                                   ; $5249: $3E $04
+    ld   a, BANK(Gfx_04_6883)                     ; $5249: $3E $04
+    assert_far_rle_bank Gfx_04_6883
     ld   [$D532], a                               ; $524B: $EA $32 $D5
-    ld   hl, $6883                                ; $524E: $21 $83 $68
+    ld   hl, Gfx_04_6883                          ; $524E: $21 $83 $68
     ld   bc, $9300                                ; $5251: $01 $00 $93
     ld   de, $9400                                ; $5254: $11 $00 $94
     call Call_00C_46CC                            ; $5257: $CD $CC $46
-    ld   a, $04                                   ; $525A: $3E $04
+    ld   a, BANK(Gfx_04_696C)                     ; $525A: $3E $04
+    assert_far_rle_bank Gfx_04_696C
     ld   [$D532], a                               ; $525C: $EA $32 $D5
-    ld   hl, $696C                                ; $525F: $21 $6C $69
+    ld   hl, Gfx_04_696C                          ; $525F: $21 $6C $69
     ld   bc, $9400                                ; $5262: $01 $00 $94
     ld   de, $9500                                ; $5265: $11 $00 $95
     call Call_00C_46CC                            ; $5268: $CD $CC $46
@@ -3411,9 +3439,10 @@ Call_00C_5158:
     ret                                           ; $527E: $C9
 
 
-    ld   a, $04                                   ; $527F: $3E $04
+    ld   a, BANK(Gfx_04_696C)                     ; $527F: $3E $04
+    assert_far_rle_bank Gfx_04_696C
     ld   [$D532], a                               ; $5281: $EA $32 $D5
-    ld   hl, $696C                                ; $5284: $21 $6C $69
+    ld   hl, Gfx_04_696C                          ; $5284: $21 $6C $69
     ld   bc, $9400                                ; $5287: $01 $00 $94
     ld   de, $9500                                ; $528A: $11 $00 $95
     call Call_00C_46CC                            ; $528D: $CD $CC $46
@@ -3938,9 +3967,10 @@ jr_00C_5513:
     ret  z                                        ; $5519: $C8
 
 jr_00C_551A:
-    ld   hl, $4FA6                                ; $551A: $21 $A6 $4F
+    ld   hl, Text_05_4FA6                         ; $551A: $21 $A6 $4F
     ld   de, $9500                                ; $551D: $11 $00 $95
-    ld   b, $05                                   ; $5520: $06 $05
+    ld   b, BANK(Text_05_4FA6)                    ; $5520: $06 $05
+    assert_text_bank Text_05_4FA6
     call Call_00C_46E0                            ; $5522: $CD $E0 $46
     call Call_00C_64B5                            ; $5525: $CD $B5 $64
     ret                                           ; $5528: $C9
@@ -4069,9 +4099,10 @@ jr_00C_55BA:
     xor  a                                        ; $55BD: $AF
     ld   [$D510], a                               ; $55BE: $EA $10 $D5
     ld   [$D76C], a                               ; $55C1: $EA $6C $D7
-    ld   hl, $5706                                ; $55C4: $21 $06 $57
+    ld   hl, Text_05_5706                         ; $55C4: $21 $06 $57
     ld   de, $9500                                ; $55C7: $11 $00 $95
-    ld   b, $05                                   ; $55CA: $06 $05
+    ld   b, BANK(Text_05_5706)                    ; $55CA: $06 $05
+    assert_text_bank Text_05_5706
     call Call_00C_46E0                            ; $55CC: $CD $E0 $46
     ret                                           ; $55CF: $C9
 
@@ -4092,9 +4123,10 @@ jr_00C_55BA:
     ret                                           ; $55DE: $C9
 
 
-    ld   hl, $579E                                ; $55DF: $21 $9E $57
+    ld   hl, Text_05_579E                         ; $55DF: $21 $9E $57
     ld   de, $9500                                ; $55E2: $11 $00 $95
-    ld   b, $05                                   ; $55E5: $06 $05
+    ld   b, BANK(Text_05_579E)                    ; $55E5: $06 $05
+    assert_text_bank Text_05_579E
     call Call_00C_46E0                            ; $55E7: $CD $E0 $46
     call Call_00C_64B5                            ; $55EA: $CD $B5 $64
     ret                                           ; $55ED: $C9
@@ -4221,9 +4253,10 @@ jr_00C_567F:
     xor  a                                        ; $5682: $AF
     ld   [$D510], a                               ; $5683: $EA $10 $D5
     ld   [$D76C], a                               ; $5686: $EA $6C $D7
-    ld   hl, $5806                                ; $5689: $21 $06 $58
+    ld   hl, Text_05_5806                         ; $5689: $21 $06 $58
     ld   de, $9500                                ; $568C: $11 $00 $95
-    ld   b, $05                                   ; $568F: $06 $05
+    ld   b, BANK(Text_05_5806)                    ; $568F: $06 $05
+    assert_text_bank Text_05_5806
     call Call_00C_46E0                            ; $5691: $CD $E0 $46
     ret                                           ; $5694: $C9
 
@@ -4244,9 +4277,10 @@ jr_00C_567F:
     ret                                           ; $56A3: $C9
 
 
-    ld   hl, $58A6                                ; $56A4: $21 $A6 $58
+    ld   hl, Text_05_58A6                         ; $56A4: $21 $A6 $58
     ld   de, $9500                                ; $56A7: $11 $00 $95
-    ld   b, $05                                   ; $56AA: $06 $05
+    ld   b, BANK(Text_05_58A6)                    ; $56AA: $06 $05
+    assert_text_bank Text_05_58A6
     call Call_00C_46E0                            ; $56AC: $CD $E0 $46
     call Call_00C_64B5                            ; $56AF: $CD $B5 $64
     ret                                           ; $56B2: $C9
@@ -4373,9 +4407,10 @@ jr_00C_5744:
     xor  a                                        ; $5747: $AF
     ld   [$D510], a                               ; $5748: $EA $10 $D5
     ld   [$D76C], a                               ; $574B: $EA $6C $D7
-    ld   hl, $5946                                ; $574E: $21 $46 $59
+    ld   hl, Text_05_5946                         ; $574E: $21 $46 $59
     ld   de, $9500                                ; $5751: $11 $00 $95
-    ld   b, $05                                   ; $5754: $06 $05
+    ld   b, BANK(Text_05_5946)                    ; $5754: $06 $05
+    assert_text_bank Text_05_5946
     call Call_00C_46E0                            ; $5756: $CD $E0 $46
     ret                                           ; $5759: $C9
 
@@ -4396,9 +4431,10 @@ jr_00C_5744:
     ret                                           ; $5768: $C9
 
 
-    ld   hl, $59EE                                ; $5769: $21 $EE $59
+    ld   hl, Text_05_59EE                         ; $5769: $21 $EE $59
     ld   de, $9500                                ; $576C: $11 $00 $95
-    ld   b, $05                                   ; $576F: $06 $05
+    ld   b, BANK(Text_05_59EE)                    ; $576F: $06 $05
+    assert_text_bank Text_05_59EE
     call Call_00C_46E0                            ; $5771: $CD $E0 $46
     call Call_00C_64B5                            ; $5774: $CD $B5 $64
     ret                                           ; $5777: $C9
@@ -4525,9 +4561,10 @@ jr_00C_5809:
     xor  a                                        ; $580C: $AF
     ld   [$D510], a                               ; $580D: $EA $10 $D5
     ld   [$D76C], a                               ; $5810: $EA $6C $D7
-    ld   hl, $5A9E                                ; $5813: $21 $9E $5A
+    ld   hl, Text_05_5A9E                         ; $5813: $21 $9E $5A
     ld   de, $9500                                ; $5816: $11 $00 $95
-    ld   b, $05                                   ; $5819: $06 $05
+    ld   b, BANK(Text_05_5A9E)                    ; $5819: $06 $05
+    assert_text_bank Text_05_5A9E
     call Call_00C_46E0                            ; $581B: $CD $E0 $46
     ret                                           ; $581E: $C9
 
@@ -4548,9 +4585,10 @@ jr_00C_5809:
     ret                                           ; $582D: $C9
 
 
-    ld   hl, $5B3E                                ; $582E: $21 $3E $5B
+    ld   hl, Text_05_5B3E                         ; $582E: $21 $3E $5B
     ld   de, $9500                                ; $5831: $11 $00 $95
-    ld   b, $05                                   ; $5834: $06 $05
+    ld   b, BANK(Text_05_5B3E)                    ; $5834: $06 $05
+    assert_text_bank Text_05_5B3E
     call Call_00C_46E0                            ; $5836: $CD $E0 $46
     call Call_00C_64B5                            ; $5839: $CD $B5 $64
     ret                                           ; $583C: $C9
@@ -4677,9 +4715,10 @@ jr_00C_58CE:
     xor  a                                        ; $58D1: $AF
     ld   [$D510], a                               ; $58D2: $EA $10 $D5
     ld   [$D76C], a                               ; $58D5: $EA $6C $D7
-    ld   hl, $5BDE                                ; $58D8: $21 $DE $5B
+    ld   hl, Text_05_5BDE                         ; $58D8: $21 $DE $5B
     ld   de, $9500                                ; $58DB: $11 $00 $95
-    ld   b, $05                                   ; $58DE: $06 $05
+    ld   b, BANK(Text_05_5BDE)                    ; $58DE: $06 $05
+    assert_text_bank Text_05_5BDE
     call Call_00C_46E0                            ; $58E0: $CD $E0 $46
     ret                                           ; $58E3: $C9
 
@@ -4700,9 +4739,10 @@ jr_00C_58CE:
     ret                                           ; $58F2: $C9
 
 
-    ld   hl, $5C96                                ; $58F3: $21 $96 $5C
+    ld   hl, Text_05_5C96                         ; $58F3: $21 $96 $5C
     ld   de, $9500                                ; $58F6: $11 $00 $95
-    ld   b, $05                                   ; $58F9: $06 $05
+    ld   b, BANK(Text_05_5C96)                    ; $58F9: $06 $05
+    assert_text_bank Text_05_5C96
     call Call_00C_46E0                            ; $58FB: $CD $E0 $46
     call Call_00C_64B5                            ; $58FE: $CD $B5 $64
     ret                                           ; $5901: $C9
@@ -4829,9 +4869,10 @@ jr_00C_5993:
     xor  a                                        ; $5996: $AF
     ld   [$D510], a                               ; $5997: $EA $10 $D5
     ld   [$D76C], a                               ; $599A: $EA $6C $D7
-    ld   hl, $5D5E                                ; $599D: $21 $5E $5D
+    ld   hl, Text_05_5D5E                         ; $599D: $21 $5E $5D
     ld   de, $9500                                ; $59A0: $11 $00 $95
-    ld   b, $05                                   ; $59A3: $06 $05
+    ld   b, BANK(Text_05_5D5E)                    ; $59A3: $06 $05
+    assert_text_bank Text_05_5D5E
     call Call_00C_46E0                            ; $59A5: $CD $E0 $46
     ret                                           ; $59A8: $C9
 
@@ -4852,9 +4893,10 @@ jr_00C_5993:
     ret                                           ; $59B7: $C9
 
 
-    ld   hl, $5DFE                                ; $59B8: $21 $FE $5D
+    ld   hl, Text_05_5DFE                         ; $59B8: $21 $FE $5D
     ld   de, $9500                                ; $59BB: $11 $00 $95
-    ld   b, $05                                   ; $59BE: $06 $05
+    ld   b, BANK(Text_05_5DFE)                    ; $59BE: $06 $05
+    assert_text_bank Text_05_5DFE
     call Call_00C_46E0                            ; $59C0: $CD $E0 $46
     call Call_00C_64B5                            ; $59C3: $CD $B5 $64
     ret                                           ; $59C6: $C9
@@ -4981,9 +5023,10 @@ jr_00C_5A58:
     xor  a                                        ; $5A5B: $AF
     ld   [$D510], a                               ; $5A5C: $EA $10 $D5
     ld   [$D76C], a                               ; $5A5F: $EA $6C $D7
-    ld   hl, $5EA6                                ; $5A62: $21 $A6 $5E
+    ld   hl, Text_05_5EA6                         ; $5A62: $21 $A6 $5E
     ld   de, $9500                                ; $5A65: $11 $00 $95
-    ld   b, $05                                   ; $5A68: $06 $05
+    ld   b, BANK(Text_05_5EA6)                    ; $5A68: $06 $05
+    assert_text_bank Text_05_5EA6
     call Call_00C_46E0                            ; $5A6A: $CD $E0 $46
     ret                                           ; $5A6D: $C9
 
@@ -5004,9 +5047,10 @@ jr_00C_5A58:
     ret                                           ; $5A7C: $C9
 
 
-    ld   hl, $5F5E                                ; $5A7D: $21 $5E $5F
+    ld   hl, Text_05_5F5E                         ; $5A7D: $21 $5E $5F
     ld   de, $9500                                ; $5A80: $11 $00 $95
-    ld   b, $05                                   ; $5A83: $06 $05
+    ld   b, BANK(Text_05_5F5E)                    ; $5A83: $06 $05
+    assert_text_bank Text_05_5F5E
     call Call_00C_46E0                            ; $5A85: $CD $E0 $46
     call Call_00C_64B5                            ; $5A88: $CD $B5 $64
     ret                                           ; $5A8B: $C9
@@ -5131,9 +5175,10 @@ jr_00C_5B19:
     call Call_00C_64B5                            ; $5B19: $CD $B5 $64
     xor  a                                        ; $5B1C: $AF
     ld   [$D510], a                               ; $5B1D: $EA $10 $D5
-    ld   hl, $6036                                ; $5B20: $21 $36 $60
+    ld   hl, Text_05_6036                         ; $5B20: $21 $36 $60
     ld   de, $9500                                ; $5B23: $11 $00 $95
-    ld   b, $05                                   ; $5B26: $06 $05
+    ld   b, BANK(Text_05_6036)                    ; $5B26: $06 $05
+    assert_text_bank Text_05_6036
     call Call_00C_46E0                            ; $5B28: $CD $E0 $46
     ret                                           ; $5B2B: $C9
 
@@ -5154,9 +5199,10 @@ jr_00C_5B19:
 
     ld   de, $5840                                ; $5B3E: $11 $40 $58
     call Call_00C_4809                            ; $5B41: $CD $09 $48
-    ld   hl, $6306                                ; $5B44: $21 $06 $63
+    ld   hl, Text_05_6306                         ; $5B44: $21 $06 $63
     ld   de, $9500                                ; $5B47: $11 $00 $95
-    ld   b, $05                                   ; $5B4A: $06 $05
+    ld   b, BANK(Text_05_6306)                    ; $5B4A: $06 $05
+    assert_text_bank Text_05_6306
     call Call_00C_46E0                            ; $5B4C: $CD $E0 $46
     call Call_00C_64B5                            ; $5B4F: $CD $B5 $64
     ret                                           ; $5B52: $C9
@@ -5244,9 +5290,10 @@ jr_00C_5B8E:
 
     ld   de, $5840                                ; $5BAC: $11 $40 $58
     call Call_00C_4809                            ; $5BAF: $CD $09 $48
-    ld   hl, $657E                                ; $5BB2: $21 $7E $65
+    ld   hl, Text_05_657E                         ; $5BB2: $21 $7E $65
     ld   de, $9500                                ; $5BB5: $11 $00 $95
-    ld   b, $05                                   ; $5BB8: $06 $05
+    ld   b, BANK(Text_05_657E)                    ; $5BB8: $06 $05
+    assert_text_bank Text_05_657E
     call Call_00C_46E0                            ; $5BBA: $CD $E0 $46
     call Call_00C_64B5                            ; $5BBD: $CD $B5 $64
     ret                                           ; $5BC0: $C9
@@ -5270,9 +5317,10 @@ jr_00C_5B8E:
 
     ld   de, $585C                                ; $5BD9: $11 $5C $58
     call Call_00C_4809                            ; $5BDC: $CD $09 $48
-    ld   hl, $661E                                ; $5BDF: $21 $1E $66
+    ld   hl, Text_05_661E                         ; $5BDF: $21 $1E $66
     ld   de, $9500                                ; $5BE2: $11 $00 $95
-    ld   b, $05                                   ; $5BE5: $06 $05
+    ld   b, BANK(Text_05_661E)                    ; $5BE5: $06 $05
+    assert_text_bank Text_05_661E
     call Call_00C_46E0                            ; $5BE7: $CD $E0 $46
     call Call_00C_64B5                            ; $5BEA: $CD $B5 $64
     ret                                           ; $5BED: $C9
@@ -5299,9 +5347,10 @@ jr_00C_5B8E:
 
     ld   de, $585C                                ; $5BFF: $11 $5C $58
     call Call_00C_4809                            ; $5C02: $CD $09 $48
-    ld   hl, $68A6                                ; $5C05: $21 $A6 $68
+    ld   hl, Text_05_68A6                         ; $5C05: $21 $A6 $68
     ld   de, $9500                                ; $5C08: $11 $00 $95
-    ld   b, $05                                   ; $5C0B: $06 $05
+    ld   b, BANK(Text_05_68A6)                    ; $5C0B: $06 $05
+    assert_text_bank Text_05_68A6
     call Call_00C_46E0                            ; $5C0D: $CD $E0 $46
     call Call_00C_64B5                            ; $5C10: $CD $B5 $64
     ret                                           ; $5C13: $C9
@@ -5325,9 +5374,10 @@ jr_00C_5B8E:
 
     ld   de, $5878                                ; $5C2C: $11 $78 $58
     call Call_00C_4809                            ; $5C2F: $CD $09 $48
-    ld   hl, $69C6                                ; $5C32: $21 $C6 $69
+    ld   hl, Text_05_69C6                         ; $5C32: $21 $C6 $69
     ld   de, $9500                                ; $5C35: $11 $00 $95
-    ld   b, $05                                   ; $5C38: $06 $05
+    ld   b, BANK(Text_05_69C6)                    ; $5C38: $06 $05
+    assert_text_bank Text_05_69C6
     call Call_00C_46E0                            ; $5C3A: $CD $E0 $46
     call Call_00C_64B5                            ; $5C3D: $CD $B5 $64
     ret                                           ; $5C40: $C9
@@ -5354,9 +5404,10 @@ jr_00C_5B8E:
 
     ld   de, $5878                                ; $5C52: $11 $78 $58
     call Call_00C_4809                            ; $5C55: $CD $09 $48
-    ld   hl, $6B7E                                ; $5C58: $21 $7E $6B
+    ld   hl, Text_05_6B7E                         ; $5C58: $21 $7E $6B
     ld   de, $9500                                ; $5C5B: $11 $00 $95
-    ld   b, $05                                   ; $5C5E: $06 $05
+    ld   b, BANK(Text_05_6B7E)                    ; $5C5E: $06 $05
+    assert_text_bank Text_05_6B7E
     call Call_00C_46E0                            ; $5C60: $CD $E0 $46
     call Call_00C_64B5                            ; $5C63: $CD $B5 $64
     ret                                           ; $5C66: $C9
@@ -5380,9 +5431,10 @@ jr_00C_5B8E:
 
     ld   de, $5894                                ; $5C7F: $11 $94 $58
     call Call_00C_4809                            ; $5C82: $CD $09 $48
-    ld   hl, $6C86                                ; $5C85: $21 $86 $6C
+    ld   hl, Text_05_6C86                         ; $5C85: $21 $86 $6C
     ld   de, $9500                                ; $5C88: $11 $00 $95
-    ld   b, $05                                   ; $5C8B: $06 $05
+    ld   b, BANK(Text_05_6C86)                    ; $5C8B: $06 $05
+    assert_text_bank Text_05_6C86
     call Call_00C_46E0                            ; $5C8D: $CD $E0 $46
     call Call_00C_64B5                            ; $5C90: $CD $B5 $64
     xor  a                                        ; $5C93: $AF
@@ -5412,9 +5464,10 @@ jr_00C_5B8E:
 
     ld   de, $5894                                ; $5CAC: $11 $94 $58
     call Call_00C_4809                            ; $5CAF: $CD $09 $48
-    ld   hl, $7086                                ; $5CB2: $21 $86 $70
+    ld   hl, Text_05_7086                         ; $5CB2: $21 $86 $70
     ld   de, $9500                                ; $5CB5: $11 $00 $95
-    ld   b, $05                                   ; $5CB8: $06 $05
+    ld   b, BANK(Text_05_7086)                    ; $5CB8: $06 $05
+    assert_text_bank Text_05_7086
     call Call_00C_46E0                            ; $5CBA: $CD $E0 $46
     call Call_00C_64B5                            ; $5CBD: $CD $B5 $64
     ret                                           ; $5CC0: $C9
@@ -5430,16 +5483,18 @@ jr_00C_5B8E:
     bit  7, a                                     ; $5CCC: $CB $7F
     jr   z, jr_00C_5CDD                           ; $5CCE: $28 $0D
 
-    ld   hl, $729E                                ; $5CD0: $21 $9E $72
+    ld   hl, Text_05_729E                         ; $5CD0: $21 $9E $72
     ld   de, $9500                                ; $5CD3: $11 $00 $95
-    ld   b, $05                                   ; $5CD6: $06 $05
+    ld   b, BANK(Text_05_729E)                    ; $5CD6: $06 $05
+    assert_text_bank Text_05_729E
     call Call_00C_46E0                            ; $5CD8: $CD $E0 $46
     jr   jr_00C_5CE8                              ; $5CDB: $18 $0B
 
 jr_00C_5CDD:
-    ld   hl, $711E                                ; $5CDD: $21 $1E $71
+    ld   hl, Text_05_711E                         ; $5CDD: $21 $1E $71
     ld   de, $9500                                ; $5CE0: $11 $00 $95
-    ld   b, $05                                   ; $5CE3: $06 $05
+    ld   b, BANK(Text_05_711E)                    ; $5CE3: $06 $05
+    assert_text_bank Text_05_711E
     call Call_00C_46E0                            ; $5CE5: $CD $E0 $46
 
 jr_00C_5CE8:
@@ -5477,9 +5532,10 @@ jr_00C_5CE8:
 jr_00C_5D13:
     ld   de, $5760                                ; $5D13: $11 $60 $57
     call Call_00C_4809                            ; $5D16: $CD $09 $48
-    ld   hl, $76BE                                ; $5D19: $21 $BE $76
+    ld   hl, Text_05_76BE                         ; $5D19: $21 $BE $76
     ld   de, $9500                                ; $5D1C: $11 $00 $95
-    ld   b, $05                                   ; $5D1F: $06 $05
+    ld   b, BANK(Text_05_76BE)                    ; $5D1F: $06 $05
+    assert_text_bank Text_05_76BE
     call Call_00C_46E0                            ; $5D21: $CD $E0 $46
     call Call_00C_64B5                            ; $5D24: $CD $B5 $64
     xor  a                                        ; $5D27: $AF
@@ -5505,9 +5561,10 @@ jr_00C_5D13:
 jr_00C_5D40:
     ld   de, $577C                                ; $5D40: $11 $7C $57
     call Call_00C_4809                            ; $5D43: $CD $09 $48
-    ld   hl, $779E                                ; $5D46: $21 $9E $77
+    ld   hl, Text_05_779E                         ; $5D46: $21 $9E $77
     ld   de, $9500                                ; $5D49: $11 $00 $95
-    ld   b, $05                                   ; $5D4C: $06 $05
+    ld   b, BANK(Text_05_779E)                    ; $5D4C: $06 $05
+    assert_text_bank Text_05_779E
     call Call_00C_46E0                            ; $5D4E: $CD $E0 $46
     call Call_00C_64B5                            ; $5D51: $CD $B5 $64
     ret                                           ; $5D54: $C9
@@ -5531,9 +5588,10 @@ jr_00C_5D40:
 jr_00C_5D69:
     ld   de, $5798                                ; $5D69: $11 $98 $57
     call Call_00C_4809                            ; $5D6C: $CD $09 $48
-    ld   hl, $7916                                ; $5D6F: $21 $16 $79
+    ld   hl, Text_05_7916                         ; $5D6F: $21 $16 $79
     ld   de, $9500                                ; $5D72: $11 $00 $95
-    ld   b, $05                                   ; $5D75: $06 $05
+    ld   b, BANK(Text_05_7916)                    ; $5D75: $06 $05
+    assert_text_bank Text_05_7916
     call Call_00C_46E0                            ; $5D77: $CD $E0 $46
     call Call_00C_64B5                            ; $5D7A: $CD $B5 $64
     ret                                           ; $5D7D: $C9
@@ -5557,9 +5615,10 @@ jr_00C_5D69:
 jr_00C_5D92:
     ld   de, $57B4                                ; $5D92: $11 $B4 $57
     call Call_00C_4809                            ; $5D95: $CD $09 $48
-    ld   hl, $5BB7                                ; $5D98: $21 $B7 $5B
+    ld   hl, Text_09_5BB7                         ; $5D98: $21 $B7 $5B
     ld   de, $9500                                ; $5D9B: $11 $00 $95
-    ld   b, $09                                   ; $5D9E: $06 $09
+    ld   b, BANK(Text_09_5BB7)                    ; $5D9E: $06 $09
+    assert_text_bank Text_09_5BB7
     call Call_00C_46E0                            ; $5DA0: $CD $E0 $46
     call Call_00C_64B5                            ; $5DA3: $CD $B5 $64
     ret                                           ; $5DA6: $C9
@@ -5583,9 +5642,10 @@ jr_00C_5D92:
 jr_00C_5DBB:
     ld   de, $57D0                                ; $5DBB: $11 $D0 $57
     call Call_00C_4809                            ; $5DBE: $CD $09 $48
-    ld   hl, $5D8F                                ; $5DC1: $21 $8F $5D
+    ld   hl, Text_09_5D8F                         ; $5DC1: $21 $8F $5D
     ld   de, $9500                                ; $5DC4: $11 $00 $95
-    ld   b, $09                                   ; $5DC7: $06 $09
+    ld   b, BANK(Text_09_5D8F)                    ; $5DC7: $06 $09
+    assert_text_bank Text_09_5D8F
     call Call_00C_46E0                            ; $5DC9: $CD $E0 $46
     call Call_00C_64B5                            ; $5DCC: $CD $B5 $64
     ret                                           ; $5DCF: $C9
@@ -5609,9 +5669,10 @@ jr_00C_5DBB:
 jr_00C_5DE4:
     ld   de, $57EC                                ; $5DE4: $11 $EC $57
     call Call_00C_4809                            ; $5DE7: $CD $09 $48
-    ld   hl, $5E47                                ; $5DEA: $21 $47 $5E
+    ld   hl, Text_09_5E47                         ; $5DEA: $21 $47 $5E
     ld   de, $9500                                ; $5DED: $11 $00 $95
-    ld   b, $09                                   ; $5DF0: $06 $09
+    ld   b, BANK(Text_09_5E47)                    ; $5DF0: $06 $09
+    assert_text_bank Text_09_5E47
     call Call_00C_46E0                            ; $5DF2: $CD $E0 $46
     call Call_00C_64B5                            ; $5DF5: $CD $B5 $64
     ret                                           ; $5DF8: $C9
@@ -5635,9 +5696,10 @@ jr_00C_5DE4:
 jr_00C_5E0D:
     ld   de, $5808                                ; $5E0D: $11 $08 $58
     call Call_00C_4809                            ; $5E10: $CD $09 $48
-    ld   hl, $5F27                                ; $5E13: $21 $27 $5F
+    ld   hl, Text_09_5F27                         ; $5E13: $21 $27 $5F
     ld   de, $9500                                ; $5E16: $11 $00 $95
-    ld   b, $09                                   ; $5E19: $06 $09
+    ld   b, BANK(Text_09_5F27)                    ; $5E19: $06 $09
+    assert_text_bank Text_09_5F27
     call Call_00C_46E0                            ; $5E1B: $CD $E0 $46
     call Call_00C_64B5                            ; $5E1E: $CD $B5 $64
     ret                                           ; $5E21: $C9
@@ -5661,9 +5723,10 @@ jr_00C_5E0D:
 jr_00C_5E36:
     ld   de, $5824                                ; $5E36: $11 $24 $58
     call Call_00C_4809                            ; $5E39: $CD $09 $48
-    ld   hl, $60BF                                ; $5E3C: $21 $BF $60
+    ld   hl, Text_09_60BF                         ; $5E3C: $21 $BF $60
     ld   de, $9500                                ; $5E3F: $11 $00 $95
-    ld   b, $09                                   ; $5E42: $06 $09
+    ld   b, BANK(Text_09_60BF)                    ; $5E42: $06 $09
+    assert_text_bank Text_09_60BF
     call Call_00C_46E0                            ; $5E44: $CD $E0 $46
     call Call_00C_64B5                            ; $5E47: $CD $B5 $64
     ret                                           ; $5E4A: $C9
@@ -5675,9 +5738,10 @@ jr_00C_5E36:
 
     ld   de, $5760                                ; $5E4F: $11 $60 $57
     call Call_00C_4809                            ; $5E52: $CD $09 $48
-    ld   hl, $61A7                                ; $5E55: $21 $A7 $61
+    ld   hl, Text_09_61A7                         ; $5E55: $21 $A7 $61
     ld   de, $9500                                ; $5E58: $11 $00 $95
-    ld   b, $09                                   ; $5E5B: $06 $09
+    ld   b, BANK(Text_09_61A7)                    ; $5E5B: $06 $09
+    assert_text_bank Text_09_61A7
     call Call_00C_46E0                            ; $5E5D: $CD $E0 $46
     call Call_00C_64B5                            ; $5E60: $CD $B5 $64
     ret                                           ; $5E63: $C9
@@ -5702,9 +5766,10 @@ jr_00C_5E36:
     ld   de, $58B0                                ; $5E7A: $11 $B0 $58
     call Call_00C_4809                            ; $5E7D: $CD $09 $48
     call Call_00C_6D8C                            ; $5E80: $CD $8C $6D
-    ld   hl, $6247                                ; $5E83: $21 $47 $62
+    ld   hl, Text_09_6247                         ; $5E83: $21 $47 $62
     ld   de, $9500                                ; $5E86: $11 $00 $95
-    ld   b, $09                                   ; $5E89: $06 $09
+    ld   b, BANK(Text_09_6247)                    ; $5E89: $06 $09
+    assert_text_bank Text_09_6247
     call Call_00C_46E0                            ; $5E8B: $CD $E0 $46
     call Call_00C_64B5                            ; $5E8E: $CD $B5 $64
     ret                                           ; $5E91: $C9
@@ -5729,9 +5794,10 @@ jr_00C_5EA6:
     ld   de, $577C                                ; $5EA6: $11 $7C $57
     call Call_00C_4809                            ; $5EA9: $CD $09 $48
     call Call_00C_6D8C                            ; $5EAC: $CD $8C $6D
-    ld   hl, $627F                                ; $5EAF: $21 $7F $62
+    ld   hl, Text_09_627F                         ; $5EAF: $21 $7F $62
     ld   de, $9500                                ; $5EB2: $11 $00 $95
-    ld   b, $09                                   ; $5EB5: $06 $09
+    ld   b, BANK(Text_09_627F)                    ; $5EB5: $06 $09
+    assert_text_bank Text_09_627F
     call Call_00C_46E0                            ; $5EB7: $CD $E0 $46
     call Call_00C_64B5                            ; $5EBA: $CD $B5 $64
     ret                                           ; $5EBD: $C9
@@ -5746,9 +5812,10 @@ jr_00C_5EA6:
     ld   de, $58B0                                ; $5EC7: $11 $B0 $58
     call Call_00C_4809                            ; $5ECA: $CD $09 $48
     call Call_00C_6D8C                            ; $5ECD: $CD $8C $6D
-    ld   hl, $631F                                ; $5ED0: $21 $1F $63
+    ld   hl, Text_09_631F                         ; $5ED0: $21 $1F $63
     ld   de, $9500                                ; $5ED3: $11 $00 $95
-    ld   b, $09                                   ; $5ED6: $06 $09
+    ld   b, BANK(Text_09_631F)                    ; $5ED6: $06 $09
+    assert_text_bank Text_09_631F
     call Call_00C_46E0                            ; $5ED8: $CD $E0 $46
     call Call_00C_64B5                            ; $5EDB: $CD $B5 $64
     ret                                           ; $5EDE: $C9
@@ -5761,9 +5828,10 @@ jr_00C_5EA6:
     ld   de, $5760                                ; $5EE3: $11 $60 $57
     call Call_00C_4809                            ; $5EE6: $CD $09 $48
     call Call_00C_6D8C                            ; $5EE9: $CD $8C $6D
-    ld   hl, $63FF                                ; $5EEC: $21 $FF $63
+    ld   hl, Text_09_63FF                         ; $5EEC: $21 $FF $63
     ld   de, $9500                                ; $5EEF: $11 $00 $95
-    ld   b, $09                                   ; $5EF2: $06 $09
+    ld   b, BANK(Text_09_63FF)                    ; $5EF2: $06 $09
+    assert_text_bank Text_09_63FF
     call Call_00C_46E0                            ; $5EF4: $CD $E0 $46
     call Call_00C_64B5                            ; $5EF7: $CD $B5 $64
     ret                                           ; $5EFA: $C9
@@ -5778,9 +5846,10 @@ jr_00C_5EA6:
     ld   de, $58B0                                ; $5F04: $11 $B0 $58
     call Call_00C_4809                            ; $5F07: $CD $09 $48
     call Call_00C_6D8C                            ; $5F0A: $CD $8C $6D
-    ld   hl, $64B7                                ; $5F0D: $21 $B7 $64
+    ld   hl, Text_09_64B7                         ; $5F0D: $21 $B7 $64
     ld   de, $9500                                ; $5F10: $11 $00 $95
-    ld   b, $09                                   ; $5F13: $06 $09
+    ld   b, BANK(Text_09_64B7)                    ; $5F13: $06 $09
+    assert_text_bank Text_09_64B7
     call Call_00C_46E0                            ; $5F15: $CD $E0 $46
     call Call_00C_64B5                            ; $5F18: $CD $B5 $64
     ret                                           ; $5F1B: $C9
@@ -5805,9 +5874,10 @@ jr_00C_5F30:
     ld   de, $5798                                ; $5F30: $11 $98 $57
     call Call_00C_4809                            ; $5F33: $CD $09 $48
     call Call_00C_6D8C                            ; $5F36: $CD $8C $6D
-    ld   hl, $667F                                ; $5F39: $21 $7F $66
+    ld   hl, Text_09_667F                         ; $5F39: $21 $7F $66
     ld   de, $9500                                ; $5F3C: $11 $00 $95
-    ld   b, $09                                   ; $5F3F: $06 $09
+    ld   b, BANK(Text_09_667F)                    ; $5F3F: $06 $09
+    assert_text_bank Text_09_667F
     call Call_00C_46E0                            ; $5F41: $CD $E0 $46
     call Call_00C_64B5                            ; $5F44: $CD $B5 $64
     ret                                           ; $5F47: $C9
@@ -5832,9 +5902,10 @@ jr_00C_5F5C:
     ld   de, $57B4                                ; $5F5C: $11 $B4 $57
     call Call_00C_4809                            ; $5F5F: $CD $09 $48
     call Call_00C_6D8C                            ; $5F62: $CD $8C $6D
-    ld   hl, $6777                                ; $5F65: $21 $77 $67
+    ld   hl, Text_09_6777                         ; $5F65: $21 $77 $67
     ld   de, $9500                                ; $5F68: $11 $00 $95
-    ld   b, $09                                   ; $5F6B: $06 $09
+    ld   b, BANK(Text_09_6777)                    ; $5F6B: $06 $09
+    assert_text_bank Text_09_6777
     call Call_00C_46E0                            ; $5F6D: $CD $E0 $46
     call Call_00C_64B5                            ; $5F70: $CD $B5 $64
     ret                                           ; $5F73: $C9
@@ -5859,9 +5930,10 @@ jr_00C_5F88:
     ld   de, $57D0                                ; $5F88: $11 $D0 $57
     call Call_00C_4809                            ; $5F8B: $CD $09 $48
     call Call_00C_6D8C                            ; $5F8E: $CD $8C $6D
-    ld   hl, $6817                                ; $5F91: $21 $17 $68
+    ld   hl, Text_09_6817                         ; $5F91: $21 $17 $68
     ld   de, $9500                                ; $5F94: $11 $00 $95
-    ld   b, $09                                   ; $5F97: $06 $09
+    ld   b, BANK(Text_09_6817)                    ; $5F97: $06 $09
+    assert_text_bank Text_09_6817
     call Call_00C_46E0                            ; $5F99: $CD $E0 $46
     call Call_00C_64B5                            ; $5F9C: $CD $B5 $64
     ret                                           ; $5F9F: $C9
@@ -5874,9 +5946,10 @@ jr_00C_5F88:
     ld   de, $58B0                                ; $5FA4: $11 $B0 $58
     call Call_00C_4809                            ; $5FA7: $CD $09 $48
     call Call_00C_6D8C                            ; $5FAA: $CD $8C $6D
-    ld   hl, $69FF                                ; $5FAD: $21 $FF $69
+    ld   hl, Text_09_69FF                         ; $5FAD: $21 $FF $69
     ld   de, $9500                                ; $5FB0: $11 $00 $95
-    ld   b, $09                                   ; $5FB3: $06 $09
+    ld   b, BANK(Text_09_69FF)                    ; $5FB3: $06 $09
+    assert_text_bank Text_09_69FF
     call Call_00C_46E0                            ; $5FB5: $CD $E0 $46
     call Call_00C_64B5                            ; $5FB8: $CD $B5 $64
     ret                                           ; $5FBB: $C9
@@ -5901,9 +5974,10 @@ jr_00C_5FD0:
     ld   de, $57EC                                ; $5FD0: $11 $EC $57
     call Call_00C_4809                            ; $5FD3: $CD $09 $48
     call Call_00C_6D8C                            ; $5FD6: $CD $8C $6D
-    ld   hl, $6B47                                ; $5FD9: $21 $47 $6B
+    ld   hl, Text_09_6B47                         ; $5FD9: $21 $47 $6B
     ld   de, $9500                                ; $5FDC: $11 $00 $95
-    ld   b, $09                                   ; $5FDF: $06 $09
+    ld   b, BANK(Text_09_6B47)                    ; $5FDF: $06 $09
+    assert_text_bank Text_09_6B47
     call Call_00C_46E0                            ; $5FE1: $CD $E0 $46
     call Call_00C_64B5                            ; $5FE4: $CD $B5 $64
     ret                                           ; $5FE7: $C9
@@ -5928,9 +6002,10 @@ jr_00C_5FFC:
     ld   de, $5808                                ; $5FFC: $11 $08 $58
     call Call_00C_4809                            ; $5FFF: $CD $09 $48
     call Call_00C_6D8C                            ; $6002: $CD $8C $6D
-    ld   hl, $6C27                                ; $6005: $21 $27 $6C
+    ld   hl, Text_09_6C27                         ; $6005: $21 $27 $6C
     ld   de, $9500                                ; $6008: $11 $00 $95
-    ld   b, $09                                   ; $600B: $06 $09
+    ld   b, BANK(Text_09_6C27)                    ; $600B: $06 $09
+    assert_text_bank Text_09_6C27
     call Call_00C_46E0                            ; $600D: $CD $E0 $46
     call Call_00C_64B5                            ; $6010: $CD $B5 $64
     ret                                           ; $6013: $C9
@@ -5955,9 +6030,10 @@ jr_00C_6028:
     ld   de, $5824                                ; $6028: $11 $24 $58
     call Call_00C_4809                            ; $602B: $CD $09 $48
     call Call_00C_6D8C                            ; $602E: $CD $8C $6D
-    ld   hl, $6D07                                ; $6031: $21 $07 $6D
+    ld   hl, Text_09_6D07                         ; $6031: $21 $07 $6D
     ld   de, $9500                                ; $6034: $11 $00 $95
-    ld   b, $09                                   ; $6037: $06 $09
+    ld   b, BANK(Text_09_6D07)                    ; $6037: $06 $09
+    assert_text_bank Text_09_6D07
     call Call_00C_46E0                            ; $6039: $CD $E0 $46
     call Call_00C_64B5                            ; $603C: $CD $B5 $64
     ret                                           ; $603F: $C9
@@ -5972,9 +6048,10 @@ jr_00C_6028:
     ld   de, $58B0                                ; $6049: $11 $B0 $58
     call Call_00C_4809                            ; $604C: $CD $09 $48
     call Call_00C_6D8C                            ; $604F: $CD $8C $6D
-    ld   hl, $6DEF                                ; $6052: $21 $EF $6D
+    ld   hl, Text_09_6DEF                         ; $6052: $21 $EF $6D
     ld   de, $9500                                ; $6055: $11 $00 $95
-    ld   b, $09                                   ; $6058: $06 $09
+    ld   b, BANK(Text_09_6DEF)                    ; $6058: $06 $09
+    assert_text_bank Text_09_6DEF
     call Call_00C_46E0                            ; $605A: $CD $E0 $46
     call Call_00C_64B5                            ; $605D: $CD $B5 $64
     ret                                           ; $6060: $C9
@@ -5995,9 +6072,10 @@ jr_00C_6028:
     bit  7, a                                     ; $6078: $CB $7F
     jr   nz, jr_00C_608D                          ; $607A: $20 $11
 
-    ld   hl, $538E                                ; $607C: $21 $8E $53
+    ld   hl, Text_0E_538E                         ; $607C: $21 $8E $53
     ld   de, $9500                                ; $607F: $11 $00 $95
-    ld   b, $0E                                   ; $6082: $06 $0E
+    ld   b, BANK(Text_0E_538E)                    ; $6082: $06 $0E
+    assert_text_bank Text_0E_538E
     call Call_00C_46E0                            ; $6084: $CD $E0 $46
     ld   a, $F3                                   ; $6087: $3E $F3
     ld   [$D767], a                               ; $6089: $EA $67 $D7
@@ -6005,9 +6083,10 @@ jr_00C_6028:
 
 
 jr_00C_608D:
-    ld   hl, $4DA6                                ; $608D: $21 $A6 $4D
+    ld   hl, Text_0E_4DA6                         ; $608D: $21 $A6 $4D
     ld   de, $9500                                ; $6090: $11 $00 $95
-    ld   b, $0E                                   ; $6093: $06 $0E
+    ld   b, BANK(Text_0E_4DA6)                    ; $6093: $06 $0E
+    assert_text_bank Text_0E_4DA6
     call Call_00C_46E0                            ; $6095: $CD $E0 $46
     ld   a, $ED                                   ; $6098: $3E $ED
     ld   [$D767], a                               ; $609A: $EA $67 $D7
@@ -6019,9 +6098,10 @@ jr_00C_609E:
     bit  7, a                                     ; $60A1: $CB $7F
     jr   nz, jr_00C_60B6                          ; $60A3: $20 $11
 
-    ld   hl, $44F6                                ; $60A5: $21 $F6 $44
+    ld   hl, Text_0E_44F6                         ; $60A5: $21 $F6 $44
     ld   de, $9500                                ; $60A8: $11 $00 $95
-    ld   b, $0E                                   ; $60AB: $06 $0E
+    ld   b, BANK(Text_0E_44F6)                    ; $60AB: $06 $0E
+    assert_text_bank Text_0E_44F6
     call Call_00C_46E0                            ; $60AD: $CD $E0 $46
     ld   a, $E7                                   ; $60B0: $3E $E7
     ld   [$D767], a                               ; $60B2: $EA $67 $D7
@@ -6029,9 +6109,10 @@ jr_00C_609E:
 
 
 jr_00C_60B6:
-    ld   hl, $6EB7                                ; $60B6: $21 $B7 $6E
+    ld   hl, Text_09_6EB7                         ; $60B6: $21 $B7 $6E
     ld   de, $9500                                ; $60B9: $11 $00 $95
-    ld   b, $09                                   ; $60BC: $06 $09
+    ld   b, BANK(Text_09_6EB7)                    ; $60BC: $06 $09
+    assert_text_bank Text_09_6EB7
     call Call_00C_46E0                            ; $60BE: $CD $E0 $46
     call Call_00C_64B5                            ; $60C1: $CD $B5 $64
     ret                                           ; $60C4: $C9
@@ -6046,9 +6127,10 @@ jr_00C_60B6:
     ld   de, $58B0                                ; $60CE: $11 $B0 $58
     call Call_00C_4809                            ; $60D1: $CD $09 $48
     call Call_00C_6D8C                            ; $60D4: $CD $8C $6D
-    ld   hl, $41FE                                ; $60D7: $21 $FE $41
+    ld   hl, Text_0E_41FE                         ; $60D7: $21 $FE $41
     ld   de, $9500                                ; $60DA: $11 $00 $95
-    ld   b, $0E                                   ; $60DD: $06 $0E
+    ld   b, BANK(Text_0E_41FE)                    ; $60DD: $06 $0E
+    assert_text_bank Text_0E_41FE
     call Call_00C_46E0                            ; $60DF: $CD $E0 $46
     call Call_00C_64B5                            ; $60E2: $CD $B5 $64
     ret                                           ; $60E5: $C9
@@ -6072,9 +6154,10 @@ jr_00C_60B6:
     call Call_00C_6D8C                            ; $60FA: $CD $8C $6D
     ld   a, $01                                   ; $60FD: $3E $01
     ld   [$D2B4], a                               ; $60FF: $EA $B4 $D2
-    ld   hl, $484E                                ; $6102: $21 $4E $48
+    ld   hl, Text_0E_484E                         ; $6102: $21 $4E $48
     ld   de, $9500                                ; $6105: $11 $00 $95
-    ld   b, $0E                                   ; $6108: $06 $0E
+    ld   b, BANK(Text_0E_484E)                    ; $6108: $06 $0E
+    assert_text_bank Text_0E_484E
     call Call_00C_46E0                            ; $610A: $CD $E0 $46
     call Call_00C_64B5                            ; $610D: $CD $B5 $64
     ret                                           ; $6110: $C9
@@ -6087,9 +6170,10 @@ jr_00C_60B6:
     ld   de, $5760                                ; $6115: $11 $60 $57
     call Call_00C_4809                            ; $6118: $CD $09 $48
     call Call_00C_6D8C                            ; $611B: $CD $8C $6D
-    ld   hl, $4AA6                                ; $611E: $21 $A6 $4A
+    ld   hl, Text_0E_4AA6                         ; $611E: $21 $A6 $4A
     ld   de, $9500                                ; $6121: $11 $00 $95
-    ld   b, $0E                                   ; $6124: $06 $0E
+    ld   b, BANK(Text_0E_4AA6)                    ; $6124: $06 $0E
+    assert_text_bank Text_0E_4AA6
     call Call_00C_46E0                            ; $6126: $CD $E0 $46
     call Call_00C_64B5                            ; $6129: $CD $B5 $64
     ret                                           ; $612C: $C9
@@ -6113,9 +6197,10 @@ jr_00C_60B6:
     call Call_00C_6D8C                            ; $6141: $CD $8C $6D
     ld   a, $01                                   ; $6144: $3E $01
     ld   [$D2B4], a                               ; $6146: $EA $B4 $D2
-    ld   hl, $4FDE                                ; $6149: $21 $DE $4F
+    ld   hl, Text_0E_4FDE                         ; $6149: $21 $DE $4F
     ld   de, $9500                                ; $614C: $11 $00 $95
-    ld   b, $0E                                   ; $614F: $06 $0E
+    ld   b, BANK(Text_0E_4FDE)                    ; $614F: $06 $0E
+    assert_text_bank Text_0E_4FDE
     call Call_00C_46E0                            ; $6151: $CD $E0 $46
     call Call_00C_64B5                            ; $6154: $CD $B5 $64
     ret                                           ; $6157: $C9
@@ -6128,9 +6213,10 @@ jr_00C_60B6:
     ld   de, $5760                                ; $615C: $11 $60 $57
     call Call_00C_4809                            ; $615F: $CD $09 $48
     call Call_00C_6D8C                            ; $6162: $CD $8C $6D
-    ld   hl, $503E                                ; $6165: $21 $3E $50
+    ld   hl, Text_0E_503E                         ; $6165: $21 $3E $50
     ld   de, $9500                                ; $6168: $11 $00 $95
-    ld   b, $0E                                   ; $616B: $06 $0E
+    ld   b, BANK(Text_0E_503E)                    ; $616B: $06 $0E
+    assert_text_bank Text_0E_503E
     call Call_00C_46E0                            ; $616D: $CD $E0 $46
     call Call_00C_64B5                            ; $6170: $CD $B5 $64
     ret                                           ; $6173: $C9
@@ -6152,9 +6238,10 @@ jr_00C_60B6:
     ld   de, $58B0                                ; $6182: $11 $B0 $58
     call Call_00C_4809                            ; $6185: $CD $09 $48
     call Call_00C_6D8C                            ; $6188: $CD $8C $6D
-    ld   hl, $53CE                                ; $618B: $21 $CE $53
+    ld   hl, Text_0E_53CE                         ; $618B: $21 $CE $53
     ld   de, $9500                                ; $618E: $11 $00 $95
-    ld   b, $0E                                   ; $6191: $06 $0E
+    ld   b, BANK(Text_0E_53CE)                    ; $6191: $06 $0E
+    assert_text_bank Text_0E_53CE
     call Call_00C_46E0                            ; $6193: $CD $E0 $46
     call Call_00C_64B5                            ; $6196: $CD $B5 $64
     ret                                           ; $6199: $C9
@@ -6169,9 +6256,10 @@ jr_00C_60B6:
     ld   de, $5760                                ; $61A3: $11 $60 $57
     call Call_00C_4809                            ; $61A6: $CD $09 $48
     call Call_00C_6D8C                            ; $61A9: $CD $8C $6D
-    ld   hl, $5426                                ; $61AC: $21 $26 $54
+    ld   hl, Text_0E_5426                         ; $61AC: $21 $26 $54
     ld   de, $9500                                ; $61AF: $11 $00 $95
-    ld   b, $0E                                   ; $61B2: $06 $0E
+    ld   b, BANK(Text_0E_5426)                    ; $61B2: $06 $0E
+    assert_text_bank Text_0E_5426
     call Call_00C_46E0                            ; $61B4: $CD $E0 $46
     call Call_00C_64B5                            ; $61B7: $CD $B5 $64
     ret                                           ; $61BA: $C9
@@ -6184,9 +6272,10 @@ jr_00C_60B6:
     ld   de, $58B0                                ; $61BF: $11 $B0 $58
     call Call_00C_4809                            ; $61C2: $CD $09 $48
     call Call_00C_6D8C                            ; $61C5: $CD $8C $6D
-    ld   hl, $575E                                ; $61C8: $21 $5E $57
+    ld   hl, Text_0E_575E                         ; $61C8: $21 $5E $57
     ld   de, $9500                                ; $61CB: $11 $00 $95
-    ld   b, $0E                                   ; $61CE: $06 $0E
+    ld   b, BANK(Text_0E_575E)                    ; $61CE: $06 $0E
+    assert_text_bank Text_0E_575E
     call Call_00C_46E0                            ; $61D0: $CD $E0 $46
     call Call_00C_64B5                            ; $61D3: $CD $B5 $64
     ret                                           ; $61D6: $C9
@@ -6199,9 +6288,10 @@ jr_00C_60B6:
     ld   de, $5760                                ; $61DB: $11 $60 $57
     call Call_00C_4809                            ; $61DE: $CD $09 $48
     call Call_00C_6D8C                            ; $61E1: $CD $8C $6D
-    ld   hl, $57DE                                ; $61E4: $21 $DE $57
+    ld   hl, Text_0E_57DE                         ; $61E4: $21 $DE $57
     ld   de, $9500                                ; $61E7: $11 $00 $95
-    ld   b, $0E                                   ; $61EA: $06 $0E
+    ld   b, BANK(Text_0E_57DE)                    ; $61EA: $06 $0E
+    assert_text_bank Text_0E_57DE
     call Call_00C_46E0                            ; $61EC: $CD $E0 $46
     call Call_00C_64B5                            ; $61EF: $CD $B5 $64
     ret                                           ; $61F2: $C9
@@ -6732,7 +6822,7 @@ Call_00C_6499:
     ld   [$D696], a                               ; $64AA: $EA $96 $D6
     ld   a, e                                     ; $64AD: $7B
     ld   [$D697], a                               ; $64AE: $EA $97 $D6
-    call Call_000_2274                            ; $64B1: $CD $74 $22
+    call FarCopy                                  ; $64B1: $CD $74 $22
     ret                                           ; $64B4: $C9
 
 
@@ -8625,4141 +8715,7 @@ jr_00C_6FC8:
     ld   [hl], a                                  ; $6FD5: $77
     ret                                           ; $6FD6: $C9
 
+; $1029 bytes of free space start at $6FD7.
+; The first 16 are kept as $FF in case the data above ends with a $FF terminator.
+    ds   16, $FF
 
-    rst  $38                                      ; $6FD7: $FF
-    rst  $38                                      ; $6FD8: $FF
-    rst  $38                                      ; $6FD9: $FF
-    rst  $38                                      ; $6FDA: $FF
-    rst  $38                                      ; $6FDB: $FF
-    rst  $38                                      ; $6FDC: $FF
-    rst  $38                                      ; $6FDD: $FF
-    rst  $38                                      ; $6FDE: $FF
-    rst  $38                                      ; $6FDF: $FF
-    rst  $38                                      ; $6FE0: $FF
-    rst  $38                                      ; $6FE1: $FF
-    rst  $38                                      ; $6FE2: $FF
-    rst  $38                                      ; $6FE3: $FF
-    rst  $38                                      ; $6FE4: $FF
-    rst  $38                                      ; $6FE5: $FF
-    rst  $38                                      ; $6FE6: $FF
-    rst  $38                                      ; $6FE7: $FF
-    rst  $38                                      ; $6FE8: $FF
-    rst  $38                                      ; $6FE9: $FF
-    rst  $38                                      ; $6FEA: $FF
-    rst  $38                                      ; $6FEB: $FF
-    rst  $38                                      ; $6FEC: $FF
-    rst  $38                                      ; $6FED: $FF
-    rst  $38                                      ; $6FEE: $FF
-    rst  $38                                      ; $6FEF: $FF
-    rst  $38                                      ; $6FF0: $FF
-    rst  $38                                      ; $6FF1: $FF
-    rst  $38                                      ; $6FF2: $FF
-    rst  $38                                      ; $6FF3: $FF
-    rst  $38                                      ; $6FF4: $FF
-    rst  $38                                      ; $6FF5: $FF
-    rst  $38                                      ; $6FF6: $FF
-    rst  $38                                      ; $6FF7: $FF
-    rst  $38                                      ; $6FF8: $FF
-    rst  $38                                      ; $6FF9: $FF
-    rst  $38                                      ; $6FFA: $FF
-    rst  $38                                      ; $6FFB: $FF
-    rst  $38                                      ; $6FFC: $FF
-    rst  $38                                      ; $6FFD: $FF
-    rst  $38                                      ; $6FFE: $FF
-    rst  $38                                      ; $6FFF: $FF
-    rst  $38                                      ; $7000: $FF
-    rst  $38                                      ; $7001: $FF
-    rst  $38                                      ; $7002: $FF
-    rst  $38                                      ; $7003: $FF
-    rst  $38                                      ; $7004: $FF
-    rst  $38                                      ; $7005: $FF
-    rst  $38                                      ; $7006: $FF
-    rst  $38                                      ; $7007: $FF
-    rst  $38                                      ; $7008: $FF
-    rst  $38                                      ; $7009: $FF
-    rst  $38                                      ; $700A: $FF
-    rst  $38                                      ; $700B: $FF
-    rst  $38                                      ; $700C: $FF
-    rst  $38                                      ; $700D: $FF
-    rst  $38                                      ; $700E: $FF
-    rst  $38                                      ; $700F: $FF
-    rst  $38                                      ; $7010: $FF
-    rst  $38                                      ; $7011: $FF
-    rst  $38                                      ; $7012: $FF
-    rst  $38                                      ; $7013: $FF
-    rst  $38                                      ; $7014: $FF
-    rst  $38                                      ; $7015: $FF
-    rst  $38                                      ; $7016: $FF
-    rst  $38                                      ; $7017: $FF
-    rst  $38                                      ; $7018: $FF
-    rst  $38                                      ; $7019: $FF
-    rst  $38                                      ; $701A: $FF
-    rst  $38                                      ; $701B: $FF
-    rst  $38                                      ; $701C: $FF
-    rst  $38                                      ; $701D: $FF
-    rst  $38                                      ; $701E: $FF
-    rst  $38                                      ; $701F: $FF
-    rst  $38                                      ; $7020: $FF
-    rst  $38                                      ; $7021: $FF
-    rst  $38                                      ; $7022: $FF
-    rst  $38                                      ; $7023: $FF
-    rst  $38                                      ; $7024: $FF
-    rst  $38                                      ; $7025: $FF
-    rst  $38                                      ; $7026: $FF
-    rst  $38                                      ; $7027: $FF
-    rst  $38                                      ; $7028: $FF
-    rst  $38                                      ; $7029: $FF
-    rst  $38                                      ; $702A: $FF
-    rst  $38                                      ; $702B: $FF
-    rst  $38                                      ; $702C: $FF
-    rst  $38                                      ; $702D: $FF
-    rst  $38                                      ; $702E: $FF
-    rst  $38                                      ; $702F: $FF
-    rst  $38                                      ; $7030: $FF
-    rst  $38                                      ; $7031: $FF
-    rst  $38                                      ; $7032: $FF
-    rst  $38                                      ; $7033: $FF
-    rst  $38                                      ; $7034: $FF
-    rst  $38                                      ; $7035: $FF
-    rst  $38                                      ; $7036: $FF
-    rst  $38                                      ; $7037: $FF
-    rst  $38                                      ; $7038: $FF
-    rst  $38                                      ; $7039: $FF
-    rst  $38                                      ; $703A: $FF
-    rst  $38                                      ; $703B: $FF
-    rst  $38                                      ; $703C: $FF
-    rst  $38                                      ; $703D: $FF
-    rst  $38                                      ; $703E: $FF
-    rst  $38                                      ; $703F: $FF
-    rst  $38                                      ; $7040: $FF
-    rst  $38                                      ; $7041: $FF
-    rst  $38                                      ; $7042: $FF
-    rst  $38                                      ; $7043: $FF
-    rst  $38                                      ; $7044: $FF
-    rst  $38                                      ; $7045: $FF
-    rst  $38                                      ; $7046: $FF
-    rst  $38                                      ; $7047: $FF
-    rst  $38                                      ; $7048: $FF
-    rst  $38                                      ; $7049: $FF
-    rst  $38                                      ; $704A: $FF
-    rst  $38                                      ; $704B: $FF
-    rst  $38                                      ; $704C: $FF
-    rst  $38                                      ; $704D: $FF
-    rst  $38                                      ; $704E: $FF
-    rst  $38                                      ; $704F: $FF
-    rst  $38                                      ; $7050: $FF
-    rst  $38                                      ; $7051: $FF
-    rst  $38                                      ; $7052: $FF
-    rst  $38                                      ; $7053: $FF
-    rst  $38                                      ; $7054: $FF
-    rst  $38                                      ; $7055: $FF
-    rst  $38                                      ; $7056: $FF
-    rst  $38                                      ; $7057: $FF
-    rst  $38                                      ; $7058: $FF
-    rst  $38                                      ; $7059: $FF
-    rst  $38                                      ; $705A: $FF
-    rst  $38                                      ; $705B: $FF
-    rst  $38                                      ; $705C: $FF
-    rst  $38                                      ; $705D: $FF
-    rst  $38                                      ; $705E: $FF
-    rst  $38                                      ; $705F: $FF
-    rst  $38                                      ; $7060: $FF
-    rst  $38                                      ; $7061: $FF
-    rst  $38                                      ; $7062: $FF
-    rst  $38                                      ; $7063: $FF
-    rst  $38                                      ; $7064: $FF
-    rst  $38                                      ; $7065: $FF
-    rst  $38                                      ; $7066: $FF
-    rst  $38                                      ; $7067: $FF
-    rst  $38                                      ; $7068: $FF
-    rst  $38                                      ; $7069: $FF
-    rst  $38                                      ; $706A: $FF
-    rst  $38                                      ; $706B: $FF
-    rst  $38                                      ; $706C: $FF
-    rst  $38                                      ; $706D: $FF
-    rst  $38                                      ; $706E: $FF
-    rst  $38                                      ; $706F: $FF
-    rst  $38                                      ; $7070: $FF
-    rst  $38                                      ; $7071: $FF
-    rst  $38                                      ; $7072: $FF
-    rst  $38                                      ; $7073: $FF
-    rst  $38                                      ; $7074: $FF
-    rst  $38                                      ; $7075: $FF
-    rst  $38                                      ; $7076: $FF
-    rst  $38                                      ; $7077: $FF
-    rst  $38                                      ; $7078: $FF
-    rst  $38                                      ; $7079: $FF
-    rst  $38                                      ; $707A: $FF
-    rst  $38                                      ; $707B: $FF
-    rst  $38                                      ; $707C: $FF
-    rst  $38                                      ; $707D: $FF
-    rst  $38                                      ; $707E: $FF
-    rst  $38                                      ; $707F: $FF
-    rst  $38                                      ; $7080: $FF
-    rst  $38                                      ; $7081: $FF
-    rst  $38                                      ; $7082: $FF
-    rst  $38                                      ; $7083: $FF
-    rst  $38                                      ; $7084: $FF
-    rst  $38                                      ; $7085: $FF
-    rst  $38                                      ; $7086: $FF
-    rst  $38                                      ; $7087: $FF
-    rst  $38                                      ; $7088: $FF
-    rst  $38                                      ; $7089: $FF
-    rst  $38                                      ; $708A: $FF
-    rst  $38                                      ; $708B: $FF
-    rst  $38                                      ; $708C: $FF
-    rst  $38                                      ; $708D: $FF
-    rst  $38                                      ; $708E: $FF
-    rst  $38                                      ; $708F: $FF
-    rst  $38                                      ; $7090: $FF
-    rst  $38                                      ; $7091: $FF
-    rst  $38                                      ; $7092: $FF
-    rst  $38                                      ; $7093: $FF
-    rst  $38                                      ; $7094: $FF
-    rst  $38                                      ; $7095: $FF
-    rst  $38                                      ; $7096: $FF
-    rst  $38                                      ; $7097: $FF
-    rst  $38                                      ; $7098: $FF
-    rst  $38                                      ; $7099: $FF
-    rst  $38                                      ; $709A: $FF
-    rst  $38                                      ; $709B: $FF
-    rst  $38                                      ; $709C: $FF
-    rst  $38                                      ; $709D: $FF
-    rst  $38                                      ; $709E: $FF
-    rst  $38                                      ; $709F: $FF
-    rst  $38                                      ; $70A0: $FF
-    rst  $38                                      ; $70A1: $FF
-    rst  $38                                      ; $70A2: $FF
-    rst  $38                                      ; $70A3: $FF
-    rst  $38                                      ; $70A4: $FF
-    rst  $38                                      ; $70A5: $FF
-    rst  $38                                      ; $70A6: $FF
-    rst  $38                                      ; $70A7: $FF
-    rst  $38                                      ; $70A8: $FF
-    rst  $38                                      ; $70A9: $FF
-    rst  $38                                      ; $70AA: $FF
-    rst  $38                                      ; $70AB: $FF
-    rst  $38                                      ; $70AC: $FF
-    rst  $38                                      ; $70AD: $FF
-    rst  $38                                      ; $70AE: $FF
-    rst  $38                                      ; $70AF: $FF
-    rst  $38                                      ; $70B0: $FF
-    rst  $38                                      ; $70B1: $FF
-    rst  $38                                      ; $70B2: $FF
-    rst  $38                                      ; $70B3: $FF
-    rst  $38                                      ; $70B4: $FF
-    rst  $38                                      ; $70B5: $FF
-    rst  $38                                      ; $70B6: $FF
-    rst  $38                                      ; $70B7: $FF
-    rst  $38                                      ; $70B8: $FF
-    rst  $38                                      ; $70B9: $FF
-    rst  $38                                      ; $70BA: $FF
-    rst  $38                                      ; $70BB: $FF
-    rst  $38                                      ; $70BC: $FF
-    rst  $38                                      ; $70BD: $FF
-    rst  $38                                      ; $70BE: $FF
-    rst  $38                                      ; $70BF: $FF
-    rst  $38                                      ; $70C0: $FF
-    rst  $38                                      ; $70C1: $FF
-    rst  $38                                      ; $70C2: $FF
-    rst  $38                                      ; $70C3: $FF
-    rst  $38                                      ; $70C4: $FF
-    rst  $38                                      ; $70C5: $FF
-    rst  $38                                      ; $70C6: $FF
-    rst  $38                                      ; $70C7: $FF
-    rst  $38                                      ; $70C8: $FF
-    rst  $38                                      ; $70C9: $FF
-    rst  $38                                      ; $70CA: $FF
-    rst  $38                                      ; $70CB: $FF
-    rst  $38                                      ; $70CC: $FF
-    rst  $38                                      ; $70CD: $FF
-    rst  $38                                      ; $70CE: $FF
-    rst  $38                                      ; $70CF: $FF
-    rst  $38                                      ; $70D0: $FF
-    rst  $38                                      ; $70D1: $FF
-    rst  $38                                      ; $70D2: $FF
-    rst  $38                                      ; $70D3: $FF
-    rst  $38                                      ; $70D4: $FF
-    rst  $38                                      ; $70D5: $FF
-    rst  $38                                      ; $70D6: $FF
-    rst  $38                                      ; $70D7: $FF
-    rst  $38                                      ; $70D8: $FF
-    rst  $38                                      ; $70D9: $FF
-    rst  $38                                      ; $70DA: $FF
-    rst  $38                                      ; $70DB: $FF
-    rst  $38                                      ; $70DC: $FF
-    rst  $38                                      ; $70DD: $FF
-    rst  $38                                      ; $70DE: $FF
-    rst  $38                                      ; $70DF: $FF
-    rst  $38                                      ; $70E0: $FF
-    rst  $38                                      ; $70E1: $FF
-    rst  $38                                      ; $70E2: $FF
-    rst  $38                                      ; $70E3: $FF
-    rst  $38                                      ; $70E4: $FF
-    rst  $38                                      ; $70E5: $FF
-    rst  $38                                      ; $70E6: $FF
-    rst  $38                                      ; $70E7: $FF
-    rst  $38                                      ; $70E8: $FF
-    rst  $38                                      ; $70E9: $FF
-    rst  $38                                      ; $70EA: $FF
-    rst  $38                                      ; $70EB: $FF
-    rst  $38                                      ; $70EC: $FF
-    rst  $38                                      ; $70ED: $FF
-    rst  $38                                      ; $70EE: $FF
-    rst  $38                                      ; $70EF: $FF
-    rst  $38                                      ; $70F0: $FF
-    rst  $38                                      ; $70F1: $FF
-    rst  $38                                      ; $70F2: $FF
-    rst  $38                                      ; $70F3: $FF
-    rst  $38                                      ; $70F4: $FF
-    rst  $38                                      ; $70F5: $FF
-    rst  $38                                      ; $70F6: $FF
-    rst  $38                                      ; $70F7: $FF
-    rst  $38                                      ; $70F8: $FF
-    rst  $38                                      ; $70F9: $FF
-    rst  $38                                      ; $70FA: $FF
-    rst  $38                                      ; $70FB: $FF
-    rst  $38                                      ; $70FC: $FF
-    rst  $38                                      ; $70FD: $FF
-    rst  $38                                      ; $70FE: $FF
-    rst  $38                                      ; $70FF: $FF
-    rst  $38                                      ; $7100: $FF
-    rst  $38                                      ; $7101: $FF
-    rst  $38                                      ; $7102: $FF
-    rst  $38                                      ; $7103: $FF
-    rst  $38                                      ; $7104: $FF
-    rst  $38                                      ; $7105: $FF
-    rst  $38                                      ; $7106: $FF
-    rst  $38                                      ; $7107: $FF
-    rst  $38                                      ; $7108: $FF
-    rst  $38                                      ; $7109: $FF
-    rst  $38                                      ; $710A: $FF
-    rst  $38                                      ; $710B: $FF
-    rst  $38                                      ; $710C: $FF
-    rst  $38                                      ; $710D: $FF
-    rst  $38                                      ; $710E: $FF
-    rst  $38                                      ; $710F: $FF
-    rst  $38                                      ; $7110: $FF
-    rst  $38                                      ; $7111: $FF
-    rst  $38                                      ; $7112: $FF
-    rst  $38                                      ; $7113: $FF
-    rst  $38                                      ; $7114: $FF
-    rst  $38                                      ; $7115: $FF
-    rst  $38                                      ; $7116: $FF
-    rst  $38                                      ; $7117: $FF
-    rst  $38                                      ; $7118: $FF
-    rst  $38                                      ; $7119: $FF
-    rst  $38                                      ; $711A: $FF
-    rst  $38                                      ; $711B: $FF
-    rst  $38                                      ; $711C: $FF
-    rst  $38                                      ; $711D: $FF
-    rst  $38                                      ; $711E: $FF
-    rst  $38                                      ; $711F: $FF
-    rst  $38                                      ; $7120: $FF
-    rst  $38                                      ; $7121: $FF
-    rst  $38                                      ; $7122: $FF
-    rst  $38                                      ; $7123: $FF
-    rst  $38                                      ; $7124: $FF
-    rst  $38                                      ; $7125: $FF
-    rst  $38                                      ; $7126: $FF
-    rst  $38                                      ; $7127: $FF
-    rst  $38                                      ; $7128: $FF
-    rst  $38                                      ; $7129: $FF
-    rst  $38                                      ; $712A: $FF
-    rst  $38                                      ; $712B: $FF
-    rst  $38                                      ; $712C: $FF
-    rst  $38                                      ; $712D: $FF
-    rst  $38                                      ; $712E: $FF
-    rst  $38                                      ; $712F: $FF
-    rst  $38                                      ; $7130: $FF
-    rst  $38                                      ; $7131: $FF
-    rst  $38                                      ; $7132: $FF
-    rst  $38                                      ; $7133: $FF
-    rst  $38                                      ; $7134: $FF
-    rst  $38                                      ; $7135: $FF
-    rst  $38                                      ; $7136: $FF
-    rst  $38                                      ; $7137: $FF
-    rst  $38                                      ; $7138: $FF
-    rst  $38                                      ; $7139: $FF
-    rst  $38                                      ; $713A: $FF
-    rst  $38                                      ; $713B: $FF
-    rst  $38                                      ; $713C: $FF
-    rst  $38                                      ; $713D: $FF
-    rst  $38                                      ; $713E: $FF
-    rst  $38                                      ; $713F: $FF
-    rst  $38                                      ; $7140: $FF
-    rst  $38                                      ; $7141: $FF
-    rst  $38                                      ; $7142: $FF
-    rst  $38                                      ; $7143: $FF
-    rst  $38                                      ; $7144: $FF
-    rst  $38                                      ; $7145: $FF
-    rst  $38                                      ; $7146: $FF
-    rst  $38                                      ; $7147: $FF
-    rst  $38                                      ; $7148: $FF
-    rst  $38                                      ; $7149: $FF
-    rst  $38                                      ; $714A: $FF
-    rst  $38                                      ; $714B: $FF
-    rst  $38                                      ; $714C: $FF
-    rst  $38                                      ; $714D: $FF
-    rst  $38                                      ; $714E: $FF
-    rst  $38                                      ; $714F: $FF
-    rst  $38                                      ; $7150: $FF
-    rst  $38                                      ; $7151: $FF
-    rst  $38                                      ; $7152: $FF
-    rst  $38                                      ; $7153: $FF
-    rst  $38                                      ; $7154: $FF
-    rst  $38                                      ; $7155: $FF
-    rst  $38                                      ; $7156: $FF
-    rst  $38                                      ; $7157: $FF
-    rst  $38                                      ; $7158: $FF
-    rst  $38                                      ; $7159: $FF
-    rst  $38                                      ; $715A: $FF
-    rst  $38                                      ; $715B: $FF
-    rst  $38                                      ; $715C: $FF
-    rst  $38                                      ; $715D: $FF
-    rst  $38                                      ; $715E: $FF
-    rst  $38                                      ; $715F: $FF
-    rst  $38                                      ; $7160: $FF
-    rst  $38                                      ; $7161: $FF
-    rst  $38                                      ; $7162: $FF
-    rst  $38                                      ; $7163: $FF
-    rst  $38                                      ; $7164: $FF
-    rst  $38                                      ; $7165: $FF
-    rst  $38                                      ; $7166: $FF
-    rst  $38                                      ; $7167: $FF
-    rst  $38                                      ; $7168: $FF
-    rst  $38                                      ; $7169: $FF
-    rst  $38                                      ; $716A: $FF
-    rst  $38                                      ; $716B: $FF
-    rst  $38                                      ; $716C: $FF
-    rst  $38                                      ; $716D: $FF
-    rst  $38                                      ; $716E: $FF
-    rst  $38                                      ; $716F: $FF
-    rst  $38                                      ; $7170: $FF
-    rst  $38                                      ; $7171: $FF
-    rst  $38                                      ; $7172: $FF
-    rst  $38                                      ; $7173: $FF
-    rst  $38                                      ; $7174: $FF
-    rst  $38                                      ; $7175: $FF
-    rst  $38                                      ; $7176: $FF
-    rst  $38                                      ; $7177: $FF
-    rst  $38                                      ; $7178: $FF
-    rst  $38                                      ; $7179: $FF
-    rst  $38                                      ; $717A: $FF
-    rst  $38                                      ; $717B: $FF
-    rst  $38                                      ; $717C: $FF
-    rst  $38                                      ; $717D: $FF
-    rst  $38                                      ; $717E: $FF
-    rst  $38                                      ; $717F: $FF
-    rst  $38                                      ; $7180: $FF
-    rst  $38                                      ; $7181: $FF
-    rst  $38                                      ; $7182: $FF
-    rst  $38                                      ; $7183: $FF
-    rst  $38                                      ; $7184: $FF
-    rst  $38                                      ; $7185: $FF
-    rst  $38                                      ; $7186: $FF
-    rst  $38                                      ; $7187: $FF
-    rst  $38                                      ; $7188: $FF
-    rst  $38                                      ; $7189: $FF
-    rst  $38                                      ; $718A: $FF
-    rst  $38                                      ; $718B: $FF
-    rst  $38                                      ; $718C: $FF
-    rst  $38                                      ; $718D: $FF
-    rst  $38                                      ; $718E: $FF
-    rst  $38                                      ; $718F: $FF
-    rst  $38                                      ; $7190: $FF
-    rst  $38                                      ; $7191: $FF
-    rst  $38                                      ; $7192: $FF
-    rst  $38                                      ; $7193: $FF
-    rst  $38                                      ; $7194: $FF
-    rst  $38                                      ; $7195: $FF
-    rst  $38                                      ; $7196: $FF
-    rst  $38                                      ; $7197: $FF
-    rst  $38                                      ; $7198: $FF
-    rst  $38                                      ; $7199: $FF
-    rst  $38                                      ; $719A: $FF
-    rst  $38                                      ; $719B: $FF
-    rst  $38                                      ; $719C: $FF
-    rst  $38                                      ; $719D: $FF
-    rst  $38                                      ; $719E: $FF
-    rst  $38                                      ; $719F: $FF
-    rst  $38                                      ; $71A0: $FF
-    rst  $38                                      ; $71A1: $FF
-    rst  $38                                      ; $71A2: $FF
-    rst  $38                                      ; $71A3: $FF
-    rst  $38                                      ; $71A4: $FF
-    rst  $38                                      ; $71A5: $FF
-    rst  $38                                      ; $71A6: $FF
-    rst  $38                                      ; $71A7: $FF
-    rst  $38                                      ; $71A8: $FF
-    rst  $38                                      ; $71A9: $FF
-    rst  $38                                      ; $71AA: $FF
-    rst  $38                                      ; $71AB: $FF
-    rst  $38                                      ; $71AC: $FF
-    rst  $38                                      ; $71AD: $FF
-    rst  $38                                      ; $71AE: $FF
-    rst  $38                                      ; $71AF: $FF
-    rst  $38                                      ; $71B0: $FF
-    rst  $38                                      ; $71B1: $FF
-    rst  $38                                      ; $71B2: $FF
-    rst  $38                                      ; $71B3: $FF
-    rst  $38                                      ; $71B4: $FF
-    rst  $38                                      ; $71B5: $FF
-    rst  $38                                      ; $71B6: $FF
-    rst  $38                                      ; $71B7: $FF
-    rst  $38                                      ; $71B8: $FF
-    rst  $38                                      ; $71B9: $FF
-    rst  $38                                      ; $71BA: $FF
-    rst  $38                                      ; $71BB: $FF
-    rst  $38                                      ; $71BC: $FF
-    rst  $38                                      ; $71BD: $FF
-    rst  $38                                      ; $71BE: $FF
-    rst  $38                                      ; $71BF: $FF
-    rst  $38                                      ; $71C0: $FF
-    rst  $38                                      ; $71C1: $FF
-    rst  $38                                      ; $71C2: $FF
-    rst  $38                                      ; $71C3: $FF
-    rst  $38                                      ; $71C4: $FF
-    rst  $38                                      ; $71C5: $FF
-    rst  $38                                      ; $71C6: $FF
-    rst  $38                                      ; $71C7: $FF
-    rst  $38                                      ; $71C8: $FF
-    rst  $38                                      ; $71C9: $FF
-    rst  $38                                      ; $71CA: $FF
-    rst  $38                                      ; $71CB: $FF
-    rst  $38                                      ; $71CC: $FF
-    rst  $38                                      ; $71CD: $FF
-    rst  $38                                      ; $71CE: $FF
-    rst  $38                                      ; $71CF: $FF
-    rst  $38                                      ; $71D0: $FF
-    rst  $38                                      ; $71D1: $FF
-    rst  $38                                      ; $71D2: $FF
-    rst  $38                                      ; $71D3: $FF
-    rst  $38                                      ; $71D4: $FF
-    rst  $38                                      ; $71D5: $FF
-    rst  $38                                      ; $71D6: $FF
-    rst  $38                                      ; $71D7: $FF
-    rst  $38                                      ; $71D8: $FF
-    rst  $38                                      ; $71D9: $FF
-    rst  $38                                      ; $71DA: $FF
-    rst  $38                                      ; $71DB: $FF
-    rst  $38                                      ; $71DC: $FF
-    rst  $38                                      ; $71DD: $FF
-    rst  $38                                      ; $71DE: $FF
-    rst  $38                                      ; $71DF: $FF
-    rst  $38                                      ; $71E0: $FF
-    rst  $38                                      ; $71E1: $FF
-    rst  $38                                      ; $71E2: $FF
-    rst  $38                                      ; $71E3: $FF
-    rst  $38                                      ; $71E4: $FF
-    rst  $38                                      ; $71E5: $FF
-    rst  $38                                      ; $71E6: $FF
-    rst  $38                                      ; $71E7: $FF
-    rst  $38                                      ; $71E8: $FF
-    rst  $38                                      ; $71E9: $FF
-    rst  $38                                      ; $71EA: $FF
-    rst  $38                                      ; $71EB: $FF
-    rst  $38                                      ; $71EC: $FF
-    rst  $38                                      ; $71ED: $FF
-    rst  $38                                      ; $71EE: $FF
-    rst  $38                                      ; $71EF: $FF
-    rst  $38                                      ; $71F0: $FF
-    rst  $38                                      ; $71F1: $FF
-    rst  $38                                      ; $71F2: $FF
-    rst  $38                                      ; $71F3: $FF
-    rst  $38                                      ; $71F4: $FF
-    rst  $38                                      ; $71F5: $FF
-    rst  $38                                      ; $71F6: $FF
-    rst  $38                                      ; $71F7: $FF
-    rst  $38                                      ; $71F8: $FF
-    rst  $38                                      ; $71F9: $FF
-    rst  $38                                      ; $71FA: $FF
-    rst  $38                                      ; $71FB: $FF
-    rst  $38                                      ; $71FC: $FF
-    rst  $38                                      ; $71FD: $FF
-    rst  $38                                      ; $71FE: $FF
-    rst  $38                                      ; $71FF: $FF
-    rst  $38                                      ; $7200: $FF
-    rst  $38                                      ; $7201: $FF
-    rst  $38                                      ; $7202: $FF
-    rst  $38                                      ; $7203: $FF
-    rst  $38                                      ; $7204: $FF
-    rst  $38                                      ; $7205: $FF
-    rst  $38                                      ; $7206: $FF
-    rst  $38                                      ; $7207: $FF
-    rst  $38                                      ; $7208: $FF
-    rst  $38                                      ; $7209: $FF
-    rst  $38                                      ; $720A: $FF
-    rst  $38                                      ; $720B: $FF
-    rst  $38                                      ; $720C: $FF
-    rst  $38                                      ; $720D: $FF
-    rst  $38                                      ; $720E: $FF
-    rst  $38                                      ; $720F: $FF
-    rst  $38                                      ; $7210: $FF
-    rst  $38                                      ; $7211: $FF
-    rst  $38                                      ; $7212: $FF
-    rst  $38                                      ; $7213: $FF
-    rst  $38                                      ; $7214: $FF
-    rst  $38                                      ; $7215: $FF
-    rst  $38                                      ; $7216: $FF
-    rst  $38                                      ; $7217: $FF
-    rst  $38                                      ; $7218: $FF
-    rst  $38                                      ; $7219: $FF
-    rst  $38                                      ; $721A: $FF
-    rst  $38                                      ; $721B: $FF
-    rst  $38                                      ; $721C: $FF
-    rst  $38                                      ; $721D: $FF
-    rst  $38                                      ; $721E: $FF
-    rst  $38                                      ; $721F: $FF
-    rst  $38                                      ; $7220: $FF
-    rst  $38                                      ; $7221: $FF
-    rst  $38                                      ; $7222: $FF
-    rst  $38                                      ; $7223: $FF
-    rst  $38                                      ; $7224: $FF
-    rst  $38                                      ; $7225: $FF
-    rst  $38                                      ; $7226: $FF
-    rst  $38                                      ; $7227: $FF
-    rst  $38                                      ; $7228: $FF
-    rst  $38                                      ; $7229: $FF
-    rst  $38                                      ; $722A: $FF
-    rst  $38                                      ; $722B: $FF
-    rst  $38                                      ; $722C: $FF
-    rst  $38                                      ; $722D: $FF
-    rst  $38                                      ; $722E: $FF
-    rst  $38                                      ; $722F: $FF
-    rst  $38                                      ; $7230: $FF
-    rst  $38                                      ; $7231: $FF
-    rst  $38                                      ; $7232: $FF
-    rst  $38                                      ; $7233: $FF
-    rst  $38                                      ; $7234: $FF
-    rst  $38                                      ; $7235: $FF
-    rst  $38                                      ; $7236: $FF
-    rst  $38                                      ; $7237: $FF
-    rst  $38                                      ; $7238: $FF
-    rst  $38                                      ; $7239: $FF
-    rst  $38                                      ; $723A: $FF
-    rst  $38                                      ; $723B: $FF
-    rst  $38                                      ; $723C: $FF
-    rst  $38                                      ; $723D: $FF
-    rst  $38                                      ; $723E: $FF
-    rst  $38                                      ; $723F: $FF
-    rst  $38                                      ; $7240: $FF
-    rst  $38                                      ; $7241: $FF
-    rst  $38                                      ; $7242: $FF
-    rst  $38                                      ; $7243: $FF
-    rst  $38                                      ; $7244: $FF
-    rst  $38                                      ; $7245: $FF
-    rst  $38                                      ; $7246: $FF
-    rst  $38                                      ; $7247: $FF
-    rst  $38                                      ; $7248: $FF
-    rst  $38                                      ; $7249: $FF
-    rst  $38                                      ; $724A: $FF
-    rst  $38                                      ; $724B: $FF
-    rst  $38                                      ; $724C: $FF
-    rst  $38                                      ; $724D: $FF
-    rst  $38                                      ; $724E: $FF
-    rst  $38                                      ; $724F: $FF
-    rst  $38                                      ; $7250: $FF
-    rst  $38                                      ; $7251: $FF
-    rst  $38                                      ; $7252: $FF
-    rst  $38                                      ; $7253: $FF
-    rst  $38                                      ; $7254: $FF
-    rst  $38                                      ; $7255: $FF
-    rst  $38                                      ; $7256: $FF
-    rst  $38                                      ; $7257: $FF
-    rst  $38                                      ; $7258: $FF
-    rst  $38                                      ; $7259: $FF
-    rst  $38                                      ; $725A: $FF
-    rst  $38                                      ; $725B: $FF
-    rst  $38                                      ; $725C: $FF
-    rst  $38                                      ; $725D: $FF
-    rst  $38                                      ; $725E: $FF
-    rst  $38                                      ; $725F: $FF
-    rst  $38                                      ; $7260: $FF
-    rst  $38                                      ; $7261: $FF
-    rst  $38                                      ; $7262: $FF
-    rst  $38                                      ; $7263: $FF
-    rst  $38                                      ; $7264: $FF
-    rst  $38                                      ; $7265: $FF
-    rst  $38                                      ; $7266: $FF
-    rst  $38                                      ; $7267: $FF
-    rst  $38                                      ; $7268: $FF
-    rst  $38                                      ; $7269: $FF
-    rst  $38                                      ; $726A: $FF
-    rst  $38                                      ; $726B: $FF
-    rst  $38                                      ; $726C: $FF
-    rst  $38                                      ; $726D: $FF
-    rst  $38                                      ; $726E: $FF
-    rst  $38                                      ; $726F: $FF
-    rst  $38                                      ; $7270: $FF
-    rst  $38                                      ; $7271: $FF
-    rst  $38                                      ; $7272: $FF
-    rst  $38                                      ; $7273: $FF
-    rst  $38                                      ; $7274: $FF
-    rst  $38                                      ; $7275: $FF
-    rst  $38                                      ; $7276: $FF
-    rst  $38                                      ; $7277: $FF
-    rst  $38                                      ; $7278: $FF
-    rst  $38                                      ; $7279: $FF
-    rst  $38                                      ; $727A: $FF
-    rst  $38                                      ; $727B: $FF
-    rst  $38                                      ; $727C: $FF
-    rst  $38                                      ; $727D: $FF
-    rst  $38                                      ; $727E: $FF
-    rst  $38                                      ; $727F: $FF
-    rst  $38                                      ; $7280: $FF
-    rst  $38                                      ; $7281: $FF
-    rst  $38                                      ; $7282: $FF
-    rst  $38                                      ; $7283: $FF
-    rst  $38                                      ; $7284: $FF
-    rst  $38                                      ; $7285: $FF
-    rst  $38                                      ; $7286: $FF
-    rst  $38                                      ; $7287: $FF
-    rst  $38                                      ; $7288: $FF
-    rst  $38                                      ; $7289: $FF
-    rst  $38                                      ; $728A: $FF
-    rst  $38                                      ; $728B: $FF
-    rst  $38                                      ; $728C: $FF
-    rst  $38                                      ; $728D: $FF
-    rst  $38                                      ; $728E: $FF
-    rst  $38                                      ; $728F: $FF
-    rst  $38                                      ; $7290: $FF
-    rst  $38                                      ; $7291: $FF
-    rst  $38                                      ; $7292: $FF
-    rst  $38                                      ; $7293: $FF
-    rst  $38                                      ; $7294: $FF
-    rst  $38                                      ; $7295: $FF
-    rst  $38                                      ; $7296: $FF
-    rst  $38                                      ; $7297: $FF
-    rst  $38                                      ; $7298: $FF
-    rst  $38                                      ; $7299: $FF
-    rst  $38                                      ; $729A: $FF
-    rst  $38                                      ; $729B: $FF
-    rst  $38                                      ; $729C: $FF
-    rst  $38                                      ; $729D: $FF
-    rst  $38                                      ; $729E: $FF
-    rst  $38                                      ; $729F: $FF
-    rst  $38                                      ; $72A0: $FF
-    rst  $38                                      ; $72A1: $FF
-    rst  $38                                      ; $72A2: $FF
-    rst  $38                                      ; $72A3: $FF
-    rst  $38                                      ; $72A4: $FF
-    rst  $38                                      ; $72A5: $FF
-    rst  $38                                      ; $72A6: $FF
-    rst  $38                                      ; $72A7: $FF
-    rst  $38                                      ; $72A8: $FF
-    rst  $38                                      ; $72A9: $FF
-    rst  $38                                      ; $72AA: $FF
-    rst  $38                                      ; $72AB: $FF
-    rst  $38                                      ; $72AC: $FF
-    rst  $38                                      ; $72AD: $FF
-    rst  $38                                      ; $72AE: $FF
-    rst  $38                                      ; $72AF: $FF
-    rst  $38                                      ; $72B0: $FF
-    rst  $38                                      ; $72B1: $FF
-    rst  $38                                      ; $72B2: $FF
-    rst  $38                                      ; $72B3: $FF
-    rst  $38                                      ; $72B4: $FF
-    rst  $38                                      ; $72B5: $FF
-    rst  $38                                      ; $72B6: $FF
-    rst  $38                                      ; $72B7: $FF
-    rst  $38                                      ; $72B8: $FF
-    rst  $38                                      ; $72B9: $FF
-    rst  $38                                      ; $72BA: $FF
-    rst  $38                                      ; $72BB: $FF
-    rst  $38                                      ; $72BC: $FF
-    rst  $38                                      ; $72BD: $FF
-    rst  $38                                      ; $72BE: $FF
-    rst  $38                                      ; $72BF: $FF
-    rst  $38                                      ; $72C0: $FF
-    rst  $38                                      ; $72C1: $FF
-    rst  $38                                      ; $72C2: $FF
-    rst  $38                                      ; $72C3: $FF
-    rst  $38                                      ; $72C4: $FF
-    rst  $38                                      ; $72C5: $FF
-    rst  $38                                      ; $72C6: $FF
-    rst  $38                                      ; $72C7: $FF
-    rst  $38                                      ; $72C8: $FF
-    rst  $38                                      ; $72C9: $FF
-    rst  $38                                      ; $72CA: $FF
-    rst  $38                                      ; $72CB: $FF
-    rst  $38                                      ; $72CC: $FF
-    rst  $38                                      ; $72CD: $FF
-    rst  $38                                      ; $72CE: $FF
-    rst  $38                                      ; $72CF: $FF
-    rst  $38                                      ; $72D0: $FF
-    rst  $38                                      ; $72D1: $FF
-    rst  $38                                      ; $72D2: $FF
-    rst  $38                                      ; $72D3: $FF
-    rst  $38                                      ; $72D4: $FF
-    rst  $38                                      ; $72D5: $FF
-    rst  $38                                      ; $72D6: $FF
-    rst  $38                                      ; $72D7: $FF
-    rst  $38                                      ; $72D8: $FF
-    rst  $38                                      ; $72D9: $FF
-    rst  $38                                      ; $72DA: $FF
-    rst  $38                                      ; $72DB: $FF
-    rst  $38                                      ; $72DC: $FF
-    rst  $38                                      ; $72DD: $FF
-    rst  $38                                      ; $72DE: $FF
-    rst  $38                                      ; $72DF: $FF
-    rst  $38                                      ; $72E0: $FF
-    rst  $38                                      ; $72E1: $FF
-    rst  $38                                      ; $72E2: $FF
-    rst  $38                                      ; $72E3: $FF
-    rst  $38                                      ; $72E4: $FF
-    rst  $38                                      ; $72E5: $FF
-    rst  $38                                      ; $72E6: $FF
-    rst  $38                                      ; $72E7: $FF
-    rst  $38                                      ; $72E8: $FF
-    rst  $38                                      ; $72E9: $FF
-    rst  $38                                      ; $72EA: $FF
-    rst  $38                                      ; $72EB: $FF
-    rst  $38                                      ; $72EC: $FF
-    rst  $38                                      ; $72ED: $FF
-    rst  $38                                      ; $72EE: $FF
-    rst  $38                                      ; $72EF: $FF
-    rst  $38                                      ; $72F0: $FF
-    rst  $38                                      ; $72F1: $FF
-    rst  $38                                      ; $72F2: $FF
-    rst  $38                                      ; $72F3: $FF
-    rst  $38                                      ; $72F4: $FF
-    rst  $38                                      ; $72F5: $FF
-    rst  $38                                      ; $72F6: $FF
-    rst  $38                                      ; $72F7: $FF
-    rst  $38                                      ; $72F8: $FF
-    rst  $38                                      ; $72F9: $FF
-    rst  $38                                      ; $72FA: $FF
-    rst  $38                                      ; $72FB: $FF
-    rst  $38                                      ; $72FC: $FF
-    rst  $38                                      ; $72FD: $FF
-    rst  $38                                      ; $72FE: $FF
-    rst  $38                                      ; $72FF: $FF
-    rst  $38                                      ; $7300: $FF
-    rst  $38                                      ; $7301: $FF
-    rst  $38                                      ; $7302: $FF
-    rst  $38                                      ; $7303: $FF
-    rst  $38                                      ; $7304: $FF
-    rst  $38                                      ; $7305: $FF
-    rst  $38                                      ; $7306: $FF
-    rst  $38                                      ; $7307: $FF
-    rst  $38                                      ; $7308: $FF
-    rst  $38                                      ; $7309: $FF
-    rst  $38                                      ; $730A: $FF
-    rst  $38                                      ; $730B: $FF
-    rst  $38                                      ; $730C: $FF
-    rst  $38                                      ; $730D: $FF
-    rst  $38                                      ; $730E: $FF
-    rst  $38                                      ; $730F: $FF
-    rst  $38                                      ; $7310: $FF
-    rst  $38                                      ; $7311: $FF
-    rst  $38                                      ; $7312: $FF
-    rst  $38                                      ; $7313: $FF
-    rst  $38                                      ; $7314: $FF
-    rst  $38                                      ; $7315: $FF
-    rst  $38                                      ; $7316: $FF
-    rst  $38                                      ; $7317: $FF
-    rst  $38                                      ; $7318: $FF
-    rst  $38                                      ; $7319: $FF
-    rst  $38                                      ; $731A: $FF
-    rst  $38                                      ; $731B: $FF
-    rst  $38                                      ; $731C: $FF
-    rst  $38                                      ; $731D: $FF
-    rst  $38                                      ; $731E: $FF
-    rst  $38                                      ; $731F: $FF
-    rst  $38                                      ; $7320: $FF
-    rst  $38                                      ; $7321: $FF
-    rst  $38                                      ; $7322: $FF
-    rst  $38                                      ; $7323: $FF
-    rst  $38                                      ; $7324: $FF
-    rst  $38                                      ; $7325: $FF
-    rst  $38                                      ; $7326: $FF
-    rst  $38                                      ; $7327: $FF
-    rst  $38                                      ; $7328: $FF
-    rst  $38                                      ; $7329: $FF
-    rst  $38                                      ; $732A: $FF
-    rst  $38                                      ; $732B: $FF
-    rst  $38                                      ; $732C: $FF
-    rst  $38                                      ; $732D: $FF
-    rst  $38                                      ; $732E: $FF
-    rst  $38                                      ; $732F: $FF
-    rst  $38                                      ; $7330: $FF
-    rst  $38                                      ; $7331: $FF
-    rst  $38                                      ; $7332: $FF
-    rst  $38                                      ; $7333: $FF
-    rst  $38                                      ; $7334: $FF
-    rst  $38                                      ; $7335: $FF
-    rst  $38                                      ; $7336: $FF
-    rst  $38                                      ; $7337: $FF
-    rst  $38                                      ; $7338: $FF
-    rst  $38                                      ; $7339: $FF
-    rst  $38                                      ; $733A: $FF
-    rst  $38                                      ; $733B: $FF
-    rst  $38                                      ; $733C: $FF
-    rst  $38                                      ; $733D: $FF
-    rst  $38                                      ; $733E: $FF
-    rst  $38                                      ; $733F: $FF
-    rst  $38                                      ; $7340: $FF
-    rst  $38                                      ; $7341: $FF
-    rst  $38                                      ; $7342: $FF
-    rst  $38                                      ; $7343: $FF
-    rst  $38                                      ; $7344: $FF
-    rst  $38                                      ; $7345: $FF
-    rst  $38                                      ; $7346: $FF
-    rst  $38                                      ; $7347: $FF
-    rst  $38                                      ; $7348: $FF
-    rst  $38                                      ; $7349: $FF
-    rst  $38                                      ; $734A: $FF
-    rst  $38                                      ; $734B: $FF
-    rst  $38                                      ; $734C: $FF
-    rst  $38                                      ; $734D: $FF
-    rst  $38                                      ; $734E: $FF
-    rst  $38                                      ; $734F: $FF
-    rst  $38                                      ; $7350: $FF
-    rst  $38                                      ; $7351: $FF
-    rst  $38                                      ; $7352: $FF
-    rst  $38                                      ; $7353: $FF
-    rst  $38                                      ; $7354: $FF
-    rst  $38                                      ; $7355: $FF
-    rst  $38                                      ; $7356: $FF
-    rst  $38                                      ; $7357: $FF
-    rst  $38                                      ; $7358: $FF
-    rst  $38                                      ; $7359: $FF
-    rst  $38                                      ; $735A: $FF
-    rst  $38                                      ; $735B: $FF
-    rst  $38                                      ; $735C: $FF
-    rst  $38                                      ; $735D: $FF
-    rst  $38                                      ; $735E: $FF
-    rst  $38                                      ; $735F: $FF
-    rst  $38                                      ; $7360: $FF
-    rst  $38                                      ; $7361: $FF
-    rst  $38                                      ; $7362: $FF
-    rst  $38                                      ; $7363: $FF
-    rst  $38                                      ; $7364: $FF
-    rst  $38                                      ; $7365: $FF
-    rst  $38                                      ; $7366: $FF
-    rst  $38                                      ; $7367: $FF
-    rst  $38                                      ; $7368: $FF
-    rst  $38                                      ; $7369: $FF
-    rst  $38                                      ; $736A: $FF
-    rst  $38                                      ; $736B: $FF
-    rst  $38                                      ; $736C: $FF
-    rst  $38                                      ; $736D: $FF
-    rst  $38                                      ; $736E: $FF
-    rst  $38                                      ; $736F: $FF
-    rst  $38                                      ; $7370: $FF
-    rst  $38                                      ; $7371: $FF
-    rst  $38                                      ; $7372: $FF
-    rst  $38                                      ; $7373: $FF
-    rst  $38                                      ; $7374: $FF
-    rst  $38                                      ; $7375: $FF
-    rst  $38                                      ; $7376: $FF
-    rst  $38                                      ; $7377: $FF
-    rst  $38                                      ; $7378: $FF
-    rst  $38                                      ; $7379: $FF
-    rst  $38                                      ; $737A: $FF
-    rst  $38                                      ; $737B: $FF
-    rst  $38                                      ; $737C: $FF
-    rst  $38                                      ; $737D: $FF
-    rst  $38                                      ; $737E: $FF
-    rst  $38                                      ; $737F: $FF
-    rst  $38                                      ; $7380: $FF
-    rst  $38                                      ; $7381: $FF
-    rst  $38                                      ; $7382: $FF
-    rst  $38                                      ; $7383: $FF
-    rst  $38                                      ; $7384: $FF
-    rst  $38                                      ; $7385: $FF
-    rst  $38                                      ; $7386: $FF
-    rst  $38                                      ; $7387: $FF
-    rst  $38                                      ; $7388: $FF
-    rst  $38                                      ; $7389: $FF
-    rst  $38                                      ; $738A: $FF
-    rst  $38                                      ; $738B: $FF
-    rst  $38                                      ; $738C: $FF
-    rst  $38                                      ; $738D: $FF
-    rst  $38                                      ; $738E: $FF
-    rst  $38                                      ; $738F: $FF
-    rst  $38                                      ; $7390: $FF
-    rst  $38                                      ; $7391: $FF
-    rst  $38                                      ; $7392: $FF
-    rst  $38                                      ; $7393: $FF
-    rst  $38                                      ; $7394: $FF
-    rst  $38                                      ; $7395: $FF
-    rst  $38                                      ; $7396: $FF
-    rst  $38                                      ; $7397: $FF
-    rst  $38                                      ; $7398: $FF
-    rst  $38                                      ; $7399: $FF
-    rst  $38                                      ; $739A: $FF
-    rst  $38                                      ; $739B: $FF
-    rst  $38                                      ; $739C: $FF
-    rst  $38                                      ; $739D: $FF
-    rst  $38                                      ; $739E: $FF
-    rst  $38                                      ; $739F: $FF
-    rst  $38                                      ; $73A0: $FF
-    rst  $38                                      ; $73A1: $FF
-    rst  $38                                      ; $73A2: $FF
-    rst  $38                                      ; $73A3: $FF
-    rst  $38                                      ; $73A4: $FF
-    rst  $38                                      ; $73A5: $FF
-    rst  $38                                      ; $73A6: $FF
-    rst  $38                                      ; $73A7: $FF
-    rst  $38                                      ; $73A8: $FF
-    rst  $38                                      ; $73A9: $FF
-    rst  $38                                      ; $73AA: $FF
-    rst  $38                                      ; $73AB: $FF
-    rst  $38                                      ; $73AC: $FF
-    rst  $38                                      ; $73AD: $FF
-    rst  $38                                      ; $73AE: $FF
-    rst  $38                                      ; $73AF: $FF
-    rst  $38                                      ; $73B0: $FF
-    rst  $38                                      ; $73B1: $FF
-    rst  $38                                      ; $73B2: $FF
-    rst  $38                                      ; $73B3: $FF
-    rst  $38                                      ; $73B4: $FF
-    rst  $38                                      ; $73B5: $FF
-    rst  $38                                      ; $73B6: $FF
-    rst  $38                                      ; $73B7: $FF
-    rst  $38                                      ; $73B8: $FF
-    rst  $38                                      ; $73B9: $FF
-    rst  $38                                      ; $73BA: $FF
-    rst  $38                                      ; $73BB: $FF
-    rst  $38                                      ; $73BC: $FF
-    rst  $38                                      ; $73BD: $FF
-    rst  $38                                      ; $73BE: $FF
-    rst  $38                                      ; $73BF: $FF
-    rst  $38                                      ; $73C0: $FF
-    rst  $38                                      ; $73C1: $FF
-    rst  $38                                      ; $73C2: $FF
-    rst  $38                                      ; $73C3: $FF
-    rst  $38                                      ; $73C4: $FF
-    rst  $38                                      ; $73C5: $FF
-    rst  $38                                      ; $73C6: $FF
-    rst  $38                                      ; $73C7: $FF
-    rst  $38                                      ; $73C8: $FF
-    rst  $38                                      ; $73C9: $FF
-    rst  $38                                      ; $73CA: $FF
-    rst  $38                                      ; $73CB: $FF
-    rst  $38                                      ; $73CC: $FF
-    rst  $38                                      ; $73CD: $FF
-    rst  $38                                      ; $73CE: $FF
-    rst  $38                                      ; $73CF: $FF
-    rst  $38                                      ; $73D0: $FF
-    rst  $38                                      ; $73D1: $FF
-    rst  $38                                      ; $73D2: $FF
-    rst  $38                                      ; $73D3: $FF
-    rst  $38                                      ; $73D4: $FF
-    rst  $38                                      ; $73D5: $FF
-    rst  $38                                      ; $73D6: $FF
-    rst  $38                                      ; $73D7: $FF
-    rst  $38                                      ; $73D8: $FF
-    rst  $38                                      ; $73D9: $FF
-    rst  $38                                      ; $73DA: $FF
-    rst  $38                                      ; $73DB: $FF
-    rst  $38                                      ; $73DC: $FF
-    rst  $38                                      ; $73DD: $FF
-    rst  $38                                      ; $73DE: $FF
-    rst  $38                                      ; $73DF: $FF
-    rst  $38                                      ; $73E0: $FF
-    rst  $38                                      ; $73E1: $FF
-    rst  $38                                      ; $73E2: $FF
-    rst  $38                                      ; $73E3: $FF
-    rst  $38                                      ; $73E4: $FF
-    rst  $38                                      ; $73E5: $FF
-    rst  $38                                      ; $73E6: $FF
-    rst  $38                                      ; $73E7: $FF
-    rst  $38                                      ; $73E8: $FF
-    rst  $38                                      ; $73E9: $FF
-    rst  $38                                      ; $73EA: $FF
-    rst  $38                                      ; $73EB: $FF
-    rst  $38                                      ; $73EC: $FF
-    rst  $38                                      ; $73ED: $FF
-    rst  $38                                      ; $73EE: $FF
-    rst  $38                                      ; $73EF: $FF
-    rst  $38                                      ; $73F0: $FF
-    rst  $38                                      ; $73F1: $FF
-    rst  $38                                      ; $73F2: $FF
-    rst  $38                                      ; $73F3: $FF
-    rst  $38                                      ; $73F4: $FF
-    rst  $38                                      ; $73F5: $FF
-    rst  $38                                      ; $73F6: $FF
-    rst  $38                                      ; $73F7: $FF
-    rst  $38                                      ; $73F8: $FF
-    rst  $38                                      ; $73F9: $FF
-    rst  $38                                      ; $73FA: $FF
-    rst  $38                                      ; $73FB: $FF
-    rst  $38                                      ; $73FC: $FF
-    rst  $38                                      ; $73FD: $FF
-    rst  $38                                      ; $73FE: $FF
-    rst  $38                                      ; $73FF: $FF
-    rst  $38                                      ; $7400: $FF
-    rst  $38                                      ; $7401: $FF
-    rst  $38                                      ; $7402: $FF
-    rst  $38                                      ; $7403: $FF
-    rst  $38                                      ; $7404: $FF
-    rst  $38                                      ; $7405: $FF
-    rst  $38                                      ; $7406: $FF
-    rst  $38                                      ; $7407: $FF
-    rst  $38                                      ; $7408: $FF
-    rst  $38                                      ; $7409: $FF
-    rst  $38                                      ; $740A: $FF
-    rst  $38                                      ; $740B: $FF
-    rst  $38                                      ; $740C: $FF
-    rst  $38                                      ; $740D: $FF
-    rst  $38                                      ; $740E: $FF
-    rst  $38                                      ; $740F: $FF
-    rst  $38                                      ; $7410: $FF
-    rst  $38                                      ; $7411: $FF
-    rst  $38                                      ; $7412: $FF
-    rst  $38                                      ; $7413: $FF
-    rst  $38                                      ; $7414: $FF
-    rst  $38                                      ; $7415: $FF
-    rst  $38                                      ; $7416: $FF
-    rst  $38                                      ; $7417: $FF
-    rst  $38                                      ; $7418: $FF
-    rst  $38                                      ; $7419: $FF
-    rst  $38                                      ; $741A: $FF
-    rst  $38                                      ; $741B: $FF
-    rst  $38                                      ; $741C: $FF
-    rst  $38                                      ; $741D: $FF
-    rst  $38                                      ; $741E: $FF
-    rst  $38                                      ; $741F: $FF
-    rst  $38                                      ; $7420: $FF
-    rst  $38                                      ; $7421: $FF
-    rst  $38                                      ; $7422: $FF
-    rst  $38                                      ; $7423: $FF
-    rst  $38                                      ; $7424: $FF
-    rst  $38                                      ; $7425: $FF
-    rst  $38                                      ; $7426: $FF
-    rst  $38                                      ; $7427: $FF
-    rst  $38                                      ; $7428: $FF
-    rst  $38                                      ; $7429: $FF
-    rst  $38                                      ; $742A: $FF
-    rst  $38                                      ; $742B: $FF
-    rst  $38                                      ; $742C: $FF
-    rst  $38                                      ; $742D: $FF
-    rst  $38                                      ; $742E: $FF
-    rst  $38                                      ; $742F: $FF
-    rst  $38                                      ; $7430: $FF
-    rst  $38                                      ; $7431: $FF
-    rst  $38                                      ; $7432: $FF
-    rst  $38                                      ; $7433: $FF
-    rst  $38                                      ; $7434: $FF
-    rst  $38                                      ; $7435: $FF
-    rst  $38                                      ; $7436: $FF
-    rst  $38                                      ; $7437: $FF
-    rst  $38                                      ; $7438: $FF
-    rst  $38                                      ; $7439: $FF
-    rst  $38                                      ; $743A: $FF
-    rst  $38                                      ; $743B: $FF
-    rst  $38                                      ; $743C: $FF
-    rst  $38                                      ; $743D: $FF
-    rst  $38                                      ; $743E: $FF
-    rst  $38                                      ; $743F: $FF
-    rst  $38                                      ; $7440: $FF
-    rst  $38                                      ; $7441: $FF
-    rst  $38                                      ; $7442: $FF
-    rst  $38                                      ; $7443: $FF
-    rst  $38                                      ; $7444: $FF
-    rst  $38                                      ; $7445: $FF
-    rst  $38                                      ; $7446: $FF
-    rst  $38                                      ; $7447: $FF
-    rst  $38                                      ; $7448: $FF
-    rst  $38                                      ; $7449: $FF
-    rst  $38                                      ; $744A: $FF
-    rst  $38                                      ; $744B: $FF
-    rst  $38                                      ; $744C: $FF
-    rst  $38                                      ; $744D: $FF
-    rst  $38                                      ; $744E: $FF
-    rst  $38                                      ; $744F: $FF
-    rst  $38                                      ; $7450: $FF
-    rst  $38                                      ; $7451: $FF
-    rst  $38                                      ; $7452: $FF
-    rst  $38                                      ; $7453: $FF
-    rst  $38                                      ; $7454: $FF
-    rst  $38                                      ; $7455: $FF
-    rst  $38                                      ; $7456: $FF
-    rst  $38                                      ; $7457: $FF
-    rst  $38                                      ; $7458: $FF
-    rst  $38                                      ; $7459: $FF
-    rst  $38                                      ; $745A: $FF
-    rst  $38                                      ; $745B: $FF
-    rst  $38                                      ; $745C: $FF
-    rst  $38                                      ; $745D: $FF
-    rst  $38                                      ; $745E: $FF
-    rst  $38                                      ; $745F: $FF
-    rst  $38                                      ; $7460: $FF
-    rst  $38                                      ; $7461: $FF
-    rst  $38                                      ; $7462: $FF
-    rst  $38                                      ; $7463: $FF
-    rst  $38                                      ; $7464: $FF
-    rst  $38                                      ; $7465: $FF
-    rst  $38                                      ; $7466: $FF
-    rst  $38                                      ; $7467: $FF
-    rst  $38                                      ; $7468: $FF
-    rst  $38                                      ; $7469: $FF
-    rst  $38                                      ; $746A: $FF
-    rst  $38                                      ; $746B: $FF
-    rst  $38                                      ; $746C: $FF
-    rst  $38                                      ; $746D: $FF
-    rst  $38                                      ; $746E: $FF
-    rst  $38                                      ; $746F: $FF
-    rst  $38                                      ; $7470: $FF
-    rst  $38                                      ; $7471: $FF
-    rst  $38                                      ; $7472: $FF
-    rst  $38                                      ; $7473: $FF
-    rst  $38                                      ; $7474: $FF
-    rst  $38                                      ; $7475: $FF
-    rst  $38                                      ; $7476: $FF
-    rst  $38                                      ; $7477: $FF
-    rst  $38                                      ; $7478: $FF
-    rst  $38                                      ; $7479: $FF
-    rst  $38                                      ; $747A: $FF
-    rst  $38                                      ; $747B: $FF
-    rst  $38                                      ; $747C: $FF
-    rst  $38                                      ; $747D: $FF
-    rst  $38                                      ; $747E: $FF
-    rst  $38                                      ; $747F: $FF
-    rst  $38                                      ; $7480: $FF
-    rst  $38                                      ; $7481: $FF
-    rst  $38                                      ; $7482: $FF
-    rst  $38                                      ; $7483: $FF
-    rst  $38                                      ; $7484: $FF
-    rst  $38                                      ; $7485: $FF
-    rst  $38                                      ; $7486: $FF
-    rst  $38                                      ; $7487: $FF
-    rst  $38                                      ; $7488: $FF
-    rst  $38                                      ; $7489: $FF
-    rst  $38                                      ; $748A: $FF
-    rst  $38                                      ; $748B: $FF
-    rst  $38                                      ; $748C: $FF
-    rst  $38                                      ; $748D: $FF
-    rst  $38                                      ; $748E: $FF
-    rst  $38                                      ; $748F: $FF
-    rst  $38                                      ; $7490: $FF
-    rst  $38                                      ; $7491: $FF
-    rst  $38                                      ; $7492: $FF
-    rst  $38                                      ; $7493: $FF
-    rst  $38                                      ; $7494: $FF
-    rst  $38                                      ; $7495: $FF
-    rst  $38                                      ; $7496: $FF
-    rst  $38                                      ; $7497: $FF
-    rst  $38                                      ; $7498: $FF
-    rst  $38                                      ; $7499: $FF
-    rst  $38                                      ; $749A: $FF
-    rst  $38                                      ; $749B: $FF
-    rst  $38                                      ; $749C: $FF
-    rst  $38                                      ; $749D: $FF
-    rst  $38                                      ; $749E: $FF
-    rst  $38                                      ; $749F: $FF
-    rst  $38                                      ; $74A0: $FF
-    rst  $38                                      ; $74A1: $FF
-    rst  $38                                      ; $74A2: $FF
-    rst  $38                                      ; $74A3: $FF
-    rst  $38                                      ; $74A4: $FF
-    rst  $38                                      ; $74A5: $FF
-    rst  $38                                      ; $74A6: $FF
-    rst  $38                                      ; $74A7: $FF
-    rst  $38                                      ; $74A8: $FF
-    rst  $38                                      ; $74A9: $FF
-    rst  $38                                      ; $74AA: $FF
-    rst  $38                                      ; $74AB: $FF
-    rst  $38                                      ; $74AC: $FF
-    rst  $38                                      ; $74AD: $FF
-    rst  $38                                      ; $74AE: $FF
-    rst  $38                                      ; $74AF: $FF
-    rst  $38                                      ; $74B0: $FF
-    rst  $38                                      ; $74B1: $FF
-    rst  $38                                      ; $74B2: $FF
-    rst  $38                                      ; $74B3: $FF
-    rst  $38                                      ; $74B4: $FF
-    rst  $38                                      ; $74B5: $FF
-    rst  $38                                      ; $74B6: $FF
-    rst  $38                                      ; $74B7: $FF
-    rst  $38                                      ; $74B8: $FF
-    rst  $38                                      ; $74B9: $FF
-    rst  $38                                      ; $74BA: $FF
-    rst  $38                                      ; $74BB: $FF
-    rst  $38                                      ; $74BC: $FF
-    rst  $38                                      ; $74BD: $FF
-    rst  $38                                      ; $74BE: $FF
-    rst  $38                                      ; $74BF: $FF
-    rst  $38                                      ; $74C0: $FF
-    rst  $38                                      ; $74C1: $FF
-    rst  $38                                      ; $74C2: $FF
-    rst  $38                                      ; $74C3: $FF
-    rst  $38                                      ; $74C4: $FF
-    rst  $38                                      ; $74C5: $FF
-    rst  $38                                      ; $74C6: $FF
-    rst  $38                                      ; $74C7: $FF
-    rst  $38                                      ; $74C8: $FF
-    rst  $38                                      ; $74C9: $FF
-    rst  $38                                      ; $74CA: $FF
-    rst  $38                                      ; $74CB: $FF
-    rst  $38                                      ; $74CC: $FF
-    rst  $38                                      ; $74CD: $FF
-    rst  $38                                      ; $74CE: $FF
-    rst  $38                                      ; $74CF: $FF
-    rst  $38                                      ; $74D0: $FF
-    rst  $38                                      ; $74D1: $FF
-    rst  $38                                      ; $74D2: $FF
-    rst  $38                                      ; $74D3: $FF
-    rst  $38                                      ; $74D4: $FF
-    rst  $38                                      ; $74D5: $FF
-    rst  $38                                      ; $74D6: $FF
-    rst  $38                                      ; $74D7: $FF
-    rst  $38                                      ; $74D8: $FF
-    rst  $38                                      ; $74D9: $FF
-    rst  $38                                      ; $74DA: $FF
-    rst  $38                                      ; $74DB: $FF
-    rst  $38                                      ; $74DC: $FF
-    rst  $38                                      ; $74DD: $FF
-    rst  $38                                      ; $74DE: $FF
-    rst  $38                                      ; $74DF: $FF
-    rst  $38                                      ; $74E0: $FF
-    rst  $38                                      ; $74E1: $FF
-    rst  $38                                      ; $74E2: $FF
-    rst  $38                                      ; $74E3: $FF
-    rst  $38                                      ; $74E4: $FF
-    rst  $38                                      ; $74E5: $FF
-    rst  $38                                      ; $74E6: $FF
-    rst  $38                                      ; $74E7: $FF
-    rst  $38                                      ; $74E8: $FF
-    rst  $38                                      ; $74E9: $FF
-    rst  $38                                      ; $74EA: $FF
-    rst  $38                                      ; $74EB: $FF
-    rst  $38                                      ; $74EC: $FF
-    rst  $38                                      ; $74ED: $FF
-    rst  $38                                      ; $74EE: $FF
-    rst  $38                                      ; $74EF: $FF
-    rst  $38                                      ; $74F0: $FF
-    rst  $38                                      ; $74F1: $FF
-    rst  $38                                      ; $74F2: $FF
-    rst  $38                                      ; $74F3: $FF
-    rst  $38                                      ; $74F4: $FF
-    rst  $38                                      ; $74F5: $FF
-    rst  $38                                      ; $74F6: $FF
-    rst  $38                                      ; $74F7: $FF
-    rst  $38                                      ; $74F8: $FF
-    rst  $38                                      ; $74F9: $FF
-    rst  $38                                      ; $74FA: $FF
-    rst  $38                                      ; $74FB: $FF
-    rst  $38                                      ; $74FC: $FF
-    rst  $38                                      ; $74FD: $FF
-    rst  $38                                      ; $74FE: $FF
-    rst  $38                                      ; $74FF: $FF
-    rst  $38                                      ; $7500: $FF
-    rst  $38                                      ; $7501: $FF
-    rst  $38                                      ; $7502: $FF
-    rst  $38                                      ; $7503: $FF
-    rst  $38                                      ; $7504: $FF
-    rst  $38                                      ; $7505: $FF
-    rst  $38                                      ; $7506: $FF
-    rst  $38                                      ; $7507: $FF
-    rst  $38                                      ; $7508: $FF
-    rst  $38                                      ; $7509: $FF
-    rst  $38                                      ; $750A: $FF
-    rst  $38                                      ; $750B: $FF
-    rst  $38                                      ; $750C: $FF
-    rst  $38                                      ; $750D: $FF
-    rst  $38                                      ; $750E: $FF
-    rst  $38                                      ; $750F: $FF
-    rst  $38                                      ; $7510: $FF
-    rst  $38                                      ; $7511: $FF
-    rst  $38                                      ; $7512: $FF
-    rst  $38                                      ; $7513: $FF
-    rst  $38                                      ; $7514: $FF
-    rst  $38                                      ; $7515: $FF
-    rst  $38                                      ; $7516: $FF
-    rst  $38                                      ; $7517: $FF
-    rst  $38                                      ; $7518: $FF
-    rst  $38                                      ; $7519: $FF
-    rst  $38                                      ; $751A: $FF
-    rst  $38                                      ; $751B: $FF
-    rst  $38                                      ; $751C: $FF
-    rst  $38                                      ; $751D: $FF
-    rst  $38                                      ; $751E: $FF
-    rst  $38                                      ; $751F: $FF
-    rst  $38                                      ; $7520: $FF
-    rst  $38                                      ; $7521: $FF
-    rst  $38                                      ; $7522: $FF
-    rst  $38                                      ; $7523: $FF
-    rst  $38                                      ; $7524: $FF
-    rst  $38                                      ; $7525: $FF
-    rst  $38                                      ; $7526: $FF
-    rst  $38                                      ; $7527: $FF
-    rst  $38                                      ; $7528: $FF
-    rst  $38                                      ; $7529: $FF
-    rst  $38                                      ; $752A: $FF
-    rst  $38                                      ; $752B: $FF
-    rst  $38                                      ; $752C: $FF
-    rst  $38                                      ; $752D: $FF
-    rst  $38                                      ; $752E: $FF
-    rst  $38                                      ; $752F: $FF
-    rst  $38                                      ; $7530: $FF
-    rst  $38                                      ; $7531: $FF
-    rst  $38                                      ; $7532: $FF
-    rst  $38                                      ; $7533: $FF
-    rst  $38                                      ; $7534: $FF
-    rst  $38                                      ; $7535: $FF
-    rst  $38                                      ; $7536: $FF
-    rst  $38                                      ; $7537: $FF
-    rst  $38                                      ; $7538: $FF
-    rst  $38                                      ; $7539: $FF
-    rst  $38                                      ; $753A: $FF
-    rst  $38                                      ; $753B: $FF
-    rst  $38                                      ; $753C: $FF
-    rst  $38                                      ; $753D: $FF
-    rst  $38                                      ; $753E: $FF
-    rst  $38                                      ; $753F: $FF
-    rst  $38                                      ; $7540: $FF
-    rst  $38                                      ; $7541: $FF
-    rst  $38                                      ; $7542: $FF
-    rst  $38                                      ; $7543: $FF
-    rst  $38                                      ; $7544: $FF
-    rst  $38                                      ; $7545: $FF
-    rst  $38                                      ; $7546: $FF
-    rst  $38                                      ; $7547: $FF
-    rst  $38                                      ; $7548: $FF
-    rst  $38                                      ; $7549: $FF
-    rst  $38                                      ; $754A: $FF
-    rst  $38                                      ; $754B: $FF
-    rst  $38                                      ; $754C: $FF
-    rst  $38                                      ; $754D: $FF
-    rst  $38                                      ; $754E: $FF
-    rst  $38                                      ; $754F: $FF
-    rst  $38                                      ; $7550: $FF
-    rst  $38                                      ; $7551: $FF
-    rst  $38                                      ; $7552: $FF
-    rst  $38                                      ; $7553: $FF
-    rst  $38                                      ; $7554: $FF
-    rst  $38                                      ; $7555: $FF
-    rst  $38                                      ; $7556: $FF
-    rst  $38                                      ; $7557: $FF
-    rst  $38                                      ; $7558: $FF
-    rst  $38                                      ; $7559: $FF
-    rst  $38                                      ; $755A: $FF
-    rst  $38                                      ; $755B: $FF
-    rst  $38                                      ; $755C: $FF
-    rst  $38                                      ; $755D: $FF
-    rst  $38                                      ; $755E: $FF
-    rst  $38                                      ; $755F: $FF
-    rst  $38                                      ; $7560: $FF
-    rst  $38                                      ; $7561: $FF
-    rst  $38                                      ; $7562: $FF
-    rst  $38                                      ; $7563: $FF
-    rst  $38                                      ; $7564: $FF
-    rst  $38                                      ; $7565: $FF
-    rst  $38                                      ; $7566: $FF
-    rst  $38                                      ; $7567: $FF
-    rst  $38                                      ; $7568: $FF
-    rst  $38                                      ; $7569: $FF
-    rst  $38                                      ; $756A: $FF
-    rst  $38                                      ; $756B: $FF
-    rst  $38                                      ; $756C: $FF
-    rst  $38                                      ; $756D: $FF
-    rst  $38                                      ; $756E: $FF
-    rst  $38                                      ; $756F: $FF
-    rst  $38                                      ; $7570: $FF
-    rst  $38                                      ; $7571: $FF
-    rst  $38                                      ; $7572: $FF
-    rst  $38                                      ; $7573: $FF
-    rst  $38                                      ; $7574: $FF
-    rst  $38                                      ; $7575: $FF
-    rst  $38                                      ; $7576: $FF
-    rst  $38                                      ; $7577: $FF
-    rst  $38                                      ; $7578: $FF
-    rst  $38                                      ; $7579: $FF
-    rst  $38                                      ; $757A: $FF
-    rst  $38                                      ; $757B: $FF
-    rst  $38                                      ; $757C: $FF
-    rst  $38                                      ; $757D: $FF
-    rst  $38                                      ; $757E: $FF
-    rst  $38                                      ; $757F: $FF
-    rst  $38                                      ; $7580: $FF
-    rst  $38                                      ; $7581: $FF
-    rst  $38                                      ; $7582: $FF
-    rst  $38                                      ; $7583: $FF
-    rst  $38                                      ; $7584: $FF
-    rst  $38                                      ; $7585: $FF
-    rst  $38                                      ; $7586: $FF
-    rst  $38                                      ; $7587: $FF
-    rst  $38                                      ; $7588: $FF
-    rst  $38                                      ; $7589: $FF
-    rst  $38                                      ; $758A: $FF
-    rst  $38                                      ; $758B: $FF
-    rst  $38                                      ; $758C: $FF
-    rst  $38                                      ; $758D: $FF
-    rst  $38                                      ; $758E: $FF
-    rst  $38                                      ; $758F: $FF
-    rst  $38                                      ; $7590: $FF
-    rst  $38                                      ; $7591: $FF
-    rst  $38                                      ; $7592: $FF
-    rst  $38                                      ; $7593: $FF
-    rst  $38                                      ; $7594: $FF
-    rst  $38                                      ; $7595: $FF
-    rst  $38                                      ; $7596: $FF
-    rst  $38                                      ; $7597: $FF
-    rst  $38                                      ; $7598: $FF
-    rst  $38                                      ; $7599: $FF
-    rst  $38                                      ; $759A: $FF
-    rst  $38                                      ; $759B: $FF
-    rst  $38                                      ; $759C: $FF
-    rst  $38                                      ; $759D: $FF
-    rst  $38                                      ; $759E: $FF
-    rst  $38                                      ; $759F: $FF
-    rst  $38                                      ; $75A0: $FF
-    rst  $38                                      ; $75A1: $FF
-    rst  $38                                      ; $75A2: $FF
-    rst  $38                                      ; $75A3: $FF
-    rst  $38                                      ; $75A4: $FF
-    rst  $38                                      ; $75A5: $FF
-    rst  $38                                      ; $75A6: $FF
-    rst  $38                                      ; $75A7: $FF
-    rst  $38                                      ; $75A8: $FF
-    rst  $38                                      ; $75A9: $FF
-    rst  $38                                      ; $75AA: $FF
-    rst  $38                                      ; $75AB: $FF
-    rst  $38                                      ; $75AC: $FF
-    rst  $38                                      ; $75AD: $FF
-    rst  $38                                      ; $75AE: $FF
-    rst  $38                                      ; $75AF: $FF
-    rst  $38                                      ; $75B0: $FF
-    rst  $38                                      ; $75B1: $FF
-    rst  $38                                      ; $75B2: $FF
-    rst  $38                                      ; $75B3: $FF
-    rst  $38                                      ; $75B4: $FF
-    rst  $38                                      ; $75B5: $FF
-    rst  $38                                      ; $75B6: $FF
-    rst  $38                                      ; $75B7: $FF
-    rst  $38                                      ; $75B8: $FF
-    rst  $38                                      ; $75B9: $FF
-    rst  $38                                      ; $75BA: $FF
-    rst  $38                                      ; $75BB: $FF
-    rst  $38                                      ; $75BC: $FF
-    rst  $38                                      ; $75BD: $FF
-    rst  $38                                      ; $75BE: $FF
-    rst  $38                                      ; $75BF: $FF
-    rst  $38                                      ; $75C0: $FF
-    rst  $38                                      ; $75C1: $FF
-    rst  $38                                      ; $75C2: $FF
-    rst  $38                                      ; $75C3: $FF
-    rst  $38                                      ; $75C4: $FF
-    rst  $38                                      ; $75C5: $FF
-    rst  $38                                      ; $75C6: $FF
-    rst  $38                                      ; $75C7: $FF
-    rst  $38                                      ; $75C8: $FF
-    rst  $38                                      ; $75C9: $FF
-    rst  $38                                      ; $75CA: $FF
-    rst  $38                                      ; $75CB: $FF
-    rst  $38                                      ; $75CC: $FF
-    rst  $38                                      ; $75CD: $FF
-    rst  $38                                      ; $75CE: $FF
-    rst  $38                                      ; $75CF: $FF
-    rst  $38                                      ; $75D0: $FF
-    rst  $38                                      ; $75D1: $FF
-    rst  $38                                      ; $75D2: $FF
-    rst  $38                                      ; $75D3: $FF
-    rst  $38                                      ; $75D4: $FF
-    rst  $38                                      ; $75D5: $FF
-    rst  $38                                      ; $75D6: $FF
-    rst  $38                                      ; $75D7: $FF
-    rst  $38                                      ; $75D8: $FF
-    rst  $38                                      ; $75D9: $FF
-    rst  $38                                      ; $75DA: $FF
-    rst  $38                                      ; $75DB: $FF
-    rst  $38                                      ; $75DC: $FF
-    rst  $38                                      ; $75DD: $FF
-    rst  $38                                      ; $75DE: $FF
-    rst  $38                                      ; $75DF: $FF
-    rst  $38                                      ; $75E0: $FF
-    rst  $38                                      ; $75E1: $FF
-    rst  $38                                      ; $75E2: $FF
-    rst  $38                                      ; $75E3: $FF
-    rst  $38                                      ; $75E4: $FF
-    rst  $38                                      ; $75E5: $FF
-    rst  $38                                      ; $75E6: $FF
-    rst  $38                                      ; $75E7: $FF
-    rst  $38                                      ; $75E8: $FF
-    rst  $38                                      ; $75E9: $FF
-    rst  $38                                      ; $75EA: $FF
-    rst  $38                                      ; $75EB: $FF
-    rst  $38                                      ; $75EC: $FF
-    rst  $38                                      ; $75ED: $FF
-    rst  $38                                      ; $75EE: $FF
-    rst  $38                                      ; $75EF: $FF
-    rst  $38                                      ; $75F0: $FF
-    rst  $38                                      ; $75F1: $FF
-    rst  $38                                      ; $75F2: $FF
-    rst  $38                                      ; $75F3: $FF
-    rst  $38                                      ; $75F4: $FF
-    rst  $38                                      ; $75F5: $FF
-    rst  $38                                      ; $75F6: $FF
-    rst  $38                                      ; $75F7: $FF
-    rst  $38                                      ; $75F8: $FF
-    rst  $38                                      ; $75F9: $FF
-    rst  $38                                      ; $75FA: $FF
-    rst  $38                                      ; $75FB: $FF
-    rst  $38                                      ; $75FC: $FF
-    rst  $38                                      ; $75FD: $FF
-    rst  $38                                      ; $75FE: $FF
-    rst  $38                                      ; $75FF: $FF
-    rst  $38                                      ; $7600: $FF
-    rst  $38                                      ; $7601: $FF
-    rst  $38                                      ; $7602: $FF
-    rst  $38                                      ; $7603: $FF
-    rst  $38                                      ; $7604: $FF
-    rst  $38                                      ; $7605: $FF
-    rst  $38                                      ; $7606: $FF
-    rst  $38                                      ; $7607: $FF
-    rst  $38                                      ; $7608: $FF
-    rst  $38                                      ; $7609: $FF
-    rst  $38                                      ; $760A: $FF
-    rst  $38                                      ; $760B: $FF
-    rst  $38                                      ; $760C: $FF
-    rst  $38                                      ; $760D: $FF
-    rst  $38                                      ; $760E: $FF
-    rst  $38                                      ; $760F: $FF
-    rst  $38                                      ; $7610: $FF
-    rst  $38                                      ; $7611: $FF
-    rst  $38                                      ; $7612: $FF
-    rst  $38                                      ; $7613: $FF
-    rst  $38                                      ; $7614: $FF
-    rst  $38                                      ; $7615: $FF
-    rst  $38                                      ; $7616: $FF
-    rst  $38                                      ; $7617: $FF
-    rst  $38                                      ; $7618: $FF
-    rst  $38                                      ; $7619: $FF
-    rst  $38                                      ; $761A: $FF
-    rst  $38                                      ; $761B: $FF
-    rst  $38                                      ; $761C: $FF
-    rst  $38                                      ; $761D: $FF
-    rst  $38                                      ; $761E: $FF
-    rst  $38                                      ; $761F: $FF
-    rst  $38                                      ; $7620: $FF
-    rst  $38                                      ; $7621: $FF
-    rst  $38                                      ; $7622: $FF
-    rst  $38                                      ; $7623: $FF
-    rst  $38                                      ; $7624: $FF
-    rst  $38                                      ; $7625: $FF
-    rst  $38                                      ; $7626: $FF
-    rst  $38                                      ; $7627: $FF
-    rst  $38                                      ; $7628: $FF
-    rst  $38                                      ; $7629: $FF
-    rst  $38                                      ; $762A: $FF
-    rst  $38                                      ; $762B: $FF
-    rst  $38                                      ; $762C: $FF
-    rst  $38                                      ; $762D: $FF
-    rst  $38                                      ; $762E: $FF
-    rst  $38                                      ; $762F: $FF
-    rst  $38                                      ; $7630: $FF
-    rst  $38                                      ; $7631: $FF
-    rst  $38                                      ; $7632: $FF
-    rst  $38                                      ; $7633: $FF
-    rst  $38                                      ; $7634: $FF
-    rst  $38                                      ; $7635: $FF
-    rst  $38                                      ; $7636: $FF
-    rst  $38                                      ; $7637: $FF
-    rst  $38                                      ; $7638: $FF
-    rst  $38                                      ; $7639: $FF
-    rst  $38                                      ; $763A: $FF
-    rst  $38                                      ; $763B: $FF
-    rst  $38                                      ; $763C: $FF
-    rst  $38                                      ; $763D: $FF
-    rst  $38                                      ; $763E: $FF
-    rst  $38                                      ; $763F: $FF
-    rst  $38                                      ; $7640: $FF
-    rst  $38                                      ; $7641: $FF
-    rst  $38                                      ; $7642: $FF
-    rst  $38                                      ; $7643: $FF
-    rst  $38                                      ; $7644: $FF
-    rst  $38                                      ; $7645: $FF
-    rst  $38                                      ; $7646: $FF
-    rst  $38                                      ; $7647: $FF
-    rst  $38                                      ; $7648: $FF
-    rst  $38                                      ; $7649: $FF
-    rst  $38                                      ; $764A: $FF
-    rst  $38                                      ; $764B: $FF
-    rst  $38                                      ; $764C: $FF
-    rst  $38                                      ; $764D: $FF
-    rst  $38                                      ; $764E: $FF
-    rst  $38                                      ; $764F: $FF
-    rst  $38                                      ; $7650: $FF
-    rst  $38                                      ; $7651: $FF
-    rst  $38                                      ; $7652: $FF
-    rst  $38                                      ; $7653: $FF
-    rst  $38                                      ; $7654: $FF
-    rst  $38                                      ; $7655: $FF
-    rst  $38                                      ; $7656: $FF
-    rst  $38                                      ; $7657: $FF
-    rst  $38                                      ; $7658: $FF
-    rst  $38                                      ; $7659: $FF
-    rst  $38                                      ; $765A: $FF
-    rst  $38                                      ; $765B: $FF
-    rst  $38                                      ; $765C: $FF
-    rst  $38                                      ; $765D: $FF
-    rst  $38                                      ; $765E: $FF
-    rst  $38                                      ; $765F: $FF
-    rst  $38                                      ; $7660: $FF
-    rst  $38                                      ; $7661: $FF
-    rst  $38                                      ; $7662: $FF
-    rst  $38                                      ; $7663: $FF
-    rst  $38                                      ; $7664: $FF
-    rst  $38                                      ; $7665: $FF
-    rst  $38                                      ; $7666: $FF
-    rst  $38                                      ; $7667: $FF
-    rst  $38                                      ; $7668: $FF
-    rst  $38                                      ; $7669: $FF
-    rst  $38                                      ; $766A: $FF
-    rst  $38                                      ; $766B: $FF
-    rst  $38                                      ; $766C: $FF
-    rst  $38                                      ; $766D: $FF
-    rst  $38                                      ; $766E: $FF
-    rst  $38                                      ; $766F: $FF
-    rst  $38                                      ; $7670: $FF
-    rst  $38                                      ; $7671: $FF
-    rst  $38                                      ; $7672: $FF
-    rst  $38                                      ; $7673: $FF
-    rst  $38                                      ; $7674: $FF
-    rst  $38                                      ; $7675: $FF
-    rst  $38                                      ; $7676: $FF
-    rst  $38                                      ; $7677: $FF
-    rst  $38                                      ; $7678: $FF
-    rst  $38                                      ; $7679: $FF
-    rst  $38                                      ; $767A: $FF
-    rst  $38                                      ; $767B: $FF
-    rst  $38                                      ; $767C: $FF
-    rst  $38                                      ; $767D: $FF
-    rst  $38                                      ; $767E: $FF
-    rst  $38                                      ; $767F: $FF
-    rst  $38                                      ; $7680: $FF
-    rst  $38                                      ; $7681: $FF
-    rst  $38                                      ; $7682: $FF
-    rst  $38                                      ; $7683: $FF
-    rst  $38                                      ; $7684: $FF
-    rst  $38                                      ; $7685: $FF
-    rst  $38                                      ; $7686: $FF
-    rst  $38                                      ; $7687: $FF
-    rst  $38                                      ; $7688: $FF
-    rst  $38                                      ; $7689: $FF
-    rst  $38                                      ; $768A: $FF
-    rst  $38                                      ; $768B: $FF
-    rst  $38                                      ; $768C: $FF
-    rst  $38                                      ; $768D: $FF
-    rst  $38                                      ; $768E: $FF
-    rst  $38                                      ; $768F: $FF
-    rst  $38                                      ; $7690: $FF
-    rst  $38                                      ; $7691: $FF
-    rst  $38                                      ; $7692: $FF
-    rst  $38                                      ; $7693: $FF
-    rst  $38                                      ; $7694: $FF
-    rst  $38                                      ; $7695: $FF
-    rst  $38                                      ; $7696: $FF
-    rst  $38                                      ; $7697: $FF
-    rst  $38                                      ; $7698: $FF
-    rst  $38                                      ; $7699: $FF
-    rst  $38                                      ; $769A: $FF
-    rst  $38                                      ; $769B: $FF
-    rst  $38                                      ; $769C: $FF
-    rst  $38                                      ; $769D: $FF
-    rst  $38                                      ; $769E: $FF
-    rst  $38                                      ; $769F: $FF
-    rst  $38                                      ; $76A0: $FF
-    rst  $38                                      ; $76A1: $FF
-    rst  $38                                      ; $76A2: $FF
-    rst  $38                                      ; $76A3: $FF
-    rst  $38                                      ; $76A4: $FF
-    rst  $38                                      ; $76A5: $FF
-    rst  $38                                      ; $76A6: $FF
-    rst  $38                                      ; $76A7: $FF
-    rst  $38                                      ; $76A8: $FF
-    rst  $38                                      ; $76A9: $FF
-    rst  $38                                      ; $76AA: $FF
-    rst  $38                                      ; $76AB: $FF
-    rst  $38                                      ; $76AC: $FF
-    rst  $38                                      ; $76AD: $FF
-    rst  $38                                      ; $76AE: $FF
-    rst  $38                                      ; $76AF: $FF
-    rst  $38                                      ; $76B0: $FF
-    rst  $38                                      ; $76B1: $FF
-    rst  $38                                      ; $76B2: $FF
-    rst  $38                                      ; $76B3: $FF
-    rst  $38                                      ; $76B4: $FF
-    rst  $38                                      ; $76B5: $FF
-    rst  $38                                      ; $76B6: $FF
-    rst  $38                                      ; $76B7: $FF
-    rst  $38                                      ; $76B8: $FF
-    rst  $38                                      ; $76B9: $FF
-    rst  $38                                      ; $76BA: $FF
-    rst  $38                                      ; $76BB: $FF
-    rst  $38                                      ; $76BC: $FF
-    rst  $38                                      ; $76BD: $FF
-    rst  $38                                      ; $76BE: $FF
-    rst  $38                                      ; $76BF: $FF
-    rst  $38                                      ; $76C0: $FF
-    rst  $38                                      ; $76C1: $FF
-    rst  $38                                      ; $76C2: $FF
-    rst  $38                                      ; $76C3: $FF
-    rst  $38                                      ; $76C4: $FF
-    rst  $38                                      ; $76C5: $FF
-    rst  $38                                      ; $76C6: $FF
-    rst  $38                                      ; $76C7: $FF
-    rst  $38                                      ; $76C8: $FF
-    rst  $38                                      ; $76C9: $FF
-    rst  $38                                      ; $76CA: $FF
-    rst  $38                                      ; $76CB: $FF
-    rst  $38                                      ; $76CC: $FF
-    rst  $38                                      ; $76CD: $FF
-    rst  $38                                      ; $76CE: $FF
-    rst  $38                                      ; $76CF: $FF
-    rst  $38                                      ; $76D0: $FF
-    rst  $38                                      ; $76D1: $FF
-    rst  $38                                      ; $76D2: $FF
-    rst  $38                                      ; $76D3: $FF
-    rst  $38                                      ; $76D4: $FF
-    rst  $38                                      ; $76D5: $FF
-    rst  $38                                      ; $76D6: $FF
-    rst  $38                                      ; $76D7: $FF
-    rst  $38                                      ; $76D8: $FF
-    rst  $38                                      ; $76D9: $FF
-    rst  $38                                      ; $76DA: $FF
-    rst  $38                                      ; $76DB: $FF
-    rst  $38                                      ; $76DC: $FF
-    rst  $38                                      ; $76DD: $FF
-    rst  $38                                      ; $76DE: $FF
-    rst  $38                                      ; $76DF: $FF
-    rst  $38                                      ; $76E0: $FF
-    rst  $38                                      ; $76E1: $FF
-    rst  $38                                      ; $76E2: $FF
-    rst  $38                                      ; $76E3: $FF
-    rst  $38                                      ; $76E4: $FF
-    rst  $38                                      ; $76E5: $FF
-    rst  $38                                      ; $76E6: $FF
-    rst  $38                                      ; $76E7: $FF
-    rst  $38                                      ; $76E8: $FF
-    rst  $38                                      ; $76E9: $FF
-    rst  $38                                      ; $76EA: $FF
-    rst  $38                                      ; $76EB: $FF
-    rst  $38                                      ; $76EC: $FF
-    rst  $38                                      ; $76ED: $FF
-    rst  $38                                      ; $76EE: $FF
-    rst  $38                                      ; $76EF: $FF
-    rst  $38                                      ; $76F0: $FF
-    rst  $38                                      ; $76F1: $FF
-    rst  $38                                      ; $76F2: $FF
-    rst  $38                                      ; $76F3: $FF
-    rst  $38                                      ; $76F4: $FF
-    rst  $38                                      ; $76F5: $FF
-    rst  $38                                      ; $76F6: $FF
-    rst  $38                                      ; $76F7: $FF
-    rst  $38                                      ; $76F8: $FF
-    rst  $38                                      ; $76F9: $FF
-    rst  $38                                      ; $76FA: $FF
-    rst  $38                                      ; $76FB: $FF
-    rst  $38                                      ; $76FC: $FF
-    rst  $38                                      ; $76FD: $FF
-    rst  $38                                      ; $76FE: $FF
-    rst  $38                                      ; $76FF: $FF
-    rst  $38                                      ; $7700: $FF
-    rst  $38                                      ; $7701: $FF
-    rst  $38                                      ; $7702: $FF
-    rst  $38                                      ; $7703: $FF
-    rst  $38                                      ; $7704: $FF
-    rst  $38                                      ; $7705: $FF
-    rst  $38                                      ; $7706: $FF
-    rst  $38                                      ; $7707: $FF
-    rst  $38                                      ; $7708: $FF
-    rst  $38                                      ; $7709: $FF
-    rst  $38                                      ; $770A: $FF
-    rst  $38                                      ; $770B: $FF
-    rst  $38                                      ; $770C: $FF
-    rst  $38                                      ; $770D: $FF
-    rst  $38                                      ; $770E: $FF
-    rst  $38                                      ; $770F: $FF
-    rst  $38                                      ; $7710: $FF
-    rst  $38                                      ; $7711: $FF
-    rst  $38                                      ; $7712: $FF
-    rst  $38                                      ; $7713: $FF
-    rst  $38                                      ; $7714: $FF
-    rst  $38                                      ; $7715: $FF
-    rst  $38                                      ; $7716: $FF
-    rst  $38                                      ; $7717: $FF
-    rst  $38                                      ; $7718: $FF
-    rst  $38                                      ; $7719: $FF
-    rst  $38                                      ; $771A: $FF
-    rst  $38                                      ; $771B: $FF
-    rst  $38                                      ; $771C: $FF
-    rst  $38                                      ; $771D: $FF
-    rst  $38                                      ; $771E: $FF
-    rst  $38                                      ; $771F: $FF
-    rst  $38                                      ; $7720: $FF
-    rst  $38                                      ; $7721: $FF
-    rst  $38                                      ; $7722: $FF
-    rst  $38                                      ; $7723: $FF
-    rst  $38                                      ; $7724: $FF
-    rst  $38                                      ; $7725: $FF
-    rst  $38                                      ; $7726: $FF
-    rst  $38                                      ; $7727: $FF
-    rst  $38                                      ; $7728: $FF
-    rst  $38                                      ; $7729: $FF
-    rst  $38                                      ; $772A: $FF
-    rst  $38                                      ; $772B: $FF
-    rst  $38                                      ; $772C: $FF
-    rst  $38                                      ; $772D: $FF
-    rst  $38                                      ; $772E: $FF
-    rst  $38                                      ; $772F: $FF
-    rst  $38                                      ; $7730: $FF
-    rst  $38                                      ; $7731: $FF
-    rst  $38                                      ; $7732: $FF
-    rst  $38                                      ; $7733: $FF
-    rst  $38                                      ; $7734: $FF
-    rst  $38                                      ; $7735: $FF
-    rst  $38                                      ; $7736: $FF
-    rst  $38                                      ; $7737: $FF
-    rst  $38                                      ; $7738: $FF
-    rst  $38                                      ; $7739: $FF
-    rst  $38                                      ; $773A: $FF
-    rst  $38                                      ; $773B: $FF
-    rst  $38                                      ; $773C: $FF
-    rst  $38                                      ; $773D: $FF
-    rst  $38                                      ; $773E: $FF
-    rst  $38                                      ; $773F: $FF
-    rst  $38                                      ; $7740: $FF
-    rst  $38                                      ; $7741: $FF
-    rst  $38                                      ; $7742: $FF
-    rst  $38                                      ; $7743: $FF
-    rst  $38                                      ; $7744: $FF
-    rst  $38                                      ; $7745: $FF
-    rst  $38                                      ; $7746: $FF
-    rst  $38                                      ; $7747: $FF
-    rst  $38                                      ; $7748: $FF
-    rst  $38                                      ; $7749: $FF
-    rst  $38                                      ; $774A: $FF
-    rst  $38                                      ; $774B: $FF
-    rst  $38                                      ; $774C: $FF
-    rst  $38                                      ; $774D: $FF
-    rst  $38                                      ; $774E: $FF
-    rst  $38                                      ; $774F: $FF
-    rst  $38                                      ; $7750: $FF
-    rst  $38                                      ; $7751: $FF
-    rst  $38                                      ; $7752: $FF
-    rst  $38                                      ; $7753: $FF
-    rst  $38                                      ; $7754: $FF
-    rst  $38                                      ; $7755: $FF
-    rst  $38                                      ; $7756: $FF
-    rst  $38                                      ; $7757: $FF
-    rst  $38                                      ; $7758: $FF
-    rst  $38                                      ; $7759: $FF
-    rst  $38                                      ; $775A: $FF
-    rst  $38                                      ; $775B: $FF
-    rst  $38                                      ; $775C: $FF
-    rst  $38                                      ; $775D: $FF
-    rst  $38                                      ; $775E: $FF
-    rst  $38                                      ; $775F: $FF
-    rst  $38                                      ; $7760: $FF
-    rst  $38                                      ; $7761: $FF
-    rst  $38                                      ; $7762: $FF
-    rst  $38                                      ; $7763: $FF
-    rst  $38                                      ; $7764: $FF
-    rst  $38                                      ; $7765: $FF
-    rst  $38                                      ; $7766: $FF
-    rst  $38                                      ; $7767: $FF
-    rst  $38                                      ; $7768: $FF
-    rst  $38                                      ; $7769: $FF
-    rst  $38                                      ; $776A: $FF
-    rst  $38                                      ; $776B: $FF
-    rst  $38                                      ; $776C: $FF
-    rst  $38                                      ; $776D: $FF
-    rst  $38                                      ; $776E: $FF
-    rst  $38                                      ; $776F: $FF
-    rst  $38                                      ; $7770: $FF
-    rst  $38                                      ; $7771: $FF
-    rst  $38                                      ; $7772: $FF
-    rst  $38                                      ; $7773: $FF
-    rst  $38                                      ; $7774: $FF
-    rst  $38                                      ; $7775: $FF
-    rst  $38                                      ; $7776: $FF
-    rst  $38                                      ; $7777: $FF
-    rst  $38                                      ; $7778: $FF
-    rst  $38                                      ; $7779: $FF
-    rst  $38                                      ; $777A: $FF
-    rst  $38                                      ; $777B: $FF
-    rst  $38                                      ; $777C: $FF
-    rst  $38                                      ; $777D: $FF
-    rst  $38                                      ; $777E: $FF
-    rst  $38                                      ; $777F: $FF
-    rst  $38                                      ; $7780: $FF
-    rst  $38                                      ; $7781: $FF
-    rst  $38                                      ; $7782: $FF
-    rst  $38                                      ; $7783: $FF
-    rst  $38                                      ; $7784: $FF
-    rst  $38                                      ; $7785: $FF
-    rst  $38                                      ; $7786: $FF
-    rst  $38                                      ; $7787: $FF
-    rst  $38                                      ; $7788: $FF
-    rst  $38                                      ; $7789: $FF
-    rst  $38                                      ; $778A: $FF
-    rst  $38                                      ; $778B: $FF
-    rst  $38                                      ; $778C: $FF
-    rst  $38                                      ; $778D: $FF
-    rst  $38                                      ; $778E: $FF
-    rst  $38                                      ; $778F: $FF
-    rst  $38                                      ; $7790: $FF
-    rst  $38                                      ; $7791: $FF
-    rst  $38                                      ; $7792: $FF
-    rst  $38                                      ; $7793: $FF
-    rst  $38                                      ; $7794: $FF
-    rst  $38                                      ; $7795: $FF
-    rst  $38                                      ; $7796: $FF
-    rst  $38                                      ; $7797: $FF
-    rst  $38                                      ; $7798: $FF
-    rst  $38                                      ; $7799: $FF
-    rst  $38                                      ; $779A: $FF
-    rst  $38                                      ; $779B: $FF
-    rst  $38                                      ; $779C: $FF
-    rst  $38                                      ; $779D: $FF
-    rst  $38                                      ; $779E: $FF
-    rst  $38                                      ; $779F: $FF
-    rst  $38                                      ; $77A0: $FF
-    rst  $38                                      ; $77A1: $FF
-    rst  $38                                      ; $77A2: $FF
-    rst  $38                                      ; $77A3: $FF
-    rst  $38                                      ; $77A4: $FF
-    rst  $38                                      ; $77A5: $FF
-    rst  $38                                      ; $77A6: $FF
-    rst  $38                                      ; $77A7: $FF
-    rst  $38                                      ; $77A8: $FF
-    rst  $38                                      ; $77A9: $FF
-    rst  $38                                      ; $77AA: $FF
-    rst  $38                                      ; $77AB: $FF
-    rst  $38                                      ; $77AC: $FF
-    rst  $38                                      ; $77AD: $FF
-    rst  $38                                      ; $77AE: $FF
-    rst  $38                                      ; $77AF: $FF
-    rst  $38                                      ; $77B0: $FF
-    rst  $38                                      ; $77B1: $FF
-    rst  $38                                      ; $77B2: $FF
-    rst  $38                                      ; $77B3: $FF
-    rst  $38                                      ; $77B4: $FF
-    rst  $38                                      ; $77B5: $FF
-    rst  $38                                      ; $77B6: $FF
-    rst  $38                                      ; $77B7: $FF
-    rst  $38                                      ; $77B8: $FF
-    rst  $38                                      ; $77B9: $FF
-    rst  $38                                      ; $77BA: $FF
-    rst  $38                                      ; $77BB: $FF
-    rst  $38                                      ; $77BC: $FF
-    rst  $38                                      ; $77BD: $FF
-    rst  $38                                      ; $77BE: $FF
-    rst  $38                                      ; $77BF: $FF
-    rst  $38                                      ; $77C0: $FF
-    rst  $38                                      ; $77C1: $FF
-    rst  $38                                      ; $77C2: $FF
-    rst  $38                                      ; $77C3: $FF
-    rst  $38                                      ; $77C4: $FF
-    rst  $38                                      ; $77C5: $FF
-    rst  $38                                      ; $77C6: $FF
-    rst  $38                                      ; $77C7: $FF
-    rst  $38                                      ; $77C8: $FF
-    rst  $38                                      ; $77C9: $FF
-    rst  $38                                      ; $77CA: $FF
-    rst  $38                                      ; $77CB: $FF
-    rst  $38                                      ; $77CC: $FF
-    rst  $38                                      ; $77CD: $FF
-    rst  $38                                      ; $77CE: $FF
-    rst  $38                                      ; $77CF: $FF
-    rst  $38                                      ; $77D0: $FF
-    rst  $38                                      ; $77D1: $FF
-    rst  $38                                      ; $77D2: $FF
-    rst  $38                                      ; $77D3: $FF
-    rst  $38                                      ; $77D4: $FF
-    rst  $38                                      ; $77D5: $FF
-    rst  $38                                      ; $77D6: $FF
-    rst  $38                                      ; $77D7: $FF
-    rst  $38                                      ; $77D8: $FF
-    rst  $38                                      ; $77D9: $FF
-    rst  $38                                      ; $77DA: $FF
-    rst  $38                                      ; $77DB: $FF
-    rst  $38                                      ; $77DC: $FF
-    rst  $38                                      ; $77DD: $FF
-    rst  $38                                      ; $77DE: $FF
-    rst  $38                                      ; $77DF: $FF
-    rst  $38                                      ; $77E0: $FF
-    rst  $38                                      ; $77E1: $FF
-    rst  $38                                      ; $77E2: $FF
-    rst  $38                                      ; $77E3: $FF
-    rst  $38                                      ; $77E4: $FF
-    rst  $38                                      ; $77E5: $FF
-    rst  $38                                      ; $77E6: $FF
-    rst  $38                                      ; $77E7: $FF
-    rst  $38                                      ; $77E8: $FF
-    rst  $38                                      ; $77E9: $FF
-    rst  $38                                      ; $77EA: $FF
-    rst  $38                                      ; $77EB: $FF
-    rst  $38                                      ; $77EC: $FF
-    rst  $38                                      ; $77ED: $FF
-    rst  $38                                      ; $77EE: $FF
-    rst  $38                                      ; $77EF: $FF
-    rst  $38                                      ; $77F0: $FF
-    rst  $38                                      ; $77F1: $FF
-    rst  $38                                      ; $77F2: $FF
-    rst  $38                                      ; $77F3: $FF
-    rst  $38                                      ; $77F4: $FF
-    rst  $38                                      ; $77F5: $FF
-    rst  $38                                      ; $77F6: $FF
-    rst  $38                                      ; $77F7: $FF
-    rst  $38                                      ; $77F8: $FF
-    rst  $38                                      ; $77F9: $FF
-    rst  $38                                      ; $77FA: $FF
-    rst  $38                                      ; $77FB: $FF
-    rst  $38                                      ; $77FC: $FF
-    rst  $38                                      ; $77FD: $FF
-    rst  $38                                      ; $77FE: $FF
-    rst  $38                                      ; $77FF: $FF
-    rst  $38                                      ; $7800: $FF
-    rst  $38                                      ; $7801: $FF
-    rst  $38                                      ; $7802: $FF
-    rst  $38                                      ; $7803: $FF
-    rst  $38                                      ; $7804: $FF
-    rst  $38                                      ; $7805: $FF
-    rst  $38                                      ; $7806: $FF
-    rst  $38                                      ; $7807: $FF
-    rst  $38                                      ; $7808: $FF
-    rst  $38                                      ; $7809: $FF
-    rst  $38                                      ; $780A: $FF
-    rst  $38                                      ; $780B: $FF
-    rst  $38                                      ; $780C: $FF
-    rst  $38                                      ; $780D: $FF
-    rst  $38                                      ; $780E: $FF
-    rst  $38                                      ; $780F: $FF
-    rst  $38                                      ; $7810: $FF
-    rst  $38                                      ; $7811: $FF
-    rst  $38                                      ; $7812: $FF
-    rst  $38                                      ; $7813: $FF
-    rst  $38                                      ; $7814: $FF
-    rst  $38                                      ; $7815: $FF
-    rst  $38                                      ; $7816: $FF
-    rst  $38                                      ; $7817: $FF
-    rst  $38                                      ; $7818: $FF
-    rst  $38                                      ; $7819: $FF
-    rst  $38                                      ; $781A: $FF
-    rst  $38                                      ; $781B: $FF
-    rst  $38                                      ; $781C: $FF
-    rst  $38                                      ; $781D: $FF
-    rst  $38                                      ; $781E: $FF
-    rst  $38                                      ; $781F: $FF
-    rst  $38                                      ; $7820: $FF
-    rst  $38                                      ; $7821: $FF
-    rst  $38                                      ; $7822: $FF
-    rst  $38                                      ; $7823: $FF
-    rst  $38                                      ; $7824: $FF
-    rst  $38                                      ; $7825: $FF
-    rst  $38                                      ; $7826: $FF
-    rst  $38                                      ; $7827: $FF
-    rst  $38                                      ; $7828: $FF
-    rst  $38                                      ; $7829: $FF
-    rst  $38                                      ; $782A: $FF
-    rst  $38                                      ; $782B: $FF
-    rst  $38                                      ; $782C: $FF
-    rst  $38                                      ; $782D: $FF
-    rst  $38                                      ; $782E: $FF
-    rst  $38                                      ; $782F: $FF
-    rst  $38                                      ; $7830: $FF
-    rst  $38                                      ; $7831: $FF
-    rst  $38                                      ; $7832: $FF
-    rst  $38                                      ; $7833: $FF
-    rst  $38                                      ; $7834: $FF
-    rst  $38                                      ; $7835: $FF
-    rst  $38                                      ; $7836: $FF
-    rst  $38                                      ; $7837: $FF
-    rst  $38                                      ; $7838: $FF
-    rst  $38                                      ; $7839: $FF
-    rst  $38                                      ; $783A: $FF
-    rst  $38                                      ; $783B: $FF
-    rst  $38                                      ; $783C: $FF
-    rst  $38                                      ; $783D: $FF
-    rst  $38                                      ; $783E: $FF
-    rst  $38                                      ; $783F: $FF
-    rst  $38                                      ; $7840: $FF
-    rst  $38                                      ; $7841: $FF
-    rst  $38                                      ; $7842: $FF
-    rst  $38                                      ; $7843: $FF
-    rst  $38                                      ; $7844: $FF
-    rst  $38                                      ; $7845: $FF
-    rst  $38                                      ; $7846: $FF
-    rst  $38                                      ; $7847: $FF
-    rst  $38                                      ; $7848: $FF
-    rst  $38                                      ; $7849: $FF
-    rst  $38                                      ; $784A: $FF
-    rst  $38                                      ; $784B: $FF
-    rst  $38                                      ; $784C: $FF
-    rst  $38                                      ; $784D: $FF
-    rst  $38                                      ; $784E: $FF
-    rst  $38                                      ; $784F: $FF
-    rst  $38                                      ; $7850: $FF
-    rst  $38                                      ; $7851: $FF
-    rst  $38                                      ; $7852: $FF
-    rst  $38                                      ; $7853: $FF
-    rst  $38                                      ; $7854: $FF
-    rst  $38                                      ; $7855: $FF
-    rst  $38                                      ; $7856: $FF
-    rst  $38                                      ; $7857: $FF
-    rst  $38                                      ; $7858: $FF
-    rst  $38                                      ; $7859: $FF
-    rst  $38                                      ; $785A: $FF
-    rst  $38                                      ; $785B: $FF
-    rst  $38                                      ; $785C: $FF
-    rst  $38                                      ; $785D: $FF
-    rst  $38                                      ; $785E: $FF
-    rst  $38                                      ; $785F: $FF
-    rst  $38                                      ; $7860: $FF
-    rst  $38                                      ; $7861: $FF
-    rst  $38                                      ; $7862: $FF
-    rst  $38                                      ; $7863: $FF
-    rst  $38                                      ; $7864: $FF
-    rst  $38                                      ; $7865: $FF
-    rst  $38                                      ; $7866: $FF
-    rst  $38                                      ; $7867: $FF
-    rst  $38                                      ; $7868: $FF
-    rst  $38                                      ; $7869: $FF
-    rst  $38                                      ; $786A: $FF
-    rst  $38                                      ; $786B: $FF
-    rst  $38                                      ; $786C: $FF
-    rst  $38                                      ; $786D: $FF
-    rst  $38                                      ; $786E: $FF
-    rst  $38                                      ; $786F: $FF
-    rst  $38                                      ; $7870: $FF
-    rst  $38                                      ; $7871: $FF
-    rst  $38                                      ; $7872: $FF
-    rst  $38                                      ; $7873: $FF
-    rst  $38                                      ; $7874: $FF
-    rst  $38                                      ; $7875: $FF
-    rst  $38                                      ; $7876: $FF
-    rst  $38                                      ; $7877: $FF
-    rst  $38                                      ; $7878: $FF
-    rst  $38                                      ; $7879: $FF
-    rst  $38                                      ; $787A: $FF
-    rst  $38                                      ; $787B: $FF
-    rst  $38                                      ; $787C: $FF
-    rst  $38                                      ; $787D: $FF
-    rst  $38                                      ; $787E: $FF
-    rst  $38                                      ; $787F: $FF
-    rst  $38                                      ; $7880: $FF
-    rst  $38                                      ; $7881: $FF
-    rst  $38                                      ; $7882: $FF
-    rst  $38                                      ; $7883: $FF
-    rst  $38                                      ; $7884: $FF
-    rst  $38                                      ; $7885: $FF
-    rst  $38                                      ; $7886: $FF
-    rst  $38                                      ; $7887: $FF
-    rst  $38                                      ; $7888: $FF
-    rst  $38                                      ; $7889: $FF
-    rst  $38                                      ; $788A: $FF
-    rst  $38                                      ; $788B: $FF
-    rst  $38                                      ; $788C: $FF
-    rst  $38                                      ; $788D: $FF
-    rst  $38                                      ; $788E: $FF
-    rst  $38                                      ; $788F: $FF
-    rst  $38                                      ; $7890: $FF
-    rst  $38                                      ; $7891: $FF
-    rst  $38                                      ; $7892: $FF
-    rst  $38                                      ; $7893: $FF
-    rst  $38                                      ; $7894: $FF
-    rst  $38                                      ; $7895: $FF
-    rst  $38                                      ; $7896: $FF
-    rst  $38                                      ; $7897: $FF
-    rst  $38                                      ; $7898: $FF
-    rst  $38                                      ; $7899: $FF
-    rst  $38                                      ; $789A: $FF
-    rst  $38                                      ; $789B: $FF
-    rst  $38                                      ; $789C: $FF
-    rst  $38                                      ; $789D: $FF
-    rst  $38                                      ; $789E: $FF
-    rst  $38                                      ; $789F: $FF
-    rst  $38                                      ; $78A0: $FF
-    rst  $38                                      ; $78A1: $FF
-    rst  $38                                      ; $78A2: $FF
-    rst  $38                                      ; $78A3: $FF
-    rst  $38                                      ; $78A4: $FF
-    rst  $38                                      ; $78A5: $FF
-    rst  $38                                      ; $78A6: $FF
-    rst  $38                                      ; $78A7: $FF
-    rst  $38                                      ; $78A8: $FF
-    rst  $38                                      ; $78A9: $FF
-    rst  $38                                      ; $78AA: $FF
-    rst  $38                                      ; $78AB: $FF
-    rst  $38                                      ; $78AC: $FF
-    rst  $38                                      ; $78AD: $FF
-    rst  $38                                      ; $78AE: $FF
-    rst  $38                                      ; $78AF: $FF
-    rst  $38                                      ; $78B0: $FF
-    rst  $38                                      ; $78B1: $FF
-    rst  $38                                      ; $78B2: $FF
-    rst  $38                                      ; $78B3: $FF
-    rst  $38                                      ; $78B4: $FF
-    rst  $38                                      ; $78B5: $FF
-    rst  $38                                      ; $78B6: $FF
-    rst  $38                                      ; $78B7: $FF
-    rst  $38                                      ; $78B8: $FF
-    rst  $38                                      ; $78B9: $FF
-    rst  $38                                      ; $78BA: $FF
-    rst  $38                                      ; $78BB: $FF
-    rst  $38                                      ; $78BC: $FF
-    rst  $38                                      ; $78BD: $FF
-    rst  $38                                      ; $78BE: $FF
-    rst  $38                                      ; $78BF: $FF
-    rst  $38                                      ; $78C0: $FF
-    rst  $38                                      ; $78C1: $FF
-    rst  $38                                      ; $78C2: $FF
-    rst  $38                                      ; $78C3: $FF
-    rst  $38                                      ; $78C4: $FF
-    rst  $38                                      ; $78C5: $FF
-    rst  $38                                      ; $78C6: $FF
-    rst  $38                                      ; $78C7: $FF
-    rst  $38                                      ; $78C8: $FF
-    rst  $38                                      ; $78C9: $FF
-    rst  $38                                      ; $78CA: $FF
-    rst  $38                                      ; $78CB: $FF
-    rst  $38                                      ; $78CC: $FF
-    rst  $38                                      ; $78CD: $FF
-    rst  $38                                      ; $78CE: $FF
-    rst  $38                                      ; $78CF: $FF
-    rst  $38                                      ; $78D0: $FF
-    rst  $38                                      ; $78D1: $FF
-    rst  $38                                      ; $78D2: $FF
-    rst  $38                                      ; $78D3: $FF
-    rst  $38                                      ; $78D4: $FF
-    rst  $38                                      ; $78D5: $FF
-    rst  $38                                      ; $78D6: $FF
-    rst  $38                                      ; $78D7: $FF
-    rst  $38                                      ; $78D8: $FF
-    rst  $38                                      ; $78D9: $FF
-    rst  $38                                      ; $78DA: $FF
-    rst  $38                                      ; $78DB: $FF
-    rst  $38                                      ; $78DC: $FF
-    rst  $38                                      ; $78DD: $FF
-    rst  $38                                      ; $78DE: $FF
-    rst  $38                                      ; $78DF: $FF
-    rst  $38                                      ; $78E0: $FF
-    rst  $38                                      ; $78E1: $FF
-    rst  $38                                      ; $78E2: $FF
-    rst  $38                                      ; $78E3: $FF
-    rst  $38                                      ; $78E4: $FF
-    rst  $38                                      ; $78E5: $FF
-    rst  $38                                      ; $78E6: $FF
-    rst  $38                                      ; $78E7: $FF
-    rst  $38                                      ; $78E8: $FF
-    rst  $38                                      ; $78E9: $FF
-    rst  $38                                      ; $78EA: $FF
-    rst  $38                                      ; $78EB: $FF
-    rst  $38                                      ; $78EC: $FF
-    rst  $38                                      ; $78ED: $FF
-    rst  $38                                      ; $78EE: $FF
-    rst  $38                                      ; $78EF: $FF
-    rst  $38                                      ; $78F0: $FF
-    rst  $38                                      ; $78F1: $FF
-    rst  $38                                      ; $78F2: $FF
-    rst  $38                                      ; $78F3: $FF
-    rst  $38                                      ; $78F4: $FF
-    rst  $38                                      ; $78F5: $FF
-    rst  $38                                      ; $78F6: $FF
-    rst  $38                                      ; $78F7: $FF
-    rst  $38                                      ; $78F8: $FF
-    rst  $38                                      ; $78F9: $FF
-    rst  $38                                      ; $78FA: $FF
-    rst  $38                                      ; $78FB: $FF
-    rst  $38                                      ; $78FC: $FF
-    rst  $38                                      ; $78FD: $FF
-    rst  $38                                      ; $78FE: $FF
-    rst  $38                                      ; $78FF: $FF
-    rst  $38                                      ; $7900: $FF
-    rst  $38                                      ; $7901: $FF
-    rst  $38                                      ; $7902: $FF
-    rst  $38                                      ; $7903: $FF
-    rst  $38                                      ; $7904: $FF
-    rst  $38                                      ; $7905: $FF
-    rst  $38                                      ; $7906: $FF
-    rst  $38                                      ; $7907: $FF
-    rst  $38                                      ; $7908: $FF
-    rst  $38                                      ; $7909: $FF
-    rst  $38                                      ; $790A: $FF
-    rst  $38                                      ; $790B: $FF
-    rst  $38                                      ; $790C: $FF
-    rst  $38                                      ; $790D: $FF
-    rst  $38                                      ; $790E: $FF
-    rst  $38                                      ; $790F: $FF
-    rst  $38                                      ; $7910: $FF
-    rst  $38                                      ; $7911: $FF
-    rst  $38                                      ; $7912: $FF
-    rst  $38                                      ; $7913: $FF
-    rst  $38                                      ; $7914: $FF
-    rst  $38                                      ; $7915: $FF
-    rst  $38                                      ; $7916: $FF
-    rst  $38                                      ; $7917: $FF
-    rst  $38                                      ; $7918: $FF
-    rst  $38                                      ; $7919: $FF
-    rst  $38                                      ; $791A: $FF
-    rst  $38                                      ; $791B: $FF
-    rst  $38                                      ; $791C: $FF
-    rst  $38                                      ; $791D: $FF
-    rst  $38                                      ; $791E: $FF
-    rst  $38                                      ; $791F: $FF
-    rst  $38                                      ; $7920: $FF
-    rst  $38                                      ; $7921: $FF
-    rst  $38                                      ; $7922: $FF
-    rst  $38                                      ; $7923: $FF
-    rst  $38                                      ; $7924: $FF
-    rst  $38                                      ; $7925: $FF
-    rst  $38                                      ; $7926: $FF
-    rst  $38                                      ; $7927: $FF
-    rst  $38                                      ; $7928: $FF
-    rst  $38                                      ; $7929: $FF
-    rst  $38                                      ; $792A: $FF
-    rst  $38                                      ; $792B: $FF
-    rst  $38                                      ; $792C: $FF
-    rst  $38                                      ; $792D: $FF
-    rst  $38                                      ; $792E: $FF
-    rst  $38                                      ; $792F: $FF
-    rst  $38                                      ; $7930: $FF
-    rst  $38                                      ; $7931: $FF
-    rst  $38                                      ; $7932: $FF
-    rst  $38                                      ; $7933: $FF
-    rst  $38                                      ; $7934: $FF
-    rst  $38                                      ; $7935: $FF
-    rst  $38                                      ; $7936: $FF
-    rst  $38                                      ; $7937: $FF
-    rst  $38                                      ; $7938: $FF
-    rst  $38                                      ; $7939: $FF
-    rst  $38                                      ; $793A: $FF
-    rst  $38                                      ; $793B: $FF
-    rst  $38                                      ; $793C: $FF
-    rst  $38                                      ; $793D: $FF
-    rst  $38                                      ; $793E: $FF
-    rst  $38                                      ; $793F: $FF
-    rst  $38                                      ; $7940: $FF
-    rst  $38                                      ; $7941: $FF
-    rst  $38                                      ; $7942: $FF
-    rst  $38                                      ; $7943: $FF
-    rst  $38                                      ; $7944: $FF
-    rst  $38                                      ; $7945: $FF
-    rst  $38                                      ; $7946: $FF
-    rst  $38                                      ; $7947: $FF
-    rst  $38                                      ; $7948: $FF
-    rst  $38                                      ; $7949: $FF
-    rst  $38                                      ; $794A: $FF
-    rst  $38                                      ; $794B: $FF
-    rst  $38                                      ; $794C: $FF
-    rst  $38                                      ; $794D: $FF
-    rst  $38                                      ; $794E: $FF
-    rst  $38                                      ; $794F: $FF
-    rst  $38                                      ; $7950: $FF
-    rst  $38                                      ; $7951: $FF
-    rst  $38                                      ; $7952: $FF
-    rst  $38                                      ; $7953: $FF
-    rst  $38                                      ; $7954: $FF
-    rst  $38                                      ; $7955: $FF
-    rst  $38                                      ; $7956: $FF
-    rst  $38                                      ; $7957: $FF
-    rst  $38                                      ; $7958: $FF
-    rst  $38                                      ; $7959: $FF
-    rst  $38                                      ; $795A: $FF
-    rst  $38                                      ; $795B: $FF
-    rst  $38                                      ; $795C: $FF
-    rst  $38                                      ; $795D: $FF
-    rst  $38                                      ; $795E: $FF
-    rst  $38                                      ; $795F: $FF
-    rst  $38                                      ; $7960: $FF
-    rst  $38                                      ; $7961: $FF
-    rst  $38                                      ; $7962: $FF
-    rst  $38                                      ; $7963: $FF
-    rst  $38                                      ; $7964: $FF
-    rst  $38                                      ; $7965: $FF
-    rst  $38                                      ; $7966: $FF
-    rst  $38                                      ; $7967: $FF
-    rst  $38                                      ; $7968: $FF
-    rst  $38                                      ; $7969: $FF
-    rst  $38                                      ; $796A: $FF
-    rst  $38                                      ; $796B: $FF
-    rst  $38                                      ; $796C: $FF
-    rst  $38                                      ; $796D: $FF
-    rst  $38                                      ; $796E: $FF
-    rst  $38                                      ; $796F: $FF
-    rst  $38                                      ; $7970: $FF
-    rst  $38                                      ; $7971: $FF
-    rst  $38                                      ; $7972: $FF
-    rst  $38                                      ; $7973: $FF
-    rst  $38                                      ; $7974: $FF
-    rst  $38                                      ; $7975: $FF
-    rst  $38                                      ; $7976: $FF
-    rst  $38                                      ; $7977: $FF
-    rst  $38                                      ; $7978: $FF
-    rst  $38                                      ; $7979: $FF
-    rst  $38                                      ; $797A: $FF
-    rst  $38                                      ; $797B: $FF
-    rst  $38                                      ; $797C: $FF
-    rst  $38                                      ; $797D: $FF
-    rst  $38                                      ; $797E: $FF
-    rst  $38                                      ; $797F: $FF
-    rst  $38                                      ; $7980: $FF
-    rst  $38                                      ; $7981: $FF
-    rst  $38                                      ; $7982: $FF
-    rst  $38                                      ; $7983: $FF
-    rst  $38                                      ; $7984: $FF
-    rst  $38                                      ; $7985: $FF
-    rst  $38                                      ; $7986: $FF
-    rst  $38                                      ; $7987: $FF
-    rst  $38                                      ; $7988: $FF
-    rst  $38                                      ; $7989: $FF
-    rst  $38                                      ; $798A: $FF
-    rst  $38                                      ; $798B: $FF
-    rst  $38                                      ; $798C: $FF
-    rst  $38                                      ; $798D: $FF
-    rst  $38                                      ; $798E: $FF
-    rst  $38                                      ; $798F: $FF
-    rst  $38                                      ; $7990: $FF
-    rst  $38                                      ; $7991: $FF
-    rst  $38                                      ; $7992: $FF
-    rst  $38                                      ; $7993: $FF
-    rst  $38                                      ; $7994: $FF
-    rst  $38                                      ; $7995: $FF
-    rst  $38                                      ; $7996: $FF
-    rst  $38                                      ; $7997: $FF
-    rst  $38                                      ; $7998: $FF
-    rst  $38                                      ; $7999: $FF
-    rst  $38                                      ; $799A: $FF
-    rst  $38                                      ; $799B: $FF
-    rst  $38                                      ; $799C: $FF
-    rst  $38                                      ; $799D: $FF
-    rst  $38                                      ; $799E: $FF
-    rst  $38                                      ; $799F: $FF
-    rst  $38                                      ; $79A0: $FF
-    rst  $38                                      ; $79A1: $FF
-    rst  $38                                      ; $79A2: $FF
-    rst  $38                                      ; $79A3: $FF
-    rst  $38                                      ; $79A4: $FF
-    rst  $38                                      ; $79A5: $FF
-    rst  $38                                      ; $79A6: $FF
-    rst  $38                                      ; $79A7: $FF
-    rst  $38                                      ; $79A8: $FF
-    rst  $38                                      ; $79A9: $FF
-    rst  $38                                      ; $79AA: $FF
-    rst  $38                                      ; $79AB: $FF
-    rst  $38                                      ; $79AC: $FF
-    rst  $38                                      ; $79AD: $FF
-    rst  $38                                      ; $79AE: $FF
-    rst  $38                                      ; $79AF: $FF
-    rst  $38                                      ; $79B0: $FF
-    rst  $38                                      ; $79B1: $FF
-    rst  $38                                      ; $79B2: $FF
-    rst  $38                                      ; $79B3: $FF
-    rst  $38                                      ; $79B4: $FF
-    rst  $38                                      ; $79B5: $FF
-    rst  $38                                      ; $79B6: $FF
-    rst  $38                                      ; $79B7: $FF
-    rst  $38                                      ; $79B8: $FF
-    rst  $38                                      ; $79B9: $FF
-    rst  $38                                      ; $79BA: $FF
-    rst  $38                                      ; $79BB: $FF
-    rst  $38                                      ; $79BC: $FF
-    rst  $38                                      ; $79BD: $FF
-    rst  $38                                      ; $79BE: $FF
-    rst  $38                                      ; $79BF: $FF
-    rst  $38                                      ; $79C0: $FF
-    rst  $38                                      ; $79C1: $FF
-    rst  $38                                      ; $79C2: $FF
-    rst  $38                                      ; $79C3: $FF
-    rst  $38                                      ; $79C4: $FF
-    rst  $38                                      ; $79C5: $FF
-    rst  $38                                      ; $79C6: $FF
-    rst  $38                                      ; $79C7: $FF
-    rst  $38                                      ; $79C8: $FF
-    rst  $38                                      ; $79C9: $FF
-    rst  $38                                      ; $79CA: $FF
-    rst  $38                                      ; $79CB: $FF
-    rst  $38                                      ; $79CC: $FF
-    rst  $38                                      ; $79CD: $FF
-    rst  $38                                      ; $79CE: $FF
-    rst  $38                                      ; $79CF: $FF
-    rst  $38                                      ; $79D0: $FF
-    rst  $38                                      ; $79D1: $FF
-    rst  $38                                      ; $79D2: $FF
-    rst  $38                                      ; $79D3: $FF
-    rst  $38                                      ; $79D4: $FF
-    rst  $38                                      ; $79D5: $FF
-    rst  $38                                      ; $79D6: $FF
-    rst  $38                                      ; $79D7: $FF
-    rst  $38                                      ; $79D8: $FF
-    rst  $38                                      ; $79D9: $FF
-    rst  $38                                      ; $79DA: $FF
-    rst  $38                                      ; $79DB: $FF
-    rst  $38                                      ; $79DC: $FF
-    rst  $38                                      ; $79DD: $FF
-    rst  $38                                      ; $79DE: $FF
-    rst  $38                                      ; $79DF: $FF
-    rst  $38                                      ; $79E0: $FF
-    rst  $38                                      ; $79E1: $FF
-    rst  $38                                      ; $79E2: $FF
-    rst  $38                                      ; $79E3: $FF
-    rst  $38                                      ; $79E4: $FF
-    rst  $38                                      ; $79E5: $FF
-    rst  $38                                      ; $79E6: $FF
-    rst  $38                                      ; $79E7: $FF
-    rst  $38                                      ; $79E8: $FF
-    rst  $38                                      ; $79E9: $FF
-    rst  $38                                      ; $79EA: $FF
-    rst  $38                                      ; $79EB: $FF
-    rst  $38                                      ; $79EC: $FF
-    rst  $38                                      ; $79ED: $FF
-    rst  $38                                      ; $79EE: $FF
-    rst  $38                                      ; $79EF: $FF
-    rst  $38                                      ; $79F0: $FF
-    rst  $38                                      ; $79F1: $FF
-    rst  $38                                      ; $79F2: $FF
-    rst  $38                                      ; $79F3: $FF
-    rst  $38                                      ; $79F4: $FF
-    rst  $38                                      ; $79F5: $FF
-    rst  $38                                      ; $79F6: $FF
-    rst  $38                                      ; $79F7: $FF
-    rst  $38                                      ; $79F8: $FF
-    rst  $38                                      ; $79F9: $FF
-    rst  $38                                      ; $79FA: $FF
-    rst  $38                                      ; $79FB: $FF
-    rst  $38                                      ; $79FC: $FF
-    rst  $38                                      ; $79FD: $FF
-    rst  $38                                      ; $79FE: $FF
-    rst  $38                                      ; $79FF: $FF
-    rst  $38                                      ; $7A00: $FF
-    rst  $38                                      ; $7A01: $FF
-    rst  $38                                      ; $7A02: $FF
-    rst  $38                                      ; $7A03: $FF
-    rst  $38                                      ; $7A04: $FF
-    rst  $38                                      ; $7A05: $FF
-    rst  $38                                      ; $7A06: $FF
-    rst  $38                                      ; $7A07: $FF
-    rst  $38                                      ; $7A08: $FF
-    rst  $38                                      ; $7A09: $FF
-    rst  $38                                      ; $7A0A: $FF
-    rst  $38                                      ; $7A0B: $FF
-    rst  $38                                      ; $7A0C: $FF
-    rst  $38                                      ; $7A0D: $FF
-    rst  $38                                      ; $7A0E: $FF
-    rst  $38                                      ; $7A0F: $FF
-    rst  $38                                      ; $7A10: $FF
-    rst  $38                                      ; $7A11: $FF
-    rst  $38                                      ; $7A12: $FF
-    rst  $38                                      ; $7A13: $FF
-    rst  $38                                      ; $7A14: $FF
-    rst  $38                                      ; $7A15: $FF
-    rst  $38                                      ; $7A16: $FF
-    rst  $38                                      ; $7A17: $FF
-    rst  $38                                      ; $7A18: $FF
-    rst  $38                                      ; $7A19: $FF
-    rst  $38                                      ; $7A1A: $FF
-    rst  $38                                      ; $7A1B: $FF
-    rst  $38                                      ; $7A1C: $FF
-    rst  $38                                      ; $7A1D: $FF
-    rst  $38                                      ; $7A1E: $FF
-    rst  $38                                      ; $7A1F: $FF
-    rst  $38                                      ; $7A20: $FF
-    rst  $38                                      ; $7A21: $FF
-    rst  $38                                      ; $7A22: $FF
-    rst  $38                                      ; $7A23: $FF
-    rst  $38                                      ; $7A24: $FF
-    rst  $38                                      ; $7A25: $FF
-    rst  $38                                      ; $7A26: $FF
-    rst  $38                                      ; $7A27: $FF
-    rst  $38                                      ; $7A28: $FF
-    rst  $38                                      ; $7A29: $FF
-    rst  $38                                      ; $7A2A: $FF
-    rst  $38                                      ; $7A2B: $FF
-    rst  $38                                      ; $7A2C: $FF
-    rst  $38                                      ; $7A2D: $FF
-    rst  $38                                      ; $7A2E: $FF
-    rst  $38                                      ; $7A2F: $FF
-    rst  $38                                      ; $7A30: $FF
-    rst  $38                                      ; $7A31: $FF
-    rst  $38                                      ; $7A32: $FF
-    rst  $38                                      ; $7A33: $FF
-    rst  $38                                      ; $7A34: $FF
-    rst  $38                                      ; $7A35: $FF
-    rst  $38                                      ; $7A36: $FF
-    rst  $38                                      ; $7A37: $FF
-    rst  $38                                      ; $7A38: $FF
-    rst  $38                                      ; $7A39: $FF
-    rst  $38                                      ; $7A3A: $FF
-    rst  $38                                      ; $7A3B: $FF
-    rst  $38                                      ; $7A3C: $FF
-    rst  $38                                      ; $7A3D: $FF
-    rst  $38                                      ; $7A3E: $FF
-    rst  $38                                      ; $7A3F: $FF
-    rst  $38                                      ; $7A40: $FF
-    rst  $38                                      ; $7A41: $FF
-    rst  $38                                      ; $7A42: $FF
-    rst  $38                                      ; $7A43: $FF
-    rst  $38                                      ; $7A44: $FF
-    rst  $38                                      ; $7A45: $FF
-    rst  $38                                      ; $7A46: $FF
-    rst  $38                                      ; $7A47: $FF
-    rst  $38                                      ; $7A48: $FF
-    rst  $38                                      ; $7A49: $FF
-    rst  $38                                      ; $7A4A: $FF
-    rst  $38                                      ; $7A4B: $FF
-    rst  $38                                      ; $7A4C: $FF
-    rst  $38                                      ; $7A4D: $FF
-    rst  $38                                      ; $7A4E: $FF
-    rst  $38                                      ; $7A4F: $FF
-    rst  $38                                      ; $7A50: $FF
-    rst  $38                                      ; $7A51: $FF
-    rst  $38                                      ; $7A52: $FF
-    rst  $38                                      ; $7A53: $FF
-    rst  $38                                      ; $7A54: $FF
-    rst  $38                                      ; $7A55: $FF
-    rst  $38                                      ; $7A56: $FF
-    rst  $38                                      ; $7A57: $FF
-    rst  $38                                      ; $7A58: $FF
-    rst  $38                                      ; $7A59: $FF
-    rst  $38                                      ; $7A5A: $FF
-    rst  $38                                      ; $7A5B: $FF
-    rst  $38                                      ; $7A5C: $FF
-    rst  $38                                      ; $7A5D: $FF
-    rst  $38                                      ; $7A5E: $FF
-    rst  $38                                      ; $7A5F: $FF
-    rst  $38                                      ; $7A60: $FF
-    rst  $38                                      ; $7A61: $FF
-    rst  $38                                      ; $7A62: $FF
-    rst  $38                                      ; $7A63: $FF
-    rst  $38                                      ; $7A64: $FF
-    rst  $38                                      ; $7A65: $FF
-    rst  $38                                      ; $7A66: $FF
-    rst  $38                                      ; $7A67: $FF
-    rst  $38                                      ; $7A68: $FF
-    rst  $38                                      ; $7A69: $FF
-    rst  $38                                      ; $7A6A: $FF
-    rst  $38                                      ; $7A6B: $FF
-    rst  $38                                      ; $7A6C: $FF
-    rst  $38                                      ; $7A6D: $FF
-    rst  $38                                      ; $7A6E: $FF
-    rst  $38                                      ; $7A6F: $FF
-    rst  $38                                      ; $7A70: $FF
-    rst  $38                                      ; $7A71: $FF
-    rst  $38                                      ; $7A72: $FF
-    rst  $38                                      ; $7A73: $FF
-    rst  $38                                      ; $7A74: $FF
-    rst  $38                                      ; $7A75: $FF
-    rst  $38                                      ; $7A76: $FF
-    rst  $38                                      ; $7A77: $FF
-    rst  $38                                      ; $7A78: $FF
-    rst  $38                                      ; $7A79: $FF
-    rst  $38                                      ; $7A7A: $FF
-    rst  $38                                      ; $7A7B: $FF
-    rst  $38                                      ; $7A7C: $FF
-    rst  $38                                      ; $7A7D: $FF
-    rst  $38                                      ; $7A7E: $FF
-    rst  $38                                      ; $7A7F: $FF
-    rst  $38                                      ; $7A80: $FF
-    rst  $38                                      ; $7A81: $FF
-    rst  $38                                      ; $7A82: $FF
-    rst  $38                                      ; $7A83: $FF
-    rst  $38                                      ; $7A84: $FF
-    rst  $38                                      ; $7A85: $FF
-    rst  $38                                      ; $7A86: $FF
-    rst  $38                                      ; $7A87: $FF
-    rst  $38                                      ; $7A88: $FF
-    rst  $38                                      ; $7A89: $FF
-    rst  $38                                      ; $7A8A: $FF
-    rst  $38                                      ; $7A8B: $FF
-    rst  $38                                      ; $7A8C: $FF
-    rst  $38                                      ; $7A8D: $FF
-    rst  $38                                      ; $7A8E: $FF
-    rst  $38                                      ; $7A8F: $FF
-    rst  $38                                      ; $7A90: $FF
-    rst  $38                                      ; $7A91: $FF
-    rst  $38                                      ; $7A92: $FF
-    rst  $38                                      ; $7A93: $FF
-    rst  $38                                      ; $7A94: $FF
-    rst  $38                                      ; $7A95: $FF
-    rst  $38                                      ; $7A96: $FF
-    rst  $38                                      ; $7A97: $FF
-    rst  $38                                      ; $7A98: $FF
-    rst  $38                                      ; $7A99: $FF
-    rst  $38                                      ; $7A9A: $FF
-    rst  $38                                      ; $7A9B: $FF
-    rst  $38                                      ; $7A9C: $FF
-    rst  $38                                      ; $7A9D: $FF
-    rst  $38                                      ; $7A9E: $FF
-    rst  $38                                      ; $7A9F: $FF
-    rst  $38                                      ; $7AA0: $FF
-    rst  $38                                      ; $7AA1: $FF
-    rst  $38                                      ; $7AA2: $FF
-    rst  $38                                      ; $7AA3: $FF
-    rst  $38                                      ; $7AA4: $FF
-    rst  $38                                      ; $7AA5: $FF
-    rst  $38                                      ; $7AA6: $FF
-    rst  $38                                      ; $7AA7: $FF
-    rst  $38                                      ; $7AA8: $FF
-    rst  $38                                      ; $7AA9: $FF
-    rst  $38                                      ; $7AAA: $FF
-    rst  $38                                      ; $7AAB: $FF
-    rst  $38                                      ; $7AAC: $FF
-    rst  $38                                      ; $7AAD: $FF
-    rst  $38                                      ; $7AAE: $FF
-    rst  $38                                      ; $7AAF: $FF
-    rst  $38                                      ; $7AB0: $FF
-    rst  $38                                      ; $7AB1: $FF
-    rst  $38                                      ; $7AB2: $FF
-    rst  $38                                      ; $7AB3: $FF
-    rst  $38                                      ; $7AB4: $FF
-    rst  $38                                      ; $7AB5: $FF
-    rst  $38                                      ; $7AB6: $FF
-    rst  $38                                      ; $7AB7: $FF
-    rst  $38                                      ; $7AB8: $FF
-    rst  $38                                      ; $7AB9: $FF
-    rst  $38                                      ; $7ABA: $FF
-    rst  $38                                      ; $7ABB: $FF
-    rst  $38                                      ; $7ABC: $FF
-    rst  $38                                      ; $7ABD: $FF
-    rst  $38                                      ; $7ABE: $FF
-    rst  $38                                      ; $7ABF: $FF
-    rst  $38                                      ; $7AC0: $FF
-    rst  $38                                      ; $7AC1: $FF
-    rst  $38                                      ; $7AC2: $FF
-    rst  $38                                      ; $7AC3: $FF
-    rst  $38                                      ; $7AC4: $FF
-    rst  $38                                      ; $7AC5: $FF
-    rst  $38                                      ; $7AC6: $FF
-    rst  $38                                      ; $7AC7: $FF
-    rst  $38                                      ; $7AC8: $FF
-    rst  $38                                      ; $7AC9: $FF
-    rst  $38                                      ; $7ACA: $FF
-    rst  $38                                      ; $7ACB: $FF
-    rst  $38                                      ; $7ACC: $FF
-    rst  $38                                      ; $7ACD: $FF
-    rst  $38                                      ; $7ACE: $FF
-    rst  $38                                      ; $7ACF: $FF
-    rst  $38                                      ; $7AD0: $FF
-    rst  $38                                      ; $7AD1: $FF
-    rst  $38                                      ; $7AD2: $FF
-    rst  $38                                      ; $7AD3: $FF
-    rst  $38                                      ; $7AD4: $FF
-    rst  $38                                      ; $7AD5: $FF
-    rst  $38                                      ; $7AD6: $FF
-    rst  $38                                      ; $7AD7: $FF
-    rst  $38                                      ; $7AD8: $FF
-    rst  $38                                      ; $7AD9: $FF
-    rst  $38                                      ; $7ADA: $FF
-    rst  $38                                      ; $7ADB: $FF
-    rst  $38                                      ; $7ADC: $FF
-    rst  $38                                      ; $7ADD: $FF
-    rst  $38                                      ; $7ADE: $FF
-    rst  $38                                      ; $7ADF: $FF
-    rst  $38                                      ; $7AE0: $FF
-    rst  $38                                      ; $7AE1: $FF
-    rst  $38                                      ; $7AE2: $FF
-    rst  $38                                      ; $7AE3: $FF
-    rst  $38                                      ; $7AE4: $FF
-    rst  $38                                      ; $7AE5: $FF
-    rst  $38                                      ; $7AE6: $FF
-    rst  $38                                      ; $7AE7: $FF
-    rst  $38                                      ; $7AE8: $FF
-    rst  $38                                      ; $7AE9: $FF
-    rst  $38                                      ; $7AEA: $FF
-    rst  $38                                      ; $7AEB: $FF
-    rst  $38                                      ; $7AEC: $FF
-    rst  $38                                      ; $7AED: $FF
-    rst  $38                                      ; $7AEE: $FF
-    rst  $38                                      ; $7AEF: $FF
-    rst  $38                                      ; $7AF0: $FF
-    rst  $38                                      ; $7AF1: $FF
-    rst  $38                                      ; $7AF2: $FF
-    rst  $38                                      ; $7AF3: $FF
-    rst  $38                                      ; $7AF4: $FF
-    rst  $38                                      ; $7AF5: $FF
-    rst  $38                                      ; $7AF6: $FF
-    rst  $38                                      ; $7AF7: $FF
-    rst  $38                                      ; $7AF8: $FF
-    rst  $38                                      ; $7AF9: $FF
-    rst  $38                                      ; $7AFA: $FF
-    rst  $38                                      ; $7AFB: $FF
-    rst  $38                                      ; $7AFC: $FF
-    rst  $38                                      ; $7AFD: $FF
-    rst  $38                                      ; $7AFE: $FF
-    rst  $38                                      ; $7AFF: $FF
-    rst  $38                                      ; $7B00: $FF
-    rst  $38                                      ; $7B01: $FF
-    rst  $38                                      ; $7B02: $FF
-    rst  $38                                      ; $7B03: $FF
-    rst  $38                                      ; $7B04: $FF
-    rst  $38                                      ; $7B05: $FF
-    rst  $38                                      ; $7B06: $FF
-    rst  $38                                      ; $7B07: $FF
-    rst  $38                                      ; $7B08: $FF
-    rst  $38                                      ; $7B09: $FF
-    rst  $38                                      ; $7B0A: $FF
-    rst  $38                                      ; $7B0B: $FF
-    rst  $38                                      ; $7B0C: $FF
-    rst  $38                                      ; $7B0D: $FF
-    rst  $38                                      ; $7B0E: $FF
-    rst  $38                                      ; $7B0F: $FF
-    rst  $38                                      ; $7B10: $FF
-    rst  $38                                      ; $7B11: $FF
-    rst  $38                                      ; $7B12: $FF
-    rst  $38                                      ; $7B13: $FF
-    rst  $38                                      ; $7B14: $FF
-    rst  $38                                      ; $7B15: $FF
-    rst  $38                                      ; $7B16: $FF
-    rst  $38                                      ; $7B17: $FF
-    rst  $38                                      ; $7B18: $FF
-    rst  $38                                      ; $7B19: $FF
-    rst  $38                                      ; $7B1A: $FF
-    rst  $38                                      ; $7B1B: $FF
-    rst  $38                                      ; $7B1C: $FF
-    rst  $38                                      ; $7B1D: $FF
-    rst  $38                                      ; $7B1E: $FF
-    rst  $38                                      ; $7B1F: $FF
-    rst  $38                                      ; $7B20: $FF
-    rst  $38                                      ; $7B21: $FF
-    rst  $38                                      ; $7B22: $FF
-    rst  $38                                      ; $7B23: $FF
-    rst  $38                                      ; $7B24: $FF
-    rst  $38                                      ; $7B25: $FF
-    rst  $38                                      ; $7B26: $FF
-    rst  $38                                      ; $7B27: $FF
-    rst  $38                                      ; $7B28: $FF
-    rst  $38                                      ; $7B29: $FF
-    rst  $38                                      ; $7B2A: $FF
-    rst  $38                                      ; $7B2B: $FF
-    rst  $38                                      ; $7B2C: $FF
-    rst  $38                                      ; $7B2D: $FF
-    rst  $38                                      ; $7B2E: $FF
-    rst  $38                                      ; $7B2F: $FF
-    rst  $38                                      ; $7B30: $FF
-    rst  $38                                      ; $7B31: $FF
-    rst  $38                                      ; $7B32: $FF
-    rst  $38                                      ; $7B33: $FF
-    rst  $38                                      ; $7B34: $FF
-    rst  $38                                      ; $7B35: $FF
-    rst  $38                                      ; $7B36: $FF
-    rst  $38                                      ; $7B37: $FF
-    rst  $38                                      ; $7B38: $FF
-    rst  $38                                      ; $7B39: $FF
-    rst  $38                                      ; $7B3A: $FF
-    rst  $38                                      ; $7B3B: $FF
-    rst  $38                                      ; $7B3C: $FF
-    rst  $38                                      ; $7B3D: $FF
-    rst  $38                                      ; $7B3E: $FF
-    rst  $38                                      ; $7B3F: $FF
-    rst  $38                                      ; $7B40: $FF
-    rst  $38                                      ; $7B41: $FF
-    rst  $38                                      ; $7B42: $FF
-    rst  $38                                      ; $7B43: $FF
-    rst  $38                                      ; $7B44: $FF
-    rst  $38                                      ; $7B45: $FF
-    rst  $38                                      ; $7B46: $FF
-    rst  $38                                      ; $7B47: $FF
-    rst  $38                                      ; $7B48: $FF
-    rst  $38                                      ; $7B49: $FF
-    rst  $38                                      ; $7B4A: $FF
-    rst  $38                                      ; $7B4B: $FF
-    rst  $38                                      ; $7B4C: $FF
-    rst  $38                                      ; $7B4D: $FF
-    rst  $38                                      ; $7B4E: $FF
-    rst  $38                                      ; $7B4F: $FF
-    rst  $38                                      ; $7B50: $FF
-    rst  $38                                      ; $7B51: $FF
-    rst  $38                                      ; $7B52: $FF
-    rst  $38                                      ; $7B53: $FF
-    rst  $38                                      ; $7B54: $FF
-    rst  $38                                      ; $7B55: $FF
-    rst  $38                                      ; $7B56: $FF
-    rst  $38                                      ; $7B57: $FF
-    rst  $38                                      ; $7B58: $FF
-    rst  $38                                      ; $7B59: $FF
-    rst  $38                                      ; $7B5A: $FF
-    rst  $38                                      ; $7B5B: $FF
-    rst  $38                                      ; $7B5C: $FF
-    rst  $38                                      ; $7B5D: $FF
-    rst  $38                                      ; $7B5E: $FF
-    rst  $38                                      ; $7B5F: $FF
-    rst  $38                                      ; $7B60: $FF
-    rst  $38                                      ; $7B61: $FF
-    rst  $38                                      ; $7B62: $FF
-    rst  $38                                      ; $7B63: $FF
-    rst  $38                                      ; $7B64: $FF
-    rst  $38                                      ; $7B65: $FF
-    rst  $38                                      ; $7B66: $FF
-    rst  $38                                      ; $7B67: $FF
-    rst  $38                                      ; $7B68: $FF
-    rst  $38                                      ; $7B69: $FF
-    rst  $38                                      ; $7B6A: $FF
-    rst  $38                                      ; $7B6B: $FF
-    rst  $38                                      ; $7B6C: $FF
-    rst  $38                                      ; $7B6D: $FF
-    rst  $38                                      ; $7B6E: $FF
-    rst  $38                                      ; $7B6F: $FF
-    rst  $38                                      ; $7B70: $FF
-    rst  $38                                      ; $7B71: $FF
-    rst  $38                                      ; $7B72: $FF
-    rst  $38                                      ; $7B73: $FF
-    rst  $38                                      ; $7B74: $FF
-    rst  $38                                      ; $7B75: $FF
-    rst  $38                                      ; $7B76: $FF
-    rst  $38                                      ; $7B77: $FF
-    rst  $38                                      ; $7B78: $FF
-    rst  $38                                      ; $7B79: $FF
-    rst  $38                                      ; $7B7A: $FF
-    rst  $38                                      ; $7B7B: $FF
-    rst  $38                                      ; $7B7C: $FF
-    rst  $38                                      ; $7B7D: $FF
-    rst  $38                                      ; $7B7E: $FF
-    rst  $38                                      ; $7B7F: $FF
-    rst  $38                                      ; $7B80: $FF
-    rst  $38                                      ; $7B81: $FF
-    rst  $38                                      ; $7B82: $FF
-    rst  $38                                      ; $7B83: $FF
-    rst  $38                                      ; $7B84: $FF
-    rst  $38                                      ; $7B85: $FF
-    rst  $38                                      ; $7B86: $FF
-    rst  $38                                      ; $7B87: $FF
-    rst  $38                                      ; $7B88: $FF
-    rst  $38                                      ; $7B89: $FF
-    rst  $38                                      ; $7B8A: $FF
-    rst  $38                                      ; $7B8B: $FF
-    rst  $38                                      ; $7B8C: $FF
-    rst  $38                                      ; $7B8D: $FF
-    rst  $38                                      ; $7B8E: $FF
-    rst  $38                                      ; $7B8F: $FF
-    rst  $38                                      ; $7B90: $FF
-    rst  $38                                      ; $7B91: $FF
-    rst  $38                                      ; $7B92: $FF
-    rst  $38                                      ; $7B93: $FF
-    rst  $38                                      ; $7B94: $FF
-    rst  $38                                      ; $7B95: $FF
-    rst  $38                                      ; $7B96: $FF
-    rst  $38                                      ; $7B97: $FF
-    rst  $38                                      ; $7B98: $FF
-    rst  $38                                      ; $7B99: $FF
-    rst  $38                                      ; $7B9A: $FF
-    rst  $38                                      ; $7B9B: $FF
-    rst  $38                                      ; $7B9C: $FF
-    rst  $38                                      ; $7B9D: $FF
-    rst  $38                                      ; $7B9E: $FF
-    rst  $38                                      ; $7B9F: $FF
-    rst  $38                                      ; $7BA0: $FF
-    rst  $38                                      ; $7BA1: $FF
-    rst  $38                                      ; $7BA2: $FF
-    rst  $38                                      ; $7BA3: $FF
-    rst  $38                                      ; $7BA4: $FF
-    rst  $38                                      ; $7BA5: $FF
-    rst  $38                                      ; $7BA6: $FF
-    rst  $38                                      ; $7BA7: $FF
-    rst  $38                                      ; $7BA8: $FF
-    rst  $38                                      ; $7BA9: $FF
-    rst  $38                                      ; $7BAA: $FF
-    rst  $38                                      ; $7BAB: $FF
-    rst  $38                                      ; $7BAC: $FF
-    rst  $38                                      ; $7BAD: $FF
-    rst  $38                                      ; $7BAE: $FF
-    rst  $38                                      ; $7BAF: $FF
-    rst  $38                                      ; $7BB0: $FF
-    rst  $38                                      ; $7BB1: $FF
-    rst  $38                                      ; $7BB2: $FF
-    rst  $38                                      ; $7BB3: $FF
-    rst  $38                                      ; $7BB4: $FF
-    rst  $38                                      ; $7BB5: $FF
-    rst  $38                                      ; $7BB6: $FF
-    rst  $38                                      ; $7BB7: $FF
-    rst  $38                                      ; $7BB8: $FF
-    rst  $38                                      ; $7BB9: $FF
-    rst  $38                                      ; $7BBA: $FF
-    rst  $38                                      ; $7BBB: $FF
-    rst  $38                                      ; $7BBC: $FF
-    rst  $38                                      ; $7BBD: $FF
-    rst  $38                                      ; $7BBE: $FF
-    rst  $38                                      ; $7BBF: $FF
-    rst  $38                                      ; $7BC0: $FF
-    rst  $38                                      ; $7BC1: $FF
-    rst  $38                                      ; $7BC2: $FF
-    rst  $38                                      ; $7BC3: $FF
-    rst  $38                                      ; $7BC4: $FF
-    rst  $38                                      ; $7BC5: $FF
-    rst  $38                                      ; $7BC6: $FF
-    rst  $38                                      ; $7BC7: $FF
-    rst  $38                                      ; $7BC8: $FF
-    rst  $38                                      ; $7BC9: $FF
-    rst  $38                                      ; $7BCA: $FF
-    rst  $38                                      ; $7BCB: $FF
-    rst  $38                                      ; $7BCC: $FF
-    rst  $38                                      ; $7BCD: $FF
-    rst  $38                                      ; $7BCE: $FF
-    rst  $38                                      ; $7BCF: $FF
-    rst  $38                                      ; $7BD0: $FF
-    rst  $38                                      ; $7BD1: $FF
-    rst  $38                                      ; $7BD2: $FF
-    rst  $38                                      ; $7BD3: $FF
-    rst  $38                                      ; $7BD4: $FF
-    rst  $38                                      ; $7BD5: $FF
-    rst  $38                                      ; $7BD6: $FF
-    rst  $38                                      ; $7BD7: $FF
-    rst  $38                                      ; $7BD8: $FF
-    rst  $38                                      ; $7BD9: $FF
-    rst  $38                                      ; $7BDA: $FF
-    rst  $38                                      ; $7BDB: $FF
-    rst  $38                                      ; $7BDC: $FF
-    rst  $38                                      ; $7BDD: $FF
-    rst  $38                                      ; $7BDE: $FF
-    rst  $38                                      ; $7BDF: $FF
-    rst  $38                                      ; $7BE0: $FF
-    rst  $38                                      ; $7BE1: $FF
-    rst  $38                                      ; $7BE2: $FF
-    rst  $38                                      ; $7BE3: $FF
-    rst  $38                                      ; $7BE4: $FF
-    rst  $38                                      ; $7BE5: $FF
-    rst  $38                                      ; $7BE6: $FF
-    rst  $38                                      ; $7BE7: $FF
-    rst  $38                                      ; $7BE8: $FF
-    rst  $38                                      ; $7BE9: $FF
-    rst  $38                                      ; $7BEA: $FF
-    rst  $38                                      ; $7BEB: $FF
-    rst  $38                                      ; $7BEC: $FF
-    rst  $38                                      ; $7BED: $FF
-    rst  $38                                      ; $7BEE: $FF
-    rst  $38                                      ; $7BEF: $FF
-    rst  $38                                      ; $7BF0: $FF
-    rst  $38                                      ; $7BF1: $FF
-    rst  $38                                      ; $7BF2: $FF
-    rst  $38                                      ; $7BF3: $FF
-    rst  $38                                      ; $7BF4: $FF
-    rst  $38                                      ; $7BF5: $FF
-    rst  $38                                      ; $7BF6: $FF
-    rst  $38                                      ; $7BF7: $FF
-    rst  $38                                      ; $7BF8: $FF
-    rst  $38                                      ; $7BF9: $FF
-    rst  $38                                      ; $7BFA: $FF
-    rst  $38                                      ; $7BFB: $FF
-    rst  $38                                      ; $7BFC: $FF
-    rst  $38                                      ; $7BFD: $FF
-    rst  $38                                      ; $7BFE: $FF
-    rst  $38                                      ; $7BFF: $FF
-    rst  $38                                      ; $7C00: $FF
-    rst  $38                                      ; $7C01: $FF
-    rst  $38                                      ; $7C02: $FF
-    rst  $38                                      ; $7C03: $FF
-    rst  $38                                      ; $7C04: $FF
-    rst  $38                                      ; $7C05: $FF
-    rst  $38                                      ; $7C06: $FF
-    rst  $38                                      ; $7C07: $FF
-    rst  $38                                      ; $7C08: $FF
-    rst  $38                                      ; $7C09: $FF
-    rst  $38                                      ; $7C0A: $FF
-    rst  $38                                      ; $7C0B: $FF
-    rst  $38                                      ; $7C0C: $FF
-    rst  $38                                      ; $7C0D: $FF
-    rst  $38                                      ; $7C0E: $FF
-    rst  $38                                      ; $7C0F: $FF
-    rst  $38                                      ; $7C10: $FF
-    rst  $38                                      ; $7C11: $FF
-    rst  $38                                      ; $7C12: $FF
-    rst  $38                                      ; $7C13: $FF
-    rst  $38                                      ; $7C14: $FF
-    rst  $38                                      ; $7C15: $FF
-    rst  $38                                      ; $7C16: $FF
-    rst  $38                                      ; $7C17: $FF
-    rst  $38                                      ; $7C18: $FF
-    rst  $38                                      ; $7C19: $FF
-    rst  $38                                      ; $7C1A: $FF
-    rst  $38                                      ; $7C1B: $FF
-    rst  $38                                      ; $7C1C: $FF
-    rst  $38                                      ; $7C1D: $FF
-    rst  $38                                      ; $7C1E: $FF
-    rst  $38                                      ; $7C1F: $FF
-    rst  $38                                      ; $7C20: $FF
-    rst  $38                                      ; $7C21: $FF
-    rst  $38                                      ; $7C22: $FF
-    rst  $38                                      ; $7C23: $FF
-    rst  $38                                      ; $7C24: $FF
-    rst  $38                                      ; $7C25: $FF
-    rst  $38                                      ; $7C26: $FF
-    rst  $38                                      ; $7C27: $FF
-    rst  $38                                      ; $7C28: $FF
-    rst  $38                                      ; $7C29: $FF
-    rst  $38                                      ; $7C2A: $FF
-    rst  $38                                      ; $7C2B: $FF
-    rst  $38                                      ; $7C2C: $FF
-    rst  $38                                      ; $7C2D: $FF
-    rst  $38                                      ; $7C2E: $FF
-    rst  $38                                      ; $7C2F: $FF
-    rst  $38                                      ; $7C30: $FF
-    rst  $38                                      ; $7C31: $FF
-    rst  $38                                      ; $7C32: $FF
-    rst  $38                                      ; $7C33: $FF
-    rst  $38                                      ; $7C34: $FF
-    rst  $38                                      ; $7C35: $FF
-    rst  $38                                      ; $7C36: $FF
-    rst  $38                                      ; $7C37: $FF
-    rst  $38                                      ; $7C38: $FF
-    rst  $38                                      ; $7C39: $FF
-    rst  $38                                      ; $7C3A: $FF
-    rst  $38                                      ; $7C3B: $FF
-    rst  $38                                      ; $7C3C: $FF
-    rst  $38                                      ; $7C3D: $FF
-    rst  $38                                      ; $7C3E: $FF
-    rst  $38                                      ; $7C3F: $FF
-    rst  $38                                      ; $7C40: $FF
-    rst  $38                                      ; $7C41: $FF
-    rst  $38                                      ; $7C42: $FF
-    rst  $38                                      ; $7C43: $FF
-    rst  $38                                      ; $7C44: $FF
-    rst  $38                                      ; $7C45: $FF
-    rst  $38                                      ; $7C46: $FF
-    rst  $38                                      ; $7C47: $FF
-    rst  $38                                      ; $7C48: $FF
-    rst  $38                                      ; $7C49: $FF
-    rst  $38                                      ; $7C4A: $FF
-    rst  $38                                      ; $7C4B: $FF
-    rst  $38                                      ; $7C4C: $FF
-    rst  $38                                      ; $7C4D: $FF
-    rst  $38                                      ; $7C4E: $FF
-    rst  $38                                      ; $7C4F: $FF
-    rst  $38                                      ; $7C50: $FF
-    rst  $38                                      ; $7C51: $FF
-    rst  $38                                      ; $7C52: $FF
-    rst  $38                                      ; $7C53: $FF
-    rst  $38                                      ; $7C54: $FF
-    rst  $38                                      ; $7C55: $FF
-    rst  $38                                      ; $7C56: $FF
-    rst  $38                                      ; $7C57: $FF
-    rst  $38                                      ; $7C58: $FF
-    rst  $38                                      ; $7C59: $FF
-    rst  $38                                      ; $7C5A: $FF
-    rst  $38                                      ; $7C5B: $FF
-    rst  $38                                      ; $7C5C: $FF
-    rst  $38                                      ; $7C5D: $FF
-    rst  $38                                      ; $7C5E: $FF
-    rst  $38                                      ; $7C5F: $FF
-    rst  $38                                      ; $7C60: $FF
-    rst  $38                                      ; $7C61: $FF
-    rst  $38                                      ; $7C62: $FF
-    rst  $38                                      ; $7C63: $FF
-    rst  $38                                      ; $7C64: $FF
-    rst  $38                                      ; $7C65: $FF
-    rst  $38                                      ; $7C66: $FF
-    rst  $38                                      ; $7C67: $FF
-    rst  $38                                      ; $7C68: $FF
-    rst  $38                                      ; $7C69: $FF
-    rst  $38                                      ; $7C6A: $FF
-    rst  $38                                      ; $7C6B: $FF
-    rst  $38                                      ; $7C6C: $FF
-    rst  $38                                      ; $7C6D: $FF
-    rst  $38                                      ; $7C6E: $FF
-    rst  $38                                      ; $7C6F: $FF
-    rst  $38                                      ; $7C70: $FF
-    rst  $38                                      ; $7C71: $FF
-    rst  $38                                      ; $7C72: $FF
-    rst  $38                                      ; $7C73: $FF
-    rst  $38                                      ; $7C74: $FF
-    rst  $38                                      ; $7C75: $FF
-    rst  $38                                      ; $7C76: $FF
-    rst  $38                                      ; $7C77: $FF
-    rst  $38                                      ; $7C78: $FF
-    rst  $38                                      ; $7C79: $FF
-    rst  $38                                      ; $7C7A: $FF
-    rst  $38                                      ; $7C7B: $FF
-    rst  $38                                      ; $7C7C: $FF
-    rst  $38                                      ; $7C7D: $FF
-    rst  $38                                      ; $7C7E: $FF
-    rst  $38                                      ; $7C7F: $FF
-    rst  $38                                      ; $7C80: $FF
-    rst  $38                                      ; $7C81: $FF
-    rst  $38                                      ; $7C82: $FF
-    rst  $38                                      ; $7C83: $FF
-    rst  $38                                      ; $7C84: $FF
-    rst  $38                                      ; $7C85: $FF
-    rst  $38                                      ; $7C86: $FF
-    rst  $38                                      ; $7C87: $FF
-    rst  $38                                      ; $7C88: $FF
-    rst  $38                                      ; $7C89: $FF
-    rst  $38                                      ; $7C8A: $FF
-    rst  $38                                      ; $7C8B: $FF
-    rst  $38                                      ; $7C8C: $FF
-    rst  $38                                      ; $7C8D: $FF
-    rst  $38                                      ; $7C8E: $FF
-    rst  $38                                      ; $7C8F: $FF
-    rst  $38                                      ; $7C90: $FF
-    rst  $38                                      ; $7C91: $FF
-    rst  $38                                      ; $7C92: $FF
-    rst  $38                                      ; $7C93: $FF
-    rst  $38                                      ; $7C94: $FF
-    rst  $38                                      ; $7C95: $FF
-    rst  $38                                      ; $7C96: $FF
-    rst  $38                                      ; $7C97: $FF
-    rst  $38                                      ; $7C98: $FF
-    rst  $38                                      ; $7C99: $FF
-    rst  $38                                      ; $7C9A: $FF
-    rst  $38                                      ; $7C9B: $FF
-    rst  $38                                      ; $7C9C: $FF
-    rst  $38                                      ; $7C9D: $FF
-    rst  $38                                      ; $7C9E: $FF
-    rst  $38                                      ; $7C9F: $FF
-    rst  $38                                      ; $7CA0: $FF
-    rst  $38                                      ; $7CA1: $FF
-    rst  $38                                      ; $7CA2: $FF
-    rst  $38                                      ; $7CA3: $FF
-    rst  $38                                      ; $7CA4: $FF
-    rst  $38                                      ; $7CA5: $FF
-    rst  $38                                      ; $7CA6: $FF
-    rst  $38                                      ; $7CA7: $FF
-    rst  $38                                      ; $7CA8: $FF
-    rst  $38                                      ; $7CA9: $FF
-    rst  $38                                      ; $7CAA: $FF
-    rst  $38                                      ; $7CAB: $FF
-    rst  $38                                      ; $7CAC: $FF
-    rst  $38                                      ; $7CAD: $FF
-    rst  $38                                      ; $7CAE: $FF
-    rst  $38                                      ; $7CAF: $FF
-    rst  $38                                      ; $7CB0: $FF
-    rst  $38                                      ; $7CB1: $FF
-    rst  $38                                      ; $7CB2: $FF
-    rst  $38                                      ; $7CB3: $FF
-    rst  $38                                      ; $7CB4: $FF
-    rst  $38                                      ; $7CB5: $FF
-    rst  $38                                      ; $7CB6: $FF
-    rst  $38                                      ; $7CB7: $FF
-    rst  $38                                      ; $7CB8: $FF
-    rst  $38                                      ; $7CB9: $FF
-    rst  $38                                      ; $7CBA: $FF
-    rst  $38                                      ; $7CBB: $FF
-    rst  $38                                      ; $7CBC: $FF
-    rst  $38                                      ; $7CBD: $FF
-    rst  $38                                      ; $7CBE: $FF
-    rst  $38                                      ; $7CBF: $FF
-    rst  $38                                      ; $7CC0: $FF
-    rst  $38                                      ; $7CC1: $FF
-    rst  $38                                      ; $7CC2: $FF
-    rst  $38                                      ; $7CC3: $FF
-    rst  $38                                      ; $7CC4: $FF
-    rst  $38                                      ; $7CC5: $FF
-    rst  $38                                      ; $7CC6: $FF
-    rst  $38                                      ; $7CC7: $FF
-    rst  $38                                      ; $7CC8: $FF
-    rst  $38                                      ; $7CC9: $FF
-    rst  $38                                      ; $7CCA: $FF
-    rst  $38                                      ; $7CCB: $FF
-    rst  $38                                      ; $7CCC: $FF
-    rst  $38                                      ; $7CCD: $FF
-    rst  $38                                      ; $7CCE: $FF
-    rst  $38                                      ; $7CCF: $FF
-    rst  $38                                      ; $7CD0: $FF
-    rst  $38                                      ; $7CD1: $FF
-    rst  $38                                      ; $7CD2: $FF
-    rst  $38                                      ; $7CD3: $FF
-    rst  $38                                      ; $7CD4: $FF
-    rst  $38                                      ; $7CD5: $FF
-    rst  $38                                      ; $7CD6: $FF
-    rst  $38                                      ; $7CD7: $FF
-    rst  $38                                      ; $7CD8: $FF
-    rst  $38                                      ; $7CD9: $FF
-    rst  $38                                      ; $7CDA: $FF
-    rst  $38                                      ; $7CDB: $FF
-    rst  $38                                      ; $7CDC: $FF
-    rst  $38                                      ; $7CDD: $FF
-    rst  $38                                      ; $7CDE: $FF
-    rst  $38                                      ; $7CDF: $FF
-    rst  $38                                      ; $7CE0: $FF
-    rst  $38                                      ; $7CE1: $FF
-    rst  $38                                      ; $7CE2: $FF
-    rst  $38                                      ; $7CE3: $FF
-    rst  $38                                      ; $7CE4: $FF
-    rst  $38                                      ; $7CE5: $FF
-    rst  $38                                      ; $7CE6: $FF
-    rst  $38                                      ; $7CE7: $FF
-    rst  $38                                      ; $7CE8: $FF
-    rst  $38                                      ; $7CE9: $FF
-    rst  $38                                      ; $7CEA: $FF
-    rst  $38                                      ; $7CEB: $FF
-    rst  $38                                      ; $7CEC: $FF
-    rst  $38                                      ; $7CED: $FF
-    rst  $38                                      ; $7CEE: $FF
-    rst  $38                                      ; $7CEF: $FF
-    rst  $38                                      ; $7CF0: $FF
-    rst  $38                                      ; $7CF1: $FF
-    rst  $38                                      ; $7CF2: $FF
-    rst  $38                                      ; $7CF3: $FF
-    rst  $38                                      ; $7CF4: $FF
-    rst  $38                                      ; $7CF5: $FF
-    rst  $38                                      ; $7CF6: $FF
-    rst  $38                                      ; $7CF7: $FF
-    rst  $38                                      ; $7CF8: $FF
-    rst  $38                                      ; $7CF9: $FF
-    rst  $38                                      ; $7CFA: $FF
-    rst  $38                                      ; $7CFB: $FF
-    rst  $38                                      ; $7CFC: $FF
-    rst  $38                                      ; $7CFD: $FF
-    rst  $38                                      ; $7CFE: $FF
-    rst  $38                                      ; $7CFF: $FF
-    rst  $38                                      ; $7D00: $FF
-    rst  $38                                      ; $7D01: $FF
-    rst  $38                                      ; $7D02: $FF
-    rst  $38                                      ; $7D03: $FF
-    rst  $38                                      ; $7D04: $FF
-    rst  $38                                      ; $7D05: $FF
-    rst  $38                                      ; $7D06: $FF
-    rst  $38                                      ; $7D07: $FF
-    rst  $38                                      ; $7D08: $FF
-    rst  $38                                      ; $7D09: $FF
-    rst  $38                                      ; $7D0A: $FF
-    rst  $38                                      ; $7D0B: $FF
-    rst  $38                                      ; $7D0C: $FF
-    rst  $38                                      ; $7D0D: $FF
-    rst  $38                                      ; $7D0E: $FF
-    rst  $38                                      ; $7D0F: $FF
-    rst  $38                                      ; $7D10: $FF
-    rst  $38                                      ; $7D11: $FF
-    rst  $38                                      ; $7D12: $FF
-    rst  $38                                      ; $7D13: $FF
-    rst  $38                                      ; $7D14: $FF
-    rst  $38                                      ; $7D15: $FF
-    rst  $38                                      ; $7D16: $FF
-    rst  $38                                      ; $7D17: $FF
-    rst  $38                                      ; $7D18: $FF
-    rst  $38                                      ; $7D19: $FF
-    rst  $38                                      ; $7D1A: $FF
-    rst  $38                                      ; $7D1B: $FF
-    rst  $38                                      ; $7D1C: $FF
-    rst  $38                                      ; $7D1D: $FF
-    rst  $38                                      ; $7D1E: $FF
-    rst  $38                                      ; $7D1F: $FF
-    rst  $38                                      ; $7D20: $FF
-    rst  $38                                      ; $7D21: $FF
-    rst  $38                                      ; $7D22: $FF
-    rst  $38                                      ; $7D23: $FF
-    rst  $38                                      ; $7D24: $FF
-    rst  $38                                      ; $7D25: $FF
-    rst  $38                                      ; $7D26: $FF
-    rst  $38                                      ; $7D27: $FF
-    rst  $38                                      ; $7D28: $FF
-    rst  $38                                      ; $7D29: $FF
-    rst  $38                                      ; $7D2A: $FF
-    rst  $38                                      ; $7D2B: $FF
-    rst  $38                                      ; $7D2C: $FF
-    rst  $38                                      ; $7D2D: $FF
-    rst  $38                                      ; $7D2E: $FF
-    rst  $38                                      ; $7D2F: $FF
-    rst  $38                                      ; $7D30: $FF
-    rst  $38                                      ; $7D31: $FF
-    rst  $38                                      ; $7D32: $FF
-    rst  $38                                      ; $7D33: $FF
-    rst  $38                                      ; $7D34: $FF
-    rst  $38                                      ; $7D35: $FF
-    rst  $38                                      ; $7D36: $FF
-    rst  $38                                      ; $7D37: $FF
-    rst  $38                                      ; $7D38: $FF
-    rst  $38                                      ; $7D39: $FF
-    rst  $38                                      ; $7D3A: $FF
-    rst  $38                                      ; $7D3B: $FF
-    rst  $38                                      ; $7D3C: $FF
-    rst  $38                                      ; $7D3D: $FF
-    rst  $38                                      ; $7D3E: $FF
-    rst  $38                                      ; $7D3F: $FF
-    rst  $38                                      ; $7D40: $FF
-    rst  $38                                      ; $7D41: $FF
-    rst  $38                                      ; $7D42: $FF
-    rst  $38                                      ; $7D43: $FF
-    rst  $38                                      ; $7D44: $FF
-    rst  $38                                      ; $7D45: $FF
-    rst  $38                                      ; $7D46: $FF
-    rst  $38                                      ; $7D47: $FF
-    rst  $38                                      ; $7D48: $FF
-    rst  $38                                      ; $7D49: $FF
-    rst  $38                                      ; $7D4A: $FF
-    rst  $38                                      ; $7D4B: $FF
-    rst  $38                                      ; $7D4C: $FF
-    rst  $38                                      ; $7D4D: $FF
-    rst  $38                                      ; $7D4E: $FF
-    rst  $38                                      ; $7D4F: $FF
-    rst  $38                                      ; $7D50: $FF
-    rst  $38                                      ; $7D51: $FF
-    rst  $38                                      ; $7D52: $FF
-    rst  $38                                      ; $7D53: $FF
-    rst  $38                                      ; $7D54: $FF
-    rst  $38                                      ; $7D55: $FF
-    rst  $38                                      ; $7D56: $FF
-    rst  $38                                      ; $7D57: $FF
-    rst  $38                                      ; $7D58: $FF
-    rst  $38                                      ; $7D59: $FF
-    rst  $38                                      ; $7D5A: $FF
-    rst  $38                                      ; $7D5B: $FF
-    rst  $38                                      ; $7D5C: $FF
-    rst  $38                                      ; $7D5D: $FF
-    rst  $38                                      ; $7D5E: $FF
-    rst  $38                                      ; $7D5F: $FF
-    rst  $38                                      ; $7D60: $FF
-    rst  $38                                      ; $7D61: $FF
-    rst  $38                                      ; $7D62: $FF
-    rst  $38                                      ; $7D63: $FF
-    rst  $38                                      ; $7D64: $FF
-    rst  $38                                      ; $7D65: $FF
-    rst  $38                                      ; $7D66: $FF
-    rst  $38                                      ; $7D67: $FF
-    rst  $38                                      ; $7D68: $FF
-    rst  $38                                      ; $7D69: $FF
-    rst  $38                                      ; $7D6A: $FF
-    rst  $38                                      ; $7D6B: $FF
-    rst  $38                                      ; $7D6C: $FF
-    rst  $38                                      ; $7D6D: $FF
-    rst  $38                                      ; $7D6E: $FF
-    rst  $38                                      ; $7D6F: $FF
-    rst  $38                                      ; $7D70: $FF
-    rst  $38                                      ; $7D71: $FF
-    rst  $38                                      ; $7D72: $FF
-    rst  $38                                      ; $7D73: $FF
-    rst  $38                                      ; $7D74: $FF
-    rst  $38                                      ; $7D75: $FF
-    rst  $38                                      ; $7D76: $FF
-    rst  $38                                      ; $7D77: $FF
-    rst  $38                                      ; $7D78: $FF
-    rst  $38                                      ; $7D79: $FF
-    rst  $38                                      ; $7D7A: $FF
-    rst  $38                                      ; $7D7B: $FF
-    rst  $38                                      ; $7D7C: $FF
-    rst  $38                                      ; $7D7D: $FF
-    rst  $38                                      ; $7D7E: $FF
-    rst  $38                                      ; $7D7F: $FF
-    rst  $38                                      ; $7D80: $FF
-    rst  $38                                      ; $7D81: $FF
-    rst  $38                                      ; $7D82: $FF
-    rst  $38                                      ; $7D83: $FF
-    rst  $38                                      ; $7D84: $FF
-    rst  $38                                      ; $7D85: $FF
-    rst  $38                                      ; $7D86: $FF
-    rst  $38                                      ; $7D87: $FF
-    rst  $38                                      ; $7D88: $FF
-    rst  $38                                      ; $7D89: $FF
-    rst  $38                                      ; $7D8A: $FF
-    rst  $38                                      ; $7D8B: $FF
-    rst  $38                                      ; $7D8C: $FF
-    rst  $38                                      ; $7D8D: $FF
-    rst  $38                                      ; $7D8E: $FF
-    rst  $38                                      ; $7D8F: $FF
-    rst  $38                                      ; $7D90: $FF
-    rst  $38                                      ; $7D91: $FF
-    rst  $38                                      ; $7D92: $FF
-    rst  $38                                      ; $7D93: $FF
-    rst  $38                                      ; $7D94: $FF
-    rst  $38                                      ; $7D95: $FF
-    rst  $38                                      ; $7D96: $FF
-    rst  $38                                      ; $7D97: $FF
-    rst  $38                                      ; $7D98: $FF
-    rst  $38                                      ; $7D99: $FF
-    rst  $38                                      ; $7D9A: $FF
-    rst  $38                                      ; $7D9B: $FF
-    rst  $38                                      ; $7D9C: $FF
-    rst  $38                                      ; $7D9D: $FF
-    rst  $38                                      ; $7D9E: $FF
-    rst  $38                                      ; $7D9F: $FF
-    rst  $38                                      ; $7DA0: $FF
-    rst  $38                                      ; $7DA1: $FF
-    rst  $38                                      ; $7DA2: $FF
-    rst  $38                                      ; $7DA3: $FF
-    rst  $38                                      ; $7DA4: $FF
-    rst  $38                                      ; $7DA5: $FF
-    rst  $38                                      ; $7DA6: $FF
-    rst  $38                                      ; $7DA7: $FF
-    rst  $38                                      ; $7DA8: $FF
-    rst  $38                                      ; $7DA9: $FF
-    rst  $38                                      ; $7DAA: $FF
-    rst  $38                                      ; $7DAB: $FF
-    rst  $38                                      ; $7DAC: $FF
-    rst  $38                                      ; $7DAD: $FF
-    rst  $38                                      ; $7DAE: $FF
-    rst  $38                                      ; $7DAF: $FF
-    rst  $38                                      ; $7DB0: $FF
-    rst  $38                                      ; $7DB1: $FF
-    rst  $38                                      ; $7DB2: $FF
-    rst  $38                                      ; $7DB3: $FF
-    rst  $38                                      ; $7DB4: $FF
-    rst  $38                                      ; $7DB5: $FF
-    rst  $38                                      ; $7DB6: $FF
-    rst  $38                                      ; $7DB7: $FF
-    rst  $38                                      ; $7DB8: $FF
-    rst  $38                                      ; $7DB9: $FF
-    rst  $38                                      ; $7DBA: $FF
-    rst  $38                                      ; $7DBB: $FF
-    rst  $38                                      ; $7DBC: $FF
-    rst  $38                                      ; $7DBD: $FF
-    rst  $38                                      ; $7DBE: $FF
-    rst  $38                                      ; $7DBF: $FF
-    rst  $38                                      ; $7DC0: $FF
-    rst  $38                                      ; $7DC1: $FF
-    rst  $38                                      ; $7DC2: $FF
-    rst  $38                                      ; $7DC3: $FF
-    rst  $38                                      ; $7DC4: $FF
-    rst  $38                                      ; $7DC5: $FF
-    rst  $38                                      ; $7DC6: $FF
-    rst  $38                                      ; $7DC7: $FF
-    rst  $38                                      ; $7DC8: $FF
-    rst  $38                                      ; $7DC9: $FF
-    rst  $38                                      ; $7DCA: $FF
-    rst  $38                                      ; $7DCB: $FF
-    rst  $38                                      ; $7DCC: $FF
-    rst  $38                                      ; $7DCD: $FF
-    rst  $38                                      ; $7DCE: $FF
-    rst  $38                                      ; $7DCF: $FF
-    rst  $38                                      ; $7DD0: $FF
-    rst  $38                                      ; $7DD1: $FF
-    rst  $38                                      ; $7DD2: $FF
-    rst  $38                                      ; $7DD3: $FF
-    rst  $38                                      ; $7DD4: $FF
-    rst  $38                                      ; $7DD5: $FF
-    rst  $38                                      ; $7DD6: $FF
-    rst  $38                                      ; $7DD7: $FF
-    rst  $38                                      ; $7DD8: $FF
-    rst  $38                                      ; $7DD9: $FF
-    rst  $38                                      ; $7DDA: $FF
-    rst  $38                                      ; $7DDB: $FF
-    rst  $38                                      ; $7DDC: $FF
-    rst  $38                                      ; $7DDD: $FF
-    rst  $38                                      ; $7DDE: $FF
-    rst  $38                                      ; $7DDF: $FF
-    rst  $38                                      ; $7DE0: $FF
-    rst  $38                                      ; $7DE1: $FF
-    rst  $38                                      ; $7DE2: $FF
-    rst  $38                                      ; $7DE3: $FF
-    rst  $38                                      ; $7DE4: $FF
-    rst  $38                                      ; $7DE5: $FF
-    rst  $38                                      ; $7DE6: $FF
-    rst  $38                                      ; $7DE7: $FF
-    rst  $38                                      ; $7DE8: $FF
-    rst  $38                                      ; $7DE9: $FF
-    rst  $38                                      ; $7DEA: $FF
-    rst  $38                                      ; $7DEB: $FF
-    rst  $38                                      ; $7DEC: $FF
-    rst  $38                                      ; $7DED: $FF
-    rst  $38                                      ; $7DEE: $FF
-    rst  $38                                      ; $7DEF: $FF
-    rst  $38                                      ; $7DF0: $FF
-    rst  $38                                      ; $7DF1: $FF
-    rst  $38                                      ; $7DF2: $FF
-    rst  $38                                      ; $7DF3: $FF
-    rst  $38                                      ; $7DF4: $FF
-    rst  $38                                      ; $7DF5: $FF
-    rst  $38                                      ; $7DF6: $FF
-    rst  $38                                      ; $7DF7: $FF
-    rst  $38                                      ; $7DF8: $FF
-    rst  $38                                      ; $7DF9: $FF
-    rst  $38                                      ; $7DFA: $FF
-    rst  $38                                      ; $7DFB: $FF
-    rst  $38                                      ; $7DFC: $FF
-    rst  $38                                      ; $7DFD: $FF
-    rst  $38                                      ; $7DFE: $FF
-    rst  $38                                      ; $7DFF: $FF
-    rst  $38                                      ; $7E00: $FF
-    rst  $38                                      ; $7E01: $FF
-    rst  $38                                      ; $7E02: $FF
-    rst  $38                                      ; $7E03: $FF
-    rst  $38                                      ; $7E04: $FF
-    rst  $38                                      ; $7E05: $FF
-    rst  $38                                      ; $7E06: $FF
-    rst  $38                                      ; $7E07: $FF
-    rst  $38                                      ; $7E08: $FF
-    rst  $38                                      ; $7E09: $FF
-    rst  $38                                      ; $7E0A: $FF
-    rst  $38                                      ; $7E0B: $FF
-    rst  $38                                      ; $7E0C: $FF
-    rst  $38                                      ; $7E0D: $FF
-    rst  $38                                      ; $7E0E: $FF
-    rst  $38                                      ; $7E0F: $FF
-    rst  $38                                      ; $7E10: $FF
-    rst  $38                                      ; $7E11: $FF
-    rst  $38                                      ; $7E12: $FF
-    rst  $38                                      ; $7E13: $FF
-    rst  $38                                      ; $7E14: $FF
-    rst  $38                                      ; $7E15: $FF
-    rst  $38                                      ; $7E16: $FF
-    rst  $38                                      ; $7E17: $FF
-    rst  $38                                      ; $7E18: $FF
-    rst  $38                                      ; $7E19: $FF
-    rst  $38                                      ; $7E1A: $FF
-    rst  $38                                      ; $7E1B: $FF
-    rst  $38                                      ; $7E1C: $FF
-    rst  $38                                      ; $7E1D: $FF
-    rst  $38                                      ; $7E1E: $FF
-    rst  $38                                      ; $7E1F: $FF
-    rst  $38                                      ; $7E20: $FF
-    rst  $38                                      ; $7E21: $FF
-    rst  $38                                      ; $7E22: $FF
-    rst  $38                                      ; $7E23: $FF
-    rst  $38                                      ; $7E24: $FF
-    rst  $38                                      ; $7E25: $FF
-    rst  $38                                      ; $7E26: $FF
-    rst  $38                                      ; $7E27: $FF
-    rst  $38                                      ; $7E28: $FF
-    rst  $38                                      ; $7E29: $FF
-    rst  $38                                      ; $7E2A: $FF
-    rst  $38                                      ; $7E2B: $FF
-    rst  $38                                      ; $7E2C: $FF
-    rst  $38                                      ; $7E2D: $FF
-    rst  $38                                      ; $7E2E: $FF
-    rst  $38                                      ; $7E2F: $FF
-    rst  $38                                      ; $7E30: $FF
-    rst  $38                                      ; $7E31: $FF
-    rst  $38                                      ; $7E32: $FF
-    rst  $38                                      ; $7E33: $FF
-    rst  $38                                      ; $7E34: $FF
-    rst  $38                                      ; $7E35: $FF
-    rst  $38                                      ; $7E36: $FF
-    rst  $38                                      ; $7E37: $FF
-    rst  $38                                      ; $7E38: $FF
-    rst  $38                                      ; $7E39: $FF
-    rst  $38                                      ; $7E3A: $FF
-    rst  $38                                      ; $7E3B: $FF
-    rst  $38                                      ; $7E3C: $FF
-    rst  $38                                      ; $7E3D: $FF
-    rst  $38                                      ; $7E3E: $FF
-    rst  $38                                      ; $7E3F: $FF
-    rst  $38                                      ; $7E40: $FF
-    rst  $38                                      ; $7E41: $FF
-    rst  $38                                      ; $7E42: $FF
-    rst  $38                                      ; $7E43: $FF
-    rst  $38                                      ; $7E44: $FF
-    rst  $38                                      ; $7E45: $FF
-    rst  $38                                      ; $7E46: $FF
-    rst  $38                                      ; $7E47: $FF
-    rst  $38                                      ; $7E48: $FF
-    rst  $38                                      ; $7E49: $FF
-    rst  $38                                      ; $7E4A: $FF
-    rst  $38                                      ; $7E4B: $FF
-    rst  $38                                      ; $7E4C: $FF
-    rst  $38                                      ; $7E4D: $FF
-    rst  $38                                      ; $7E4E: $FF
-    rst  $38                                      ; $7E4F: $FF
-    rst  $38                                      ; $7E50: $FF
-    rst  $38                                      ; $7E51: $FF
-    rst  $38                                      ; $7E52: $FF
-    rst  $38                                      ; $7E53: $FF
-    rst  $38                                      ; $7E54: $FF
-    rst  $38                                      ; $7E55: $FF
-    rst  $38                                      ; $7E56: $FF
-    rst  $38                                      ; $7E57: $FF
-    rst  $38                                      ; $7E58: $FF
-    rst  $38                                      ; $7E59: $FF
-    rst  $38                                      ; $7E5A: $FF
-    rst  $38                                      ; $7E5B: $FF
-    rst  $38                                      ; $7E5C: $FF
-    rst  $38                                      ; $7E5D: $FF
-    rst  $38                                      ; $7E5E: $FF
-    rst  $38                                      ; $7E5F: $FF
-    rst  $38                                      ; $7E60: $FF
-    rst  $38                                      ; $7E61: $FF
-    rst  $38                                      ; $7E62: $FF
-    rst  $38                                      ; $7E63: $FF
-    rst  $38                                      ; $7E64: $FF
-    rst  $38                                      ; $7E65: $FF
-    rst  $38                                      ; $7E66: $FF
-    rst  $38                                      ; $7E67: $FF
-    rst  $38                                      ; $7E68: $FF
-    rst  $38                                      ; $7E69: $FF
-    rst  $38                                      ; $7E6A: $FF
-    rst  $38                                      ; $7E6B: $FF
-    rst  $38                                      ; $7E6C: $FF
-    rst  $38                                      ; $7E6D: $FF
-    rst  $38                                      ; $7E6E: $FF
-    rst  $38                                      ; $7E6F: $FF
-    rst  $38                                      ; $7E70: $FF
-    rst  $38                                      ; $7E71: $FF
-    rst  $38                                      ; $7E72: $FF
-    rst  $38                                      ; $7E73: $FF
-    rst  $38                                      ; $7E74: $FF
-    rst  $38                                      ; $7E75: $FF
-    rst  $38                                      ; $7E76: $FF
-    rst  $38                                      ; $7E77: $FF
-    rst  $38                                      ; $7E78: $FF
-    rst  $38                                      ; $7E79: $FF
-    rst  $38                                      ; $7E7A: $FF
-    rst  $38                                      ; $7E7B: $FF
-    rst  $38                                      ; $7E7C: $FF
-    rst  $38                                      ; $7E7D: $FF
-    rst  $38                                      ; $7E7E: $FF
-    rst  $38                                      ; $7E7F: $FF
-    rst  $38                                      ; $7E80: $FF
-    rst  $38                                      ; $7E81: $FF
-    rst  $38                                      ; $7E82: $FF
-    rst  $38                                      ; $7E83: $FF
-    rst  $38                                      ; $7E84: $FF
-    rst  $38                                      ; $7E85: $FF
-    rst  $38                                      ; $7E86: $FF
-    rst  $38                                      ; $7E87: $FF
-    rst  $38                                      ; $7E88: $FF
-    rst  $38                                      ; $7E89: $FF
-    rst  $38                                      ; $7E8A: $FF
-    rst  $38                                      ; $7E8B: $FF
-    rst  $38                                      ; $7E8C: $FF
-    rst  $38                                      ; $7E8D: $FF
-    rst  $38                                      ; $7E8E: $FF
-    rst  $38                                      ; $7E8F: $FF
-    rst  $38                                      ; $7E90: $FF
-    rst  $38                                      ; $7E91: $FF
-    rst  $38                                      ; $7E92: $FF
-    rst  $38                                      ; $7E93: $FF
-    rst  $38                                      ; $7E94: $FF
-    rst  $38                                      ; $7E95: $FF
-    rst  $38                                      ; $7E96: $FF
-    rst  $38                                      ; $7E97: $FF
-    rst  $38                                      ; $7E98: $FF
-    rst  $38                                      ; $7E99: $FF
-    rst  $38                                      ; $7E9A: $FF
-    rst  $38                                      ; $7E9B: $FF
-    rst  $38                                      ; $7E9C: $FF
-    rst  $38                                      ; $7E9D: $FF
-    rst  $38                                      ; $7E9E: $FF
-    rst  $38                                      ; $7E9F: $FF
-    rst  $38                                      ; $7EA0: $FF
-    rst  $38                                      ; $7EA1: $FF
-    rst  $38                                      ; $7EA2: $FF
-    rst  $38                                      ; $7EA3: $FF
-    rst  $38                                      ; $7EA4: $FF
-    rst  $38                                      ; $7EA5: $FF
-    rst  $38                                      ; $7EA6: $FF
-    rst  $38                                      ; $7EA7: $FF
-    rst  $38                                      ; $7EA8: $FF
-    rst  $38                                      ; $7EA9: $FF
-    rst  $38                                      ; $7EAA: $FF
-    rst  $38                                      ; $7EAB: $FF
-    rst  $38                                      ; $7EAC: $FF
-    rst  $38                                      ; $7EAD: $FF
-    rst  $38                                      ; $7EAE: $FF
-    rst  $38                                      ; $7EAF: $FF
-    rst  $38                                      ; $7EB0: $FF
-    rst  $38                                      ; $7EB1: $FF
-    rst  $38                                      ; $7EB2: $FF
-    rst  $38                                      ; $7EB3: $FF
-    rst  $38                                      ; $7EB4: $FF
-    rst  $38                                      ; $7EB5: $FF
-    rst  $38                                      ; $7EB6: $FF
-    rst  $38                                      ; $7EB7: $FF
-    rst  $38                                      ; $7EB8: $FF
-    rst  $38                                      ; $7EB9: $FF
-    rst  $38                                      ; $7EBA: $FF
-    rst  $38                                      ; $7EBB: $FF
-    rst  $38                                      ; $7EBC: $FF
-    rst  $38                                      ; $7EBD: $FF
-    rst  $38                                      ; $7EBE: $FF
-    rst  $38                                      ; $7EBF: $FF
-    rst  $38                                      ; $7EC0: $FF
-    rst  $38                                      ; $7EC1: $FF
-    rst  $38                                      ; $7EC2: $FF
-    rst  $38                                      ; $7EC3: $FF
-    rst  $38                                      ; $7EC4: $FF
-    rst  $38                                      ; $7EC5: $FF
-    rst  $38                                      ; $7EC6: $FF
-    rst  $38                                      ; $7EC7: $FF
-    rst  $38                                      ; $7EC8: $FF
-    rst  $38                                      ; $7EC9: $FF
-    rst  $38                                      ; $7ECA: $FF
-    rst  $38                                      ; $7ECB: $FF
-    rst  $38                                      ; $7ECC: $FF
-    rst  $38                                      ; $7ECD: $FF
-    rst  $38                                      ; $7ECE: $FF
-    rst  $38                                      ; $7ECF: $FF
-    rst  $38                                      ; $7ED0: $FF
-    rst  $38                                      ; $7ED1: $FF
-    rst  $38                                      ; $7ED2: $FF
-    rst  $38                                      ; $7ED3: $FF
-    rst  $38                                      ; $7ED4: $FF
-    rst  $38                                      ; $7ED5: $FF
-    rst  $38                                      ; $7ED6: $FF
-    rst  $38                                      ; $7ED7: $FF
-    rst  $38                                      ; $7ED8: $FF
-    rst  $38                                      ; $7ED9: $FF
-    rst  $38                                      ; $7EDA: $FF
-    rst  $38                                      ; $7EDB: $FF
-    rst  $38                                      ; $7EDC: $FF
-    rst  $38                                      ; $7EDD: $FF
-    rst  $38                                      ; $7EDE: $FF
-    rst  $38                                      ; $7EDF: $FF
-    rst  $38                                      ; $7EE0: $FF
-    rst  $38                                      ; $7EE1: $FF
-    rst  $38                                      ; $7EE2: $FF
-    rst  $38                                      ; $7EE3: $FF
-    rst  $38                                      ; $7EE4: $FF
-    rst  $38                                      ; $7EE5: $FF
-    rst  $38                                      ; $7EE6: $FF
-    rst  $38                                      ; $7EE7: $FF
-    rst  $38                                      ; $7EE8: $FF
-    rst  $38                                      ; $7EE9: $FF
-    rst  $38                                      ; $7EEA: $FF
-    rst  $38                                      ; $7EEB: $FF
-    rst  $38                                      ; $7EEC: $FF
-    rst  $38                                      ; $7EED: $FF
-    rst  $38                                      ; $7EEE: $FF
-    rst  $38                                      ; $7EEF: $FF
-    rst  $38                                      ; $7EF0: $FF
-    rst  $38                                      ; $7EF1: $FF
-    rst  $38                                      ; $7EF2: $FF
-    rst  $38                                      ; $7EF3: $FF
-    rst  $38                                      ; $7EF4: $FF
-    rst  $38                                      ; $7EF5: $FF
-    rst  $38                                      ; $7EF6: $FF
-    rst  $38                                      ; $7EF7: $FF
-    rst  $38                                      ; $7EF8: $FF
-    rst  $38                                      ; $7EF9: $FF
-    rst  $38                                      ; $7EFA: $FF
-    rst  $38                                      ; $7EFB: $FF
-    rst  $38                                      ; $7EFC: $FF
-    rst  $38                                      ; $7EFD: $FF
-    rst  $38                                      ; $7EFE: $FF
-    rst  $38                                      ; $7EFF: $FF
-    rst  $38                                      ; $7F00: $FF
-    rst  $38                                      ; $7F01: $FF
-    rst  $38                                      ; $7F02: $FF
-    rst  $38                                      ; $7F03: $FF
-    rst  $38                                      ; $7F04: $FF
-    rst  $38                                      ; $7F05: $FF
-    rst  $38                                      ; $7F06: $FF
-    rst  $38                                      ; $7F07: $FF
-    rst  $38                                      ; $7F08: $FF
-    rst  $38                                      ; $7F09: $FF
-    rst  $38                                      ; $7F0A: $FF
-    rst  $38                                      ; $7F0B: $FF
-    rst  $38                                      ; $7F0C: $FF
-    rst  $38                                      ; $7F0D: $FF
-    rst  $38                                      ; $7F0E: $FF
-    rst  $38                                      ; $7F0F: $FF
-    rst  $38                                      ; $7F10: $FF
-    rst  $38                                      ; $7F11: $FF
-    rst  $38                                      ; $7F12: $FF
-    rst  $38                                      ; $7F13: $FF
-    rst  $38                                      ; $7F14: $FF
-    rst  $38                                      ; $7F15: $FF
-    rst  $38                                      ; $7F16: $FF
-    rst  $38                                      ; $7F17: $FF
-    rst  $38                                      ; $7F18: $FF
-    rst  $38                                      ; $7F19: $FF
-    rst  $38                                      ; $7F1A: $FF
-    rst  $38                                      ; $7F1B: $FF
-    rst  $38                                      ; $7F1C: $FF
-    rst  $38                                      ; $7F1D: $FF
-    rst  $38                                      ; $7F1E: $FF
-    rst  $38                                      ; $7F1F: $FF
-    rst  $38                                      ; $7F20: $FF
-    rst  $38                                      ; $7F21: $FF
-    rst  $38                                      ; $7F22: $FF
-    rst  $38                                      ; $7F23: $FF
-    rst  $38                                      ; $7F24: $FF
-    rst  $38                                      ; $7F25: $FF
-    rst  $38                                      ; $7F26: $FF
-    rst  $38                                      ; $7F27: $FF
-    rst  $38                                      ; $7F28: $FF
-    rst  $38                                      ; $7F29: $FF
-    rst  $38                                      ; $7F2A: $FF
-    rst  $38                                      ; $7F2B: $FF
-    rst  $38                                      ; $7F2C: $FF
-    rst  $38                                      ; $7F2D: $FF
-    rst  $38                                      ; $7F2E: $FF
-    rst  $38                                      ; $7F2F: $FF
-    rst  $38                                      ; $7F30: $FF
-    rst  $38                                      ; $7F31: $FF
-    rst  $38                                      ; $7F32: $FF
-    rst  $38                                      ; $7F33: $FF
-    rst  $38                                      ; $7F34: $FF
-    rst  $38                                      ; $7F35: $FF
-    rst  $38                                      ; $7F36: $FF
-    rst  $38                                      ; $7F37: $FF
-    rst  $38                                      ; $7F38: $FF
-    rst  $38                                      ; $7F39: $FF
-    rst  $38                                      ; $7F3A: $FF
-    rst  $38                                      ; $7F3B: $FF
-    rst  $38                                      ; $7F3C: $FF
-    rst  $38                                      ; $7F3D: $FF
-    rst  $38                                      ; $7F3E: $FF
-    rst  $38                                      ; $7F3F: $FF
-    rst  $38                                      ; $7F40: $FF
-    rst  $38                                      ; $7F41: $FF
-    rst  $38                                      ; $7F42: $FF
-    rst  $38                                      ; $7F43: $FF
-    rst  $38                                      ; $7F44: $FF
-    rst  $38                                      ; $7F45: $FF
-    rst  $38                                      ; $7F46: $FF
-    rst  $38                                      ; $7F47: $FF
-    rst  $38                                      ; $7F48: $FF
-    rst  $38                                      ; $7F49: $FF
-    rst  $38                                      ; $7F4A: $FF
-    rst  $38                                      ; $7F4B: $FF
-    rst  $38                                      ; $7F4C: $FF
-    rst  $38                                      ; $7F4D: $FF
-    rst  $38                                      ; $7F4E: $FF
-    rst  $38                                      ; $7F4F: $FF
-    rst  $38                                      ; $7F50: $FF
-    rst  $38                                      ; $7F51: $FF
-    rst  $38                                      ; $7F52: $FF
-    rst  $38                                      ; $7F53: $FF
-    rst  $38                                      ; $7F54: $FF
-    rst  $38                                      ; $7F55: $FF
-    rst  $38                                      ; $7F56: $FF
-    rst  $38                                      ; $7F57: $FF
-    rst  $38                                      ; $7F58: $FF
-    rst  $38                                      ; $7F59: $FF
-    rst  $38                                      ; $7F5A: $FF
-    rst  $38                                      ; $7F5B: $FF
-    rst  $38                                      ; $7F5C: $FF
-    rst  $38                                      ; $7F5D: $FF
-    rst  $38                                      ; $7F5E: $FF
-    rst  $38                                      ; $7F5F: $FF
-    rst  $38                                      ; $7F60: $FF
-    rst  $38                                      ; $7F61: $FF
-    rst  $38                                      ; $7F62: $FF
-    rst  $38                                      ; $7F63: $FF
-    rst  $38                                      ; $7F64: $FF
-    rst  $38                                      ; $7F65: $FF
-    rst  $38                                      ; $7F66: $FF
-    rst  $38                                      ; $7F67: $FF
-    rst  $38                                      ; $7F68: $FF
-    rst  $38                                      ; $7F69: $FF
-    rst  $38                                      ; $7F6A: $FF
-    rst  $38                                      ; $7F6B: $FF
-    rst  $38                                      ; $7F6C: $FF
-    rst  $38                                      ; $7F6D: $FF
-    rst  $38                                      ; $7F6E: $FF
-    rst  $38                                      ; $7F6F: $FF
-    rst  $38                                      ; $7F70: $FF
-    rst  $38                                      ; $7F71: $FF
-    rst  $38                                      ; $7F72: $FF
-    rst  $38                                      ; $7F73: $FF
-    rst  $38                                      ; $7F74: $FF
-    rst  $38                                      ; $7F75: $FF
-    rst  $38                                      ; $7F76: $FF
-    rst  $38                                      ; $7F77: $FF
-    rst  $38                                      ; $7F78: $FF
-    rst  $38                                      ; $7F79: $FF
-    rst  $38                                      ; $7F7A: $FF
-    rst  $38                                      ; $7F7B: $FF
-    rst  $38                                      ; $7F7C: $FF
-    rst  $38                                      ; $7F7D: $FF
-    rst  $38                                      ; $7F7E: $FF
-    rst  $38                                      ; $7F7F: $FF
-    rst  $38                                      ; $7F80: $FF
-    rst  $38                                      ; $7F81: $FF
-    rst  $38                                      ; $7F82: $FF
-    rst  $38                                      ; $7F83: $FF
-    rst  $38                                      ; $7F84: $FF
-    rst  $38                                      ; $7F85: $FF
-    rst  $38                                      ; $7F86: $FF
-    rst  $38                                      ; $7F87: $FF
-    rst  $38                                      ; $7F88: $FF
-    rst  $38                                      ; $7F89: $FF
-    rst  $38                                      ; $7F8A: $FF
-    rst  $38                                      ; $7F8B: $FF
-    rst  $38                                      ; $7F8C: $FF
-    rst  $38                                      ; $7F8D: $FF
-    rst  $38                                      ; $7F8E: $FF
-    rst  $38                                      ; $7F8F: $FF
-    rst  $38                                      ; $7F90: $FF
-    rst  $38                                      ; $7F91: $FF
-    rst  $38                                      ; $7F92: $FF
-    rst  $38                                      ; $7F93: $FF
-    rst  $38                                      ; $7F94: $FF
-    rst  $38                                      ; $7F95: $FF
-    rst  $38                                      ; $7F96: $FF
-    rst  $38                                      ; $7F97: $FF
-    rst  $38                                      ; $7F98: $FF
-    rst  $38                                      ; $7F99: $FF
-    rst  $38                                      ; $7F9A: $FF
-    rst  $38                                      ; $7F9B: $FF
-    rst  $38                                      ; $7F9C: $FF
-    rst  $38                                      ; $7F9D: $FF
-    rst  $38                                      ; $7F9E: $FF
-    rst  $38                                      ; $7F9F: $FF
-    rst  $38                                      ; $7FA0: $FF
-    rst  $38                                      ; $7FA1: $FF
-    rst  $38                                      ; $7FA2: $FF
-    rst  $38                                      ; $7FA3: $FF
-    rst  $38                                      ; $7FA4: $FF
-    rst  $38                                      ; $7FA5: $FF
-    rst  $38                                      ; $7FA6: $FF
-    rst  $38                                      ; $7FA7: $FF
-    rst  $38                                      ; $7FA8: $FF
-    rst  $38                                      ; $7FA9: $FF
-    rst  $38                                      ; $7FAA: $FF
-    rst  $38                                      ; $7FAB: $FF
-    rst  $38                                      ; $7FAC: $FF
-    rst  $38                                      ; $7FAD: $FF
-    rst  $38                                      ; $7FAE: $FF
-    rst  $38                                      ; $7FAF: $FF
-    rst  $38                                      ; $7FB0: $FF
-    rst  $38                                      ; $7FB1: $FF
-    rst  $38                                      ; $7FB2: $FF
-    rst  $38                                      ; $7FB3: $FF
-    rst  $38                                      ; $7FB4: $FF
-    rst  $38                                      ; $7FB5: $FF
-    rst  $38                                      ; $7FB6: $FF
-    rst  $38                                      ; $7FB7: $FF
-    rst  $38                                      ; $7FB8: $FF
-    rst  $38                                      ; $7FB9: $FF
-    rst  $38                                      ; $7FBA: $FF
-    rst  $38                                      ; $7FBB: $FF
-    rst  $38                                      ; $7FBC: $FF
-    rst  $38                                      ; $7FBD: $FF
-    rst  $38                                      ; $7FBE: $FF
-    rst  $38                                      ; $7FBF: $FF
-    rst  $38                                      ; $7FC0: $FF
-    rst  $38                                      ; $7FC1: $FF
-    rst  $38                                      ; $7FC2: $FF
-    rst  $38                                      ; $7FC3: $FF
-    rst  $38                                      ; $7FC4: $FF
-    rst  $38                                      ; $7FC5: $FF
-    rst  $38                                      ; $7FC6: $FF
-    rst  $38                                      ; $7FC7: $FF
-    rst  $38                                      ; $7FC8: $FF
-    rst  $38                                      ; $7FC9: $FF
-    rst  $38                                      ; $7FCA: $FF
-    rst  $38                                      ; $7FCB: $FF
-    rst  $38                                      ; $7FCC: $FF
-    rst  $38                                      ; $7FCD: $FF
-    rst  $38                                      ; $7FCE: $FF
-    rst  $38                                      ; $7FCF: $FF
-    rst  $38                                      ; $7FD0: $FF
-    rst  $38                                      ; $7FD1: $FF
-    rst  $38                                      ; $7FD2: $FF
-    rst  $38                                      ; $7FD3: $FF
-    rst  $38                                      ; $7FD4: $FF
-    rst  $38                                      ; $7FD5: $FF
-    rst  $38                                      ; $7FD6: $FF
-    rst  $38                                      ; $7FD7: $FF
-    rst  $38                                      ; $7FD8: $FF
-    rst  $38                                      ; $7FD9: $FF
-    rst  $38                                      ; $7FDA: $FF
-    rst  $38                                      ; $7FDB: $FF
-    rst  $38                                      ; $7FDC: $FF
-    rst  $38                                      ; $7FDD: $FF
-    rst  $38                                      ; $7FDE: $FF
-    rst  $38                                      ; $7FDF: $FF
-    rst  $38                                      ; $7FE0: $FF
-    rst  $38                                      ; $7FE1: $FF
-    rst  $38                                      ; $7FE2: $FF
-    rst  $38                                      ; $7FE3: $FF
-    rst  $38                                      ; $7FE4: $FF
-    rst  $38                                      ; $7FE5: $FF
-    rst  $38                                      ; $7FE6: $FF
-    rst  $38                                      ; $7FE7: $FF
-    rst  $38                                      ; $7FE8: $FF
-    rst  $38                                      ; $7FE9: $FF
-    rst  $38                                      ; $7FEA: $FF
-    rst  $38                                      ; $7FEB: $FF
-    rst  $38                                      ; $7FEC: $FF
-    rst  $38                                      ; $7FED: $FF
-    rst  $38                                      ; $7FEE: $FF
-    rst  $38                                      ; $7FEF: $FF
-    rst  $38                                      ; $7FF0: $FF
-    rst  $38                                      ; $7FF1: $FF
-    rst  $38                                      ; $7FF2: $FF
-    rst  $38                                      ; $7FF3: $FF
-    rst  $38                                      ; $7FF4: $FF
-    rst  $38                                      ; $7FF5: $FF
-    rst  $38                                      ; $7FF6: $FF
-    rst  $38                                      ; $7FF7: $FF
-    rst  $38                                      ; $7FF8: $FF
-    rst  $38                                      ; $7FF9: $FF
-    rst  $38                                      ; $7FFA: $FF
-    rst  $38                                      ; $7FFB: $FF
-    rst  $38                                      ; $7FFC: $FF
-    rst  $38                                      ; $7FFD: $FF
-    rst  $38                                      ; $7FFE: $FF
-    rst  $38                                      ; $7FFF: $FF

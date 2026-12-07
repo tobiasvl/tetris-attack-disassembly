@@ -4,6 +4,7 @@ all: game.gb
 
 include gfx/assets.mk
 include gfx/screens/screens.mk
+include gfx/characters/characters.mk
 
 # Tile sets: edit gfx/tiles/*.png (4 shades of grey). TILES comes from gfx/assets.mk.
 gfx/rle/gfx_%.rle: gfx/tiles/gfx_%.png tools/gfx.py tools/rle.py

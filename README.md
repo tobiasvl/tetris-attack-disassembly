@@ -95,15 +95,36 @@ Puzzle, Stage Clear, VS. Com and two-player panels. If they don't match, the bui
 where:
 *"An 8x8 tile edited differently from other cells that share it: panel_10_4098.png at x=0, y=0, …"*.
 
+### Characters: `gfx/characters/*.png`
+
+The character next to the playfield: Yoshi and the VS. Com opponents.
+`character_00.png` is Yoshi, `character_01.png` … `character_11.png` are the
+opponents in VS. Com order (11 is Bowser). Each file shows all of that
+character's poses, 7 per row:
+
+- **The top row(s):** the character as your VS. Com opponent, at the bottom of
+  the panel. White is **transparent** here. Bowser's file has a second row: his
+  version in the last Stage Clear round.
+- **The bottom row:** the character above the panel in Endless, Time Trial,
+  Puzzle and Stage Clear, for the stage with the same number. Here white is
+  drawn white.
+
+Only the 8×8 squares the game draws can change. Everything striped must stay
+striped: a pose can't grow or get more squares. The game reuses some squares
+in several poses, and in both kinds of rows (feet, a head). Those must look the
+same everywhere they appear, or the build tells you where they differ. A
+square used both on top and at the bottom is transparent in one place and
+white in the other, so keep that in mind when you use white.
+
 ### Single tile sets: `gfx/tiles/*.png`
 
 These are the raw graphics as the game loads them: sprites, fonts, the
 playfield blocks, character pictures. Edit tiles in place; don't change the
 image size or the order of tiles.
 
-Tiles shown with **diagonal stripes** are part of a screen. Edit those in
-`gfx/screens/` instead and leave the stripes alone, or the build stops with
-*"tile N is used by screens; edit it in gfx/screens/*.png instead"*.
+Tiles shown with **diagonal stripes** are part of a screen or a character.
+Edit those in `gfx/screens/` or `gfx/characters/` instead and leave the stripes
+alone, or the build stops and says where to edit them.
 
 ### Dialogue: `text/dialogue.txt`
 
@@ -185,6 +206,9 @@ Differences on screens you didn't edit point to a problem.
 | `… pixels are not one of the 4 shades` | use only the 4 greys (see above) |
 | `… must stay 256x… pixels` | a screen PNG changed size |
 | `… is used by screens; edit it in gfx/screens/*.png instead` | you edited a striped tile in `gfx/tiles/` |
+| `… is used by the poses; edit it in gfx/characters/…` | the same, for a character's tile |
+| `drawn outside the sprites …` | in a character PNG, you drew on the stripes |
+| `… show the same tile in different poses and must look the same …` | a reused square in a character PNG was edited differently in different poses |
 | `… need about N more different 8x8 tiles …` | too much new detail; simplify, or reuse the same 8×8 patterns |
 | `An 8x8 tile edited differently …` | in a panel, cells that share a tile must match (see above) |
 | `… is drawn by the game …; leave it blank` | you drew in an area the game draws into |
@@ -198,5 +222,6 @@ Differences on screens you didn't edit point to a problem.
 
 - New messages, screens or graphics can't be added, only existing ones changed.
 - A screen can't use more different tiles than its tile set has room for.
-- Not everything is editable as a whole screen yet: the playfield blocks and
-  the character pictures are only available as tile sets in `gfx/tiles/`.
+- Not everything is editable as a whole picture yet. Only available as tile
+  sets in `gfx/tiles/`: the playfield blocks, the other sprites in Stage
+  Clear and on the story select screen, and a few more pictures.

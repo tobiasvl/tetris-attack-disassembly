@@ -6071,8 +6071,13 @@ Jump_000_20C1:
 
 
 FarDecompressPlanarRLE::
+IF DEF(HACK)
+    jp   HackFarDecompressPlanarRLE    ; any bank in [$D532], not just the table's
+    nop
+ELSE
     ld   a, [$D532]                               ; $20FF: $FA $32 $D5
     rst  $28                                      ; $2102: $EF
+ENDC
 
 ; indexed by ROM bank number in [$D532]
 FarDecompressPlanarRLE_Table:
@@ -6180,8 +6185,13 @@ FarDecompressPlanarRLE_Bank0D:
 
 
 FarDecompressRLE::
+IF DEF(HACK)
+    jp   HackFarDecompressRLE    ; any bank in [$D532], not just the table's
+    nop
+ELSE
     ld   a, [$D532]                               ; $21AF: $FA $32 $D5
     rst  $28                                      ; $21B2: $EF
+ENDC
 
 ; indexed by ROM bank number in [$D532]
 FarDecompressRLE_Table:
@@ -6307,8 +6317,13 @@ jr_000_2273:
 
 
 FarCopy::
+IF DEF(HACK)
+    jp   HackFarCopy    ; any bank in [$D532], not just the table's
+    nop
+ELSE
     ld   a, [$D532]                               ; $2274: $FA $32 $D5
     rst  $28                                      ; $2277: $EF
+ENDC
 
 ; indexed by ROM bank number in [$D532]
 FarCopy_Table:
@@ -10768,4 +10783,25 @@ ENDM
     ref_loader DecompressRLE
     ref_loader DecompressPlanarRLE
     ref_loader DecompressPlanarRLE_AllTiles
+
+; FarDecompressPlanarRLE, FarDecompressRLE and FarCopy for any bank in [$D532]:
+; the same as their per-bank table entries, so assets they load can move to
+; any bank.
+MACRO far_loader
+Hack\1::
+    ldh  a, [$FFFD]
+    push af
+    ld   a, [$D532]
+    ldh  [$FFFD], a
+    ld   [$2100], a
+    call \1_Do
+    pop  af
+    ldh  [$FFFD], a
+    ld   [$2100], a
+    ret
+ENDM
+
+    far_loader FarDecompressPlanarRLE
+    far_loader FarDecompressRLE
+    far_loader FarCopy
 ENDC

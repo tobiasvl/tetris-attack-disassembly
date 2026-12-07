@@ -4464,7 +4464,7 @@ jr_00A_56EE:
     rst  $38                                      ; $58CB: $FF
 
 ; uncompressed -> $98C0
-    asset Tilemap_0A_58CC, "gfx/rle/tilemap_0A_58CC.tilemap", $0180, $0A
+    asset Tilemap_0A_58CC, "gfx/rle/tilemap_0A_58CC.tilemap", $0180, $0A, $1A
 
     ld   a, a                                     ; $5A4C: $7F
     ld   a, a                                     ; $5A4D: $7F

@@ -18,7 +18,8 @@ come from the CPU's divider register, so a build whose code takes a few more
 cycles (like the hack build) gets other random blocks: a screen also counts as
 matching if all VRAM tile data and the window map are identical and the screen
 differs only left of the window (the playfield), or only in the password on the
-game over screen. With edited graphics, look at
+game over screen, or only in where the same sprites are. The credits pick their
+first picture from the divider register too; the route resets it there. With edited graphics, look at
 the saved screenshots instead (--all saves every checkpoint).
 """
 import io, os, sys
@@ -160,6 +161,8 @@ def route(rom):
                                       ('credits', 11, {}, [240, 900, 900, 900, 900, 900])):
         pb = restore(rom, menu)
         cur['pb'] = pb
+        # The credits pick their first picture from rDIV (1F:51F6): reset it there.
+        pb.hook_register(0x1F, 0x51F6, lambda p: p.memory.__setitem__(0xFF04, 0), pb)
         pb.memory[0xC0A0] = mode
         pb.memory[0xC0A1] = 0
         for addr, value in pokes.items():
@@ -181,6 +184,16 @@ def random_area_only(name, ia, va, ib, vb):
     a.paste('black', RANDOM_AREAS[name])
     b.paste('black', RANDOM_AREAS[name])
     return a.tobytes() == b.tobytes()
+
+
+def sprite_positions_only(va, vb):
+    """Same graphics and maps, and the same sprites, only at other positions
+    (animations that depend on timing)?"""
+    keys = ('tiles', 'map98', 'map9c', 'lcdc', 'scx', 'scy', 'wx', 'wy')
+    if any(va[k] != vb[k] for k in keys):
+        return False
+    sprites = lambda oam: sorted(oam[i + 2:i + 4] for i in range(0, 0xA0, 4))
+    return sprites(va['oam']) == sprites(vb['oam'])
 
 
 def playfield_only(ia, va, ib, vb):
@@ -211,7 +224,8 @@ def main():
     for (name, (ia, va)), (_, (ib, vb)) in zip(route(a), route(b)):
         n += 1
         same = ia.tobytes() == ib.tobytes()
-        if not same and (playfield_only(ia, va, ib, vb) or random_area_only(name, ia, va, ib, vb)):
+        if not same and (playfield_only(ia, va, ib, vb) or random_area_only(name, ia, va, ib, vb)
+                         or sprite_positions_only(va, vb)):
             random_only.append(name)
             same = True
         if not same:
@@ -222,7 +236,8 @@ def main():
             pair.paste(ib, (ia.width + 8, 0))
             pair.resize((pair.width * 2, pair.height * 2)).save(os.path.join(out, name + '.png'))
     if random_only:
-        print(f'{len(random_only)} differ only in the (random) playfield or password: {", ".join(random_only)}')
+        print(f'{len(random_only)} differ only in the (random) playfield, password or sprite positions: '
+              f'{", ".join(random_only)}')
     print(f'{n} checkpoints, {len(differ)} differ' + (': ' + ', '.join(differ) if differ else ''))
     if differ:
         print(f'side by side (left: {os.path.basename(a)}, right: {os.path.basename(b)}) in {out}/')

@@ -1,10 +1,10 @@
-IMAGE_DEPS = gfx/image_002_7a53.2bpp gfx/image_004_6041.2bpp gfx/image_004_6069.2bpp gfx/image_004_6099.2bpp gfx/image_010_5da5.2bpp gfx/image_010_63a5.2bpp
+IMAGE_DEPS = gfx/image_002_7a53.2bpp gfx/image_004_6041.2bpp gfx/image_004_6069.2bpp gfx/image_004_6099.2bpp
 
 all: game.gb
 
 include gfx/assets.mk
 include gfx/screens/screens.mk
-include gfx/characters/characters.mk
+include gfx/sprites/sprites.mk
 
 # Tile sets: edit gfx/tiles/*.png (4 shades of grey). TILES comes from gfx/assets.mk.
 gfx/rle/gfx_%.rle: gfx/tiles/gfx_%.png tools/gfx.py tools/rle.py

@@ -76,6 +76,18 @@ gfx/rle/gfx_1F_7D2A.rle: TILES = 37
 gfx/rle/gfx_02_5240.2bpp: TILES = 11
 gfx/rle/gfx_02_52F0.2bpp: TILES = 11
 gfx/rle/gfx_02_742A.2bpp: TILES = 10
+gfx/rle/gfx_10_5CE5.2bpp: TILES = 12
+gfx/rle/gfx_10_5DA5.2bpp: TILES = 12
+gfx/rle/gfx_10_5E65.2bpp: TILES = 12
+gfx/rle/gfx_10_5F25.2bpp: TILES = 12
+gfx/rle/gfx_10_5FE5.2bpp: TILES = 12
+gfx/rle/gfx_10_60A5.2bpp: TILES = 12
+gfx/rle/gfx_10_6165.2bpp: TILES = 12
+gfx/rle/gfx_10_6225.2bpp: TILES = 12
+gfx/rle/gfx_10_62E5.2bpp: TILES = 12
+gfx/rle/gfx_10_63A5.2bpp: TILES = 12
+gfx/rle/gfx_10_6465.2bpp: TILES = 12
+gfx/rle/gfx_10_6525.2bpp: TILES = 12
 
 GFX_RLE = \
 	gfx/rle/gfx_02_4000.rle \
@@ -231,3 +243,15 @@ GFX_RAW = \
 	gfx/rle/gfx_02_5240.2bpp \
 	gfx/rle/gfx_02_52F0.2bpp \
 	gfx/rle/gfx_02_742A.2bpp \
+	gfx/rle/gfx_10_5CE5.2bpp \
+	gfx/rle/gfx_10_5DA5.2bpp \
+	gfx/rle/gfx_10_5E65.2bpp \
+	gfx/rle/gfx_10_5F25.2bpp \
+	gfx/rle/gfx_10_5FE5.2bpp \
+	gfx/rle/gfx_10_60A5.2bpp \
+	gfx/rle/gfx_10_6165.2bpp \
+	gfx/rle/gfx_10_6225.2bpp \
+	gfx/rle/gfx_10_62E5.2bpp \
+	gfx/rle/gfx_10_63A5.2bpp \
+	gfx/rle/gfx_10_6465.2bpp \
+	gfx/rle/gfx_10_6525.2bpp \

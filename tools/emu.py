@@ -36,7 +36,8 @@ def vram(pb):
     return dict(tiles=bytes(m[0x8000 + i] for i in range(0x1800)),
                 map98=bytes(m[0x9800 + i] for i in range(0x400)),
                 map9c=bytes(m[0x9C00 + i] for i in range(0x400)),
-                lcdc=m[0xFF40], scx=m[0xFF43], scy=m[0xFF42], wx=m[0xFF4B], wy=m[0xFF4A])
+                lcdc=m[0xFF40], scx=m[0xFF43], scy=m[0xFF42], wx=m[0xFF4B], wy=m[0xFF4A],
+                oam=bytes(m[0xFE00 + i] for i in range(0xA0)))
 
 
 def shot(pb, path, scale=2):

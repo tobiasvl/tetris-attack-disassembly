@@ -10,7 +10,7 @@ SECTION "ROM Bank $006", ROMX[$4000], BANK[$6]
 
 
 ; RLE, unpacks to $0400 bytes -> $9800
-    asset Tilemap_06_40B4, "gfx/rle/tilemap_06_40B4.rle", $013B, $06
+    asset Tilemap_06_40B4, "gfx/rle/tilemap_06_40B4.rle", $013B, $06, $1B
 
 
 ; RLE, unpacks to $0400 bytes -> $9C00
@@ -18,7 +18,7 @@ SECTION "ROM Bank $006", ROMX[$4000], BANK[$6]
 
 
 ; RLE, unpacks to $0400 bytes -> $9800
-    asset Tilemap_06_4298, "gfx/rle/tilemap_06_4298.rle", $0141, $06
+    asset Tilemap_06_4298, "gfx/rle/tilemap_06_4298.rle", $0141, $06, $1B
 
 
 ; RLE, unpacks to $0400 bytes -> $9C00
@@ -26,7 +26,7 @@ SECTION "ROM Bank $006", ROMX[$4000], BANK[$6]
 
 
 ; RLE, unpacks to $0400 bytes -> $9800
-    asset Tilemap_06_44A9, "gfx/rle/tilemap_06_44A9.rle", $0155, $06
+    asset Tilemap_06_44A9, "gfx/rle/tilemap_06_44A9.rle", $0155, $06, $1B
 
 
 ; RLE, unpacks to $0400 bytes -> $9C00
@@ -34,7 +34,7 @@ SECTION "ROM Bank $006", ROMX[$4000], BANK[$6]
 
 
 ; RLE, unpacks to $0400 bytes -> $9800
-    asset Tilemap_06_46C7, "gfx/rle/tilemap_06_46C7.rle", $013D, $06
+    asset Tilemap_06_46C7, "gfx/rle/tilemap_06_46C7.rle", $013D, $06, $1B
 
 
     ld   b, c                                     ; $4804: $41
@@ -314,7 +314,7 @@ jr_006_492F:
     nop                                           ; $4931: $00
 
 ; RLE, unpacks to $0400 bytes -> $9800
-    asset Tilemap_06_4932, "gfx/rle/tilemap_06_4932.rle", $0164, $06
+    asset Tilemap_06_4932, "gfx/rle/tilemap_06_4932.rle", $0164, $06, $1B
 
 
 ; RLE, unpacks to $0400 bytes -> $9C00
@@ -322,23 +322,23 @@ jr_006_492F:
 
 
 ; RLE, unpacks to $0400 bytes -> $9800
-    asset Tilemap_06_4B5B, "gfx/rle/tilemap_06_4B5B.rle", $015C, $06
+    asset Tilemap_06_4B5B, "gfx/rle/tilemap_06_4B5B.rle", $015C, $06, $1B
 
 
 ; RLE, unpacks to $0400 bytes -> $9800
-    asset Tilemap_06_4CB7, "gfx/rle/tilemap_06_4CB7.rle", $0106, $06
+    asset Tilemap_06_4CB7, "gfx/rle/tilemap_06_4CB7.rle", $0106, $06, $1B
 
 
 ; RLE, bitplanes separated, unpacks to $1800 bytes -> $8000-9800
-    asset Gfx_06_4DBD, "gfx/rle/gfx_06_4DBD.rle", $0CD1, $06
+    asset Gfx_06_4DBD, "gfx/rle/gfx_06_4DBD.rle", $0CD1, $06, $1B
 
 
 ; RLE, bitplanes separated, unpacks to $1800 bytes -> $8000-9800
-    asset Gfx_06_5A8E, "gfx/rle/gfx_06_5A8E.rle", $0F79, $06
+    asset Gfx_06_5A8E, "gfx/rle/gfx_06_5A8E.rle", $0F79, $06, $1B
 
 
 ; RLE, bitplanes separated, unpacks to $1800 bytes -> $8000-9800
-    asset Gfx_06_6A07, "gfx/rle/gfx_06_6A07.rle", $0CA9, $06
+    asset Gfx_06_6A07, "gfx/rle/gfx_06_6A07.rle", $0CA9, $06, $1B
 
 ; $950 bytes of free space start at $76B0.
 ; The first 16 are kept as $FF in case the data above ends with a $FF terminator.

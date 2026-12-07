@@ -151,540 +151,20 @@ SECTION "ROM Bank $010", ROMX[$4000], BANK[$10]
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
     asset Tilemap_10_5C52, "gfx/rle/tilemap_10_5C52.rle", $0093, $10, $1B
 
-    ccf                                           ; $5CE5: $3F
-    ccf                                           ; $5CE6: $3F
-    ld   b, b                                     ; $5CE7: $40
-    ld   b, b                                     ; $5CE8: $40
-    add  e                                        ; $5CE9: $83
-    add  b                                        ; $5CEA: $80
-    add  e                                        ; $5CEB: $83
-    add  b                                        ; $5CEC: $80
-    add  b                                        ; $5CED: $80
-    add  b                                        ; $5CEE: $80
-    and  b                                        ; $5CEF: $A0
-    add  b                                        ; $5CF0: $80
-    or   b                                        ; $5CF1: $B0
-    add  b                                        ; $5CF2: $80
-    or   b                                        ; $5CF3: $B0
-    add  b                                        ; $5CF4: $80
-    ld   hl, sp-$08                               ; $5CF5: $F8 $F8
-    inc  b                                        ; $5CF7: $04
-    inc  b                                        ; $5CF8: $04
-    ldh  [c], a                                   ; $5CF9: $E2
-    ld   [bc], a                                  ; $5CFA: $02
-    ldh  [c], a                                   ; $5CFB: $E2
-    ld   [bc], a                                  ; $5CFC: $02
-    jp   nz, $0202                                ; $5CFD: $C2 $02 $02
-
-    ld   [bc], a                                  ; $5D00: $02
-    ld   [bc], a                                  ; $5D01: $02
-    ld   [bc], a                                  ; $5D02: $02
-    ld   [bc], a                                  ; $5D03: $02
-    ld   [bc], a                                  ; $5D04: $02
-    and  b                                        ; $5D05: $A0
-    add  b                                        ; $5D06: $80
-    add  b                                        ; $5D07: $80
-    add  b                                        ; $5D08: $80
-    add  a                                        ; $5D09: $87
-    add  b                                        ; $5D0A: $80
-    adc  a                                        ; $5D0B: $8F
-    add  b                                        ; $5D0C: $80
-    adc  a                                        ; $5D0D: $8F
-    add  b                                        ; $5D0E: $80
-    ld   b, b                                     ; $5D0F: $40
-    ld   b, b                                     ; $5D10: $40
-    ccf                                           ; $5D11: $3F
-    ccf                                           ; $5D12: $3F
-    nop                                           ; $5D13: $00
-    nop                                           ; $5D14: $00
-    ld   [bc], a                                  ; $5D15: $02
-    ld   [bc], a                                  ; $5D16: $02
-    ld   [bc], a                                  ; $5D17: $02
-    ld   [bc], a                                  ; $5D18: $02
-    ldh  a, [c]                                   ; $5D19: $F2
-    ld   [bc], a                                  ; $5D1A: $02
-    ld   a, [$F202]                               ; $5D1B: $FA $02 $F2
-    ld   [bc], a                                  ; $5D1E: $02
-    inc  b                                        ; $5D1F: $04
-    inc  b                                        ; $5D20: $04
-    ld   hl, sp-$08                               ; $5D21: $F8 $F8
-    nop                                           ; $5D23: $00
-    nop                                           ; $5D24: $00
-    rst  $38                                      ; $5D25: $FF
-    rst  $38                                      ; $5D26: $FF
-    nop                                           ; $5D27: $00
-    nop                                           ; $5D28: $00
-    DB   $FC                                      ; $5D29: $FC
-    nop                                           ; $5D2A: $00
-    DB   $FC                                      ; $5D2B: $FC
-    nop                                           ; $5D2C: $00
-    ldh  a, [rP1]                                 ; $5D2D: $F0 $00
-    nop                                           ; $5D2F: $00
-    nop                                           ; $5D30: $00
-    ld   bc, $0300                                ; $5D31: $01 $00 $03
-    nop                                           ; $5D34: $00
-    rst  $38                                      ; $5D35: $FF
-    rst  $38                                      ; $5D36: $FF
-    nop                                           ; $5D37: $00
-    nop                                           ; $5D38: $00
-    rrca                                          ; $5D39: $0F
-    nop                                           ; $5D3A: $00
-    rrca                                          ; $5D3B: $0F
-    nop                                           ; $5D3C: $00
-    inc  bc                                       ; $5D3D: $03
-    nop                                           ; $5D3E: $00
-    nop                                           ; $5D3F: $00
-    nop                                           ; $5D40: $00
-    ret  nz                                       ; $5D41: $C0
-
-    nop                                           ; $5D42: $00
-    ldh  [rP1], a                                 ; $5D43: $E0 $00
-    inc  bc                                       ; $5D45: $03
-    nop                                           ; $5D46: $00
-    ld   bc, $E000                                ; $5D47: $01 $00 $E0
-    nop                                           ; $5D4A: $00
-    ldh  a, [rP1]                                 ; $5D4B: $F0 $00
-    ld   hl, sp+$00                               ; $5D4D: $F8 $00
-    nop                                           ; $5D4F: $00
-    nop                                           ; $5D50: $00
-    rst  $38                                      ; $5D51: $FF
-    rst  $38                                      ; $5D52: $FF
-    nop                                           ; $5D53: $00
-    nop                                           ; $5D54: $00
-    ldh  [rP1], a                                 ; $5D55: $E0 $00
-    ret  nz                                       ; $5D57: $C0
-
-    nop                                           ; $5D58: $00
-    ld   bc, $0700                                ; $5D59: $01 $00 $07
-    nop                                           ; $5D5C: $00
-    rrca                                          ; $5D5D: $0F
-    nop                                           ; $5D5E: $00
-    nop                                           ; $5D5F: $00
-    nop                                           ; $5D60: $00
-    rst  $38                                      ; $5D61: $FF
-    rst  $38                                      ; $5D62: $FF
-    nop                                           ; $5D63: $00
-    nop                                           ; $5D64: $00
-    or   b                                        ; $5D65: $B0
-    add  b                                        ; $5D66: $80
-    and  b                                        ; $5D67: $A0
-    add  b                                        ; $5D68: $80
-    add  e                                        ; $5D69: $83
-    add  b                                        ; $5D6A: $80
-    add  a                                        ; $5D6B: $87
-    add  b                                        ; $5D6C: $80
-    add  a                                        ; $5D6D: $87
-    add  b                                        ; $5D6E: $80
-    add  e                                        ; $5D6F: $83
-    add  b                                        ; $5D70: $80
-    and  b                                        ; $5D71: $A0
-    add  b                                        ; $5D72: $80
-    or   b                                        ; $5D73: $B0
-    add  b                                        ; $5D74: $80
-    inc  bc                                       ; $5D75: $03
-    nop                                           ; $5D76: $00
-    ld   bc, $C000                                ; $5D77: $01 $00 $C0
-    nop                                           ; $5D7A: $00
-    ldh  [rP1], a                                 ; $5D7B: $E0 $00
-    ldh  [rP1], a                                 ; $5D7D: $E0 $00
-    ret  nz                                       ; $5D7F: $C0
-
-    nop                                           ; $5D80: $00
-    ld   bc, $0300                                ; $5D81: $01 $00 $03
-    nop                                           ; $5D84: $00
-    ldh  [rP1], a                                 ; $5D85: $E0 $00
-    ret  nz                                       ; $5D87: $C0
-
-    nop                                           ; $5D88: $00
-    ld   bc, $0300                                ; $5D89: $01 $00 $03
-    nop                                           ; $5D8C: $00
-    inc  bc                                       ; $5D8D: $03
-    nop                                           ; $5D8E: $00
-    ld   bc, $C000                                ; $5D8F: $01 $00 $C0
-    nop                                           ; $5D92: $00
-    ldh  [rP1], a                                 ; $5D93: $E0 $00
-    ld   [bc], a                                  ; $5D95: $02
-    ld   [bc], a                                  ; $5D96: $02
-    ld   [bc], a                                  ; $5D97: $02
-    ld   [bc], a                                  ; $5D98: $02
-    ldh  [c], a                                   ; $5D99: $E2
-    ld   [bc], a                                  ; $5D9A: $02
-    ldh  a, [c]                                   ; $5D9B: $F2
-    ld   [bc], a                                  ; $5D9C: $02
-    ldh  a, [c]                                   ; $5D9D: $F2
-    ld   [bc], a                                  ; $5D9E: $02
-    ldh  [c], a                                   ; $5D9F: $E2
-    ld   [bc], a                                  ; $5DA0: $02
-    ld   [bc], a                                  ; $5DA1: $02
-    ld   [bc], a                                  ; $5DA2: $02
-    ld   [bc], a                                  ; $5DA3: $02
-    ld   [bc], a                                  ; $5DA4: $02
-
-    INCBIN "gfx/image_010_5da5.2bpp"
-
-    INCBIN "gfx/image_010_63a5.2bpp"
-
-    ccf                                           ; $6465: $3F
-    ccf                                           ; $6466: $3F
-    ld   b, b                                     ; $6467: $40
-    ld   b, b                                     ; $6468: $40
-    add  e                                        ; $6469: $83
-    adc  h                                        ; $646A: $8C
-    add  e                                        ; $646B: $83
-    adc  h                                        ; $646C: $8C
-    or   b                                        ; $646D: $B0
-    add  e                                        ; $646E: $83
-    or   b                                        ; $646F: $B0
-    add  e                                        ; $6470: $83
-
-jr_010_6471:
-    add  e                                        ; $6471: $83
-    adc  h                                        ; $6472: $8C
-    add  e                                        ; $6473: $83
-    adc  h                                        ; $6474: $8C
-    ld   hl, sp-$08                               ; $6475: $F8 $F8
-    inc  b                                        ; $6477: $04
-    inc  b                                        ; $6478: $04
-    jp   nz, $C20A                                ; $6479: $C2 $0A $C2
-
-    ld   a, [bc]                                  ; $647C: $0A
-    ld   [hl-], a                                 ; $647D: $32
-
-jr_010_647E:
-    jp   nz, $C232                                ; $647E: $C2 $32 $C2
-
-    jp   nz, $C20A                                ; $6481: $C2 $0A $C2
-
-    ld   a, [bc]                                  ; $6484: $0A
-    or   b                                        ; $6485: $B0
-    add  e                                        ; $6486: $83
-    or   b                                        ; $6487: $B0
-    add  e                                        ; $6488: $83
-    add  e                                        ; $6489: $83
-    adc  h                                        ; $648A: $8C
-    add  e                                        ; $648B: $83
-    adc  h                                        ; $648C: $8C
-    or   b                                        ; $648D: $B0
-    add  e                                        ; $648E: $83
-    ld   b, b                                     ; $648F: $40
-    ld   b, b                                     ; $6490: $40
-
-jr_010_6491:
-    ccf                                           ; $6491: $3F
-    ccf                                           ; $6492: $3F
-    nop                                           ; $6493: $00
-    nop                                           ; $6494: $00
-    ld   [hl-], a                                 ; $6495: $32
-    jp   nz, $C232                                ; $6496: $C2 $32 $C2
-
-    jp   nz, $C20A                                ; $6499: $C2 $0A $C2
-
-    ld   a, [bc]                                  ; $649C: $0A
-    ld   [hl-], a                                 ; $649D: $32
-    jp   nz, Jump_000_0404                        ; $649E: $C2 $04 $04
-
-    ld   hl, sp-$08                               ; $64A1: $F8 $F8
-    nop                                           ; $64A3: $00
-    nop                                           ; $64A4: $00
-    rst  $38                                      ; $64A5: $FF
-    rst  $38                                      ; $64A6: $FF
-    nop                                           ; $64A7: $00
-    nop                                           ; $64A8: $00
-    inc  c                                        ; $64A9: $0C
-    jr   nc, jr_010_64B8                          ; $64AA: $30 $0C
-
-    jr   nc, jr_010_6471                          ; $64AC: $30 $C3
-
-    inc  c                                        ; $64AE: $0C
-    jp   Jump_000_0C0C                            ; $64AF: $C3 $0C $0C
-
-
-    jr   nc, jr_010_64C0                          ; $64B2: $30 $0C
-
-    jr   nc, @+$01                                ; $64B4: $30 $FF
-
-    rst  $38                                      ; $64B6: $FF
-    nop                                           ; $64B7: $00
-
-jr_010_64B8:
-    nop                                           ; $64B8: $00
-    jr   nc, jr_010_647E                          ; $64B9: $30 $C3
-
-    jr   nc, @-$3B                                ; $64BB: $30 $C3
-
-    inc  c                                        ; $64BD: $0C
-    jr   nc, jr_010_64CC                          ; $64BE: $30 $0C
-
-jr_010_64C0:
-    jr   nc, jr_010_64F2                          ; $64C0: $30 $30
-
-    jp   $C330                                    ; $64C2: $C3 $30 $C3
-
-
-    jp   $C30C                                    ; $64C5: $C3 $0C $C3
-
-
-    inc  c                                        ; $64C8: $0C
-    inc  c                                        ; $64C9: $0C
-    jr   nc, jr_010_64D8                          ; $64CA: $30 $0C
-
-jr_010_64CC:
-    jr   nc, jr_010_6491                          ; $64CC: $30 $C3
-
-    inc  c                                        ; $64CE: $0C
-    nop                                           ; $64CF: $00
-    nop                                           ; $64D0: $00
-    rst  $38                                      ; $64D1: $FF
-    rst  $38                                      ; $64D2: $FF
-    nop                                           ; $64D3: $00
-    nop                                           ; $64D4: $00
-    inc  c                                        ; $64D5: $0C
-    jr   nc, jr_010_64E4                          ; $64D6: $30 $0C
-
-jr_010_64D8:
-    jr   nc, jr_010_650A                          ; $64D8: $30 $30
-
-    jp   $C330                                    ; $64DA: $C3 $30 $C3
-
-
-    inc  c                                        ; $64DD: $0C
-    jr   nc, jr_010_64E0                          ; $64DE: $30 $00
-
-jr_010_64E0:
-    nop                                           ; $64E0: $00
-    rst  $38                                      ; $64E1: $FF
-    rst  $38                                      ; $64E2: $FF
-    nop                                           ; $64E3: $00
-
-jr_010_64E4:
-    nop                                           ; $64E4: $00
-    or   b                                        ; $64E5: $B0
-    add  e                                        ; $64E6: $83
-    or   b                                        ; $64E7: $B0
-    add  e                                        ; $64E8: $83
-    add  e                                        ; $64E9: $83
-    adc  h                                        ; $64EA: $8C
-    add  e                                        ; $64EB: $83
-    adc  h                                        ; $64EC: $8C
-    or   b                                        ; $64ED: $B0
-    add  e                                        ; $64EE: $83
-    or   b                                        ; $64EF: $B0
-    add  e                                        ; $64F0: $83
-    add  e                                        ; $64F1: $83
-
-jr_010_64F2:
-    adc  h                                        ; $64F2: $8C
-    add  e                                        ; $64F3: $83
-    adc  h                                        ; $64F4: $8C
-    jp   $C30C                                    ; $64F5: $C3 $0C $C3
-
-
-    inc  c                                        ; $64F8: $0C
-    inc  c                                        ; $64F9: $0C
-    jr   nc, jr_010_6508                          ; $64FA: $30 $0C
-
-    jr   nc, @-$3B                                ; $64FC: $30 $C3
-
-    inc  c                                        ; $64FE: $0C
-    jp   Jump_000_0C0C                            ; $64FF: $C3 $0C $0C
-
-
-    jr   nc, jr_010_6510                          ; $6502: $30 $0C
-
-    jr   nc, jr_010_6512                          ; $6504: $30 $0C
-
-    jr   nc, @+$0E                                ; $6506: $30 $0C
-
-jr_010_6508:
-    jr   nc, @+$32                                ; $6508: $30 $30
-
-jr_010_650A:
-    jp   $C330                                    ; $650A: $C3 $30 $C3
-
-
-    inc  c                                        ; $650D: $0C
-    jr   nc, jr_010_651C                          ; $650E: $30 $0C
-
-jr_010_6510:
-    jr   nc, @+$32                                ; $6510: $30 $30
-
-jr_010_6512:
-    jp   $C330                                    ; $6512: $C3 $30 $C3
-
-
-    ld   [hl-], a                                 ; $6515: $32
-    jp   nz, $C232                                ; $6516: $C2 $32 $C2
-
-    jp   nz, $C20A                                ; $6519: $C2 $0A $C2
-
-jr_010_651C:
-    ld   a, [bc]                                  ; $651C: $0A
-    ld   [hl-], a                                 ; $651D: $32
-    jp   nz, $C232                                ; $651E: $C2 $32 $C2
-
-    jp   nz, $C20A                                ; $6521: $C2 $0A $C2
-
-    ld   a, [bc]                                  ; $6524: $0A
-    ccf                                           ; $6525: $3F
-    ccf                                           ; $6526: $3F
-    ld   a, a                                     ; $6527: $7F
-    ld   b, b                                     ; $6528: $40
-    DB   $E3                                      ; $6529: $E3
-    sbc  a                                        ; $652A: $9F
-    jp   nz, $C1BF                                ; $652B: $C2 $BF $C1
-
-    cp   [hl]                                     ; $652E: $BE
-    ldh  [$FFBF], a                               ; $652F: $E0 $BF
-    ldh  [$FFBF], a                               ; $6531: $E0 $BF
-    ldh  a, [$FFAF]                               ; $6533: $F0 $AF
-    ld   hl, sp-$08                               ; $6535: $F8 $F8
-    DB   $FC                                      ; $6537: $FC
-    inc  b                                        ; $6538: $04
-    xor  $F2                                      ; $6539: $EE $F2
-    ld   h, $DA                                   ; $653B: $26 $DA
-    ld   b, [hl]                                  ; $653D: $46
-    cp   d                                        ; $653E: $BA
-    add  [hl]                                     ; $653F: $86
-    ld   a, d                                     ; $6540: $7A
-    ld   b, $FA                                   ; $6541: $06 $FA
-    ld   b, $FA                                   ; $6543: $06 $FA
-    ldh  [$FFBF], a                               ; $6545: $E0 $BF
-    pop  bc                                       ; $6547: $C1
-    cp   a                                        ; $6548: $BF
-    add  $BF                                      ; $6549: $C6 $BF
-    ret  z                                        ; $654B: $C8
-
-    cp   a                                        ; $654C: $BF
-    rst  $28                                      ; $654D: $EF
-    sbc  b                                        ; $654E: $98
-    ld   a, a                                     ; $654F: $7F
-    ld   b, b                                     ; $6550: $40
-    ccf                                           ; $6551: $3F
-    ccf                                           ; $6552: $3F
-    nop                                           ; $6553: $00
-    nop                                           ; $6554: $00
-    and  $FA                                      ; $6555: $E6 $FA
-    ld   b, $FA                                   ; $6557: $06 $FA
-    ld   c, $F2                                   ; $6559: $0E $F2
-    ld   c, $F2                                   ; $655B: $0E $F2
-    or   $0A                                      ; $655D: $F6 $0A
-    DB   $FC                                      ; $655F: $FC
-    inc  b                                        ; $6560: $04
-    ld   hl, sp-$08                               ; $6561: $F8 $F8
-    nop                                           ; $6563: $00
-
-jr_010_6564:
-    nop                                           ; $6564: $00
-    rst  $38                                      ; $6565: $FF
-    rst  $38                                      ; $6566: $FF
-    rst  $38                                      ; $6567: $FF
-    nop                                           ; $6568: $00
-    DB   $FC                                      ; $6569: $FC
-
-jr_010_656A:
-    rst  $38                                      ; $656A: $FF
-    inc  b                                        ; $656B: $04
-    ei                                            ; $656C: $FB
-    sbc  b                                        ; $656D: $98
-    ld   h, a                                     ; $656E: $67
-    ld   h, b                                     ; $656F: $60
-    sbc  a                                        ; $6570: $9F
-    ld   bc, $02FF                                ; $6571: $01 $FF $02
-    rst  $38                                      ; $6574: $FF
-    rst  $38                                      ; $6575: $FF
-    rst  $38                                      ; $6576: $FF
-    rst  $38                                      ; $6577: $FF
-    nop                                           ; $6578: $00
-    rlca                                          ; $6579: $07
-    rst  $38                                      ; $657A: $FF
-    inc  b                                        ; $657B: $04
-    rst  $38                                      ; $657C: $FF
-    nop                                           ; $657D: $00
-    rst  $38                                      ; $657E: $FF
-    ld   bc, $C0FE                                ; $657F: $01 $FE $C0
-    rst  $38                                      ; $6582: $FF
-    jr   nz, jr_010_6564                          ; $6583: $20 $DF
-
-    ld   bc, $80FE                                ; $6585: $01 $FE $80
-    rst  $38                                      ; $6588: $FF
-    jr   nz, jr_010_656A                          ; $6589: $20 $DF
-
-    DB   $10                                      ; $658B: $10
-    rst  $28                                      ; $658C: $EF
-    ld   hl, sp+$07                               ; $658D: $F8 $07
-    rst  $38                                      ; $658F: $FF
-    nop                                           ; $6590: $00
-    rst  $38                                      ; $6591: $FF
-    rst  $38                                      ; $6592: $FF
-    nop                                           ; $6593: $00
-    nop                                           ; $6594: $00
-    ret  nz                                       ; $6595: $C0
-
-    ccf                                           ; $6596: $3F
-    ld   bc, $02FF                                ; $6597: $01 $FF $02
-    rst  $38                                      ; $659A: $FF
-    inc  b                                        ; $659B: $04
-
-jr_010_659C:
-    rst  $38                                      ; $659C: $FF
-    rrca                                          ; $659D: $0F
-
-jr_010_659E:
-    ld   hl, sp-$01                               ; $659E: $F8 $FF
-    nop                                           ; $65A0: $00
-    rst  $38                                      ; $65A1: $FF
-    rst  $38                                      ; $65A2: $FF
-    nop                                           ; $65A3: $00
-    nop                                           ; $65A4: $00
-    ldh  a, [$FFAF]                               ; $65A5: $F0 $AF
-    ldh  [$FFBF], a                               ; $65A7: $E0 $BF
-    pop  bc                                       ; $65A9: $C1
-    cp   a                                        ; $65AA: $BF
-    jp   nz, $C4BF                                ; $65AB: $C2 $BF $C4
-
-    cp   a                                        ; $65AE: $BF
-    jp   $E0BC                                    ; $65AF: $C3 $BC $E0
-
-
-    cp   a                                        ; $65B2: $BF
-    ldh  a, [$FFAF]                               ; $65B3: $F0 $AF
-    ld   [bc], a                                  ; $65B5: $02
-    rst  $38                                      ; $65B6: $FF
-    ld   bc, $C0FE                                ; $65B7: $01 $FE $C0
-    rst  $38                                      ; $65BA: $FF
-    jr   nz, jr_010_659C                          ; $65BB: $20 $DF
-
-    jr   nz, jr_010_659E                          ; $65BD: $20 $DF
-
-    ret  nz                                       ; $65BF: $C0
-
-    ccf                                           ; $65C0: $3F
-    ld   bc, $02FF                                ; $65C1: $01 $FF $02
-    rst  $38                                      ; $65C4: $FF
-    jr   nz, @-$1F                                ; $65C5: $20 $DF
-
-    ret  nz                                       ; $65C7: $C0
-
-    ccf                                           ; $65C8: $3F
-    ld   bc, $02FF                                ; $65C9: $01 $FF $02
-    rst  $38                                      ; $65CC: $FF
-    ld   [bc], a                                  ; $65CD: $02
-    rst  $38                                      ; $65CE: $FF
-    nop                                           ; $65CF: $00
-    rst  $38                                      ; $65D0: $FF
-    ret  nz                                       ; $65D1: $C0
-
-    rst  $38                                      ; $65D2: $FF
-    jr   nz, @-$1F                                ; $65D3: $20 $DF
-
-    ld   b, $FA                                   ; $65D5: $06 $FA
-    add  $FA                                      ; $65D7: $C6 $FA
-    ld   b, $FA                                   ; $65D9: $06 $FA
-    ld   d, $EA                                   ; $65DB: $16 $EA
-    ld   d, $EA                                   ; $65DD: $16 $EA
-    ld   h, $DA                                   ; $65DF: $26 $DA
-    add  $3A                                      ; $65E1: $C6 $3A
-    ld   b, $FA                                   ; $65E3: $06 $FA
+; Uncompressed 2bpp, 12 tiles each: the garbage blocks, one style per [$C0A6]
+; (Yoshi, then the VS. Com opponents), copied to $8C00 (tile $C0) by 10:6C8B.
+    asset Gfx_10_5CE5, "gfx/rle/gfx_10_5CE5.2bpp", $00C0, $10
+    asset Gfx_10_5DA5, "gfx/rle/gfx_10_5DA5.2bpp", $00C0, $10
+    asset Gfx_10_5E65, "gfx/rle/gfx_10_5E65.2bpp", $00C0, $10
+    asset Gfx_10_5F25, "gfx/rle/gfx_10_5F25.2bpp", $00C0, $10
+    asset Gfx_10_5FE5, "gfx/rle/gfx_10_5FE5.2bpp", $00C0, $10
+    asset Gfx_10_60A5, "gfx/rle/gfx_10_60A5.2bpp", $00C0, $10
+    asset Gfx_10_6165, "gfx/rle/gfx_10_6165.2bpp", $00C0, $10
+    asset Gfx_10_6225, "gfx/rle/gfx_10_6225.2bpp", $00C0, $10
+    asset Gfx_10_62E5, "gfx/rle/gfx_10_62E5.2bpp", $00C0, $10
+    asset Gfx_10_63A5, "gfx/rle/gfx_10_63A5.2bpp", $00C0, $10
+    asset Gfx_10_6465, "gfx/rle/gfx_10_6465.2bpp", $00C0, $10
+    asset Gfx_10_6525, "gfx/rle/gfx_10_6525.2bpp", $00C0, $10
 
 ; RLE, unpacks to $0140 bytes -> $9C00
     asset Tilemap_10_65E5, "gfx/rle/tilemap_10_65E5.rle", $0052, $10, $1B
@@ -943,40 +423,52 @@ jr_010_6C85:
 
     ld   l, h                                     ; $6CA4: $6C
     sbc  $6C                                      ; $6CA5: $DE $6C
-    ld   hl, $5CE5                                ; $6CA7: $21 $E5 $5C
+    ld   hl, Gfx_10_5CE5                          ; $6CA7: $21 $E5 $5C
+    ASSERT BANK(Gfx_10_5CE5) == BANK(@), "the copy loop at $6CE1 reads the garbage tiles from its own bank"
     jr   jr_010_6CE1                              ; $6CAA: $18 $35
 
-    ld   hl, $5DA5                                ; $6CAC: $21 $A5 $5D
+    ld   hl, Gfx_10_5DA5                          ; $6CAC: $21 $A5 $5D
+    ASSERT BANK(Gfx_10_5DA5) == BANK(@), "the copy loop at $6CE1 reads the garbage tiles from its own bank"
     jr   jr_010_6CE1                              ; $6CAF: $18 $30
 
-    ld   hl, $5E65                                ; $6CB1: $21 $65 $5E
+    ld   hl, Gfx_10_5E65                          ; $6CB1: $21 $65 $5E
+    ASSERT BANK(Gfx_10_5E65) == BANK(@), "the copy loop at $6CE1 reads the garbage tiles from its own bank"
     jr   jr_010_6CE1                              ; $6CB4: $18 $2B
 
-    ld   hl, $5F25                                ; $6CB6: $21 $25 $5F
+    ld   hl, Gfx_10_5F25                          ; $6CB6: $21 $25 $5F
+    ASSERT BANK(Gfx_10_5F25) == BANK(@), "the copy loop at $6CE1 reads the garbage tiles from its own bank"
     jr   jr_010_6CE1                              ; $6CB9: $18 $26
 
-    ld   hl, $5FE5                                ; $6CBB: $21 $E5 $5F
+    ld   hl, Gfx_10_5FE5                          ; $6CBB: $21 $E5 $5F
+    ASSERT BANK(Gfx_10_5FE5) == BANK(@), "the copy loop at $6CE1 reads the garbage tiles from its own bank"
     jr   jr_010_6CE1                              ; $6CBE: $18 $21
 
-    ld   hl, $60A5                                ; $6CC0: $21 $A5 $60
+    ld   hl, Gfx_10_60A5                          ; $6CC0: $21 $A5 $60
+    ASSERT BANK(Gfx_10_60A5) == BANK(@), "the copy loop at $6CE1 reads the garbage tiles from its own bank"
     jr   jr_010_6CE1                              ; $6CC3: $18 $1C
 
-    ld   hl, $6165                                ; $6CC5: $21 $65 $61
+    ld   hl, Gfx_10_6165                          ; $6CC5: $21 $65 $61
+    ASSERT BANK(Gfx_10_6165) == BANK(@), "the copy loop at $6CE1 reads the garbage tiles from its own bank"
     jr   jr_010_6CE1                              ; $6CC8: $18 $17
 
-    ld   hl, $6225                                ; $6CCA: $21 $25 $62
+    ld   hl, Gfx_10_6225                          ; $6CCA: $21 $25 $62
+    ASSERT BANK(Gfx_10_6225) == BANK(@), "the copy loop at $6CE1 reads the garbage tiles from its own bank"
     jr   jr_010_6CE1                              ; $6CCD: $18 $12
 
-    ld   hl, $62E5                                ; $6CCF: $21 $E5 $62
+    ld   hl, Gfx_10_62E5                          ; $6CCF: $21 $E5 $62
+    ASSERT BANK(Gfx_10_62E5) == BANK(@), "the copy loop at $6CE1 reads the garbage tiles from its own bank"
     jr   jr_010_6CE1                              ; $6CD2: $18 $0D
 
-    ld   hl, $63A5                                ; $6CD4: $21 $A5 $63
+    ld   hl, Gfx_10_63A5                          ; $6CD4: $21 $A5 $63
+    ASSERT BANK(Gfx_10_63A5) == BANK(@), "the copy loop at $6CE1 reads the garbage tiles from its own bank"
     jr   jr_010_6CE1                              ; $6CD7: $18 $08
 
-    ld   hl, $6465                                ; $6CD9: $21 $65 $64
+    ld   hl, Gfx_10_6465                          ; $6CD9: $21 $65 $64
+    ASSERT BANK(Gfx_10_6465) == BANK(@), "the copy loop at $6CE1 reads the garbage tiles from its own bank"
     jr   jr_010_6CE1                              ; $6CDC: $18 $03
 
-    ld   hl, $6525                                ; $6CDE: $21 $25 $65
+    ld   hl, Gfx_10_6525                          ; $6CDE: $21 $25 $65
+    ASSERT BANK(Gfx_10_6525) == BANK(@), "the copy loop at $6CE1 reads the garbage tiles from its own bank"
 
 jr_010_6CE1:
     ld   de, $8C00                                ; $6CE1: $11 $00 $8C

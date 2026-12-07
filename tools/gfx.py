@@ -42,7 +42,9 @@ RAW_TILESETS = [
     # The HP/PW gauge pieces of the story-match panels, copied to $90E0 (tile
     # $10E) before 10:6C27, and before 10:6B31 in Stage Clear round 7.
     (0x02, 0x742A, 10),
-]
+    # The garbage blocks, one style per [$C0A6] (0 Yoshi, 1-11 the VS. Com
+    # opponents), copied to $8C00 (tile $C0) by 10:6C8B.
+] + [(0x10, 0x5CE5 + n * 0xC0, 12) for n in range(12)]
 
 
 def png_width_tiles(ntiles):

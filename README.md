@@ -116,15 +116,45 @@ same everywhere they appear, or the build tells you where they differ. A
 square used both on top and at the bottom is transparent in one place and
 white in the other, so keep that in mind when you use white.
 
+### Other sprites: `gfx/sprites/*.png`
+
+Everything else the game draws as sprites (moving pictures on top of the
+background), each frame shown once. A file is named after the tile set most of
+its pictures come from:
+
+| File | What it shows |
+|---|---|
+| `gfx_02_4000.png` | in-game texts and the cursor: TIME, READY 1 2 3, chain counters, PASSWORD, PUSH ANY KEY, TIME OVER |
+| `gfx_04_408E.png` | the menu cursor boxes and the menu title letters |
+| `gfx_04_4D07.png`, `gfx_12_6104.png` | small menu icons |
+| `gfx_06_5A8E.png`, `gfx_0B_*.png` | the moving objects in the Stage Clear round intros (`gfx_0B_7B46.png`: the credits) |
+| `gfx_1E_*.png` | story mode: the opponents on their islands and in the castle, Yoshi, Bowser's big picture (`gfx_1E_64BE.png`) |
+| `gfx_1F_70E1.png`, `gfx_1E_66A7.png` | more story mode scenes |
+
+White is **transparent**. The rules are the same as for the characters: draw
+only on the parts that aren't striped, and a square that appears several times
+must look the same everywhere. A few frames (whose sprites overlap) aren't
+shown; their tiles are still in `gfx/tiles/`.
+
+Some sprite tiles are also part of a screen, like a menu letter. The sprite
+picture decides how that tile looks. If you edit it in the sprite picture only,
+the screen keeps the old look, and the build quietly gives the screen its own
+copy of the tile. So to change it everywhere, edit both.
+
 ### Single tile sets: `gfx/tiles/*.png`
 
 These are the raw graphics as the game loads them: sprites, fonts, the
 playfield blocks, character pictures. Edit tiles in place; don't change the
 image size or the order of tiles.
 
-Tiles shown with **diagonal stripes** are part of a screen or a character.
-Edit those in `gfx/screens/` or `gfx/characters/` instead and leave the stripes
-alone, or the build stops and says where to edit them.
+Tiles shown with **diagonal stripes** are part of a screen, a character or a
+sprite picture. Edit those in `gfx/screens/`, `gfx/characters/` or
+`gfx/sprites/` instead and leave the stripes alone, or the build stops and says
+where to edit them.
+
+The garbage blocks (the grey bars that drop onto your playfield in VS. Com)
+are `gfx_10_5CE5.png` (Yoshi) … `gfx_10_6525.png` (Bowser), one style per
+character, in the same order as the character files.
 
 ### Dialogue: `text/dialogue.txt`
 
@@ -207,8 +237,9 @@ Differences on screens you didn't edit point to a problem.
 | `… must stay 256x… pixels` | a screen PNG changed size |
 | `… is used by screens; edit it in gfx/screens/*.png instead` | you edited a striped tile in `gfx/tiles/` |
 | `… is used by the poses; edit it in gfx/characters/…` | the same, for a character's tile |
-| `drawn outside the sprites …` | in a character PNG, you drew on the stripes |
-| `… show the same tile in different poses and must look the same …` | a reused square in a character PNG was edited differently in different poses |
+| `drawn outside the sprites …` | in a character or sprite PNG, you drew on the stripes |
+| `… show the same 8x8 tile and must look the same, but they differ …` | a reused square in a character or sprite PNG was edited differently in different places |
+| `… is used by sprite pictures …` | you edited a striped tile in `gfx/tiles/` that belongs to a sprite picture |
 | `… need about N more different 8x8 tiles …` | too much new detail; simplify, or reuse the same 8×8 patterns |
 | `An 8x8 tile edited differently …` | in a panel, cells that share a tile must match (see above) |
 | `… is drawn by the game …; leave it blank` | you drew in an area the game draws into |
@@ -223,5 +254,5 @@ Differences on screens you didn't edit point to a problem.
 - New messages, screens or graphics can't be added, only existing ones changed.
 - A screen can't use more different tiles than its tile set has room for.
 - Not everything is editable as a whole picture yet. Only available as tile
-  sets in `gfx/tiles/`: the playfield blocks, the other sprites in Stage
-  Clear and on the story select screen, and a few more pictures.
+  sets in `gfx/tiles/`: the playfield blocks, the garbage blocks, and the few
+  sprite frames whose sprites overlap.

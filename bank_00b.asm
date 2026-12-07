@@ -6,19 +6,19 @@
 SECTION "ROM Bank $00b", ROMX[$4000], BANK[$b]
 
 ; RLE, bitplanes separated, unpacks to $1800 bytes -> $8000-9800
-    asset Gfx_0B_4000, "gfx/rle/gfx_0B_4000.rle", $1031, $0B
+    asset Gfx_0B_4000, "gfx/rle/gfx_0B_4000.rle", $1031, $0B, $1A
 
 
 ; RLE, bitplanes separated, unpacks to $1800 bytes -> $8000-9800
-    asset Gfx_0B_5031, "gfx/rle/gfx_0B_5031.rle", $0FF1, $0B
+    asset Gfx_0B_5031, "gfx/rle/gfx_0B_5031.rle", $0FF1, $0B, $1A
 
 
 ; RLE, bitplanes separated, unpacks to $1800 bytes -> $8000-9800
-    asset Gfx_0B_6022, "gfx/rle/gfx_0B_6022.rle", $0EA9, $0B
+    asset Gfx_0B_6022, "gfx/rle/gfx_0B_6022.rle", $0EA9, $0B, $1A
 
 
 ; RLE, bitplanes separated, unpacks to $1800 bytes -> $8000-9800
-    asset Gfx_0B_6ECB, "gfx/rle/gfx_0B_6ECB.rle", $0939, $0B
+    asset Gfx_0B_6ECB, "gfx/rle/gfx_0B_6ECB.rle", $0939, $0B, $1A
 
 
 ; RLE, bitplanes separated, unpacks to $0200 bytes

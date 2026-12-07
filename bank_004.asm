@@ -102,15 +102,15 @@ jr_004_4089:
     ret                                           ; $408D: $C9
 
 ; RLE, bitplanes separated, unpacks to $1800 bytes -> $8000-9800
-    asset Gfx_04_408E, "gfx/rle/gfx_04_408E.rle", $0C79, $04
+    asset Gfx_04_408E, "gfx/rle/gfx_04_408E.rle", $0C79, $04, $1B
 
 
 ; RLE, bitplanes separated, unpacks to $1800 bytes -> $8000-9800
-    asset Gfx_04_4D07, "gfx/rle/gfx_04_4D07.rle", $1061, $04
+    asset Gfx_04_4D07, "gfx/rle/gfx_04_4D07.rle", $1061, $04, $1B
 
 
 ; RLE, bitplanes separated, unpacks to $0300 bytes -> $9400-9700
-    asset Gfx_04_5D68, "gfx/rle/gfx_04_5D68.rle", $02B4, $04
+    asset Gfx_04_5D68, "gfx/rle/gfx_04_5D68.rle", $02B4, $04, $1B
 
     DB   $7C, $CE, $D6, $E6, $7C, $00, $00, $00
     DB   $30, $70, $30, $30, $30, $00, $00, $00
@@ -1570,19 +1570,19 @@ jr_004_66E0:
     nop                                           ; $66E8: $00
 
 ; RLE, bitplanes separated, unpacks to $0100 bytes -> $9300-9400
-    asset Gfx_04_66E9, "gfx/rle/gfx_04_66E9.rle", $00E9, $04
+    asset Gfx_04_66E9, "gfx/rle/gfx_04_66E9.rle", $00E9, $04, $1B
 
 
 ; RLE, bitplanes separated, unpacks to $0100 bytes -> $9400-9500
-    asset Gfx_04_67D2, "gfx/rle/gfx_04_67D2.rle", $00B1, $04
+    asset Gfx_04_67D2, "gfx/rle/gfx_04_67D2.rle", $00B1, $04, $1B
 
 
 ; RLE, bitplanes separated, unpacks to $0100 bytes -> $9300-9400
-    asset Gfx_04_6883, "gfx/rle/gfx_04_6883.rle", $00E9, $04
+    asset Gfx_04_6883, "gfx/rle/gfx_04_6883.rle", $00E9, $04, $1B
 
 
 ; RLE, bitplanes separated, unpacks to $0100 bytes -> $9400-9500
-    asset Gfx_04_696C, "gfx/rle/gfx_04_696C.rle", $00F9, $04
+    asset Gfx_04_696C, "gfx/rle/gfx_04_696C.rle", $00F9, $04, $1B
 
 
 ; RLE, bitplanes separated, unpacks to $0100 bytes
@@ -1590,7 +1590,7 @@ jr_004_66E0:
 
 
 ; RLE, unpacks to $0240 bytes -> $9800
-    asset Tilemap_04_6B36, "gfx/rle/tilemap_04_6B36.rle", $00FE, $04
+    asset Tilemap_04_6B36, "gfx/rle/tilemap_04_6B36.rle", $00FE, $04, $1B
 
 
     inc  h                                        ; $6C34: $24
@@ -1762,7 +1762,7 @@ jr_004_6CDD:
     nop                                           ; $6CF4: $00
 
 ; RLE, unpacks to $00C0 bytes -> $9800
-    asset Tilemap_04_6CF5, "gfx/rle/tilemap_04_6CF5.rle", $001C, $04
+    asset Tilemap_04_6CF5, "gfx/rle/tilemap_04_6CF5.rle", $001C, $04, $1B
 
     DB   $02, $01, $02, $10
     DB   $02, $19, $02, $30, $07, $01, $02, $50, $07, $19, $02, $7F, $03, $02, $02, $10

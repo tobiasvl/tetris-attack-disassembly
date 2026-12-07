@@ -4,13 +4,14 @@
 
 ; \1 = asset label, loaded via FarDecompressPlanarRLE or FarDecompressRLE
 MACRO assert_far_rle_bank
-    ASSERT BANK(\1) == $04 || BANK(\1) == $05 || BANK(\1) == $06 || BANK(\1) == $0B || BANK(\1) == $0C || BANK(\1) == $0D, \
+    ; (the hack build dispatches to any bank)
+    ASSERT DEF(HACK) || BANK(\1) == $04 || BANK(\1) == $05 || BANK(\1) == $06 || BANK(\1) == $0B || BANK(\1) == $0C || BANK(\1) == $0D, \
         "\1 must be in bank 4, 5, 6, B, C or D (FarDecompressPlanarRLE_Table / FarDecompressRLE_Table)"
 ENDM
 
 ; \1 = asset label, loaded via FarCopy
 MACRO assert_far_copy_bank
-    ASSERT BANK(\1) == $04 || BANK(\1) == $05 || BANK(\1) == $06 || BANK(\1) == $0A, \
+    ASSERT DEF(HACK) || BANK(\1) == $04 || BANK(\1) == $05 || BANK(\1) == $06 || BANK(\1) == $0A, \
         "\1 must be in bank 4, 5, 6 or A (FarCopy_Table)"
 ENDM
 

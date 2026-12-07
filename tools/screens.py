@@ -64,16 +64,35 @@ STAGE_CF = {1: 'gfx_11_69AC', 2: 'gfx_11_6AE5', 3: 'gfx_11_6C66', 4: 'gfx_11_6DD
 STAGE_E8 = {1, 3, 7, 9, 10}
 
 
-def _panel(addr, stage, overlay=None):
-    """An in-game window panel in bank $10 (map at $9C00, shown 8 tiles wide),
-    with the tiles of stage [$C0A5] = stage."""
+# Opponent panel tiles in the VS. Com match, loaded by the table at $14DF
+# (indexed by [$C0A6]): a 25-tile set at $CF (none for 0) and a 45-tile set at $E8.
+VS_TILES = {1: ('gfx_11_69AC', 'gfx_11_77A7'), 2: ('gfx_11_6AE5', 'gfx_11_7A68'),
+            3: ('gfx_11_6C66', 'gfx_11_77A7'), 4: ('gfx_11_6DDF', 'gfx_11_7A68'),
+            5: ('gfx_11_6F10', 'gfx_11_7A68'), 6: ('gfx_11_7079', 'gfx_11_7A68'),
+            7: ('gfx_11_71C2', 'gfx_11_77A7'), 8: ('gfx_11_7343', 'gfx_11_7A68'),
+            9: ('gfx_11_7444', 'gfx_11_77A7'), 10: ('gfx_11_7575', 'gfx_11_77A7'),
+            11: ('gfx_11_765E', 'gfx_11_7A68'), 12: ('gfx_11_765E', 'gfx_11_7A68')}
+
+
+def stage_layers(stage):
+    """VRAM during play at stage [$C0A5] = stage (Endless, Time Trial, Puzzle, Stage Clear)."""
     layers = [('gfx_02_4000', 0)]
     if stage in STAGE_CF:
         layers.append((STAGE_CF[stage], 0xCF))
     if stage in STAGE_E8:
         layers.append(('gfx_11_77A7', 0xE8))
-    if overlay:
-        layers.append((overlay, 0x115))
+    return layers
+
+
+def vs_layers(opponent):
+    """VRAM during a VS. Com match against [$C0A6] = opponent, with the HP/PW
+    gauge pieces (2:742A) copied to tile $10E."""
+    cf, e8 = VS_TILES[opponent]
+    return [('gfx_02_4000', 0), (cf, 0xCF), (e8, 0xE8), ('gfx_02_742A', 0x10E)]
+
+
+def _panel(addr, layers):
+    """An in-game window panel in bank $10 (map at $9C00, shown 8 tiles wide)."""
     return _s(layers, [(f'tilemap_10_{addr:04X}', 0)])
 
 
@@ -115,35 +134,44 @@ SCREENS = {
     'result_window': _s([('gfx_10_6637', 0x100)], [('tilemap_10_65E5', 0)]),
 }
 
-# In-game window panels (bank $10), chosen by [$C0A5] (the stage) in three
-# selector routines. Map 4000 is also used for stages 3, 6, 8-11 in Endless/Time
-# Trial; it is shown here with stage 0's tiles.
-PANELS = {
-    # 10:6AF8, Endless and Time Trial
-    '6AF8': {0: 0x4000, 1: 0x4098, 2: 0x412F, 4: 0x41C4, 5: 0x4261, 7: 0x42FE},
-    # 10:6B67, Puzzle ([$C0A5] = level - 1, +6 for the second set). Call_002_5221
-    # also loads the 11-tile "COUNT" header at $115.
-    '6B67': dict(enumerate([0x4395, 0x4432, 0x44CB, 0x4564, 0x4601, 0x469E,
-                            0x473B, 0x47D8, 0x4873, 0x48FC, 0x4999, 0x4A30])),
-    # 10:6BC3, called from 2:6F0F. When [$CF60] = 7 the game also copies
-    # 10 tiles from 2:742A to $90E0 and loads other tiles; not modelled here.
-    '6BC3': dict(enumerate([0x4ACD, 0x4B66, 0x4BFE, 0x4C96, 0x4D2F, 0x4DC8,
-                            0x4E61, 0x4EFA, 0x4F92, 0x5025, 0x50BE, 0x5154])),
-}
-# Not screens yet, because their VRAM isn't known well enough: 10:6B31 (by
-# [$CF60], maps 51ED-5581; 2:742A is copied to $90E0 first) and 10:6C27 (by
-# [$C0A6], maps 5617-5C52; tiles from the $14DF table when [$C0A0] = 5).
-for _sel, _maps in PANELS.items():
-    for _k, _a in _maps.items():
-        _ov = None
-        if _sel == '6B67':
-            _ov = 'gfx_02_5240' if _k in (1, 10) else 'gfx_02_52F0'
-        SCREENS[f'panel_10_{_a:04X}'] = _panel(_a, _k, _ov)
+# In-game window panels (bank $10). Five selector routines, each called through
+# a bank-0 wrapper; all except 6BC3 were checked against VRAM in an emulator.
+# Map 4000 is also used for stages 3, 6, 8-11 in Endless/Time Trial; it is shown
+# with stage 0's tiles.
+SC_STAGE = [0, 1, 2, 4, 5, 7, 0]   # Stage Clear: [$C0A5] by round (table at 2:6F95)
+PANELS = {}
+# 10:6AF8 (wrapper 0BDD): Endless and Time Trial, by [$C0A5]
+for _k, _a in {0: 0x4000, 1: 0x4098, 2: 0x412F, 4: 0x41C4, 5: 0x4261, 7: 0x42FE}.items():
+    PANELS[_a] = stage_layers(_k)
+# 10:6B67 (0BF1): Puzzle, by [$C0A5] = level - 1 (+6 for the second set), with the
+# 11-tile "COUNT" header at $115 (Call_002_5221)
+for _k, _a in enumerate([0x4395, 0x4432, 0x44CB, 0x4564, 0x4601, 0x469E,
+                         0x473B, 0x47D8, 0x4873, 0x48FC, 0x4999, 0x4A30]):
+    PANELS[_a] = stage_layers(_k) + [('gfx_02_5240' if _k in (1, 10) else 'gfx_02_52F0', 0x115)]
+# 10:6B31 (0C05): Stage Clear, by round [$CF60]. Round 7 (Bowser) is set up
+# like a VS. Com match against opponent 12.
+for _r, _a in enumerate([0x51ED, 0x5284, 0x531B, 0x53AF, 0x544C, 0x54E9], 1):
+    PANELS[_a] = stage_layers(SC_STAGE[_r - 1])
+PANELS[0x5581] = vs_layers(12)
+# 10:6C27 (0C2D): VS. Com, by opponent [$C0A6] (1-11; map 5617 for 0 was never
+# seen and isn't a screen)
+for _k, _a in enumerate([0x56A8, 0x5739, 0x57CB, 0x585E, 0x58F1, 0x5984,
+                         0x5A17, 0x5AAA, 0x5B32, 0x5BC5, 0x5C52], 1):
+    PANELS[_a] = vs_layers(_k)
+# 10:6BC3 (0C19, from 2:74D0): mode 6, the two-player VS over the link cable, by
+# [$C0A5]. Not checked: an emulator without a link partner can't reach it. The
+# tiles follow the same loader as the other modes (Call_002_7571).
+for _k, _a in enumerate([0x4ACD, 0x4B66, 0x4BFE, 0x4C96, 0x4D2F, 0x4DC8,
+                         0x4E61, 0x4EFA, 0x4F92, 0x5025, 0x50BE, 0x5154]):
+    PANELS[_a] = stage_layers(_k)
+for _a, _layers in PANELS.items():
+    SCREENS[f'panel_10_{_a:04X}'] = _panel(_a, _layers)
 
 # The in-game panel tile sets have no free tiles: the playfield set is drawn
 # from in code, and the few VRAM indices $CC-$11F that no panel map uses hold
 # tiles that code draws into the panels (e.g. NORMAL/HARD over EASY).
-NO_FREE_TILES = {'gfx_02_4000', 'gfx_11_77A7', 'gfx_02_5240', 'gfx_02_52F0'} | set(STAGE_CF.values())
+NO_FREE_TILES = {'gfx_02_4000', 'gfx_11_77A7', 'gfx_11_7A68', 'gfx_02_5240', 'gfx_02_52F0',
+                 'gfx_02_742A'} | set(STAGE_CF.values())
 
 
 # Tilemaps that the game copies uncompressed (FarCopy); all others are RLE.

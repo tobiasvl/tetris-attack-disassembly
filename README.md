@@ -75,18 +75,21 @@ Rules:
 #### The in-game panels: `panel_10_*.png`
 
 These are the boxes on the right side of the screen during play (score, time,
-speed, level, Puzzle's COUNT sign). Only the left 64×144 pixels of each PNG are
-shown. There is one panel per mode and stage, and each stage has its own frame
-style:
+speed, level, Puzzle's COUNT sign, the HP/PW gauges against the computer). Only
+the left 64×144 pixels of each PNG are shown. There is one panel per mode and
+stage, and each stage has its own frame style:
 
 - `panel_10_4000` … `42FE`: Endless and Time Trial, one per stage
 - `panel_10_4395` … `4A30`: Puzzle, one per level
-- `panel_10_4ACD` … `5154`: another mode, not identified yet
+- `panel_10_51ED` … `5581`: Stage Clear, rounds 1–7 (`5581` is Bowser's last stage)
+- `panel_10_56A8` … `5C52`: VS. Com, one per opponent
+- `panel_10_4ACD` … `5154`: two-player VS over the link cable (not checked in
+  an emulator, so test edits to these on real hardware or a linked emulator)
 
 **The panels have no room for extra tiles.** You can restyle them (redraw a
 frame, change a label), but every cell that shares a tile must look the same
-in every panel PNG. For example, a stage's frame appears in its Endless panel,
-its Puzzle panel and its third panel. If they don't match, the build tells you
+in every panel PNG. For example, a stage's frame appears in its Endless,
+Puzzle, Stage Clear, VS. Com and two-player panels. If they don't match, the build tells you
 where:
 *"An 8x8 tile edited differently from other cells that share it: panel_10_4098.png at x=0, y=0, …"*.
 
@@ -155,8 +158,11 @@ Always play your hack in an emulator. Also check the screens you changed, and
 check the ones you didn't change still look right.
 
 There is also an automatic check that plays through the title screen, menus,
-every Endless stage, Time Trial, Puzzle and story mode, and compares the
-screens with the original game. It needs the PyBoy emulator (once:
+every Endless stage, Time Trial, Puzzle, every Stage Clear round (intro and
+play), the story dialogue, a match against each VS. Com opponent, and the game
+over screen, and compares 60 screens with the original game. It doesn't reach
+the results and best-score screens, the "TRY THIS" pages, the congratulations
+screen or the credits, so check those by playing. It needs the PyBoy emulator (once:
 `python3 -m venv ~/venvs/pyboy && ~/venvs/pyboy/bin/pip install pyboy pillow`):
 
 ```
@@ -166,7 +172,8 @@ make hack
 
 It saves the screens that differ side by side in `emu_check/` (original on the
 left, yours on the right). With `--all` it saves every screen. The block
-layout during play is random, so differences there alone are ignored.
+layout during play is random, so differences there alone are ignored (and so
+is the password on the game over screen).
 Differences on screens you didn't edit point to a problem.
 
 ## When the build stops
@@ -189,5 +196,5 @@ Differences on screens you didn't edit point to a problem.
 
 - New messages, screens or graphics can't be added, only existing ones changed.
 - A screen can't use more different tiles than its tile set has room for.
-- Not everything is editable as a whole screen yet: the playfield and some
-  in-game panels are only available as tile sets in `gfx/tiles/`.
+- Not everything is editable as a whole screen yet: the playfield blocks and
+  the character pictures are only available as tile sets in `gfx/tiles/`.

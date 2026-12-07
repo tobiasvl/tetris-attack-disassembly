@@ -75,6 +75,7 @@ gfx/rle/gfx_1F_70E1.rle: TILES = 384
 gfx/rle/gfx_1F_7D2A.rle: TILES = 37
 gfx/rle/gfx_02_5240.2bpp: TILES = 11
 gfx/rle/gfx_02_52F0.2bpp: TILES = 11
+gfx/rle/gfx_02_742A.2bpp: TILES = 10
 
 GFX_RLE = \
 	gfx/rle/gfx_02_4000.rle \
@@ -229,3 +230,4 @@ GFX_RLE = \
 GFX_RAW = \
 	gfx/rle/gfx_02_5240.2bpp \
 	gfx/rle/gfx_02_52F0.2bpp \
+	gfx/rle/gfx_02_742A.2bpp \

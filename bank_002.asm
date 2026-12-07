@@ -5066,7 +5066,8 @@ jr_002_6EDD:
     ld   a, $0C                                   ; $6EF9: $3E $0C
     ld   [$C0A6], a                               ; $6EFB: $EA $A6 $C0
     call Call_000_0BC9                            ; $6EFE: $CD $C9 $0B
-    ld   hl, $742A                                ; $6F01: $21 $2A $74
+    ld   hl, Gfx_02_742A                         ; $6F01: $21 $2A $74
+    ASSERT BANK(Gfx_02_742A) == BANK(@), "Gfx_02_742A must stay in the same bank as this code"
     ld   de, $90E0                                ; $6F04: $11 $E0 $90
     ld   c, $A0                                   ; $6F07: $0E $A0
 
@@ -5146,7 +5147,8 @@ jr_002_6F28:
     ld   a, [$CF50]                               ; $6FA6: $FA $50 $CF
     ld   [$C0A3], a                               ; $6FA9: $EA $A3 $C0
     call Call_000_0C55                            ; $6FAC: $CD $55 $0C
-    ld   hl, $742A                                ; $6FAF: $21 $2A $74
+    ld   hl, Gfx_02_742A                         ; $6FAF: $21 $2A $74
+    ASSERT BANK(Gfx_02_742A) == BANK(@), "Gfx_02_742A must stay in the same bank as this code"
     ld   de, $90E0                                ; $6FB2: $11 $E0 $90
     ld   c, $A0                                   ; $6FB5: $0E $A0
 
@@ -5875,7 +5877,8 @@ jr_002_7411:
     nop                                           ; $7428: $00
     nop                                           ; $7429: $00
 
-    INCBIN "gfx/image_002_742a.2bpp"
+; Uncompressed 2bpp, 10 tiles: HP/PW gauge pieces of the VS panels -> $90E0
+    asset Gfx_02_742A, "gfx/rle/gfx_02_742A.2bpp", $00A0, $02
 
     call Call_002_7571                            ; $74CA: $CD $71 $75
     call Call_000_0C55                            ; $74CD: $CD $55 $0C

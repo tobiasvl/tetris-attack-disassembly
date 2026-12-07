@@ -39,6 +39,9 @@ RAW_TILESETS = [
     # $5240 variant when [$C0A5] is 1 or $0A, else the $52F0 one.
     (0x02, 0x5240, 11),
     (0x02, 0x52F0, 11),
+    # The HP/PW gauge pieces of the story-match panels, copied to $90E0 (tile
+    # $10E) before 10:6C27, and before 10:6B31 in Stage Clear round 7.
+    (0x02, 0x742A, 10),
 ]
 
 

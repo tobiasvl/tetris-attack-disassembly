@@ -4,15 +4,18 @@
 
 Defaults: the original ROM in input/ and game_hack.gb. Needs PyBoy (see
 tools/emu.py). The route visits the title screen, the menus, every Endless stage,
-Time Trial, Puzzle levels 1 and 2, and story mode, and takes screenshots on
-the way. Screens that differ are saved side by side in --out (default:
+Time Trial, Puzzle levels 1 and 2, every Stage Clear round (intro and play), story
+mode (dialogue, a match against each of the 11 opponents, and losing, which shows
+the game over screen), and takes screenshots on the way. Locked levels, rounds and
+opponents are reached by setting the game's variables while starting them. Screens that differ are saved side by side in --out (default:
 emu_check/) and listed; the exit status is 1 if any differ.
 
 For an unmodified hack build every screen must match. The game's random numbers
 come from the CPU's divider register, so a build whose code takes a few more
 cycles (like the hack build) gets other random blocks: a screen also counts as
 matching if all VRAM tile data and the window map are identical and the screen
-differs only left of the window (the playfield). With edited graphics, look at
+differs only left of the window (the playfield), or only in the password on the
+game over screen. With edited graphics, look at
 the saved screenshots instead (--all saves every checkpoint).
 """
 import io, os, sys
@@ -34,6 +37,17 @@ def restore(rom, state):
     pb = emu.boot(rom)
     pb.load_state(io.BytesIO(state))
     return pb
+
+
+def press_poking(pb, button, pokes, frames=90):
+    """Press a button while holding RAM variables at the given values."""
+    pb.button_press(button)
+    for f in range(frames):
+        for addr, value in pokes.items():
+            pb.memory[addr] = value
+        pb.tick()
+        if f == 4:
+            pb.button_release(button)
 
 
 def route(rom):
@@ -93,6 +107,51 @@ def route(rom):
                 emu.press(pb, 'a', wait=120)
                 yield f'story_text{i}', shot()
 
+    # Stage Clear: the intro of each round ([$CF60] = 1-7), then its panel during play.
+    for r in range(1, 8):
+        pb = restore(rom, menu)
+        cur['pb'] = pb
+        for _ in range(2):
+            emu.press(pb, 'down', wait=15)
+        for i in range(4):
+            press_poking(pb, 'a', {0xCF60: r})
+        yield f'stage_clear{r}_intro', shot()
+        press_poking(pb, 'start', {0xCF60: r}, 60)
+        pb.tick(200)
+        yield f'stage_clear{r}_play', shot()
+
+    # VS. Com: a match against each opponent ([$CF51] = 0-10), skipping the dialogue.
+    for o in range(11):
+        pb = restore(rom, menu)
+        cur['pb'] = pb
+        for _ in range(4):
+            emu.press(pb, 'down', wait=15)
+        for i in range(3):
+            press_poking(pb, 'a', {0xCF51: o})
+        for i in range(6):
+            press_poking(pb, 'start', {0xCF51: o}, 60)
+        pb.tick(200)
+        yield f'vs_com{o + 1}_play', shot()
+        if o == 0:
+            pb.tick(3000)              # the computer wins
+            yield 'vs_com_lose', shot()
+            emu.press(pb, 'a', wait=240)
+            yield 'game_over', shot()
+
+
+# Areas that depend on the random game (x0, y0, x1, y1), ignored when all VRAM
+# tile data is identical: the password on the game over screen.
+RANDOM_AREAS = {'game_over': (0, 88, 160, 104)}
+
+
+def random_area_only(name, ia, va, ib, vb):
+    if name not in RANDOM_AREAS or va['tiles'] != vb['tiles']:
+        return False
+    a, b = ia.copy(), ib.copy()
+    a.paste('black', RANDOM_AREAS[name])
+    b.paste('black', RANDOM_AREAS[name])
+    return a.tobytes() == b.tobytes()
+
 
 def playfield_only(ia, va, ib, vb):
     """Same graphics, only the playfield (background left of the window) differs?"""
@@ -122,7 +181,7 @@ def main():
     for (name, (ia, va)), (_, (ib, vb)) in zip(route(a), route(b)):
         n += 1
         same = ia.tobytes() == ib.tobytes()
-        if not same and playfield_only(ia, va, ib, vb):
+        if not same and (playfield_only(ia, va, ib, vb) or random_area_only(name, ia, va, ib, vb)):
             random_only.append(name)
             same = True
         if not same:
@@ -133,7 +192,7 @@ def main():
             pair.paste(ib, (ia.width + 8, 0))
             pair.resize((pair.width * 2, pair.height * 2)).save(os.path.join(out, name + '.png'))
     if random_only:
-        print(f'{len(random_only)} differ only in the (random) playfield: {", ".join(random_only)}')
+        print(f'{len(random_only)} differ only in the (random) playfield or password: {", ".join(random_only)}')
     print(f'{n} checkpoints, {len(differ)} differ' + (': ' + ', '.join(differ) if differ else ''))
     if differ:
         print(f'side by side (left: {os.path.basename(a)}, right: {os.path.basename(b)}) in {out}/')

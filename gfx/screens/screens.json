@@ -1,0 +1,172 @@
+{
+ "gfx_04_4D07": {
+  "title": [
+   [
+    "tilemap_04_6B36",
+    0
+   ]
+  ]
+ },
+ "gfx_04_408E": {
+  "main_menu": [
+   [
+    "tilemap_04_6CF5",
+    0
+   ],
+   [
+    "tilemap_0A_58CC",
+    192
+   ]
+  ]
+ },
+ "gfx_05_4000": {
+  "set_level": [
+   [
+    "tilemap_05_4BB9",
+    0
+   ]
+  ],
+  "select_stage": [
+   [
+    "tilemap_05_4C7D",
+    0
+   ]
+  ]
+ },
+ "gfx_06_4DBD": {
+  "round1": [
+   [
+    "tilemap_06_40B4",
+    0
+   ]
+  ],
+  "round1_background": [
+   [
+    "tilemap_06_4000",
+    0
+   ]
+  ]
+ },
+ "gfx_06_5A8E": {
+  "round2": [
+   [
+    "tilemap_06_4298",
+    0
+   ]
+  ],
+  "round2_background": [
+   [
+    "tilemap_06_41EF",
+    0
+   ]
+  ]
+ },
+ "gfx_06_6A07": {
+  "round3": [
+   [
+    "tilemap_06_44A9",
+    0
+   ]
+  ],
+  "round3_background": [
+   [
+    "tilemap_06_43D9",
+    0
+   ]
+  ]
+ },
+ "gfx_0B_4000": {
+  "round4": [
+   [
+    "tilemap_06_46C7",
+    0
+   ]
+  ],
+  "round4_background": [
+   [
+    "tilemap_06_45FE",
+    0
+   ]
+  ]
+ },
+ "gfx_0B_5031": {
+  "round5": [
+   [
+    "tilemap_06_4932",
+    0
+   ]
+  ]
+ },
+ "gfx_0B_6022": {
+  "round6": [
+   [
+    "tilemap_06_4B5B",
+    0
+   ]
+  ],
+  "round6_background": [
+   [
+    "tilemap_06_4A96",
+    0
+   ]
+  ]
+ },
+ "gfx_0B_6ECB": {
+  "last_stage": [
+   [
+    "tilemap_06_4CB7",
+    0
+   ]
+  ]
+ },
+ "gfx_12_6104": {
+  "game_over": [
+   [
+    "tilemap_12_6C15",
+    0
+   ]
+  ]
+ },
+ "gfx_17_6000": {
+  "try_this_1": [
+   [
+    "tilemap_17_6EC9",
+    0
+   ]
+  ],
+  "try_this_2": [
+   [
+    "tilemap_17_6F23",
+    0
+   ]
+  ],
+  "try_this_3": [
+   [
+    "tilemap_17_6FBA",
+    0
+   ]
+  ]
+ },
+ "gfx_1E_4000": {
+  "screen_1F_6C5F": [
+   [
+    "tilemap_1F_6C5F",
+    0
+   ]
+  ],
+  "pattern_1F_6D35": [
+   [
+    "tilemap_1F_6D35",
+    0
+   ]
+  ]
+ },
+ "gfx_1F_70E1": {
+  "congratulations": [
+   [
+    "tilemap_1F_6FC8",
+    0
+   ]
+  ]
+ }
+}

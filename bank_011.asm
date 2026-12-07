@@ -6,153 +6,103 @@
 SECTION "ROM Bank $011", ROMX[$4000], BANK[$11]
 
 ; RLE, bitplanes separated, unpacks to $0400 bytes -> $8400-8800, $8800-8C00
-Gfx_11_4000::
-    INCBIN "gfx/rle/gfx_11_4000.rle"
-    end_asset_slot Gfx_11_4000, $02F9
+    asset Gfx_11_4000, "gfx/rle/gfx_11_4000.rle", $02F9, $11
 
 
 ; RLE, bitplanes separated, unpacks to $0400 bytes -> $8400-8800, $8800-8C00
-Gfx_11_42F9::
-    INCBIN "gfx/rle/gfx_11_42F9.rle"
-    end_asset_slot Gfx_11_42F9, $0349
+    asset Gfx_11_42F9, "gfx/rle/gfx_11_42F9.rle", $0349, $11
 
 
 ; RLE, bitplanes separated, unpacks to $0400 bytes -> $8400-8800, $8800-8C00
-Gfx_11_4642::
-    INCBIN "gfx/rle/gfx_11_4642.rle"
-    end_asset_slot Gfx_11_4642, $0399
+    asset Gfx_11_4642, "gfx/rle/gfx_11_4642.rle", $0399, $11
 
 
 ; RLE, bitplanes separated, unpacks to $0400 bytes -> $8400-8800, $8800-8C00
-Gfx_11_49DB::
-    INCBIN "gfx/rle/gfx_11_49DB.rle"
-    end_asset_slot Gfx_11_49DB, $02F1
+    asset Gfx_11_49DB, "gfx/rle/gfx_11_49DB.rle", $02F1, $11
 
 
 ; RLE, bitplanes separated, unpacks to $0400 bytes -> $8400-8800, $8800-8C00
-Gfx_11_4CCC::
-    INCBIN "gfx/rle/gfx_11_4CCC.rle"
-    end_asset_slot Gfx_11_4CCC, $02D9
+    asset Gfx_11_4CCC, "gfx/rle/gfx_11_4CCC.rle", $02D9, $11
 
 
 ; RLE, bitplanes separated, unpacks to $0400 bytes -> $8400-8800, $8800-8C00
-Gfx_11_4FA5::
-    INCBIN "gfx/rle/gfx_11_4FA5.rle"
-    end_asset_slot Gfx_11_4FA5, $03B1
+    asset Gfx_11_4FA5, "gfx/rle/gfx_11_4FA5.rle", $03B1, $11
 
 
 ; RLE, bitplanes separated, unpacks to $0400 bytes -> $8400-8800, $8800-8C00
-Gfx_11_5356::
-    INCBIN "gfx/rle/gfx_11_5356.rle"
-    end_asset_slot Gfx_11_5356, $03B1
+    asset Gfx_11_5356, "gfx/rle/gfx_11_5356.rle", $03B1, $11
 
 
 ; RLE, bitplanes separated, unpacks to $0400 bytes -> $8400-8800, $8800-8C00
-Gfx_11_5707::
-    INCBIN "gfx/rle/gfx_11_5707.rle"
-    end_asset_slot Gfx_11_5707, $0331
+    asset Gfx_11_5707, "gfx/rle/gfx_11_5707.rle", $0331, $11
 
 
 ; RLE, bitplanes separated, unpacks to $0400 bytes -> $8400-8800, $8800-8C00
-Gfx_11_5A38::
-    INCBIN "gfx/rle/gfx_11_5A38.rle"
-    end_asset_slot Gfx_11_5A38, $03C9
+    asset Gfx_11_5A38, "gfx/rle/gfx_11_5A38.rle", $03C9, $11
 
 
 ; RLE, bitplanes separated, unpacks to $0400 bytes -> $8400-8800, $8800-8C00
-Gfx_11_5E01::
-    INCBIN "gfx/rle/gfx_11_5E01.rle"
-    end_asset_slot Gfx_11_5E01, $03D9
+    asset Gfx_11_5E01, "gfx/rle/gfx_11_5E01.rle", $03D9, $11
 
 
 ; RLE, bitplanes separated, unpacks to $0400 bytes -> $8400-8800, $8800-8C00
-Gfx_11_61DA::
-    INCBIN "gfx/rle/gfx_11_61DA.rle"
-    end_asset_slot Gfx_11_61DA, $03D9
+    asset Gfx_11_61DA, "gfx/rle/gfx_11_61DA.rle", $03D9, $11
 
 
 ; RLE, bitplanes separated, unpacks to $0400 bytes -> $8400-8800, $8800-8C00
-Gfx_11_65B3::
-    INCBIN "gfx/rle/gfx_11_65B3.rle"
-    end_asset_slot Gfx_11_65B3, $03F9
+    asset Gfx_11_65B3, "gfx/rle/gfx_11_65B3.rle", $03F9, $11
 
 
 ; RLE, bitplanes separated, unpacks to $0190 bytes -> $8CF0-8E80
-Gfx_11_69AC::
-    INCBIN "gfx/rle/gfx_11_69AC.rle"
-    end_asset_slot Gfx_11_69AC, $0139
+    asset Gfx_11_69AC, "gfx/rle/gfx_11_69AC.rle", $0139, $11
 
 
 ; RLE, bitplanes separated, unpacks to $0190 bytes -> $8CF0-8E80
-Gfx_11_6AE5::
-    INCBIN "gfx/rle/gfx_11_6AE5.rle"
-    end_asset_slot Gfx_11_6AE5, $0181
+    asset Gfx_11_6AE5, "gfx/rle/gfx_11_6AE5.rle", $0181, $11
 
 
 ; RLE, bitplanes separated, unpacks to $0190 bytes -> $8CF0-8E80
-Gfx_11_6C66::
-    INCBIN "gfx/rle/gfx_11_6C66.rle"
-    end_asset_slot Gfx_11_6C66, $0179
+    asset Gfx_11_6C66, "gfx/rle/gfx_11_6C66.rle", $0179, $11
 
 
 ; RLE, bitplanes separated, unpacks to $0190 bytes -> $8CF0-8E80
-Gfx_11_6DDF::
-    INCBIN "gfx/rle/gfx_11_6DDF.rle"
-    end_asset_slot Gfx_11_6DDF, $0131
+    asset Gfx_11_6DDF, "gfx/rle/gfx_11_6DDF.rle", $0131, $11
 
 
 ; RLE, bitplanes separated, unpacks to $0190 bytes -> $8CF0-8E80
-Gfx_11_6F10::
-    INCBIN "gfx/rle/gfx_11_6F10.rle"
-    end_asset_slot Gfx_11_6F10, $0169
+    asset Gfx_11_6F10, "gfx/rle/gfx_11_6F10.rle", $0169, $11
 
 
 ; RLE, bitplanes separated, unpacks to $0190 bytes -> $8CF0-8E80
-Gfx_11_7079::
-    INCBIN "gfx/rle/gfx_11_7079.rle"
-    end_asset_slot Gfx_11_7079, $0149
+    asset Gfx_11_7079, "gfx/rle/gfx_11_7079.rle", $0149, $11
 
 
 ; RLE, bitplanes separated, unpacks to $0190 bytes -> $8CF0-8E80
-Gfx_11_71C2::
-    INCBIN "gfx/rle/gfx_11_71C2.rle"
-    end_asset_slot Gfx_11_71C2, $0181
+    asset Gfx_11_71C2, "gfx/rle/gfx_11_71C2.rle", $0181, $11
 
 
 ; RLE, bitplanes separated, unpacks to $0190 bytes -> $8CF0-8E80
-Gfx_11_7343::
-    INCBIN "gfx/rle/gfx_11_7343.rle"
-    end_asset_slot Gfx_11_7343, $0101
+    asset Gfx_11_7343, "gfx/rle/gfx_11_7343.rle", $0101, $11
 
 
 ; RLE, bitplanes separated, unpacks to $0190 bytes -> $8CF0-8E80
-Gfx_11_7444::
-    INCBIN "gfx/rle/gfx_11_7444.rle"
-    end_asset_slot Gfx_11_7444, $0131
+    asset Gfx_11_7444, "gfx/rle/gfx_11_7444.rle", $0131, $11
 
 
 ; RLE, bitplanes separated, unpacks to $0190 bytes -> $8CF0-8E80
-Gfx_11_7575::
-    INCBIN "gfx/rle/gfx_11_7575.rle"
-    end_asset_slot Gfx_11_7575, $00E9
+    asset Gfx_11_7575, "gfx/rle/gfx_11_7575.rle", $00E9, $11
 
 
 ; RLE, bitplanes separated, unpacks to $0190 bytes -> $8CF0-8E80
-Gfx_11_765E::
-    INCBIN "gfx/rle/gfx_11_765E.rle"
-    end_asset_slot Gfx_11_765E, $0149
+    asset Gfx_11_765E, "gfx/rle/gfx_11_765E.rle", $0149, $11
 
 
 ; RLE, bitplanes separated, unpacks to $02D0 bytes -> $8E80-9150
-Gfx_11_77A7::
-    INCBIN "gfx/rle/gfx_11_77A7.rle"
-    end_asset_slot Gfx_11_77A7, $02C1
+    asset Gfx_11_77A7, "gfx/rle/gfx_11_77A7.rle", $02C1, $11
 
 
 ; RLE, bitplanes separated, unpacks to $02D0 bytes -> $8E80-9150
-Gfx_11_7A68::
-    INCBIN "gfx/rle/gfx_11_7A68.rle"
-    end_asset_slot Gfx_11_7A68, $02C1
+    asset Gfx_11_7A68, "gfx/rle/gfx_11_7A68.rle", $02C1, $11
 
 
     ld   a, $07                                   ; $7D29: $3E $07

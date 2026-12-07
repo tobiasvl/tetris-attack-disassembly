@@ -3,6 +3,7 @@ IMAGE_DEPS = gfx/image_002_5240.2bpp gfx/image_002_5340.2bpp gfx/image_002_742a.
 all: game.gb
 
 include gfx/assets.mk
+include gfx/screens/screens.mk
 
 # Tile sets: edit gfx/tiles/*.png (4 shades of grey). TILES comes from gfx/assets.mk.
 gfx/rle/gfx_%.rle: gfx/tiles/gfx_%.png tools/gfx.py tools/rle.py
@@ -20,7 +21,13 @@ gfx/rle/tilemap_%.rle: gfx/tilemaps/tilemap_%.tilemap tools/gfx.py tools/rle.py
 %.1bpp: %.png
 	rgbgfx -d 1 -o $@ $<
 
-game.o: game.asm bank_*.asm macros.asm hardware.inc $(IMAGE_DEPS) $(GFX_RLE) $(wildcard gfx/tilemaps/*.tilemap gfx/text/*.bin)
+ASSET_FILES = $(GFX_RLE) $(SCREEN_OUTPUTS) $(wildcard gfx/tilemaps/*.tilemap gfx/text/*.bin)
+
+gfx/rle/asset_sizes.inc: $(ASSET_FILES) bank_*.asm tools/gfx.py
+	@mkdir -p gfx/rle
+	python3 tools/gfx.py sizes $@
+
+game.o: gfx/rle/asset_sizes.inc game.asm bank_*.asm macros.asm hardware.inc $(IMAGE_DEPS) $(GFX_RLE) $(SCREEN_OUTPUTS) $(wildcard gfx/tilemaps/*.tilemap gfx/text/*.bin)
 	rgbasm -o game.o -p 255 game.asm
 
 game.gb: game.o

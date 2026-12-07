@@ -441,9 +441,7 @@ SECTION "ROM Bank $010", ROMX[$4000], BANK[$10]
     nop                                           ; $42FD: $00
 
 ; RLE, unpacks to $023A bytes -> $9C00
-Tilemap_10_42FE::
-    INCBIN "gfx/rle/tilemap_10_42FE.rle"
-    end_asset_slot Tilemap_10_42FE, $0097
+    asset Tilemap_10_42FE, "gfx/rle/tilemap_10_42FE.rle", $0097, $10
 
 
     DB   $88, $D8, $DA, $DD, $DF, $DF, $E0, $DF, $DB, $18, $FF, $84, $D9, $ED, $EE, $EF
@@ -4291,15 +4289,11 @@ jr_010_659E:
     ld   b, $FA                                   ; $65E3: $06 $FA
 
 ; RLE, unpacks to $0140 bytes -> $9C00
-Tilemap_10_65E5::
-    INCBIN "gfx/rle/tilemap_10_65E5.rle"
-    end_asset_slot Tilemap_10_65E5, $0052
+    asset Tilemap_10_65E5, "gfx/rle/tilemap_10_65E5.rle", $0052, $10
 
 
 ; RLE, bitplanes separated, unpacks to $0530 bytes -> $9000-9530
-Gfx_10_6637::
-    INCBIN "gfx/rle/gfx_10_6637.rle"
-    end_asset_slot Gfx_10_6637, $04C1
+    asset Gfx_10_6637, "gfx/rle/gfx_10_6637.rle", $04C1, $10
 
 
     ld   a, [$C0A5]                               ; $6AF8: $FA $A5 $C0

@@ -6,27 +6,19 @@
 SECTION "ROM Bank $005", ROMX[$4000], BANK[$5]
 
 ; RLE, bitplanes separated, unpacks to $1800 bytes -> $8000-9800
-Gfx_05_4000::
-    INCBIN "gfx/rle/gfx_05_4000.rle"
-    end_asset_slot Gfx_05_4000, $0BB9
+    asset Gfx_05_4000, "gfx/rle/gfx_05_4000.rle", $0BB9, $05
 
 
 ; RLE, unpacks to $0240 bytes -> $9800
-Tilemap_05_4BB9::
-    INCBIN "gfx/rle/tilemap_05_4BB9.rle"
-    end_asset_slot Tilemap_05_4BB9, $00C4
+    asset Tilemap_05_4BB9, "gfx/rle/tilemap_05_4BB9.rle", $00C4, $05
 
 
 ; RLE, unpacks to $0240 bytes -> $9800
-Tilemap_05_4C7D::
-    INCBIN "gfx/rle/tilemap_05_4C7D.rle"
-    end_asset_slot Tilemap_05_4C7D, $0129
+    asset Tilemap_05_4C7D, "gfx/rle/tilemap_05_4C7D.rle", $0129, $05
 
 
 ; uncompressed -> $9C00
-Tilemap_05_4DA6::
-    INCBIN "gfx/tilemaps/tilemap_05_4DA6.tilemap"
-    end_asset_slot Tilemap_05_4DA6, $0100
+    asset Tilemap_05_4DA6, "gfx/tilemaps/tilemap_05_4DA6.tilemap", $0100, $05
 
     DB   $0C, $0C, $0C, $0C, $0C, $0C, $0C, $09, $7F, $7F, $7F, $7F, $7F, $7F, $7F, $7F
     DB   $7F, $7F, $7F, $7F, $7F, $7F, $7F, $7F, $7F, $7F, $7F, $7F, $7F, $7F, $7F, $7F

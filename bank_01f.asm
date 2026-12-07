@@ -6365,33 +6365,23 @@ jr_01F_6C4D:
     rrca                                          ; $6C5E: $0F
 
 ; RLE, unpacks to $0140 bytes -> $9800, $9C00
-Tilemap_1F_6C5F::
-    INCBIN "gfx/rle/tilemap_1F_6C5F.rle"
-    end_asset_slot Tilemap_1F_6C5F, $00D6
+    asset Tilemap_1F_6C5F, "gfx/rle/tilemap_1F_6C5F.rle", $00D6, $1F
 
 
 ; RLE, unpacks to $03FA bytes -> $9800
-Tilemap_1F_6D35::
-    INCBIN "gfx/rle/tilemap_1F_6D35.rle"
-    end_asset_slot Tilemap_1F_6D35, $0293
+    asset Tilemap_1F_6D35, "gfx/rle/tilemap_1F_6D35.rle", $0293, $1F
 
 
 ; RLE, unpacks to $0240 bytes -> $9800
-Tilemap_1F_6FC8::
-    INCBIN "gfx/rle/tilemap_1F_6FC8.rle"
-    end_asset_slot Tilemap_1F_6FC8, $0119
+    asset Tilemap_1F_6FC8, "gfx/rle/tilemap_1F_6FC8.rle", $0119, $1F
 
 
 ; RLE, bitplanes separated, unpacks to $1800 bytes -> $8000-9800
-Gfx_1F_70E1::
-    INCBIN "gfx/rle/gfx_1F_70E1.rle"
-    end_asset_slot Gfx_1F_70E1, $0C49
+    asset Gfx_1F_70E1, "gfx/rle/gfx_1F_70E1.rle", $0C49, $1F
 
 
 ; RLE, bitplanes separated, unpacks to $0250 bytes -> $9500-9750
-Gfx_1F_7D2A::
-    INCBIN "gfx/rle/gfx_1F_7D2A.rle"
-    end_asset_slot Gfx_1F_7D2A, $01E1
+    asset Gfx_1F_7D2A, "gfx/rle/gfx_1F_7D2A.rle", $01E1, $1F
 
 ; $F5 bytes of free space start at $7F0B.
 ; The first 16 are kept as $FF in case the data above ends with a $FF terminator.

@@ -5,6 +5,7 @@
 
 INCLUDE "hardware.inc"
 INCLUDE "macros.asm"
+INCLUDE "gfx/rle/asset_sizes.inc"
 INCLUDE "bank_000.asm"
 INCLUDE "bank_001.asm"
 INCLUDE "bank_002.asm"

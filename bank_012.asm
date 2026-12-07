@@ -1938,27 +1938,19 @@ Call_012_5D28:
     ret                                           ; $5D44: $C9
 
 ; RLE, unpacks to $023A bytes -> $9800
-Tilemap_12_5D45::
-    INCBIN "gfx/rle/tilemap_12_5D45.rle"
-    end_asset_slot Tilemap_12_5D45, $0036
+    asset Tilemap_12_5D45, "gfx/rle/tilemap_12_5D45.rle", $0036, $12
 
 
 ; RLE, bitplanes separated, unpacks to $0400 bytes -> $9200-9600
-Gfx_12_5D7B::
-    INCBIN "gfx/rle/gfx_12_5D7B.rle"
-    end_asset_slot Gfx_12_5D7B, $0389
+    asset Gfx_12_5D7B, "gfx/rle/gfx_12_5D7B.rle", $0389, $12
 
 
 ; RLE, bitplanes separated, unpacks to $1800 bytes -> $8000-9800
-Gfx_12_6104::
-    INCBIN "gfx/rle/gfx_12_6104.rle"
-    end_asset_slot Gfx_12_6104, $0B11
+    asset Gfx_12_6104, "gfx/rle/gfx_12_6104.rle", $0B11, $12
 
 
 ; RLE, unpacks to $023A bytes -> $9800
-Tilemap_12_6C15::
-    INCBIN "gfx/rle/tilemap_12_6C15.rle"
-    end_asset_slot Tilemap_12_6C15, $0134
+    asset Tilemap_12_6C15, "gfx/rle/tilemap_12_6C15.rle", $0134, $12
 
 
     call Call_012_707E                            ; $6D49: $CD $7E $70

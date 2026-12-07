@@ -20,10 +20,23 @@ MACRO assert_text_bank
         "\1 must be in bank 5, 9, D or E (RunTextRenderer_Table)"
 ENDM
 
-; Ends a fixed-size slot for an asset that starts at label \1 and may use \2 bytes.
-; Pads with $00, so edited assets that shrink keep everything after them in place.
-; (Assets can't grow yet: data after them is still referenced by raw addresses.)
-MACRO end_asset_slot
-    ASSERT @ - \1 <= \2, STRFMT("\1 is %d bytes, but only %d bytes fit in its slot", @ - \1, \2)
-    ds \2 - (@ - \1), 0
+; An asset (graphics or tilemap) with a fixed-size slot at its original address.
+; \1 = label, \2 = file, \3 = slot size (original size + padding), \4 = bank.
+; If the file fits, it stays in its slot (padded with $00), so nothing after it moves.
+; If an edited file is bigger, the slot is left empty and the asset moves to free
+; space in the same bank (so the bank rules for its loaders still hold).
+; ASSET_SIZE_<label> comes from gfx/rle/asset_sizes.inc (tools/gfx.py sizes).
+MACRO asset
+    IF ASSET_SIZE_\1 <= \3
+\1::
+        INCBIN \2
+        ds \3 - ASSET_SIZE_\1, 0
+    ELSE
+        ds \3, 0
+        PUSHS
+        SECTION "\1", ROMX, BANK[\4]
+\1::
+        INCBIN \2
+        POPS
+    ENDC
 ENDM

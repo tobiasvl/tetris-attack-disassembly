@@ -72,7 +72,7 @@ jr_01D_404D:
     ld   [$D29F], a                               ; $405D: $EA $9F $D2
     ld   a, $02                                   ; $4060: $3E $02
     ld   [$D2C0], a                               ; $4062: $EA $C0 $D2
-    ld   hl, $7231                                ; $4065: $21 $31 $72
+    ld   hl, Credits                              ; $4065: $21 $31 $72
     ld   a, h                                     ; $4068: $7C
     ld   [$D2C1], a                               ; $4069: $EA $C1 $D2
     ld   a, l                                     ; $406C: $7D
@@ -139,7 +139,7 @@ jr_01D_40B2:
     ld   d, a                                     ; $40CC: $57
     ld   a, [$D2C2]                               ; $40CD: $FA $C2 $D2
     ld   e, a                                     ; $40D0: $5F
-    call Call_000_1FE9                            ; $40D1: $CD $E9 $1F
+    call ReadCreditsByte                          ; $40D1: $CD $E9 $1F
     ld   a, c                                     ; $40D4: $79
     cp   $02                                      ; $40D5: $FE $02
     jr   z, jr_01D_40EC                           ; $40D7: $28 $13
@@ -328,7 +328,7 @@ Jump_01D_41CD:
     ld   d, a                                     ; $41E3: $57
     ld   a, [$D2C2]                               ; $41E4: $FA $C2 $D2
     ld   e, a                                     ; $41E7: $5F
-    call Call_000_1FD0                            ; $41E8: $CD $D0 $1F
+    call CopyCreditsRow                           ; $41E8: $CD $D0 $1F
     ld   a, d                                     ; $41EB: $7A
     ld   [$D2C1], a                               ; $41EC: $EA $C1 $D2
     ld   a, e                                     ; $41EF: $7B
@@ -347,7 +347,7 @@ jr_01D_41FF:
     ld   d, a                                     ; $4202: $57
     ld   a, [$D2C2]                               ; $4203: $FA $C2 $D2
     ld   e, a                                     ; $4206: $5F
-    call Call_000_1FE9                            ; $4207: $CD $E9 $1F
+    call ReadCreditsByte                          ; $4207: $CD $E9 $1F
     ld   a, c                                     ; $420A: $79
     and  a                                        ; $420B: $A7
     jr   z, jr_01D_4210                           ; $420C: $28 $02

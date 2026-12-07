@@ -40,3 +40,68 @@ MACRO asset
         POPS
     ENDC
 ENDM
+
+; Staff credits (text/credits.asm). Each block is a control byte ($01 = rows only,
+; $02 = also load the next picture), rows of 16 tiles, and a $00. $03 ends the list.
+DEF CREDITS_BLOCK_OPEN = 0
+DEF CREDITS_PICTURES = 0
+
+MACRO credits_block
+    IF CREDITS_BLOCK_OPEN
+        db $00
+    ENDC
+    db $01
+    REDEF CREDITS_BLOCK_OPEN = 1
+ENDM
+
+MACRO credits_block_picture
+    IF CREDITS_BLOCK_OPEN
+        db $00
+    ENDC
+    db $02
+    REDEF CREDITS_BLOCK_OPEN = 1
+    REDEF CREDITS_PICTURES += 1
+ENDM
+
+; One row of 16 tiles: strings (credits charmap) and tile numbers, padded with spaces.
+MACRO credits_row
+    ASSERT CREDITS_BLOCK_OPEN, "credits_row must come after credits_block or credits_block_picture"
+.start\@:
+    IF _NARG > 0
+        db \#
+    ENDC
+.end\@:
+    ASSERT .end\@ - .start\@ <= 16, "credits row is longer than 16 tiles: \#"
+    ds 16 - (.end\@ - .start\@), $FF
+ENDM
+
+; The two rows of this block's picture. Pictures alternate between tile slots
+; $A0 and $C0 (32 tiles each). \1 = first column (default 2), \2 = width (default 14).
+MACRO credits_picture
+    ASSERT CREDITS_PICTURES > 0, "credits_picture must be in a credits_block_picture"
+    IF _NARG > 0
+        DEF CREDITS_LEFT = \1
+        DEF CREDITS_WIDTH = \2
+    ELSE
+        DEF CREDITS_LEFT = 2
+        DEF CREDITS_WIDTH = 14
+    ENDC
+    ASSERT CREDITS_LEFT + CREDITS_WIDTH <= 16, "credits picture is wider than the row"
+    DEF CREDITS_SLOT = $A0 + ((CREDITS_PICTURES + 1) % 2) * $20
+    FOR CREDITS_Y, 2
+        ds CREDITS_LEFT, $FF
+        FOR CREDITS_X, CREDITS_WIDTH
+            db CREDITS_SLOT + CREDITS_Y * $10 + CREDITS_X
+        ENDR
+        ds 16 - CREDITS_LEFT - CREDITS_WIDTH, $FF
+    ENDR
+    PURGE CREDITS_LEFT, CREDITS_WIDTH, CREDITS_SLOT, CREDITS_X, CREDITS_Y
+ENDM
+
+MACRO credits_end
+    IF CREDITS_BLOCK_OPEN
+        db $00
+    ENDC
+    db $03
+    REDEF CREDITS_BLOCK_OPEN = 0
+ENDM

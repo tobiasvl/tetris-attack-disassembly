@@ -27,8 +27,12 @@ gfx/rle/asset_sizes.inc: $(ASSET_FILES) bank_*.asm tools/gfx.py
 	@mkdir -p gfx/rle
 	python3 tools/gfx.py sizes $@
 
-game.o: gfx/rle/asset_sizes.inc game.asm bank_*.asm macros.asm hardware.inc $(IMAGE_DEPS) $(GFX_RLE) $(SCREEN_OUTPUTS) $(wildcard gfx/tilemaps/*.tilemap gfx/text/*.bin)
-	rgbasm -o game.o -p 255 game.asm
+game.o: gfx/rle/asset_sizes.inc game.asm bank_*.asm macros.asm $(wildcard text/*.asm) hardware.inc $(IMAGE_DEPS) $(GFX_RLE) $(SCREEN_OUTPUTS) $(wildcard gfx/tilemaps/*.tilemap gfx/text/*.bin)
+	@# A character missing from a charmap must stop the build. Some rgbasm
+	@# versions print warnings-as-errors but still exit with 0, so also check
+	@# the messages.
+	rgbasm -Werror=unmapped-char -o game.o -p 255 game.asm 2> game.err; s=$$?; cat game.err >&2; \
+	if [ $$s -ne 0 ] || grep -qi '^error' game.err; then rm -f game.o game.err; exit 1; fi; rm -f game.err
 
 game.gb: game.o
 	rgblink -n game.sym -m game.map -p 255 -o $@ $<
@@ -37,6 +41,6 @@ game.gb: game.o
 	@if which md5sum &>/dev/null; then md5sum $@; else md5 $@; fi
 
 clean:
-	rm -f game.o game.gb game.sym game.map
+	rm -f game.o game.err game.gb game.sym game.map
 	find . \( -iname '*.1bpp' -o -iname '*.2bpp' \) -exec rm {} +
 	rm -rf gfx/rle

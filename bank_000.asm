@@ -5823,10 +5823,11 @@ Call_000_1F0E:
     rst  $38                                      ; $1FCE: $FF
     rst  $38                                      ; $1FCF: $FF
 
-Call_000_1FD0:
+; Copy 16 bytes from the credits ([de], bank of Credits) to [hl].
+CopyCreditsRow:
     ldh  a, [$FFFD]                               ; $1FD0: $F0 $FD
     push af                                       ; $1FD2: $F5
-    ld   a, $1E                                   ; $1FD3: $3E $1E
+    ld   a, BANK(Credits)                         ; $1FD3: $3E $1E
     ldh  [$FFFD], a                               ; $1FD5: $E0 $FD
     ld   [$2100], a                               ; $1FD7: $EA $00 $21
     ld   c, $10                                   ; $1FDA: $0E $10
@@ -5844,10 +5845,11 @@ jr_000_1FDC:
     ret                                           ; $1FE8: $C9
 
 
-Call_000_1FE9:
+; Read one byte of the credits: c = [de], bank of Credits.
+ReadCreditsByte:
     ldh  a, [$FFFD]                               ; $1FE9: $F0 $FD
     push af                                       ; $1FEB: $F5
-    ld   a, $1E                                   ; $1FEC: $3E $1E
+    ld   a, BANK(Credits)                         ; $1FEC: $3E $1E
     ldh  [$FFFD], a                               ; $1FEE: $E0 $FD
     ld   [$2100], a                               ; $1FF0: $EA $00 $21
     ld   a, [de]                                  ; $1FF3: $1A

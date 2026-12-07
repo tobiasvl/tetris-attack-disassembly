@@ -9,11 +9,11 @@ all: game.gb
 	rgbgfx -d 1 -o $@ $<
 
 game.o: game.asm bank_*.asm $(IMAGE_DEPS)
-	rgbasm -o game.o game.asm
+	rgbasm -o game.o -p 255 game.asm
 
 game.gb: game.o
-	rgblink -n game.sym -m game.map -o $@ $<
-	rgbfix -v -p 255 $@
+	rgblink -n game.sym -m game.map -p 255 -o $@ $<
+	rgbfix -t "TETRIS ATTACK" -j -n 0 -r 0 -s -l 0x33 -k "01" -m MBC1 -v -p 0xFF $@
 
 	@if which md5sum &>/dev/null; then md5sum $@; else md5 $@; fi
 

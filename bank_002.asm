@@ -5993,7 +5993,7 @@ jr_002_53C1:
     nop                                           ; $666B: $00
     nop                                           ; $666C: $00
     nop                                           ; $666D: $00
-    ld   bc, HeaderLogo                           ; $666E: $01 $04 $01
+    ld   bc, $0104                                ; $666E: $01 $04 $01
     nop                                           ; $6671: $00
     nop                                           ; $6672: $00
     nop                                           ; $6673: $00
@@ -6936,7 +6936,7 @@ jr_002_53C1:
     nop                                           ; $6A50: $00
     nop                                           ; $6A51: $00
     inc  b                                        ; $6A52: $04
-    ld   bc, HeaderLogo                           ; $6A53: $01 $04 $01
+    ld   bc, $0104                                ; $6A53: $01 $04 $01
     nop                                           ; $6A56: $00
     inc  bc                                       ; $6A57: $03
     inc  bc                                       ; $6A58: $03
@@ -7288,7 +7288,7 @@ jr_002_53C1:
     nop                                           ; $6BD2: $00
     nop                                           ; $6BD3: $00
     inc  bc                                       ; $6BD4: $03
-    ld   bc, HeaderLogo                           ; $6BD5: $01 $04 $01
+    ld   bc, $0104                                ; $6BD5: $01 $04 $01
     nop                                           ; $6BD8: $00
     nop                                           ; $6BD9: $00
     inc  b                                        ; $6BDA: $04
@@ -7482,7 +7482,7 @@ jr_002_53C1:
     nop                                           ; $6CA6: $00
     nop                                           ; $6CA7: $00
     nop                                           ; $6CA8: $00
-    ld   bc, HeaderLogo                           ; $6CA9: $01 $04 $01
+    ld   bc, $0104                                ; $6CA9: $01 $04 $01
     nop                                           ; $6CAC: $00
     nop                                           ; $6CAD: $00
     nop                                           ; $6CAE: $00

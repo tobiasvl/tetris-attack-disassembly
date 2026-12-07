@@ -1818,10 +1818,10 @@ jr_008_4E8A:
     ld   c, d                                     ; $4F8A: $4A
     ld   bc, $4040                                ; $4F8B: $01 $40 $40
     ld   bc, $4444                                ; $4F8E: $01 $44 $44
-    ld   bc, HeaderNewLicenseeCode                ; $4F91: $01 $44 $01
+    ld   bc, $0144                               ; $4F91: $01 $44 $01
     ld   b, b                                     ; $4F94: $40
     inc  a                                        ; $4F95: $3C
-    ld   bc, HeaderNewLicenseeCode                ; $4F96: $01 $44 $01
+    ld   bc, $0144                               ; $4F96: $01 $44 $01
     ld   b, b                                     ; $4F99: $40
     ld   b, b                                     ; $4F9A: $40
     ld   bc, $3636                                ; $4F9B: $01 $36 $36
@@ -1834,10 +1834,10 @@ jr_008_4E8A:
     ld   c, d                                     ; $4FAA: $4A
     ld   bc, $4040                                ; $4FAB: $01 $40 $40
     ld   bc, $4444                                ; $4FAE: $01 $44 $44
-    ld   bc, HeaderNewLicenseeCode                ; $4FB1: $01 $44 $01
+    ld   bc, $0144                               ; $4FB1: $01 $44 $01
     ld   b, b                                     ; $4FB4: $40
     inc  a                                        ; $4FB5: $3C
-    ld   bc, HeaderNewLicenseeCode                ; $4FB6: $01 $44 $01
+    ld   bc, $0144                               ; $4FB6: $01 $44 $01
     ld   c, b                                     ; $4FB9: $48
     ld   bc, $4848                                ; $4FBA: $01 $48 $48
     ld   bc, $4A48                                ; $4FBD: $01 $48 $4A
@@ -1879,7 +1879,7 @@ jr_008_4E8A:
     ld   c, h                                     ; $4FF0: $4C
     and  d                                        ; $4FF1: $A2
     ld   d, b                                     ; $4FF2: $50
-    ld   bc, HeaderROMSize                        ; $4FF3: $01 $48 $01
+    ld   bc, $0148                                ; $4FF3: $01 $48 $01
     and  a                                        ; $4FF6: $A7
     ld   c, h                                     ; $4FF7: $4C
     ld   b, d                                     ; $4FF8: $42
@@ -1891,7 +1891,7 @@ jr_008_4E8A:
     ld   c, h                                     ; $5001: $4C
     and  d                                        ; $5002: $A2
     ld   d, b                                     ; $5003: $50
-    ld   bc, HeaderROMSize                        ; $5004: $01 $48 $01
+    ld   bc, $0148                                ; $5004: $01 $48 $01
     and  a                                        ; $5007: $A7
 
 jr_008_5008:
@@ -2057,49 +2057,49 @@ jr_008_5008:
 
     ld   l, $A1                                   ; $5178: $2E $A1
     ld   e, d                                     ; $517A: $5A
-    ld   bc, HeaderMaskROMVersion                 ; $517B: $01 $4C $01
+    ld   bc, $014C                                ; $517B: $01 $4C $01
     and  d                                        ; $517E: $A2
     ld   b, [hl]                                  ; $517F: $46
     and  c                                        ; $5180: $A1
     ld   e, d                                     ; $5181: $5A
-    ld   bc, HeaderMaskROMVersion                 ; $5182: $01 $4C $01
+    ld   bc, $014C                                ; $5182: $01 $4C $01
     and  d                                        ; $5185: $A2
     ld   l, $A1                                   ; $5186: $2E $A1
     ld   e, b                                     ; $5188: $58
-    ld   bc, HeaderMaskROMVersion                 ; $5189: $01 $4C $01
+    ld   bc, $014C                                ; $5189: $01 $4C $01
     and  d                                        ; $518C: $A2
     ld   b, [hl]                                  ; $518D: $46
     and  c                                        ; $518E: $A1
     ld   e, b                                     ; $518F: $58
-    ld   bc, HeaderMaskROMVersion                 ; $5190: $01 $4C $01
+    ld   bc, $014C                                ; $5190: $01 $4C $01
     and  d                                        ; $5193: $A2
     ld   l, $A1                                   ; $5194: $2E $A1
     ld   e, b                                     ; $5196: $58
-    ld   bc, HeaderMaskROMVersion                 ; $5197: $01 $4C $01
+    ld   bc, $014C                                ; $5197: $01 $4C $01
     ld   b, [hl]                                  ; $519A: $46
     ld   bc, $039B                                ; $519B: $01 $9B $03
     and  d                                        ; $519E: $A2
     ld   l, $A1                                   ; $519F: $2E $A1
     ld   e, d                                     ; $51A1: $5A
-    ld   bc, HeaderMaskROMVersion                 ; $51A2: $01 $4C $01
+    ld   bc, $014C                                ; $51A2: $01 $4C $01
     and  d                                        ; $51A5: $A2
     ld   b, [hl]                                  ; $51A6: $46
     and  c                                        ; $51A7: $A1
     ld   e, d                                     ; $51A8: $5A
-    ld   bc, HeaderMaskROMVersion                 ; $51A9: $01 $4C $01
+    ld   bc, $014C                                ; $51A9: $01 $4C $01
     and  d                                        ; $51AC: $A2
     ld   l, $A1                                   ; $51AD: $2E $A1
     ld   e, b                                     ; $51AF: $58
-    ld   bc, HeaderMaskROMVersion                 ; $51B0: $01 $4C $01
+    ld   bc, $014C                                ; $51B0: $01 $4C $01
     and  d                                        ; $51B3: $A2
     ld   b, [hl]                                  ; $51B4: $46
     and  c                                        ; $51B5: $A1
     ld   e, b                                     ; $51B6: $58
-    ld   bc, HeaderMaskROMVersion                 ; $51B7: $01 $4C $01
+    ld   bc, $014C                                ; $51B7: $01 $4C $01
     and  d                                        ; $51BA: $A2
     ld   l, $A1                                   ; $51BB: $2E $A1
     ld   e, b                                     ; $51BD: $58
-    ld   bc, HeaderMaskROMVersion                 ; $51BE: $01 $4C $01
+    ld   bc, $014C                                ; $51BE: $01 $4C $01
     ld   b, [hl]                                  ; $51C1: $46
     ld   bc, $9B9C                                ; $51C2: $01 $9C $9B
     inc  b                                        ; $51C5: $04
@@ -2201,7 +2201,7 @@ jr_008_5008:
     ld   d, d                                     ; $5280: $52
     ld   bc, $0156                                ; $5281: $01 $56 $01
     ld   e, d                                     ; $5284: $5A
-    ld   bc, HeaderROMSize                        ; $5285: $01 $48 $01
+    ld   bc, $0148                                ; $5285: $01 $48 $01
     ld   c, b                                     ; $5288: $48
     ld   c, h                                     ; $5289: $4C
     ld   c, b                                     ; $528A: $48
@@ -2241,7 +2241,7 @@ jr_008_5008:
     ld   bc, $5001                                ; $52C0: $01 $01 $50
     ld   d, d                                     ; $52C3: $52
     ld   e, d                                     ; $52C4: $5A
-    ld   bc, HeaderROMSize                        ; $52C5: $01 $48 $01
+    ld   bc, $0148                                ; $52C5: $01 $48 $01
     ld   bc, $5A56                                ; $52C8: $01 $56 $5A
     ld   e, h                                     ; $52CB: $5C
     ld   bc, $5C01                                ; $52CC: $01 $01 $5C
@@ -2423,15 +2423,15 @@ jr_008_5008:
     DB   $40, $01, $44, $01, $46, $01, $4E, $01, $3C, $01, $4E, $01, $46, $01, $4E, $01
     DB   $44, $01, $40, $01, $3C, $01, $4A, $01, $32
 
-    ld   bc, HeaderDestinationCode                ; $552E: $01 $4A $01
+    ld   bc, $014A                               ; $552E: $01 $4A $01
     ld   b, b                                     ; $5531: $40
-    ld   bc, HeaderDestinationCode                ; $5532: $01 $4A $01
+    ld   bc, $014A                               ; $5532: $01 $4A $01
     ld   [hl-], a                                 ; $5535: $32
     ld   bc, $3A01                                ; $5536: $01 $01 $3A
     inc  a                                        ; $5539: $3C
-    ld   bc, HeaderDestinationCode                ; $553A: $01 $4A $01
+    ld   bc, $014A                               ; $553A: $01 $4A $01
     ld   [hl-], a                                 ; $553D: $32
-    ld   bc, HeaderDestinationCode                ; $553E: $01 $4A $01
+    ld   bc, $014A                               ; $553E: $01 $4A $01
     nop                                           ; $5541: $00
 
     DB   $A3, $01, $1A, $00, $A2, $15, $1A, $00
@@ -2554,7 +2554,7 @@ jr_008_5596:
     and  c                                        ; $55C5: $A1
     ld   d, b                                     ; $55C6: $50
     ld   c, h                                     ; $55C7: $4C
-    ld   bc, HeaderROMSize                        ; $55C8: $01 $48 $01
+    ld   bc, $0148                                ; $55C8: $01 $48 $01
     ld   a, $A3                                   ; $55CB: $3E $A3
     ld   a, $01                                   ; $55CD: $3E $01
     and  [hl]                                     ; $55CF: $A6

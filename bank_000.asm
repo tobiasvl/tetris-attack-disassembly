@@ -6,34 +6,18 @@
 SECTION "ROM Bank $000", ROM0[$0]
 
 RST_00::
-    DB   $C3, $50, $01
+    jp   Init                                     ; $0000: $C3 $50 $01
 
-    DB   $FF, $FF, $FF
-
+SECTION "0006", ROM0[$0006]
 Call_000_0006:
     nop                                           ; $0006: $00
-
-Call_000_0007:
-Jump_000_0007:
     nop                                           ; $0007: $00
 
+SECTION "RST 08", ROM0[$0008]
 RST_08::
     jp   Init                                     ; $0008: $C3 $50 $01
 
-
-    DB   $FF, $FF, $FF, $FF, $FF
-
-RST_10::
-    DB   $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-
-RST_18::
-    DB   $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-
-RST_20::
-    DB   $FF, $FF
-
-    DB   $FF, $FF, $FF, $FF, $FF, $FF
-
+SECTION "RST 28", ROM0[$0028]
 RST_28::
     add  a                                        ; $0028: $87
     pop  hl                                       ; $0029: $E1
@@ -51,122 +35,35 @@ Jump_000_0032:
     ld   l, e                                     ; $0032: $6B
     jp   hl                                       ; $0033: $E9
 
-
-    DB   $FF, $FF, $FF, $FF
-
-RST_38::
-    DB   $FF, $FF, $FF, $FF
-
-    DB   $FF, $FF, $FF, $FF
-
+SECTION "RST 40", ROM0[$0040]
 VBlankInterrupt::
     jp   VBlankInterruptHandler                   ; $0040: $C3 $97 $02
 
-
-    DB   $FF, $FF, $FF, $FF, $FF
-
+SECTION "RST 48", ROM0[$0048]
 LCDCInterrupt::
     jp   LCDCInterruptHandler                     ; $0048: $C3 $90 $1C
 
-
-    DB   $FF, $FF, $FF, $FF, $FF
-
+SECTION "RST 50", ROM0[$0050]
 TimerOverflowInterrupt::
     jp   TimerOverflowInterruptHandler            ; $0050: $C3 $7E $0D
 
-
-    DB   $FF, $FF, $FF, $FF, $FF
-
+SECTION "RST 58", ROM0[$0058]
 SerialTransferCompleteInterrupt::
     jp   SerialTransferCompleteInterruptHandler   ; $0058: $C3 $E2 $0C
 
-
-    DB   $FF, $FF, $FF, $FF, $FF
-
-JoypadTransitionInterrupt::
-    DB   $FF, $FF
-
-    DB   $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-    DB   $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-
-    rst  $38                                      ; $0082: $FF
-
+SECTION "RST 83", ROM0[$0083]
 Jump_000_0083:
-    rst  $38                                      ; $0083: $FF
-    rst  $38                                      ; $0084: $FF
-    rst  $38                                      ; $0085: $FF
-    rst  $38                                      ; $0086: $FF
-    rst  $38                                      ; $0087: $FF
-    rst  $38                                      ; $0088: $FF
-    rst  $38                                      ; $0089: $FF
-    rst  $38                                      ; $008A: $FF
-    rst  $38                                      ; $008B: $FF
-    rst  $38                                      ; $008C: $FF
-    rst  $38                                      ; $008D: $FF
-    rst  $38                                      ; $008E: $FF
-    rst  $38                                      ; $008F: $FF
-    rst  $38                                      ; $0090: $FF
-    rst  $38                                      ; $0091: $FF
-    rst  $38                                      ; $0092: $FF
-    rst  $38                                      ; $0093: $FF
-    rst  $38                                      ; $0094: $FF
-    rst  $38                                      ; $0095: $FF
-    rst  $38                                      ; $0096: $FF
-    rst  $38                                      ; $0097: $FF
-    rst  $38                                      ; $0098: $FF
-    rst  $38                                      ; $0099: $FF
-    rst  $38                                      ; $009A: $FF
-    rst  $38                                      ; $009B: $FF
-    rst  $38                                      ; $009C: $FF
-    rst  $38                                      ; $009D: $FF
-    rst  $38                                      ; $009E: $FF
-    rst  $38                                      ; $009F: $FF
-    rst  $38                                      ; $00A0: $FF
-    rst  $38                                      ; $00A1: $FF
-    rst  $38                                      ; $00A2: $FF
-    rst  $38                                      ; $00A3: $FF
-    rst  $38                                      ; $00A4: $FF
-    rst  $38                                      ; $00A5: $FF
-    rst  $38                                      ; $00A6: $FF
-    rst  $38                                      ; $00A7: $FF
-    rst  $38                                      ; $00A8: $FF
-    rst  $38                                      ; $00A9: $FF
-    rst  $38                                      ; $00AA: $FF
-    rst  $38                                      ; $00AB: $FF
-    rst  $38                                      ; $00AC: $FF
-    rst  $38                                      ; $00AD: $FF
-    rst  $38                                      ; $00AE: $FF
-    rst  $38                                      ; $00AF: $FF
-    rst  $38                                      ; $00B0: $FF
-    rst  $38                                      ; $00B1: $FF
-    rst  $38                                      ; $00B2: $FF
-    rst  $38                                      ; $00B3: $FF
-    rst  $38                                      ; $00B4: $FF
-    rst  $38                                      ; $00B5: $FF
-    rst  $38                                      ; $00B6: $FF
-    rst  $38                                      ; $00B7: $FF
-    rst  $38                                      ; $00B8: $FF
-    rst  $38                                      ; $00B9: $FF
-    rst  $38                                      ; $00BA: $FF
-    rst  $38                                      ; $00BB: $FF
-    rst  $38                                      ; $00BC: $FF
-    rst  $38                                      ; $00BD: $FF
 
+SECTION "00BE", ROM0[$00BE]
 Call_000_00BE:
-    rst  $38                                      ; $00BE: $FF
-    rst  $38                                      ; $00BF: $FF
 
+SECTION "00C0", ROM0[$00C0]
 Call_000_00C0:
-    rst  $38                                      ; $00C0: $FF
 
+SECTION "00C1", ROM0[$00C1]
 Jump_000_00C1:
-    rst  $38                                      ; $00C1: $FF
-    rst  $38                                      ; $00C2: $FF
-    rst  $38                                      ; $00C3: $FF
-    rst  $38                                      ; $00C4: $FF
-    rst  $38                                      ; $00C5: $FF
-    rst  $38                                      ; $00C6: $FF
 
+SECTION "00C7", ROM0[$00C7]
 Call_000_00C7:
     rst  $38                                      ; $00C7: $FF
     rst  $38                                      ; $00C8: $FF
@@ -239,51 +136,15 @@ Call_000_00FF:
 Jump_000_00FF:
     rst  $38                                      ; $00FF: $FF
 
-Boot::
+SECTION "Boot", ROM0[$0100]
     nop                                           ; $0100: $00
-
-Jump_000_0101:
+Jump_000_0101::
     jp   Init                                     ; $0101: $C3 $50 $01
 
+    ; Cartridge header, filled in by rgbfix
+    ds   $0150 - @, 0
 
-HeaderLogo::
-    DB   $CE, $ED, $66, $66, $CC, $0D, $00, $0B, $03, $73, $00, $83, $00, $0C, $00, $0D
-    DB   $00, $08, $11, $1F, $88, $89, $00, $0E, $DC, $CC, $6E, $E6, $DD, $DD, $D9, $99
-    DB   $BB, $BB, $67, $63, $6E, $0E, $EC, $CC, $DD, $DC, $99, $9F, $BB, $B9, $33, $3E
-
-HeaderTitle::
-    DB   "TETRIS ATTACK", $00, $00, $00
-
-HeaderNewLicenseeCode::
-    DB   $30, $31
-
-HeaderSGBFlag::
-    DB   $03
-
-HeaderCartridgeType::
-    DB   $01
-
-HeaderROMSize::
-    DB   $04
-
-HeaderRAMSize::
-    DB   $00
-
-HeaderDestinationCode::
-    DB   $01
-
-HeaderOldLicenseeCode::
-    DB   $33
-
-HeaderMaskROMVersion::
-    DB   $00
-
-HeaderComplementCheck::
-    DB   $97
-
-HeaderGlobalChecksum::
-    DB   $FB, $77
-
+SECTION "Init", ROM0[$0150]
 Init::
     di                                            ; $0150: $F3
     xor  a                                        ; $0151: $AF

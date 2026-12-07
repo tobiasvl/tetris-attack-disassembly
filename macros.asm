@@ -14,10 +14,17 @@ MACRO assert_far_copy_bank
         "\1 must be in bank 4, 5, 6 or A (FarCopy_Table)"
 ENDM
 
-; \1 = text message label. The text renderer in the message's bank reads it directly.
+; \1 = text message label. RunTextRenderer_Table runs the renderer in the message's
+; bank, and that renderer reads the message directly. The renderers in banks 5, 9
+; and E are identical (3 lines per page); the one in bank D draws the hints (2 lines
+; of 12 tiles), so hints (Text_0D_...) must stay in bank D.
 MACRO assert_text_bank
-    ASSERT BANK(\1) == $05 || BANK(\1) == $09 || BANK(\1) == $0D || BANK(\1) == $0E, \
-        "\1 must be in bank 5, 9, D or E (RunTextRenderer_Table)"
+    IF STRFIND("\1", "Text_0D_") == 0
+        ASSERT BANK(\1) == $0D, "\1 must be in bank D (hint text box)"
+    ELSE
+        ASSERT BANK(\1) == $05 || BANK(\1) == $09 || BANK(\1) == $0E, \
+            "\1 must be in bank 5, 9 or E (RunTextRenderer_Table)"
+    ENDC
 ENDM
 
 ; An asset (graphics or tilemap) with a fixed-size slot at its original address.

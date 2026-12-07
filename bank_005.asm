@@ -39,120 +39,124 @@ SECTION "ROM Bank $005", ROMX[$4000], BANK[$5]
 
     ld   a, a                                     ; $4FA5: $7F
 
-; Pre-rendered 1bpp text, from text/dialogue.txt
-    asset Text_05_4FA6, "gfx/rle/text_05_4FA6.bin", $0760, $05
-
-
-; Pre-rendered 1bpp text, from text/dialogue.txt
-    asset Text_05_5706, "gfx/rle/text_05_5706.bin", $0098, $05
-
+; The dialogue messages below stay here unless edited text gets longer than the
+; original. Then they move to bank $0E (the last argument), which has the same
+; text renderer and more free space; $05 or $09 work too.
 
 ; Pre-rendered 1bpp text, from text/dialogue.txt
-    asset Text_05_579E, "gfx/rle/text_05_579E.bin", $0068, $05
+    asset Text_05_4FA6, "gfx/rle/text_05_4FA6.bin", $0760, $0E
 
 
 ; Pre-rendered 1bpp text, from text/dialogue.txt
-    asset Text_05_5806, "gfx/rle/text_05_5806.bin", $00A0, $05
+    asset Text_05_5706, "gfx/rle/text_05_5706.bin", $0098, $0E
 
 
 ; Pre-rendered 1bpp text, from text/dialogue.txt
-    asset Text_05_58A6, "gfx/rle/text_05_58A6.bin", $00A0, $05
+    asset Text_05_579E, "gfx/rle/text_05_579E.bin", $0068, $0E
 
 
 ; Pre-rendered 1bpp text, from text/dialogue.txt
-    asset Text_05_5946, "gfx/rle/text_05_5946.bin", $00A8, $05
+    asset Text_05_5806, "gfx/rle/text_05_5806.bin", $00A0, $0E
 
 
 ; Pre-rendered 1bpp text, from text/dialogue.txt
-    asset Text_05_59EE, "gfx/rle/text_05_59EE.bin", $00B0, $05
+    asset Text_05_58A6, "gfx/rle/text_05_58A6.bin", $00A0, $0E
 
 
 ; Pre-rendered 1bpp text, from text/dialogue.txt
-    asset Text_05_5A9E, "gfx/rle/text_05_5A9E.bin", $00A0, $05
+    asset Text_05_5946, "gfx/rle/text_05_5946.bin", $00A8, $0E
 
 
 ; Pre-rendered 1bpp text, from text/dialogue.txt
-    asset Text_05_5B3E, "gfx/rle/text_05_5B3E.bin", $00A0, $05
+    asset Text_05_59EE, "gfx/rle/text_05_59EE.bin", $00B0, $0E
 
 
 ; Pre-rendered 1bpp text, from text/dialogue.txt
-    asset Text_05_5BDE, "gfx/rle/text_05_5BDE.bin", $00B8, $05
+    asset Text_05_5A9E, "gfx/rle/text_05_5A9E.bin", $00A0, $0E
 
 
 ; Pre-rendered 1bpp text, from text/dialogue.txt
-    asset Text_05_5C96, "gfx/rle/text_05_5C96.bin", $00C8, $05
+    asset Text_05_5B3E, "gfx/rle/text_05_5B3E.bin", $00A0, $0E
 
 
 ; Pre-rendered 1bpp text, from text/dialogue.txt
-    asset Text_05_5D5E, "gfx/rle/text_05_5D5E.bin", $00A0, $05
+    asset Text_05_5BDE, "gfx/rle/text_05_5BDE.bin", $00B8, $0E
 
 
 ; Pre-rendered 1bpp text, from text/dialogue.txt
-    asset Text_05_5DFE, "gfx/rle/text_05_5DFE.bin", $00A8, $05
+    asset Text_05_5C96, "gfx/rle/text_05_5C96.bin", $00C8, $0E
 
 
 ; Pre-rendered 1bpp text, from text/dialogue.txt
-    asset Text_05_5EA6, "gfx/rle/text_05_5EA6.bin", $00B8, $05
+    asset Text_05_5D5E, "gfx/rle/text_05_5D5E.bin", $00A0, $0E
 
 
 ; Pre-rendered 1bpp text, from text/dialogue.txt
-    asset Text_05_5F5E, "gfx/rle/text_05_5F5E.bin", $00D8, $05
+    asset Text_05_5DFE, "gfx/rle/text_05_5DFE.bin", $00A8, $0E
 
 
 ; Pre-rendered 1bpp text, from text/dialogue.txt
-    asset Text_05_6036, "gfx/rle/text_05_6036.bin", $02D0, $05
+    asset Text_05_5EA6, "gfx/rle/text_05_5EA6.bin", $00B8, $0E
 
 
 ; Pre-rendered 1bpp text, from text/dialogue.txt
-    asset Text_05_6306, "gfx/rle/text_05_6306.bin", $0278, $05
+    asset Text_05_5F5E, "gfx/rle/text_05_5F5E.bin", $00D8, $0E
 
 
 ; Pre-rendered 1bpp text, from text/dialogue.txt
-    asset Text_05_657E, "gfx/rle/text_05_657E.bin", $00A0, $05
+    asset Text_05_6036, "gfx/rle/text_05_6036.bin", $02D0, $0E
 
 
 ; Pre-rendered 1bpp text, from text/dialogue.txt
-    asset Text_05_661E, "gfx/rle/text_05_661E.bin", $0288, $05
+    asset Text_05_6306, "gfx/rle/text_05_6306.bin", $0278, $0E
 
 
 ; Pre-rendered 1bpp text, from text/dialogue.txt
-    asset Text_05_68A6, "gfx/rle/text_05_68A6.bin", $0120, $05
+    asset Text_05_657E, "gfx/rle/text_05_657E.bin", $00A0, $0E
 
 
 ; Pre-rendered 1bpp text, from text/dialogue.txt
-    asset Text_05_69C6, "gfx/rle/text_05_69C6.bin", $01B8, $05
+    asset Text_05_661E, "gfx/rle/text_05_661E.bin", $0288, $0E
 
 
 ; Pre-rendered 1bpp text, from text/dialogue.txt
-    asset Text_05_6B7E, "gfx/rle/text_05_6B7E.bin", $0108, $05
+    asset Text_05_68A6, "gfx/rle/text_05_68A6.bin", $0120, $0E
 
 
 ; Pre-rendered 1bpp text, from text/dialogue.txt
-    asset Text_05_6C86, "gfx/rle/text_05_6C86.bin", $0400, $05
+    asset Text_05_69C6, "gfx/rle/text_05_69C6.bin", $01B8, $0E
 
 
 ; Pre-rendered 1bpp text, from text/dialogue.txt
-    asset Text_05_7086, "gfx/rle/text_05_7086.bin", $0098, $05
+    asset Text_05_6B7E, "gfx/rle/text_05_6B7E.bin", $0108, $0E
 
 
 ; Pre-rendered 1bpp text, from text/dialogue.txt
-    asset Text_05_711E, "gfx/rle/text_05_711E.bin", $0180, $05
+    asset Text_05_6C86, "gfx/rle/text_05_6C86.bin", $0400, $0E
 
 
 ; Pre-rendered 1bpp text, from text/dialogue.txt
-    asset Text_05_729E, "gfx/rle/text_05_729E.bin", $0420, $05
+    asset Text_05_7086, "gfx/rle/text_05_7086.bin", $0098, $0E
 
 
 ; Pre-rendered 1bpp text, from text/dialogue.txt
-    asset Text_05_76BE, "gfx/rle/text_05_76BE.bin", $00E0, $05
+    asset Text_05_711E, "gfx/rle/text_05_711E.bin", $0180, $0E
 
 
 ; Pre-rendered 1bpp text, from text/dialogue.txt
-    asset Text_05_779E, "gfx/rle/text_05_779E.bin", $0178, $05
+    asset Text_05_729E, "gfx/rle/text_05_729E.bin", $0420, $0E
 
 
 ; Pre-rendered 1bpp text, from text/dialogue.txt
-    asset Text_05_7916, "gfx/rle/text_05_7916.bin", $0100, $05
+    asset Text_05_76BE, "gfx/rle/text_05_76BE.bin", $00E0, $0E
+
+
+; Pre-rendered 1bpp text, from text/dialogue.txt
+    asset Text_05_779E, "gfx/rle/text_05_779E.bin", $0178, $0E
+
+
+; Pre-rendered 1bpp text, from text/dialogue.txt
+    asset Text_05_7916, "gfx/rle/text_05_7916.bin", $0100, $0E
 
 
     ld   a, [$D76D]                               ; $7A16: $FA $6D $D7

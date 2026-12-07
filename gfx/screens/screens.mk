@@ -49,7 +49,7 @@ gfx/rle/gfx_17_6000.rle gfx/rle/gfx_1C_6A5E.rle gfx/rle/tilemap_17_6EC9.rle gfx/
 	@mkdir -p gfx/rle
 	python3 tools/screens.py build gfx_17_6000
 
-gfx/rle/gfx_1E_4000.rle gfx/rle/tilemap_05_4DA6.tilemap gfx/rle/tilemap_1F_6C5F.rle gfx/rle/tilemap_1F_6D35.rle &: gfx/tiles/gfx_1E_4000.png gfx/screens/story_background.png gfx/screens/story_text_box.png gfx/screens/pattern_1F_6D35.png gfx/tilemaps/tilemap_05_4DA6.tilemap gfx/tilemaps/tilemap_1F_6C5F.tilemap gfx/tilemaps/tilemap_1F_6D35.tilemap gfx/screens/screens.json gfx/assets.mk tools/screens.py tools/gfx.py tools/rle.py
+gfx/rle/gfx_1E_4000.rle gfx/rle/gfx_1E_5F0A.rle gfx/rle/tilemap_05_4DA6.tilemap gfx/rle/tilemap_1F_6C5F.rle gfx/rle/tilemap_1F_6D35.rle &: gfx/tiles/gfx_1E_4000.png gfx/tiles/gfx_1E_5F0A.png gfx/screens/story_background.png gfx/screens/story_text_box.png gfx/screens/story_castle.png gfx/tilemaps/tilemap_05_4DA6.tilemap gfx/tilemaps/tilemap_1F_6C5F.tilemap gfx/tilemaps/tilemap_1F_6D35.tilemap gfx/screens/screens.json gfx/assets.mk tools/screens.py tools/gfx.py tools/rle.py
 	@mkdir -p gfx/rle
 	python3 tools/screens.py build gfx_1E_4000
 
@@ -106,6 +106,7 @@ SCREEN_OUTPUTS = \
 	gfx/rle/tilemap_17_6FBA.rle \
 	gfx/rle/tilemap_1C_6FEF.rle \
 	gfx/rle/gfx_1E_4000.rle \
+	gfx/rle/gfx_1E_5F0A.rle \
 	gfx/rle/tilemap_05_4DA6.tilemap \
 	gfx/rle/tilemap_1F_6C5F.rle \
 	gfx/rle/tilemap_1F_6D35.rle \

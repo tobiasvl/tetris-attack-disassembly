@@ -51,8 +51,10 @@ save, and run `make hack`.
 | `round1_background.png` … | the background during a round |
 | `last_stage.png`, `game_over.png`, `congratulations.png` | |
 | `try_this_1.png` … `try_this_4.png` | the "TRY THIS" hint pages |
-| `best_score.png`, `result_window.png` | results and best scores |
+| `best_score.png` | the Time Trial result and best scores |
+| `result_window.png` | the RESULT box |
 | `story_background.png`, `story_text_box.png` | story mode (VS. Com) |
+| `story_castle.png` | the castle behind the select box, before opponents 8–10 |
 | `panel_10_*.png` | the boxes on the right during play (see below) |
 
 Rules:
@@ -159,10 +161,10 @@ check the ones you didn't change still look right.
 
 There is also an automatic check that plays through the title screen, menus,
 every Endless stage, Time Trial, Puzzle, every Stage Clear round (intro and
-play), the story dialogue, a match against each VS. Com opponent, and the game
-over screen, and compares 60 screens with the original game. It doesn't reach
-the results and best-score screens, the "TRY THIS" pages, the congratulations
-screen or the credits, so check those by playing. It needs the PyBoy emulator (once:
+play), the story dialogue, each VS. Com opponent's select screen and match,
+the game over screen, the Time Trial result, the RESULT box, the
+congratulations screen, the four "TRY THIS" pages and the staff credits, and
+compares 84 screens with the original game. It needs the PyBoy emulator (once:
 `python3 -m venv ~/venvs/pyboy && ~/venvs/pyboy/bin/pip install pyboy pillow`):
 
 ```

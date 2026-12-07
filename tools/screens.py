@@ -125,7 +125,9 @@ SCREENS = {
     # The dialogue renderer draws into tiles $150-$16F.
     'story_background': _s([('gfx_1E_4000', 0)], [('tilemap_1F_6C5F', 0)]),
     'story_text_box': _s([('gfx_1E_4000', 0)], [('tilemap_05_4DA6', 0)], code=[(0x150, 0x16F)]),
-    'pattern_1F_6D35': _s([('gfx_1E_4000', 0)], [('tilemap_1F_6D35', 0)]),
+    # The castle background of the later VS. Com opponents (8-11), behind the
+    # film-strip "SELECT" box. gfx_1E_5F0A is loaded to $9100 by Call_000_1940.
+    'story_castle': _s([('gfx_1E_4000', 0), ('gfx_1E_5F0A', 0x110)], [('tilemap_1F_6D35', 0)]),
     'congratulations': _s([('gfx_1F_70E1', 0)], [('tilemap_1F_6FC8', 0)]),
     # Result and best scores (bank $12, tiles at $9200-$95FF). Names and scores
     # are drawn by code with the letters and digits of the same tile set.
@@ -298,6 +300,17 @@ def built_tiles(ts, count):
     return split(rle.merge_planes(raw, count * 16))
 
 
+def original_tiles(ts, count):
+    """The tile set as it is in the original ROM."""
+    rom = open(gfx.ROM, 'rb').read()
+    bank, addr = int(ts[4:6], 16), int(ts[7:11], 16)
+    o = bank * 0x4000 + addr - 0x4000
+    if ts in RAW:
+        return split(rom[o:o + count * 16])
+    raw, _ = rle.decompress(rom, o)
+    return split(rle.merge_planes(raw, count * 16))
+
+
 def built_map(m):
     if not os.path.exists(out_map_path(m)):   # not built by a screen rule yet
         return open(map_path(m), 'rb').read()
@@ -345,7 +358,17 @@ def extract(force):
         sheet = p('gfx', 'tiles', ts + '.png')
         cur, _ = gfx.read_png_tiles(sheet)
         cur = [bytes(t) for t in cur]
-        new = [HATCH if (ts, t) in used else cur[t] for t in range(len(cur))]
+        orig = None
+        new = []
+        for t in range(len(cur)):
+            if (ts, t) in used:
+                new.append(HATCH)
+            elif cur[t] == HATCH and t < counts[ts]:
+                # Hatched before, but no screen uses it any more: put the original back.
+                orig = orig or original_tiles(ts, counts[ts])
+                new.append(orig[t])
+            else:
+                new.append(cur[t])
         if new != cur:
             gfx.tiles_to_png(b''.join(new), sheet)
     manifest = {n: {'layers': [list(l) for l in s['layers']], 'maps': [list(x) for x in s['maps']],

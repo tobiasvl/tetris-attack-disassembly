@@ -4,10 +4,13 @@
 
 Defaults: the original ROM in input/ and game_hack.gb. Needs PyBoy (see
 tools/emu.py). The route visits the title screen, the menus, every Endless stage,
-Time Trial, Puzzle levels 1 and 2, every Stage Clear round (intro and play), story
-mode (dialogue, a match against each of the 11 opponents, and losing, which shows
-the game over screen), and takes screenshots on the way. Locked levels, rounds and
-opponents are reached by setting the game's variables while starting them. Screens that differ are saved side by side in --out (default:
+Time Trial (and its result screen), Puzzle levels 1 and 2, every Stage Clear round
+(intro and play), story mode (dialogue, each of the 11 opponents' select screen and
+match, and losing, which shows the game over screen), the congratulations, result
+window, the four "TRY THIS" pages and the staff credits, and takes screenshots on
+the way. Locked levels, rounds and
+opponents are reached by setting the game's variables while starting them, and
+screens that need a finished game by setting the mode variables directly. Screens that differ are saved side by side in --out (default:
 emu_check/) and listed; the exit status is 1 if any differ.
 
 For an unmodified hack build every screen must match. The game's random numbers
@@ -102,6 +105,12 @@ def route(rom):
         yield f'{name}_1', shot()
         pb.tick(240)
         yield f'{name}_2', shot()
+        if name == 'time_trial':
+            # Skip to the end of the run (state 5): the result and best scores.
+            pb.memory[0xC0A1] = 5
+            pb.memory[0xC0C4] = 0
+            pb.tick(400)
+            yield 'time_trial_result', shot()
         if name == 'story':
             for i in range(4):
                 emu.press(pb, 'a', wait=120)
@@ -128,6 +137,7 @@ def route(rom):
             emu.press(pb, 'down', wait=15)
         for i in range(3):
             press_poking(pb, 'a', {0xCF51: o})
+        yield f'vs_com{o + 1}_select', shot()
         for i in range(6):
             press_poking(pb, 'start', {0xCF51: o}, 60)
         pb.tick(200)
@@ -137,6 +147,26 @@ def route(rom):
             yield 'vs_com_lose', shot()
             emu.press(pb, 'a', wait=240)
             yield 'game_over', shot()
+
+    # Screens started by setting the mode [$C0A0] from the mode menu: 10 the
+    # congratulations, 13 the result window, 14 a "TRY THIS" page ([$D2D0] = 1-4),
+    # 11 the staff credits.
+    for name, mode, pokes, frames in (('congratulations', 10, {}, [240]),
+                                      ('result_window', 13, {}, [360]),
+                                      ('try_this_a', 14, {0xD2D0: 1}, [240]),
+                                      ('try_this_b', 14, {0xD2D0: 2}, [240]),
+                                      ('try_this_c', 14, {0xD2D0: 3}, [240]),
+                                      ('try_this_d', 14, {0xD2D0: 4}, [240]),
+                                      ('credits', 11, {}, [240, 900, 900, 900, 900, 900])):
+        pb = restore(rom, menu)
+        cur['pb'] = pb
+        pb.memory[0xC0A0] = mode
+        pb.memory[0xC0A1] = 0
+        for addr, value in pokes.items():
+            pb.memory[addr] = value
+        for i, f in enumerate(frames):
+            pb.tick(f)
+            yield name + (str(i + 1) if len(frames) > 1 else ''), shot()
 
 
 # Areas that depend on the random game (x0, y0, x1, y1), ignored when all VRAM

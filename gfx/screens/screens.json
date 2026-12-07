@@ -335,11 +335,15 @@
    ]
   ]
  },
- "pattern_1F_6D35": {
+ "story_castle": {
   "layers": [
    [
     "gfx_1E_4000",
     0
+   ],
+   [
+    "gfx_1E_5F0A",
+    272
    ]
   ],
   "maps": [

@@ -1,0 +1,144 @@
+"""Play the same route through two ROMs and compare the screens.
+
+    python tools/emu_check.py [ROM_A] [ROM_B] [--out DIR]
+
+Defaults: the original ROM in input/ and game_hack.gb. Needs PyBoy (see
+tools/emu.py). The route visits the title screen, the menus, every Endless stage,
+Time Trial, Puzzle levels 1 and 2, and story mode, and takes screenshots on
+the way. Screens that differ are saved side by side in --out (default:
+emu_check/) and listed; the exit status is 1 if any differ.
+
+For an unmodified hack build every screen must match. The game's random numbers
+come from the CPU's divider register, so a build whose code takes a few more
+cycles (like the hack build) gets other random blocks: a screen also counts as
+matching if all VRAM tile data and the window map are identical and the screen
+differs only left of the window (the playfield). With edited graphics, look at
+the saved screenshots instead (--all saves every checkpoint).
+"""
+import io, os, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import emu
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+ORIGINAL = os.path.join(ROOT, 'input', 'Tetris Attack (U) (V1.0) [M][!].gb')
+
+
+def snapshot(pb):
+    f = io.BytesIO()
+    pb.save_state(f)
+    return f.getvalue()
+
+
+def restore(rom, state):
+    pb = emu.boot(rom)
+    pb.load_state(io.BytesIO(state))
+    return pb
+
+
+def route(rom):
+    """Yield (checkpoint name, (PIL image, VRAM))."""
+    pb = emu.boot(rom)
+    cur = {}
+    shot = lambda: (cur['pb'].screen.image.convert('RGB').copy(), emu.vram(cur['pb']))
+    cur['pb'] = pb
+    pb.tick(300)
+    yield 'title', shot()
+    emu.press(pb, 'start', wait=60)
+    yield 'main_menu', shot()
+    emu.press(pb, 'a', wait=60)
+    pb.tick(60)
+    yield 'mode_menu', shot()
+    menu = snapshot(pb)
+
+    # Endless: speed/level screen, stage select, then each of the 6 stages.
+    emu.press(pb, 'a', wait=60)
+    emu.press(pb, 'a', wait=60)
+    yield 'endless_level', shot()
+    emu.press(pb, 'a', wait=60)
+    pb.tick(60)
+    yield 'endless_stage_select', shot()
+    select = snapshot(pb)
+    for k in range(6):
+        pb = restore(rom, select)
+        cur['pb'] = pb
+        for _ in range(k % 3):
+            emu.press(pb, 'right', wait=15)
+        if k >= 3:
+            emu.press(pb, 'down', wait=15)
+        emu.press(pb, 'a', wait=90)
+        pb.tick(60)
+        yield f'endless_stage{k}_ready', shot()
+        pb.tick(240)
+        yield f'endless_stage{k}_play', shot()
+
+    # Time Trial, Puzzle (levels 1 and 2), VS. Com story: down k times in the mode menu.
+    for k, name, presses in ((1, 'time_trial', 6), (3, 'puzzle1', 6), (3, 'puzzle2', 6), (4, 'story', 6)):
+        pb = restore(rom, menu)
+        cur['pb'] = pb
+        for _ in range(k):
+            emu.press(pb, 'down', wait=15)
+        for i in range(presses):
+            if name == 'puzzle2':
+                pb.memory[0xCF41] = 2      # level 2 is locked in a new game
+            emu.press(pb, 'a', wait=90)
+            if i == 1:
+                yield f'{name}_menu', shot()
+        pb.tick(120)
+        yield f'{name}_1', shot()
+        pb.tick(240)
+        yield f'{name}_2', shot()
+        if name == 'story':
+            for i in range(4):
+                emu.press(pb, 'a', wait=120)
+                yield f'story_text{i}', shot()
+
+
+def playfield_only(ia, va, ib, vb):
+    """Same graphics, only the playfield (background left of the window) differs?"""
+    if va['tiles'] != vb['tiles'] or va['map9c'] != vb['map9c'] or va['lcdc'] != vb['lcdc']:
+        return False
+    if not (va['lcdc'] & 0x20) or va['wx'] != vb['wx'] or va['wy'] != vb['wy']:
+        return False
+    left = max(0, va['wx'] - 7)
+    box = (left, va['wy'], ia.width, ia.height)
+    return ia.crop(box).tobytes() == ib.crop(box).tobytes()
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    out = os.path.join(ROOT, 'emu_check')
+    if '--out' in sys.argv:
+        out = sys.argv[sys.argv.index('--out') + 1]
+        args.remove(out)
+    a = args[0] if len(args) > 0 else ORIGINAL
+    b = args[1] if len(args) > 1 else os.path.join(ROOT, 'game_hack.gb')
+    save_all = '--all' in sys.argv
+    from PIL import Image
+    os.makedirs(out, exist_ok=True)
+    differ = []
+    n = 0
+    random_only = []
+    for (name, (ia, va)), (_, (ib, vb)) in zip(route(a), route(b)):
+        n += 1
+        same = ia.tobytes() == ib.tobytes()
+        if not same and playfield_only(ia, va, ib, vb):
+            random_only.append(name)
+            same = True
+        if not same:
+            differ.append(name)
+        if not same or save_all:
+            pair = Image.new('RGB', (ia.width * 2 + 8, ia.height), 'red')
+            pair.paste(ia, (0, 0))
+            pair.paste(ib, (ia.width + 8, 0))
+            pair.resize((pair.width * 2, pair.height * 2)).save(os.path.join(out, name + '.png'))
+    if random_only:
+        print(f'{len(random_only)} differ only in the (random) playfield: {", ".join(random_only)}')
+    print(f'{n} checkpoints, {len(differ)} differ' + (': ' + ', '.join(differ) if differ else ''))
+    if differ:
+        print(f'side by side (left: {os.path.basename(a)}, right: {os.path.basename(b)}) in {out}/')
+    sys.exit(1 if differ else 0)
+
+
+if __name__ == '__main__':
+    main()

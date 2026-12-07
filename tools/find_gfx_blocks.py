@@ -38,6 +38,10 @@ def unrle(o):
         if c&0x80: n=c&0x7f; out+=n; o+=n
         else: out+=c; o+=1
 LABEL=re.compile(r'^(\w+):')
+def normalize(l):
+    """Read the hack-build macros (macros.asm) as the instructions they are in the normal build."""
+    l=re.sub(r'^(\s+)ld_hl_asset (\w+)', lambda m: (m[1]+'ld   hl, '+m[2]).ljust(len(m[0])), l)
+    return re.sub(r'^(\s+)decompress_ref (call|jp), (\w+)', lambda m: (m[1]+m[2]+' '+m[3]).ljust(len(m[0])), l)
 def walk_hl(lines, i):
     """Walk back from line i: (hl, labels passed before hl was set, whether hl was found)"""
     hl=None; labels=[]; j=i-1; n=0
@@ -54,7 +58,7 @@ def walk_hl(lines, i):
     return hl, labels
 sites=[]; unresolved=[]
 for f in sorted(glob.glob(D+'bank_*.asm')):
-    fb=int(f[-7:-4],16); lines=open(f).read().split('\n')
+    fb=int(f[-7:-4],16); lines=[normalize(l) for l in open(f).read().split('\n')]
     for i,l in enumerate(lines):
         m=INS.match(l)
         if not m or m[1] not in('call','jp','jr'): continue

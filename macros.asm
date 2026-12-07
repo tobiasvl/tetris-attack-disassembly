@@ -31,9 +31,23 @@ ENDM
 ; \1 = label, \2 = file, \3 = slot size (original size + padding), \4 = bank.
 ; If the file fits, it stays in its slot (padded with $00), so nothing after it moves.
 ; If an edited file is bigger, the slot is left empty and the asset moves to free
-; space in the same bank (so the bank rules for its loaders still hold).
+; space in bank \4 (its own bank, unless its loaders can reach another one).
+; \5 (optional) = the bank to move to in the hack build (-DHACK), for assets that
+; code loads without switching banks (see ld_hl_asset). The hack build also gets a
+; 3-byte record AssetRef_<label> (bank, address) in ROM0 for them.
 ; ASSET_SIZE_<label> comes from gfx/rle/asset_sizes.inc (tools/gfx.py sizes).
 MACRO asset
+    IF _NARG == 5 && DEF(HACK)
+        DEF ASSET_MOVE_BANK EQUS "\5"
+        PUSHS
+        SECTION FRAGMENT "Hack: far asset loaders", ROM0
+AssetRef_\1::
+        db BANK(\1)
+        dw \1
+        POPS
+    ELSE
+        DEF ASSET_MOVE_BANK EQUS "\4"
+    ENDC
     IF ASSET_SIZE_\1 <= \3
 \1::
         INCBIN \2
@@ -41,10 +55,34 @@ MACRO asset
     ELSE
         ds \3, 0
         PUSHS
-        SECTION "\1", ROMX, BANK[\4]
+        SECTION "\1", ROMX, BANK[ASSET_MOVE_BANK]
 \1::
         INCBIN \2
         POPS
+    ENDC
+    PURGE ASSET_MOVE_BANK
+ENDM
+
+; hl = an asset that this code hands to a bank-0 decompressor without switching
+; banks (\1 = label). Normal build: the asset itself, which must then stay in this
+; bank. Hack build: its AssetRef_ record; the decompressor call is then a
+; decompress_ref, which switches to the asset's bank. Both are 3 bytes.
+MACRO ld_hl_asset
+    IF DEF(HACK)
+        ld hl, AssetRef_\1
+    ELSE
+        ld hl, \1
+        ASSERT BANK(\1) == BANK(@), "\1 must stay in the same bank as this code"
+    ENDC
+ENDM
+
+; \1 = call or jp, \2 = DecompressRLE, DecompressPlanarRLE or
+; DecompressPlanarRLE_AllTiles, for a hl set by ld_hl_asset.
+MACRO decompress_ref
+    IF DEF(HACK)
+        \1 Ref\2
+    ELSE
+        \1 \2
     ENDC
 ENDM
 

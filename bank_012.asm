@@ -1339,15 +1339,13 @@ jr_012_56B8:
 Jump_012_5A00:
     call Call_000_03E7                            ; $5A00: $CD $E7 $03
     call Call_000_03DC                            ; $5A03: $CD $DC $03
-    ld   hl, Gfx_12_5D7B                          ; $5A06: $21 $7B $5D
-    ASSERT BANK(Gfx_12_5D7B) == BANK(@), "Gfx_12_5D7B must stay in the same bank as this code"
+    ld_hl_asset Gfx_12_5D7B                       ; $5A06: $21 $7B $5D
     ld   bc, $9200                                ; $5A09: $01 $00 $92
     ld   de, $9600                                ; $5A0C: $11 $00 $96
-    call DecompressPlanarRLE                      ; $5A0F: $CD $5E $04
-    ld   hl, Tilemap_12_5D45                      ; $5A12: $21 $45 $5D
-    ASSERT BANK(Tilemap_12_5D45) == BANK(@), "Tilemap_12_5D45 must stay in the same bank as this code"
+    decompress_ref call, DecompressPlanarRLE      ; $5A0F: $CD $5E $04
+    ld_hl_asset Tilemap_12_5D45                   ; $5A12: $21 $45 $5D
     ld   bc, $9800                                ; $5A15: $01 $00 $98
-    call DecompressRLE                            ; $5A18: $CD $3B $04
+    decompress_ref call, DecompressRLE            ; $5A18: $CD $3B $04
     call Call_012_5B5A                            ; $5A1B: $CD $5A $5B
     call Call_012_5A36                            ; $5A1E: $CD $36 $5A
     call Call_012_5BA1                            ; $5A21: $CD $A1 $5B
@@ -1938,19 +1936,19 @@ Call_012_5D28:
     ret                                           ; $5D44: $C9
 
 ; RLE, unpacks to $023A bytes -> $9800
-    asset Tilemap_12_5D45, "gfx/rle/tilemap_12_5D45.rle", $0036, $12
+    asset Tilemap_12_5D45, "gfx/rle/tilemap_12_5D45.rle", $0036, $12, $1A
 
 
 ; RLE, bitplanes separated, unpacks to $0400 bytes -> $9200-9600
-    asset Gfx_12_5D7B, "gfx/rle/gfx_12_5D7B.rle", $0389, $12
+    asset Gfx_12_5D7B, "gfx/rle/gfx_12_5D7B.rle", $0389, $12, $1A
 
 
 ; RLE, bitplanes separated, unpacks to $1800 bytes -> $8000-9800
-    asset Gfx_12_6104, "gfx/rle/gfx_12_6104.rle", $0B11, $12
+    asset Gfx_12_6104, "gfx/rle/gfx_12_6104.rle", $0B11, $12, $1A
 
 
 ; RLE, unpacks to $023A bytes -> $9800
-    asset Tilemap_12_6C15, "gfx/rle/tilemap_12_6C15.rle", $0134, $12
+    asset Tilemap_12_6C15, "gfx/rle/tilemap_12_6C15.rle", $0134, $12, $1A
 
 
     call Call_012_707E                            ; $6D49: $CD $7E $70
@@ -2214,9 +2212,8 @@ Jump_012_6F34:
     call Call_000_03E7                            ; $6F34: $CD $E7 $03
     call Call_000_04EA                            ; $6F37: $CD $EA $04
     call Call_000_03DC                            ; $6F3A: $CD $DC $03
-    ld   hl, Gfx_12_6104                          ; $6F3D: $21 $04 $61
-    ASSERT BANK(Gfx_12_6104) == BANK(@), "Gfx_12_6104 must stay in the same bank as this code"
-    call DecompressPlanarRLE_AllTiles             ; $6F40: $CD $58 $04
+    ld_hl_asset Gfx_12_6104                       ; $6F3D: $21 $04 $61
+    decompress_ref call, DecompressPlanarRLE_AllTiles; $6F40: $CD $58 $04
     ld   hl, $5800                                ; $6F43: $21 $00 $58
     ld   de, $9400                                ; $6F46: $11 $00 $94
     ld   b, $20                                   ; $6F49: $06 $20
@@ -2234,10 +2231,9 @@ jr_012_6F4D:
     dec  b                                        ; $6F53: $05
     jr   nz, jr_012_6F4B                          ; $6F54: $20 $F5
 
-    ld   hl, Tilemap_12_6C15                      ; $6F56: $21 $15 $6C
-    ASSERT BANK(Tilemap_12_6C15) == BANK(@), "Tilemap_12_6C15 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_12_6C15                   ; $6F56: $21 $15 $6C
     ld   bc, $9800                                ; $6F59: $01 $00 $98
-    call DecompressRLE                            ; $6F5C: $CD $3B $04
+    decompress_ref call, DecompressRLE            ; $6F5C: $CD $3B $04
     ld   b, $00                                   ; $6F5F: $06 $00
     ld   a, [$C15F]                               ; $6F61: $FA $5F $C1
     dec  a                                        ; $6F64: $3D

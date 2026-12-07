@@ -6,7 +6,7 @@
 SECTION "ROM Bank $002", ROMX[$4000], BANK[$2]
 
 ; RLE, bitplanes separated, unpacks to $1800 bytes -> $8000-9800
-    asset Gfx_02_4000, "gfx/rle/gfx_02_4000.rle", $1221, $02
+    asset Gfx_02_4000, "gfx/rle/gfx_02_4000.rle", $1221, $02, $1A
 
 
 Call_002_5221:
@@ -5995,9 +5995,8 @@ jr_002_7583:
     cp   $CB                                      ; $7586: $FE $CB
     jr   c, jr_002_7583                           ; $7588: $38 $F9
 
-    ld   hl, Gfx_02_4000                          ; $758A: $21 $00 $40
-    ASSERT BANK(Gfx_02_4000) == BANK(@), "Gfx_02_4000 must stay in the same bank as this code"
-    call DecompressPlanarRLE_AllTiles             ; $758D: $CD $58 $04
+    ld_hl_asset Gfx_02_4000                       ; $758A: $21 $00 $40
+    decompress_ref call, DecompressPlanarRLE_AllTiles; $758D: $CD $58 $04
     call Call_000_0BB5                            ; $7590: $CD $B5 $0B
     ret                                           ; $7593: $C9
 

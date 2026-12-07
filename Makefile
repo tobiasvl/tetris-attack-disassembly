@@ -38,20 +38,43 @@ gfx/rle/asset_sizes.inc: $(ASSET_FILES) bank_*.asm tools/gfx.py
 	@mkdir -p gfx/rle
 	python3 tools/gfx.py sizes $@
 
-game.o: gfx/rle/asset_sizes.inc game.asm bank_*.asm macros.asm $(wildcard text/*.asm) hardware.inc $(IMAGE_DEPS) $(GFX_RLE) $(GFX_RAW) $(SCREEN_OUTPUTS) $(TEXT_BINS) $(wildcard gfx/tilemaps/*.tilemap)
-	@# A character missing from a charmap must stop the build. Some rgbasm
-	@# versions print warnings-as-errors but still exit with 0, so also check
-	@# the messages.
-	rgbasm -Werror=unmapped-char -o game.o -p 255 game.asm 2> game.err; s=$$?; cat game.err >&2; \
-	if [ $$s -ne 0 ] || grep -qi '^error' game.err; then rm -f game.o game.err; exit 1; fi; rm -f game.err
+ASM_DEPS = gfx/rle/asset_sizes.inc game.asm bank_*.asm macros.asm $(wildcard text/*.asm) hardware.inc $(IMAGE_DEPS) $(GFX_RLE) $(GFX_RAW) $(SCREEN_OUTPUTS) $(TEXT_BINS) $(wildcard gfx/tilemaps/*.tilemap)
+
+# A character missing from a charmap must stop the build. Some rgbasm versions
+# print warnings-as-errors but still exit with 0, so also check the messages.
+# $(1) = output object, $(2) = extra rgbasm options
+define assemble
+	rgbasm -Werror=unmapped-char $(2) -o $(1) -p 255 game.asm 2> $(1).err; s=$$?; cat $(1).err >&2; \
+	if [ $$s -ne 0 ] || grep -qi '^error' $(1).err; then rm -f $(1) $(1).err; exit 1; fi; rm -f $(1).err
+endef
+
+define link
+	rgblink -n $(basename $(1)).sym -m $(basename $(1)).map -p 255 -o $(1) $(2)
+	rgbfix -t "TETRIS ATTACK" -j -n 0 -r 0 -s -l 0x33 -k "01" -m MBC1 -v -p 0xFF $(1)
+endef
+
+game.o: $(ASM_DEPS)
+	$(call assemble,game.o,)
 
 game.gb: game.o
-	rgblink -n game.sym -m game.map -p 255 -o $@ $<
-	rgbfix -t "TETRIS ATTACK" -j -n 0 -r 0 -s -l 0x33 -k "01" -m MBC1 -v -p 0xFF $@
+	$(call link,game.gb,game.o)
 
 	@if which md5sum &>/dev/null; then md5sum $@; else md5 $@; fi
 
+# The hack build: code that loads assets without switching banks goes through
+# bank-0 helpers instead, so those assets can move to other banks when they grow.
+# Not byte-identical to the original; check it with tools/emu_check.py.
+hack: game_hack.gb
+
+game_hack.o: $(ASM_DEPS)
+	$(call assemble,game_hack.o,-DHACK)
+
+game_hack.gb: game_hack.o
+	$(call link,game_hack.gb,game_hack.o)
+
+.PHONY: all hack clean
+
 clean:
-	rm -f game.o game.err game.gb game.sym game.map
+	rm -f game.o game.gb game.sym game.map game_hack.o game_hack.gb game_hack.sym game_hack.map *.o.err
 	find . \( -iname '*.1bpp' -o -iname '*.2bpp' \) -exec rm {} +
 	rm -rf gfx/rle

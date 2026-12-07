@@ -10741,3 +10741,31 @@ Call_000_3525:
 ; The first 16 are kept as $FF in case the data above ends with a $FF terminator.
     ds   16, $FF
 
+
+IF DEF(HACK)
+; Hack build: decompress an asset from any bank, for code that originally relied
+; on the asset being in its own bank. hl = an AssetRef_ record (bank, address);
+; bc/de as for the plain routine. Restores the caller's bank.
+SECTION FRAGMENT "Hack: far asset loaders", ROM0
+
+MACRO ref_loader
+Ref\1::
+    ldh  a, [$FFFD]
+    push af
+    ld   a, [hl+]
+    ldh  [$FFFD], a
+    ld   [$2100], a
+    ld   a, [hl+]
+    ld   h, [hl]
+    ld   l, a
+    call \1
+    pop  af
+    ldh  [$FFFD], a
+    ld   [$2100], a
+    ret
+ENDM
+
+    ref_loader DecompressRLE
+    ref_loader DecompressPlanarRLE
+    ref_loader DecompressPlanarRLE_AllTiles
+ENDC

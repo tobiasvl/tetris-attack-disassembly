@@ -5,151 +5,151 @@
 
 SECTION "ROM Bank $010", ROMX[$4000], BANK[$10]
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_4000, "gfx/rle/tilemap_10_4000.rle", $0098, $10
+    asset Tilemap_10_4000, "gfx/rle/tilemap_10_4000.rle", $0098, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_4098, "gfx/rle/tilemap_10_4098.rle", $0097, $10
+    asset Tilemap_10_4098, "gfx/rle/tilemap_10_4098.rle", $0097, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_412F, "gfx/rle/tilemap_10_412F.rle", $0095, $10
+    asset Tilemap_10_412F, "gfx/rle/tilemap_10_412F.rle", $0095, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_41C4, "gfx/rle/tilemap_10_41C4.rle", $009D, $10
+    asset Tilemap_10_41C4, "gfx/rle/tilemap_10_41C4.rle", $009D, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_4261, "gfx/rle/tilemap_10_4261.rle", $009D, $10
+    asset Tilemap_10_4261, "gfx/rle/tilemap_10_4261.rle", $009D, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_42FE, "gfx/rle/tilemap_10_42FE.rle", $0097, $10
+    asset Tilemap_10_42FE, "gfx/rle/tilemap_10_42FE.rle", $0097, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_4395, "gfx/rle/tilemap_10_4395.rle", $009D, $10
+    asset Tilemap_10_4395, "gfx/rle/tilemap_10_4395.rle", $009D, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_4432, "gfx/rle/tilemap_10_4432.rle", $0099, $10
+    asset Tilemap_10_4432, "gfx/rle/tilemap_10_4432.rle", $0099, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_44CB, "gfx/rle/tilemap_10_44CB.rle", $0099, $10
+    asset Tilemap_10_44CB, "gfx/rle/tilemap_10_44CB.rle", $0099, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_4564, "gfx/rle/tilemap_10_4564.rle", $009D, $10
+    asset Tilemap_10_4564, "gfx/rle/tilemap_10_4564.rle", $009D, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_4601, "gfx/rle/tilemap_10_4601.rle", $009D, $10
+    asset Tilemap_10_4601, "gfx/rle/tilemap_10_4601.rle", $009D, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_469E, "gfx/rle/tilemap_10_469E.rle", $009D, $10
+    asset Tilemap_10_469E, "gfx/rle/tilemap_10_469E.rle", $009D, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_473B, "gfx/rle/tilemap_10_473B.rle", $009D, $10
+    asset Tilemap_10_473B, "gfx/rle/tilemap_10_473B.rle", $009D, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_47D8, "gfx/rle/tilemap_10_47D8.rle", $009B, $10
+    asset Tilemap_10_47D8, "gfx/rle/tilemap_10_47D8.rle", $009B, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_4873, "gfx/rle/tilemap_10_4873.rle", $0089, $10
+    asset Tilemap_10_4873, "gfx/rle/tilemap_10_4873.rle", $0089, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_48FC, "gfx/rle/tilemap_10_48FC.rle", $009D, $10
+    asset Tilemap_10_48FC, "gfx/rle/tilemap_10_48FC.rle", $009D, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_4999, "gfx/rle/tilemap_10_4999.rle", $0097, $10
+    asset Tilemap_10_4999, "gfx/rle/tilemap_10_4999.rle", $0097, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_4A30, "gfx/rle/tilemap_10_4A30.rle", $009D, $10
+    asset Tilemap_10_4A30, "gfx/rle/tilemap_10_4A30.rle", $009D, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_4ACD, "gfx/rle/tilemap_10_4ACD.rle", $0099, $10
+    asset Tilemap_10_4ACD, "gfx/rle/tilemap_10_4ACD.rle", $0099, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_4B66, "gfx/rle/tilemap_10_4B66.rle", $0098, $10
+    asset Tilemap_10_4B66, "gfx/rle/tilemap_10_4B66.rle", $0098, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_4BFE, "gfx/rle/tilemap_10_4BFE.rle", $0098, $10
+    asset Tilemap_10_4BFE, "gfx/rle/tilemap_10_4BFE.rle", $0098, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_4C96, "gfx/rle/tilemap_10_4C96.rle", $0099, $10
+    asset Tilemap_10_4C96, "gfx/rle/tilemap_10_4C96.rle", $0099, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_4D2F, "gfx/rle/tilemap_10_4D2F.rle", $0099, $10
+    asset Tilemap_10_4D2F, "gfx/rle/tilemap_10_4D2F.rle", $0099, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_4DC8, "gfx/rle/tilemap_10_4DC8.rle", $0099, $10
+    asset Tilemap_10_4DC8, "gfx/rle/tilemap_10_4DC8.rle", $0099, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_4E61, "gfx/rle/tilemap_10_4E61.rle", $0099, $10
+    asset Tilemap_10_4E61, "gfx/rle/tilemap_10_4E61.rle", $0099, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_4EFA, "gfx/rle/tilemap_10_4EFA.rle", $0098, $10
+    asset Tilemap_10_4EFA, "gfx/rle/tilemap_10_4EFA.rle", $0098, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_4F92, "gfx/rle/tilemap_10_4F92.rle", $0093, $10
+    asset Tilemap_10_4F92, "gfx/rle/tilemap_10_4F92.rle", $0093, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_5025, "gfx/rle/tilemap_10_5025.rle", $0099, $10
+    asset Tilemap_10_5025, "gfx/rle/tilemap_10_5025.rle", $0099, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_50BE, "gfx/rle/tilemap_10_50BE.rle", $0096, $10
+    asset Tilemap_10_50BE, "gfx/rle/tilemap_10_50BE.rle", $0096, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_5154, "gfx/rle/tilemap_10_5154.rle", $0099, $10
+    asset Tilemap_10_5154, "gfx/rle/tilemap_10_5154.rle", $0099, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_51ED, "gfx/rle/tilemap_10_51ED.rle", $0097, $10
+    asset Tilemap_10_51ED, "gfx/rle/tilemap_10_51ED.rle", $0097, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_5284, "gfx/rle/tilemap_10_5284.rle", $0097, $10
+    asset Tilemap_10_5284, "gfx/rle/tilemap_10_5284.rle", $0097, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_531B, "gfx/rle/tilemap_10_531B.rle", $0094, $10
+    asset Tilemap_10_531B, "gfx/rle/tilemap_10_531B.rle", $0094, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_53AF, "gfx/rle/tilemap_10_53AF.rle", $009D, $10
+    asset Tilemap_10_53AF, "gfx/rle/tilemap_10_53AF.rle", $009D, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_544C, "gfx/rle/tilemap_10_544C.rle", $009D, $10
+    asset Tilemap_10_544C, "gfx/rle/tilemap_10_544C.rle", $009D, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_54E9, "gfx/rle/tilemap_10_54E9.rle", $0098, $10
+    asset Tilemap_10_54E9, "gfx/rle/tilemap_10_54E9.rle", $0098, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_5581, "gfx/rle/tilemap_10_5581.rle", $0096, $10
+    asset Tilemap_10_5581, "gfx/rle/tilemap_10_5581.rle", $0096, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_5617, "gfx/rle/tilemap_10_5617.rle", $0091, $10
+    asset Tilemap_10_5617, "gfx/rle/tilemap_10_5617.rle", $0091, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_56A8, "gfx/rle/tilemap_10_56A8.rle", $0091, $10
+    asset Tilemap_10_56A8, "gfx/rle/tilemap_10_56A8.rle", $0091, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_5739, "gfx/rle/tilemap_10_5739.rle", $0092, $10
+    asset Tilemap_10_5739, "gfx/rle/tilemap_10_5739.rle", $0092, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_57CB, "gfx/rle/tilemap_10_57CB.rle", $0093, $10
+    asset Tilemap_10_57CB, "gfx/rle/tilemap_10_57CB.rle", $0093, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_585E, "gfx/rle/tilemap_10_585E.rle", $0093, $10
+    asset Tilemap_10_585E, "gfx/rle/tilemap_10_585E.rle", $0093, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_58F1, "gfx/rle/tilemap_10_58F1.rle", $0093, $10
+    asset Tilemap_10_58F1, "gfx/rle/tilemap_10_58F1.rle", $0093, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_5984, "gfx/rle/tilemap_10_5984.rle", $0093, $10
+    asset Tilemap_10_5984, "gfx/rle/tilemap_10_5984.rle", $0093, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_5A17, "gfx/rle/tilemap_10_5A17.rle", $0093, $10
+    asset Tilemap_10_5A17, "gfx/rle/tilemap_10_5A17.rle", $0093, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_5AAA, "gfx/rle/tilemap_10_5AAA.rle", $0088, $10
+    asset Tilemap_10_5AAA, "gfx/rle/tilemap_10_5AAA.rle", $0088, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_5B32, "gfx/rle/tilemap_10_5B32.rle", $0093, $10
+    asset Tilemap_10_5B32, "gfx/rle/tilemap_10_5B32.rle", $0093, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_5BC5, "gfx/rle/tilemap_10_5BC5.rle", $008D, $10
+    asset Tilemap_10_5BC5, "gfx/rle/tilemap_10_5BC5.rle", $008D, $10, $1B
 
 ; RLE, unpacks to $023A bytes -> $9C00 (in-game window panel)
-    asset Tilemap_10_5C52, "gfx/rle/tilemap_10_5C52.rle", $0093, $10
+    asset Tilemap_10_5C52, "gfx/rle/tilemap_10_5C52.rle", $0093, $10, $1B
 
     ccf                                           ; $5CE5: $3F
     ccf                                           ; $5CE6: $3F
@@ -687,11 +687,11 @@ jr_010_659E:
     ld   b, $FA                                   ; $65E3: $06 $FA
 
 ; RLE, unpacks to $0140 bytes -> $9C00
-    asset Tilemap_10_65E5, "gfx/rle/tilemap_10_65E5.rle", $0052, $10
+    asset Tilemap_10_65E5, "gfx/rle/tilemap_10_65E5.rle", $0052, $10, $1B
 
 
 ; RLE, bitplanes separated, unpacks to $0530 bytes -> $9000-9530
-    asset Gfx_10_6637, "gfx/rle/gfx_10_6637.rle", $04C1, $10
+    asset Gfx_10_6637, "gfx/rle/gfx_10_6637.rle", $04C1, $10, $1B
 
 
     ld   a, [$C0A5]                               ; $6AF8: $FA $A5 $C0
@@ -710,38 +710,32 @@ jr_010_659E:
     cp   $07                                      ; $6B0B: $FE $07
     jr   z, jr_010_6B28                           ; $6B0D: $28 $19
 
-    ld   hl, Tilemap_10_4000                     ; $6B0F: $21 $00 $40
-    ASSERT BANK(Tilemap_10_4000) == BANK(@), "Tilemap_10_4000 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_4000                   ; $6B0F: $21 $00 $40
     jr   jr_010_6B2B                              ; $6B12: $18 $17
 
 jr_010_6B14:
-    ld   hl, Tilemap_10_4098                      ; $6B14: $21 $98 $40
-    ASSERT BANK(Tilemap_10_4098) == BANK(@), "Tilemap_10_4098 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_4098                   ; $6B14: $21 $98 $40
     jr   jr_010_6B2B                              ; $6B17: $18 $12
 
 jr_010_6B19:
-    ld   hl, Tilemap_10_412F                      ; $6B19: $21 $2F $41
-    ASSERT BANK(Tilemap_10_412F) == BANK(@), "Tilemap_10_412F must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_412F                   ; $6B19: $21 $2F $41
     jr   jr_010_6B2B                              ; $6B1C: $18 $0D
 
 jr_010_6B1E:
-    ld   hl, Tilemap_10_41C4                      ; $6B1E: $21 $C4 $41
-    ASSERT BANK(Tilemap_10_41C4) == BANK(@), "Tilemap_10_41C4 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_41C4                   ; $6B1E: $21 $C4 $41
     jr   jr_010_6B2B                              ; $6B21: $18 $08
 
 jr_010_6B23:
-    ld   hl, Tilemap_10_4261                      ; $6B23: $21 $61 $42
-    ASSERT BANK(Tilemap_10_4261) == BANK(@), "Tilemap_10_4261 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_4261                   ; $6B23: $21 $61 $42
     jr   jr_010_6B2B                              ; $6B26: $18 $03
 
 jr_010_6B28:
-    ld   hl, Tilemap_10_42FE                      ; $6B28: $21 $FE $42
-    ASSERT BANK(Tilemap_10_42FE) == BANK(@), "Tilemap_10_42FE must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_42FE                   ; $6B28: $21 $FE $42
 
 Jump_010_6B2B:
 jr_010_6B2B:
     ld   bc, $9C00                                ; $6B2B: $01 $00 $9C
-    jp   DecompressRLE                            ; $6B2E: $C3 $3B $04
+    decompress_ref jp, DecompressRLE              ; $6B2E: $C3 $3B $04
 
 
     ld   a, [$CF60]                               ; $6B31: $FA $60 $CF
@@ -756,32 +750,25 @@ jr_010_6B2B:
     dw   jr_010_6B62                              ; $6B42: $62 $6B
 
 jr_010_6B44:
-    ld   hl, Tilemap_10_51ED                      ; $6B44: $21 $ED $51
-    ASSERT BANK(Tilemap_10_51ED) == BANK(@), "Tilemap_10_51ED must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_51ED                   ; $6B44: $21 $ED $51
     jr   jr_010_6B2B                              ; $6B47: $18 $E2
 jr_010_6B49:
-    ld   hl, Tilemap_10_5284                      ; $6B49: $21 $84 $52
-    ASSERT BANK(Tilemap_10_5284) == BANK(@), "Tilemap_10_5284 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_5284                   ; $6B49: $21 $84 $52
     jr   jr_010_6B2B                              ; $6B4C: $18 $DD
 jr_010_6B4E:
-    ld   hl, Tilemap_10_531B                      ; $6B4E: $21 $1B $53
-    ASSERT BANK(Tilemap_10_531B) == BANK(@), "Tilemap_10_531B must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_531B                   ; $6B4E: $21 $1B $53
     jr   jr_010_6B2B                              ; $6B51: $18 $D8
 jr_010_6B53:
-    ld   hl, Tilemap_10_53AF                      ; $6B53: $21 $AF $53
-    ASSERT BANK(Tilemap_10_53AF) == BANK(@), "Tilemap_10_53AF must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_53AF                   ; $6B53: $21 $AF $53
     jr   jr_010_6B2B                              ; $6B56: $18 $D3
 jr_010_6B58:
-    ld   hl, Tilemap_10_544C                      ; $6B58: $21 $4C $54
-    ASSERT BANK(Tilemap_10_544C) == BANK(@), "Tilemap_10_544C must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_544C                   ; $6B58: $21 $4C $54
     jr   jr_010_6B2B                              ; $6B5B: $18 $CE
 jr_010_6B5D:
-    ld   hl, Tilemap_10_54E9                      ; $6B5D: $21 $E9 $54
-    ASSERT BANK(Tilemap_10_54E9) == BANK(@), "Tilemap_10_54E9 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_54E9                   ; $6B5D: $21 $E9 $54
     jr   jr_010_6B2B                              ; $6B60: $18 $C9
 jr_010_6B62:
-    ld   hl, Tilemap_10_5581                      ; $6B62: $21 $81 $55
-    ASSERT BANK(Tilemap_10_5581) == BANK(@), "Tilemap_10_5581 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_5581                   ; $6B62: $21 $81 $55
     jr   jr_010_6B2B                              ; $6B65: $18 $C4
 
     ld   a, [$C0A5]                               ; $6B67: $FA $A5 $C0
@@ -800,52 +787,40 @@ jr_010_6B62:
     dw   jr_010_6BBD                              ; $6B81: $BD $6B
 
 jr_010_6B83:
-    ld   hl, Tilemap_10_4395                      ; $6B83: $21 $95 $43
-    ASSERT BANK(Tilemap_10_4395) == BANK(@), "Tilemap_10_4395 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_4395                   ; $6B83: $21 $95 $43
     jr   jr_010_6B2B                              ; $6B86: $18 $A3
 jr_010_6B88:
-    ld   hl, Tilemap_10_4432                      ; $6B88: $21 $32 $44
-    ASSERT BANK(Tilemap_10_4432) == BANK(@), "Tilemap_10_4432 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_4432                   ; $6B88: $21 $32 $44
     jr   jr_010_6B2B                              ; $6B8B: $18 $9E
 jr_010_6B8D:
-    ld   hl, Tilemap_10_44CB                      ; $6B8D: $21 $CB $44
-    ASSERT BANK(Tilemap_10_44CB) == BANK(@), "Tilemap_10_44CB must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_44CB                   ; $6B8D: $21 $CB $44
     jr   jr_010_6B2B                              ; $6B90: $18 $99
 jr_010_6B92:
-    ld   hl, Tilemap_10_4564                      ; $6B92: $21 $64 $45
-    ASSERT BANK(Tilemap_10_4564) == BANK(@), "Tilemap_10_4564 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_4564                   ; $6B92: $21 $64 $45
     jr   jr_010_6B2B                              ; $6B95: $18 $94
 jr_010_6B97:
-    ld   hl, Tilemap_10_4601                      ; $6B97: $21 $01 $46
-    ASSERT BANK(Tilemap_10_4601) == BANK(@), "Tilemap_10_4601 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_4601                   ; $6B97: $21 $01 $46
     jr   jr_010_6B2B                              ; $6B9A: $18 $8F
 jr_010_6B9C:
-    ld   hl, Tilemap_10_469E                      ; $6B9C: $21 $9E $46
-    ASSERT BANK(Tilemap_10_469E) == BANK(@), "Tilemap_10_469E must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_469E                   ; $6B9C: $21 $9E $46
     jr   jr_010_6B2B                              ; $6B9F: $18 $8A
 jr_010_6BA1:
-    ld   hl, Tilemap_10_473B                      ; $6BA1: $21 $3B $47
-    ASSERT BANK(Tilemap_10_473B) == BANK(@), "Tilemap_10_473B must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_473B                   ; $6BA1: $21 $3B $47
     jr   jr_010_6B2B                              ; $6BA4: $18 $85
 jr_010_6BA6:
-    ld   hl, Tilemap_10_47D8                      ; $6BA6: $21 $D8 $47
-    ASSERT BANK(Tilemap_10_47D8) == BANK(@), "Tilemap_10_47D8 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_47D8                   ; $6BA6: $21 $D8 $47
     jr   jr_010_6B2B                              ; $6BA9: $18 $80
 jr_010_6BAB:
-    ld   hl, Tilemap_10_4873                      ; $6BAB: $21 $73 $48
-    ASSERT BANK(Tilemap_10_4873) == BANK(@), "Tilemap_10_4873 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_4873                   ; $6BAB: $21 $73 $48
     jp   Jump_010_6B2B                            ; $6BAE: $C3 $2B $6B
 jr_010_6BB1:
-    ld   hl, Tilemap_10_48FC                      ; $6BB1: $21 $FC $48
-    ASSERT BANK(Tilemap_10_48FC) == BANK(@), "Tilemap_10_48FC must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_48FC                   ; $6BB1: $21 $FC $48
     jp   Jump_010_6B2B                            ; $6BB4: $C3 $2B $6B
 jr_010_6BB7:
-    ld   hl, Tilemap_10_4999                      ; $6BB7: $21 $99 $49
-    ASSERT BANK(Tilemap_10_4999) == BANK(@), "Tilemap_10_4999 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_4999                   ; $6BB7: $21 $99 $49
     jp   Jump_010_6B2B                            ; $6BBA: $C3 $2B $6B
 jr_010_6BBD:
-    ld   hl, Tilemap_10_4A30                      ; $6BBD: $21 $30 $4A
-    ASSERT BANK(Tilemap_10_4A30) == BANK(@), "Tilemap_10_4A30 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_4A30                   ; $6BBD: $21 $30 $4A
     jp   Jump_010_6B2B                            ; $6BC0: $C3 $2B $6B
 
     ld   a, [$C0A5]                               ; $6BC3: $FA $A5 $C0
@@ -864,52 +839,40 @@ jr_010_6BBD:
     dw   jr_010_6C21                              ; $6BDD: $21 $6C
 
 jr_010_6BDF:
-    ld   hl, Tilemap_10_4ACD                      ; $6BDF: $21 $CD $4A
-    ASSERT BANK(Tilemap_10_4ACD) == BANK(@), "Tilemap_10_4ACD must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_4ACD                   ; $6BDF: $21 $CD $4A
     jp   Jump_010_6B2B                            ; $6BE2: $C3 $2B $6B
 jr_010_6BE5:
-    ld   hl, Tilemap_10_4B66                      ; $6BE5: $21 $66 $4B
-    ASSERT BANK(Tilemap_10_4B66) == BANK(@), "Tilemap_10_4B66 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_4B66                   ; $6BE5: $21 $66 $4B
     jp   Jump_010_6B2B                            ; $6BE8: $C3 $2B $6B
 jr_010_6BEB:
-    ld   hl, Tilemap_10_4BFE                      ; $6BEB: $21 $FE $4B
-    ASSERT BANK(Tilemap_10_4BFE) == BANK(@), "Tilemap_10_4BFE must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_4BFE                   ; $6BEB: $21 $FE $4B
     jp   Jump_010_6B2B                            ; $6BEE: $C3 $2B $6B
 jr_010_6BF1:
-    ld   hl, Tilemap_10_4C96                      ; $6BF1: $21 $96 $4C
-    ASSERT BANK(Tilemap_10_4C96) == BANK(@), "Tilemap_10_4C96 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_4C96                   ; $6BF1: $21 $96 $4C
     jp   Jump_010_6B2B                            ; $6BF4: $C3 $2B $6B
 jr_010_6BF7:
-    ld   hl, Tilemap_10_4D2F                      ; $6BF7: $21 $2F $4D
-    ASSERT BANK(Tilemap_10_4D2F) == BANK(@), "Tilemap_10_4D2F must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_4D2F                   ; $6BF7: $21 $2F $4D
     jp   Jump_010_6B2B                            ; $6BFA: $C3 $2B $6B
 jr_010_6BFD:
-    ld   hl, Tilemap_10_4DC8                      ; $6BFD: $21 $C8 $4D
-    ASSERT BANK(Tilemap_10_4DC8) == BANK(@), "Tilemap_10_4DC8 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_4DC8                   ; $6BFD: $21 $C8 $4D
     jp   Jump_010_6B2B                            ; $6C00: $C3 $2B $6B
 jr_010_6C03:
-    ld   hl, Tilemap_10_4E61                      ; $6C03: $21 $61 $4E
-    ASSERT BANK(Tilemap_10_4E61) == BANK(@), "Tilemap_10_4E61 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_4E61                   ; $6C03: $21 $61 $4E
     jp   Jump_010_6B2B                            ; $6C06: $C3 $2B $6B
 jr_010_6C09:
-    ld   hl, Tilemap_10_4EFA                      ; $6C09: $21 $FA $4E
-    ASSERT BANK(Tilemap_10_4EFA) == BANK(@), "Tilemap_10_4EFA must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_4EFA                   ; $6C09: $21 $FA $4E
     jp   Jump_010_6B2B                            ; $6C0C: $C3 $2B $6B
 jr_010_6C0F:
-    ld   hl, Tilemap_10_4F92                      ; $6C0F: $21 $92 $4F
-    ASSERT BANK(Tilemap_10_4F92) == BANK(@), "Tilemap_10_4F92 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_4F92                   ; $6C0F: $21 $92 $4F
     jp   Jump_010_6B2B                            ; $6C12: $C3 $2B $6B
 jr_010_6C15:
-    ld   hl, Tilemap_10_5025                      ; $6C15: $21 $25 $50
-    ASSERT BANK(Tilemap_10_5025) == BANK(@), "Tilemap_10_5025 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_5025                   ; $6C15: $21 $25 $50
     jp   Jump_010_6B2B                            ; $6C18: $C3 $2B $6B
 jr_010_6C1B:
-    ld   hl, Tilemap_10_50BE                      ; $6C1B: $21 $BE $50
-    ASSERT BANK(Tilemap_10_50BE) == BANK(@), "Tilemap_10_50BE must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_50BE                   ; $6C1B: $21 $BE $50
     jp   Jump_010_6B2B                            ; $6C1E: $C3 $2B $6B
 jr_010_6C21:
-    ld   hl, Tilemap_10_5154                      ; $6C21: $21 $54 $51
-    ASSERT BANK(Tilemap_10_5154) == BANK(@), "Tilemap_10_5154 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_5154                   ; $6C21: $21 $54 $51
     jp   Jump_010_6B2B                            ; $6C24: $C3 $2B $6B
 
     ld   a, [$C0A6]                               ; $6C27: $FA $A6 $C0
@@ -928,52 +891,40 @@ jr_010_6C21:
     dw   jr_010_6C85                              ; $6C41: $85 $6C
 
 jr_010_6C43:
-    ld   hl, Tilemap_10_5617                      ; $6C43: $21 $17 $56
-    ASSERT BANK(Tilemap_10_5617) == BANK(@), "Tilemap_10_5617 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_5617                   ; $6C43: $21 $17 $56
     jp   Jump_010_6B2B                            ; $6C46: $C3 $2B $6B
 jr_010_6C49:
-    ld   hl, Tilemap_10_56A8                      ; $6C49: $21 $A8 $56
-    ASSERT BANK(Tilemap_10_56A8) == BANK(@), "Tilemap_10_56A8 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_56A8                   ; $6C49: $21 $A8 $56
     jp   Jump_010_6B2B                            ; $6C4C: $C3 $2B $6B
 jr_010_6C4F:
-    ld   hl, Tilemap_10_5739                      ; $6C4F: $21 $39 $57
-    ASSERT BANK(Tilemap_10_5739) == BANK(@), "Tilemap_10_5739 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_5739                   ; $6C4F: $21 $39 $57
     jp   Jump_010_6B2B                            ; $6C52: $C3 $2B $6B
 jr_010_6C55:
-    ld   hl, Tilemap_10_57CB                      ; $6C55: $21 $CB $57
-    ASSERT BANK(Tilemap_10_57CB) == BANK(@), "Tilemap_10_57CB must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_57CB                   ; $6C55: $21 $CB $57
     jp   Jump_010_6B2B                            ; $6C58: $C3 $2B $6B
 jr_010_6C5B:
-    ld   hl, Tilemap_10_585E                      ; $6C5B: $21 $5E $58
-    ASSERT BANK(Tilemap_10_585E) == BANK(@), "Tilemap_10_585E must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_585E                   ; $6C5B: $21 $5E $58
     jp   Jump_010_6B2B                            ; $6C5E: $C3 $2B $6B
 jr_010_6C61:
-    ld   hl, Tilemap_10_58F1                      ; $6C61: $21 $F1 $58
-    ASSERT BANK(Tilemap_10_58F1) == BANK(@), "Tilemap_10_58F1 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_58F1                   ; $6C61: $21 $F1 $58
     jp   Jump_010_6B2B                            ; $6C64: $C3 $2B $6B
 jr_010_6C67:
-    ld   hl, Tilemap_10_5984                      ; $6C67: $21 $84 $59
-    ASSERT BANK(Tilemap_10_5984) == BANK(@), "Tilemap_10_5984 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_5984                   ; $6C67: $21 $84 $59
     jp   Jump_010_6B2B                            ; $6C6A: $C3 $2B $6B
 jr_010_6C6D:
-    ld   hl, Tilemap_10_5A17                      ; $6C6D: $21 $17 $5A
-    ASSERT BANK(Tilemap_10_5A17) == BANK(@), "Tilemap_10_5A17 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_5A17                   ; $6C6D: $21 $17 $5A
     jp   Jump_010_6B2B                            ; $6C70: $C3 $2B $6B
 jr_010_6C73:
-    ld   hl, Tilemap_10_5AAA                      ; $6C73: $21 $AA $5A
-    ASSERT BANK(Tilemap_10_5AAA) == BANK(@), "Tilemap_10_5AAA must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_5AAA                   ; $6C73: $21 $AA $5A
     jp   Jump_010_6B2B                            ; $6C76: $C3 $2B $6B
 jr_010_6C79:
-    ld   hl, Tilemap_10_5B32                      ; $6C79: $21 $32 $5B
-    ASSERT BANK(Tilemap_10_5B32) == BANK(@), "Tilemap_10_5B32 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_5B32                   ; $6C79: $21 $32 $5B
     jp   Jump_010_6B2B                            ; $6C7C: $C3 $2B $6B
 jr_010_6C7F:
-    ld   hl, Tilemap_10_5BC5                      ; $6C7F: $21 $C5 $5B
-    ASSERT BANK(Tilemap_10_5BC5) == BANK(@), "Tilemap_10_5BC5 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_5BC5                   ; $6C7F: $21 $C5 $5B
     jp   Jump_010_6B2B                            ; $6C82: $C3 $2B $6B
 jr_010_6C85:
-    ld   hl, Tilemap_10_5C52                      ; $6C85: $21 $52 $5C
-    ASSERT BANK(Tilemap_10_5C52) == BANK(@), "Tilemap_10_5C52 must stay in the same bank as this code"
+    ld_hl_asset Tilemap_10_5C52                   ; $6C85: $21 $52 $5C
     jp   Jump_010_6B2B                            ; $6C88: $C3 $2B $6B
 
 
@@ -1086,15 +1037,13 @@ jr_010_6CFF:
 
 
 Call_010_6D41:
-    ld   hl, Gfx_10_6637                          ; $6D41: $21 $37 $66
-    ASSERT BANK(Gfx_10_6637) == BANK(@), "Gfx_10_6637 must stay in the same bank as this code"
+    ld_hl_asset Gfx_10_6637                       ; $6D41: $21 $37 $66
     ld   bc, $9000                                ; $6D44: $01 $00 $90
     ld   de, $9530                                ; $6D47: $11 $30 $95
-    call DecompressPlanarRLE                      ; $6D4A: $CD $5E $04
-    ld   hl, Tilemap_10_65E5                      ; $6D4D: $21 $E5 $65
-    ASSERT BANK(Tilemap_10_65E5) == BANK(@), "Tilemap_10_65E5 must stay in the same bank as this code"
+    decompress_ref call, DecompressPlanarRLE      ; $6D4A: $CD $5E $04
+    ld_hl_asset Tilemap_10_65E5                   ; $6D4D: $21 $E5 $65
     ld   bc, $9C00                                ; $6D50: $01 $00 $9C
-    call DecompressRLE                            ; $6D53: $CD $3B $04
+    decompress_ref call, DecompressRLE            ; $6D53: $CD $3B $04
     ld   hl, $C1A0                                ; $6D56: $21 $A0 $C1
     ld   a, $50                                   ; $6D59: $3E $50
     ld   c, $0A                                   ; $6D5B: $0E $0A

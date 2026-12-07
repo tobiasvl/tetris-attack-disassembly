@@ -1,1 +1,193 @@
-python mgbdis.py --uppercase-hex --print-hex --align-operands --uppercase-db
+# Tetris Attack (Game Boy) – ROM hacking kit
+
+This project rebuilds the Game Boy game *Tetris Attack* (US, v1.0) from
+editable files. You can replace its graphics and text by editing PNG
+images and text files, then run one command to get a new ROM.
+
+You don't need to know assembly. You do need a terminal.
+
+## What you need
+
+- **The original ROM.** It isn't included. Put your own copy in `input/` with
+  exactly this name:
+  `input/Tetris Attack (U) (V1.0) [M][!].gb`
+  (MD5 `7fbda0c87af7701bb5e75c2a77bb0143`).
+- **RGBDS**, the Game Boy assembler: <https://rgbds.gbdev.io/install>
+- **Python 3** with **Pillow**: `pip install pillow`
+- **make**. On Windows, use WSL (Windows Subsystem for Linux) and install
+  everything inside it.
+- An image editor that keeps pixels sharp (e.g. Aseprite, GIMP, or
+  Paint.NET). Don't let it resize or smooth the images.
+
+## Building
+
+```
+make hack
+```
+
+This makes **`game_hack.gb`**, the ROM with your changes. Use this one for your
+hack: graphics that grow are allowed to move to free space in the ROM.
+
+`make` on its own builds `game.gb`. With no changes, `game.gb` is an exact copy
+of the original ROM, which is how the project checks that nothing broke. Edits
+that grow a lot may not fit in `game.gb`, so always use `make hack` for hacks.
+
+`make clean` deletes everything the build made.
+
+## What you can edit
+
+### Whole screens: `gfx/screens/*.png`
+
+Each PNG is a complete screen: the title screen, menus, the round intros and
+backgrounds, the hint pages, game over, and so on. Open one, paint on it,
+save, and run `make hack`.
+
+| File | What it is |
+|---|---|
+| `title.png` | the title screen |
+| `main_menu.png` | the main menu |
+| `set_level.png`, `select_stage.png` | level and stage select |
+| `round1.png` … `round6.png` | the round intro pictures |
+| `round1_background.png` … | the background during a round |
+| `last_stage.png`, `game_over.png`, `congratulations.png` | |
+| `try_this_1.png` … `try_this_4.png` | the "TRY THIS" hint pages |
+| `best_score.png`, `result_window.png` | results and best scores |
+| `story_background.png`, `story_text_box.png` | story mode (VS. Com) |
+| `panel_10_*.png` | the boxes on the right during play (see below) |
+
+Rules:
+
+- **Use the 4 Game Boy shades:** white, light grey, dark grey, black.
+  (Pure greys of `255`, `170`, `85` and `0` are safest. Transparent counts as white.)
+- **Keep the image size.** Each PNG is 256 pixels wide: the full map. The game
+  shows only the top-left 160×144 pixels; the rest is usually unused.
+- **Screens are made of 8×8 tiles.** The game has room for a limited number of
+  different tiles. If you add a lot of new detail, the build stops with
+  *"need about N more different 8x8 tiles"*. Reusing the same 8×8 pattern in
+  several places doesn't cost anything extra.
+- **Some screens share tiles.** If two screens show the same tile (e.g. the
+  frame of the hint pages), editing it in one screen gives that screen its own
+  copy, as long as there is room.
+- **Cells the game draws itself stay blank in the PNG.** The dialogue area of
+  `story_text_box.png` is blank. Drawing there stops the build with
+  *"…is drawn by the game (e.g. dialogue text); leave it blank"*.
+
+#### The in-game panels: `panel_10_*.png`
+
+These are the boxes on the right side of the screen during play (score, time,
+speed, level, Puzzle's COUNT sign). Only the left 64×144 pixels of each PNG are
+shown. There is one panel per mode and stage, and each stage has its own frame
+style:
+
+- `panel_10_4000` … `42FE`: Endless and Time Trial, one per stage
+- `panel_10_4395` … `4A30`: Puzzle, one per level
+- `panel_10_4ACD` … `5154`: another mode, not identified yet
+
+**The panels have no room for extra tiles.** You can restyle them (redraw a
+frame, change a label), but every cell that shares a tile must look the same
+in every panel PNG. For example, a stage's frame appears in its Endless panel,
+its Puzzle panel and its third panel. If they don't match, the build tells you
+where:
+*"An 8x8 tile edited differently from other cells that share it: panel_10_4098.png at x=0, y=0, …"*.
+
+### Single tile sets: `gfx/tiles/*.png`
+
+These are the raw graphics as the game loads them: sprites, fonts, the
+playfield blocks, character pictures. Edit tiles in place; don't change the
+image size or the order of tiles.
+
+Tiles shown with **diagonal stripes** are part of a screen. Edit those in
+`gfx/screens/` instead and leave the stripes alone, or the build stops with
+*"tile N is used by screens; edit it in gfx/screens/*.png instead"*.
+
+### Dialogue: `text/dialogue.txt`
+
+The story dialogue, Yoshi's hints and the stage title cards. Edit the text;
+the build draws it with the game's font and lays it out.
+
+```
+[Text_05_4FA6]
+ "Howdy there!!
+Welcome back to
+Yoshi's Island."
+
+ "Oh, no!!"
+```
+
+- Keep the `[Text_…]` headers as they are. Messages can't be added or removed,
+  only changed.
+- One line in the file is one line on screen. Lines that are too long wrap at a
+  space, and text that doesn't fit on a page continues on the next.
+- A blank line starts a new page (the game waits for a button).
+- Straight quotes become curly ones.
+- `{bold}` or `{title}` at the start of a line uses the bold or big title font.
+- `{+N}` / `{-N}` move the rest of the line N pixels right or left. The
+  original text uses them to reproduce its hand-made spacing; new text doesn't
+  need them.
+- **Missing letters:** the dialogue font has no Q, V, X or Z (the game never
+  used them). Using one stops the build with the row and column of the empty
+  cell in `gfx/fonts/regular.png` to draw it in. Other new characters also
+  need a name in `gfx/fonts/regular.txt`.
+
+### Staff credits: `text/credits.asm`
+
+The rolling credits after the ending. Despite the `.asm` name it's mostly plain
+text; the comments at the top explain everything.
+
+```
+    credits_block
+    credits_row "~~~~~~~~~~~~~~~~"
+    credits_row "    PROGRAMMER"
+    credits_row "================"
+    credits_row
+    credits_row "  your name"
+```
+
+- Rows are at most 16 characters wide.
+- `A`–`Z` use the big heading font, `a`–`z` the name font (which also shows
+  capitals). There is no Q or X.
+- Don't add or remove `credits_block_picture` blocks: the pictures that go with
+  them are stored in a fixed order.
+
+## Testing your hack
+
+Always play your hack in an emulator. Also check the screens you changed, and
+check the ones you didn't change still look right.
+
+There is also an automatic check that plays through the title screen, menus,
+every Endless stage, Time Trial, Puzzle and story mode, and compares the
+screens with the original game. It needs the PyBoy emulator (once:
+`python3 -m venv ~/venvs/pyboy && ~/venvs/pyboy/bin/pip install pyboy pillow`):
+
+```
+make hack
+~/venvs/pyboy/bin/python tools/emu_check.py
+```
+
+It saves the screens that differ side by side in `emu_check/` (original on the
+left, yours on the right). With `--all` it saves every screen. The block
+layout during play is random, so differences there alone are ignored.
+Differences on screens you didn't edit point to a problem.
+
+## When the build stops
+
+| Message | Meaning |
+|---|---|
+| `… pixels are not one of the 4 shades` | use only the 4 greys (see above) |
+| `… must stay 256x… pixels` | a screen PNG changed size |
+| `… is used by screens; edit it in gfx/screens/*.png instead` | you edited a striped tile in `gfx/tiles/` |
+| `… need about N more different 8x8 tiles …` | too much new detail; simplify, or reuse the same 8×8 patterns |
+| `An 8x8 tile edited differently …` | in a panel, cells that share a tile must match (see above) |
+| `… is drawn by the game …; leave it blank` | you drew in an area the game draws into |
+| `font "regular" has no glyph …` | a letter missing from the font; draw it (see Dialogue) |
+| `a word is too wide for the line` | a single word doesn't fit in a text box line |
+| `Unmapped character` | a character the credits font doesn't have |
+| `credits row is longer than 16 tiles` | a credits row is too long |
+| `Unable to place "…"` | the ROM is out of room where that graphic must go. Use `make hack` if you weren't; if it still happens, make the edit simpler |
+
+## Limits
+
+- New messages, screens or graphics can't be added, only existing ones changed.
+- A screen can't use more different tiles than its tile set has room for.
+- Not everything is editable as a whole screen yet: the playfield and some
+  in-game panels are only available as tile sets in `gfx/tiles/`.

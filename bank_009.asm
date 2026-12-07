@@ -4985,104 +4985,84 @@ jr_009_5BAD:
 
     ret                                           ; $5BB6: $C9
 
-; 1bpp text: 8-byte tile records; $FF,x = newline, $FF,$FF,x = new page, $FF,$FF,$FF = end
-Text_09_5BB7::
-    INCBIN "gfx/text/text_09_5BB7.bin"
+; Pre-rendered 1bpp text, from text/dialogue.txt
+    asset Text_09_5BB7, "gfx/rle/text_09_5BB7.bin", $01D8, $09
 
 
-; 1bpp text: 8-byte tile records; $FF,x = newline, $FF,$FF,x = new page, $FF,$FF,$FF = end
-Text_09_5D8F::
-    INCBIN "gfx/text/text_09_5D8F.bin"
+; Pre-rendered 1bpp text, from text/dialogue.txt
+    asset Text_09_5D8F, "gfx/rle/text_09_5D8F.bin", $00B8, $09
 
 
-; 1bpp text: 8-byte tile records; $FF,x = newline, $FF,$FF,x = new page, $FF,$FF,$FF = end
-Text_09_5E47::
-    INCBIN "gfx/text/text_09_5E47.bin"
+; Pre-rendered 1bpp text, from text/dialogue.txt
+    asset Text_09_5E47, "gfx/rle/text_09_5E47.bin", $00E0, $09
 
 
-; 1bpp text: 8-byte tile records; $FF,x = newline, $FF,$FF,x = new page, $FF,$FF,$FF = end
-Text_09_5F27::
-    INCBIN "gfx/text/text_09_5F27.bin"
+; Pre-rendered 1bpp text, from text/dialogue.txt
+    asset Text_09_5F27, "gfx/rle/text_09_5F27.bin", $0198, $09
 
 
-; 1bpp text: 8-byte tile records; $FF,x = newline, $FF,$FF,x = new page, $FF,$FF,$FF = end
-Text_09_60BF::
-    INCBIN "gfx/text/text_09_60BF.bin"
+; Pre-rendered 1bpp text, from text/dialogue.txt
+    asset Text_09_60BF, "gfx/rle/text_09_60BF.bin", $00E8, $09
 
 
-; 1bpp text: 8-byte tile records; $FF,x = newline, $FF,$FF,x = new page, $FF,$FF,$FF = end
-Text_09_61A7::
-    INCBIN "gfx/text/text_09_61A7.bin"
+; Pre-rendered 1bpp text, from text/dialogue.txt
+    asset Text_09_61A7, "gfx/rle/text_09_61A7.bin", $00A0, $09
 
 
-; 1bpp text: 8-byte tile records; $FF,x = newline, $FF,$FF,x = new page, $FF,$FF,$FF = end
-Text_09_6247::
-    INCBIN "gfx/text/text_09_6247.bin"
+; Pre-rendered 1bpp text, from text/dialogue.txt
+    asset Text_09_6247, "gfx/rle/text_09_6247.bin", $0038, $09
 
 
-; 1bpp text: 8-byte tile records; $FF,x = newline, $FF,$FF,x = new page, $FF,$FF,$FF = end
-Text_09_627F::
-    INCBIN "gfx/text/text_09_627F.bin"
+; Pre-rendered 1bpp text, from text/dialogue.txt
+    asset Text_09_627F, "gfx/rle/text_09_627F.bin", $00A0, $09
 
 
-; 1bpp text: 8-byte tile records; $FF,x = newline, $FF,$FF,x = new page, $FF,$FF,$FF = end
-Text_09_631F::
-    INCBIN "gfx/text/text_09_631F.bin"
+; Pre-rendered 1bpp text, from text/dialogue.txt
+    asset Text_09_631F, "gfx/rle/text_09_631F.bin", $00E0, $09
 
 
-; 1bpp text: 8-byte tile records; $FF,x = newline, $FF,$FF,x = new page, $FF,$FF,$FF = end
-Text_09_63FF::
-    INCBIN "gfx/text/text_09_63FF.bin"
+; Pre-rendered 1bpp text, from text/dialogue.txt
+    asset Text_09_63FF, "gfx/rle/text_09_63FF.bin", $00B8, $09
 
 
-; 1bpp text: 8-byte tile records; $FF,x = newline, $FF,$FF,x = new page, $FF,$FF,$FF = end
-Text_09_64B7::
-    INCBIN "gfx/text/text_09_64B7.bin"
+; Pre-rendered 1bpp text, from text/dialogue.txt
+    asset Text_09_64B7, "gfx/rle/text_09_64B7.bin", $01C8, $09
 
 
-; 1bpp text: 8-byte tile records; $FF,x = newline, $FF,$FF,x = new page, $FF,$FF,$FF = end
-Text_09_667F::
-    INCBIN "gfx/text/text_09_667F.bin"
+; Pre-rendered 1bpp text, from text/dialogue.txt
+    asset Text_09_667F, "gfx/rle/text_09_667F.bin", $00F8, $09
 
 
-; 1bpp text: 8-byte tile records; $FF,x = newline, $FF,$FF,x = new page, $FF,$FF,$FF = end
-Text_09_6777::
-    INCBIN "gfx/text/text_09_6777.bin"
+; Pre-rendered 1bpp text, from text/dialogue.txt
+    asset Text_09_6777, "gfx/rle/text_09_6777.bin", $00A0, $09
 
 
-; 1bpp text: 8-byte tile records; $FF,x = newline, $FF,$FF,x = new page, $FF,$FF,$FF = end
-Text_09_6817::
-    INCBIN "gfx/text/text_09_6817.bin"
+; Pre-rendered 1bpp text, from text/dialogue.txt
+    asset Text_09_6817, "gfx/rle/text_09_6817.bin", $01E8, $09
 
 
-; 1bpp text: 8-byte tile records; $FF,x = newline, $FF,$FF,x = new page, $FF,$FF,$FF = end
-Text_09_69FF::
-    INCBIN "gfx/text/text_09_69FF.bin"
+; Pre-rendered 1bpp text, from text/dialogue.txt
+    asset Text_09_69FF, "gfx/rle/text_09_69FF.bin", $0148, $09
 
 
-; 1bpp text: 8-byte tile records; $FF,x = newline, $FF,$FF,x = new page, $FF,$FF,$FF = end
-Text_09_6B47::
-    INCBIN "gfx/text/text_09_6B47.bin"
+; Pre-rendered 1bpp text, from text/dialogue.txt
+    asset Text_09_6B47, "gfx/rle/text_09_6B47.bin", $00E0, $09
 
 
-; 1bpp text: 8-byte tile records; $FF,x = newline, $FF,$FF,x = new page, $FF,$FF,$FF = end
-Text_09_6C27::
-    INCBIN "gfx/text/text_09_6C27.bin"
+; Pre-rendered 1bpp text, from text/dialogue.txt
+    asset Text_09_6C27, "gfx/rle/text_09_6C27.bin", $00E0, $09
 
 
-; 1bpp text: 8-byte tile records; $FF,x = newline, $FF,$FF,x = new page, $FF,$FF,$FF = end
-Text_09_6D07::
-    INCBIN "gfx/text/text_09_6D07.bin"
+; Pre-rendered 1bpp text, from text/dialogue.txt
+    asset Text_09_6D07, "gfx/rle/text_09_6D07.bin", $00E8, $09
 
 
-; 1bpp text: 8-byte tile records; $FF,x = newline, $FF,$FF,x = new page, $FF,$FF,$FF = end
-Text_09_6DEF::
-    INCBIN "gfx/text/text_09_6DEF.bin"
+; Pre-rendered 1bpp text, from text/dialogue.txt
+    asset Text_09_6DEF, "gfx/rle/text_09_6DEF.bin", $00C8, $09
 
 
-; 1bpp text: 8-byte tile records; $FF,x = newline, $FF,$FF,x = new page, $FF,$FF,$FF = end
-Text_09_6EB7::
-    INCBIN "gfx/text/text_09_6EB7.bin"
+; Pre-rendered 1bpp text, from text/dialogue.txt
+    asset Text_09_6EB7, "gfx/rle/text_09_6EB7.bin", $01B8, $09
 
 ; $F91 bytes of free space start at $706F.
 ; The first 16 are kept as $FF in case the data above ends with a $FF terminator.

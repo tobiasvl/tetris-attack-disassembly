@@ -1,0 +1,637 @@
+# Dialogue, hints and stage title cards. The build draws them with the fonts
+# in gfx/fonts/ and lays them out to fit the text box.
+#
+# Each message starts with its [Text_BB_AAAA] header (BB = bank, AAAA = its
+# original address); keep the headers as they are. Lines starting with # are
+# comments.
+#
+# - Each line of text is a line in the game. A line that is too long for the
+#   text box is wrapped at a space, and lines that don't fit on the page
+#   continue on a new page.
+# - A blank line starts a new page (the game waits for a button).
+# - Text boxes hold 3 lines of 88, 80 and 88 pixels; the hints in bank $0D
+#   (Text_0D_...) hold 2 lines of 96 pixels.
+# - Straight quotes are turned into curly ones: "Hi!" becomes “Hi!”, and
+#   ' becomes ’.
+# - Codes in braces:
+#     {bold}  {title}  at the start of a line: use that font for the line
+#     {+2}  {-1}       move the rest of the line right or left by pixels
+#     {name}           a glyph with a longer name in the font, e.g. {r_low}
+#   The original text was spaced partly by hand; the {+N}/{-N} codes in it
+#   reproduce that exactly. New text doesn't need them.
+
+[Text_05_4FA6]
+ “Howdy there!!
+Welcome back to
+Yoshi’s Island.{+1}”
+
+ “Oh, no!!”
+
+ “Bowser and his
+friends are at it
+once again.”
+
+ “Using magic, he
+started the {+1}rains,
+a regular deluge.{+1}”
+
+ “He even cast a
+spell on most of
+my friends!”
+
+ “If nothing is done,
+the world will be
+flooded.{+1}”
+
+ “Luckily, his spell
+didn’t work {-1}on me,”
+
+ “and, I’ve figured
+out how to remove
+the spell.{+1}”
+
+ “The time has come
+to defeat Bowser
+and his cronies.{+1}”
+
+[Text_05_5706]
+{title}{+8}BREEZE {-1}STAGE
+{bold}{+16}Lakitu!
+
+[Text_05_579E]
+{+8}Lakitu is
+now free!
+
+[Text_05_5806]
+{title}{+8}FOREST {-1}STAGE
+{bold}{+16}Poochy!
+
+[Text_05_58A6]
+{+8}Poochy is no
+longer enchanted!
+
+[Text_05_5946]
+{title}{+8}FLOWER {-2}STAGE
+{bold}Flying Wiggler!
+
+[Text_05_59EE]
+{+8}Flying Wiggler is rid
+of the evil magic!
+
+[Text_05_5A9E]
+{title}{+8}WATER {-1}STAGE
+{bold}{+16}Froggy!
+
+[Text_05_5B3E]
+{+8}Froggy is no
+longer spellbound!
+
+[Text_05_5BDE]
+{title}{+8}BLAZE STAGE
+{bold}Gargantua {+1}Blargg!
+
+[Text_05_5C96]
+{+8}Gargantua Blargg
+is free of the
+curse!
+
+[Text_05_5D5E]
+{title}{+8}SEA STAGE
+{bold}{+16}Lunge {+1}Fish!
+
+[Text_05_5DFE]
+{+8}Lunge Fish is off
+the magic hook!
+
+[Text_05_5EA6]
+{title}{+8}LUNAR STAGE
+{bold}Raphael The Raven!
+
+[Text_05_5F5E]
+{+8}Raphael The Raven
+{+1}is no longer
+bewitched!
+
+[Text_05_6036]
+ “Hey everyone{-1}, I’m
+so glad you’re all
+back to normal.”
+
+ “OK, now that we
+are back together
+once again{-1}...{+1}”
+
+ “Let’s go kick
+Bowser’s tail
+out of our {+1}home.”
+
+[Text_05_6306]
+{bold}{+7}Hookbill
+{bold}The Koopa!
+
+ “How c-c-can this
+b-b-b-be? How is
+everyone {+1}f-free?”
+
+ “Well, too b-{+1}bad.
+I’m j-just g-gonna
+have to stomp you.”
+
+[Text_05_657E]
+ “How’d I l-l-lose?
+Sh-sh-shoot{+1}...”
+
+[Text_05_661E]
+{bold}{+8}Na{v_alt}al Piranha!!
+
+ “You f{+1}ools!”
+
+ “Do I have to teach
+you the penalty {-1}for
+removing the spell?”
+
+ “You get to come
+for supper...{+1}”
+
+ “MY supper!!”
+
+[Text_05_68A6]
+ “Huhh??
+How could this
+have happened?”
+
+ “Ahhhhhhhhhh!”
+
+[Text_05_69C6]
+{bold}{+8}Kamek!!!
+
+ “What!!???”
+
+ “How dare you
+interfere with one
+of MY spells?”
+
+ “Get that Yoshi!!!”
+
+[Text_05_6B7E]
+ “Did I really lose?{-1}”
+
+ “Hocus {-1}- {-1}Pocus!
+Stop {-1}this insanity!”
+
+[Text_05_6C86]
+{title}{+8}LAST STAGE
+{bold}Bowser{+1}!!!!
+
+ “Who is it?
+Who dares to wake
+me from my nap?{-1}”
+
+ “What!! You mean
+you dare challenge
+me? What a joke!”
+
+ “Why {-1}do {-1}you {-1}bother?
+Silly little one.”
+
+ “Now! Taste the
+bitterness of my
+wrath!!”
+
+[Text_05_7086]
+ “Arrrghhh!!
+How could I lose...{+1}”
+
+[Text_05_711E]
+ “Just you wait{+1}...
+Wait and see!”
+
+ “I’ll return soon
+to teach you once
+and f{+1}or all.{+1}”
+
+[Text_05_729E]
+ “I have been so
+completely beaten,
+and by a Yoshi!”
+
+ “How can {+1}this be?
+What could I have
+been thinking?”
+
+ “Why {+1}did I start a
+fight I could not
+win?”
+
+ “I had no idea a
+simple Yoshi could
+be so strong.”
+
+ “Gyaaaaaaahhhhh!!”
+
+[Text_05_76BE]
+ “We did it!
+Our world will now
+return to normal.”
+
+[Text_05_779E]
+ “I am so excited!
+We have done it.”
+
+ “I can play once
+again in the
+peaceful sky.”
+
+[Text_05_7916]
+ “Woof, woof, woof!
+I’m a good dog!
+A-rooooooohhhh!!”
+
+[Text_09_5BB7]
+ “How nice it is.
+I just can’t wait
+’til tomorrow...”
+
+ “I’ll get to float
+again among
+the lovely flowers.”
+
+[Text_09_5D8F]
+ “Ribbet...
+I’m so happy.
+Ribbet{-1}, {r_low}ibbet!”
+
+[Text_09_5E47]
+ “Whew, it’s finally
+over. I raised
+such a sweat.”
+
+[Text_09_5F27]
+ “That Bowser sure
+was a toughie{-1}...”
+
+ “Gosh oh golly,
+why am I suddenly
+sooo hungry?{-1}”
+
+[Text_09_60BF]
+ “Caww! Caww!
+We did it {-1}- {-1}caww.
+We did it {-1}- {-1}caww.{+1}”
+
+[Text_09_61A7]
+ “Wait a moment!
+Who’s coming?{-1}”
+
+[Text_09_6247]
+ “Youch!!”
+
+[Text_09_627F]
+ “Oh my{+1}!
+If it isn’t
+Little Yoshi!”
+
+[Text_09_631F]
+ “Hey you Koopa!
+I can beat you-
+bring it on!”
+
+[Text_09_63FF]
+ “Don’t worry about
+Bowser little one{-1}.”
+
+[Text_09_64B7]
+ “What?
+Please say you’re
+kidding me{-1}..{+1}”
+
+ “It’s not fair...
+I was gonna show
+you how cool I am.”
+
+[Text_09_667F]
+ “Woof, WOOF!
+You can depend on
+me{-1}. A-roooohhhh!!”
+
+[Text_09_6777]
+ “That Little Yoshi,
+he’s SO cool.”
+
+[Text_09_6817]
+ “Ribbet{-1}, ribbet.
+For someone who’s
+not a frog, ribbet,”
+
+ “I sure do admire
+the little guy.
+Ribbet{-1}, ribbet.”
+
+[Text_09_69FF]
+ “Oh well!!
+I guess it’s OK.”
+
+ “I don’t have to
+be the star every
+time{-1}.”
+
+[Text_09_6B47]
+ “Now, I can just
+sit back... sit
+back and re-lax.”
+
+[Text_09_6C27]
+ “Well, I guess I’ll
+just be takin’ a
+nap then...”
+
+[Text_09_6D07]
+ “Caww, caww!
+Little Yoshi’s it!
+Little Yoshi’s it!”
+
+[Text_09_6DEF]
+ “I’m not afraid
+of the big bad
+Bowser...”
+
+[Text_09_6EB7]
+ “Right you are.”
+
+ “You know how
+we took care of
+that bully?”
+
+ “We all helped
+each other.”
+
+[Text_0D_41A3]
+Hello,
+Yoshi here!
+
+Before e{-1}ach round,
+in {-1}these messages,
+
+you can learn lots
+of diff{-1}erent hints{-1}.
+
+Eliminate everything
+above the CLEAR line
+
+in order to clear
+each st{-1}age{-1}.
+
+Remember- st{-1}ay calm
+and DON’T panic!
+
+[Text_0D_4553]
+Look at me-
+I’m Lakitu!
+
+When you form a
+Combo or Chain,
+
+the panels stop
+rising f{+1}or a while{-1}.
+
+Timing is everything
+in this game{-1}.
+
+Keep pr{-1}acticing,
+and be persistent.
+
+[Text_0D_484B]
+Hi, I’m poochy{-1}.
+Woof!!
+
+If there isn’t
+enough space for
+
+even one more panel
+at the top, form a
+
+Combo or Chain, and
+the stack will stay
+
+stopped longer than
+usual. Woof!!
+
+So{+1}...
+Never give up.
+
+WOOF!!
+
+[Text_0D_4BEB]
+I am Froggy.
+Ribbet!
+
+Bowser’s sure a
+tough one alright.
+
+To def{-1}eat him...
+Ribbet.
+
+You must be better!
+Ribbet.
+
+Ever tried Combos...
+Ribbet?
+
+Or Chains...
+Ribbet, ribbet?
+
+[Text_0D_4EFB]
+I am Gargantua Blargg!
+
+Let’s see...
+Just a bit more...
+
+I was
+wondering...
+
+Have you learned
+about Combos yet{+1}...
+
+Have you learned
+about Chains yet{+1}...
+
+The key to
+beating Bowser{+1}...
+
+Is using Combos...
+And using Chains...
+
+Should you get
+into trouble...
+
+All you need to do
+is just clear 4...
+
+It’ll make lif{-1}e a
+{+1}little easier{+1}...
+
+Good Luck...
+
+P.S.
+Trust me...
+
+I’m on your side,
+really.
+
+[Text_0D_5593]
+Caww! Caww!
+I’m Raphael The Raven.
+
+You’re nearing the
+final round, caww!
+
+The most import{-1}ant
+thing{+1}... Caww caww!
+
+Is to st{-1}ay calm...
+Caww!
+
+Don’t panic {-1}...
+Caww!
+
+Good luck{+1}...
+Caww! Caww!
+
+[Text_0D_58EB]
+You’ve come a long
+way, little one.
+
+But, if you can’t
+do Combos or Chains,
+
+you’re not only
+wasting YOUR time,
+
+you’re wasting MINE {-1}!
+
+Oh please,
+stop your blubbering.
+
+Let’s get on with it{+1}.
+
+[Text_0E_41FE]
+ “Really?
+Well, I guess you
+are right{+1}.”
+
+ “Yahoo!
+Together we
+are so strong.”
+
+ “Together
+we should stay.”
+
+ “Let nothing come
+between any of
+us, ever again.”
+
+[Text_0E_44F6]
+ “We have defeated
+Bowser, but he’s
+surely not beaten.”
+
+ “We’ve only kicked
+him out {-1}- {-1}for now{-1}.”
+
+ “The Koopa King is
+crafty {-1}- {-1}and very
+stubborn.”
+
+ “I’m sure he’ll
+be back, and
+soon...”
+
+[Text_0E_484E]
+ “Please{-1}, tell me
+that you are only
+kidding.”
+
+ “I like having our
+friends all back.”
+
+ “Tel{+1}l me, how can
+we defeat him for
+good?{-1}”
+
+[Text_0E_4AA6]
+ “Well, I have an
+idea...”
+
+ “I think the only
+way is if we try
+again...”
+
+ “But, this {+1}time, we
+can’t {+1}CONTINUE.”
+
+ “Anyone else can
+CONTINUE, but not
+me, I can’t do it.”
+
+[Text_0E_4DA6]
+ “Ha-ha-HAH!
+YES!!
+Working together...”
+
+ “We have nothing
+to fear.”
+
+ “We can protect
+the peace of our
+world together.”
+
+[Text_0E_4FDE]
+ “You are so right.”
+
+[Text_0E_503E]
+ “Together we can
+protect the peace
+of Yoshi’s Island.”
+
+ “Together we own
+our world.”
+
+ “Ha-ha-HAH!”
+
+ “Now, let’s go
+play, together.”
+
+ “Together under
+the clearest of
+blue skies.”
+
+[Text_0E_538E]
+ “····················”
+
+[Text_0E_53CE]
+ “What’s wrong?{-1}”
+
+[Text_0E_5426]
+ “It’s not quite
+right...
+Hmm------”
+
+ “Have we been the
+best we can be?{-1}”
+
+ “We can’t just
+beat Bowser. We
+must crush him!”
+
+ “We can’t just be
+strong. We must
+be strongest.”
+
+[Text_0E_575E]
+ “I can be
+stronger too...”
+
+[Text_0E_57DE]
+ “Hey everyone!
+Let’s show how
+strong we can be.”

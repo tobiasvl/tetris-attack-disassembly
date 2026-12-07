@@ -15,19 +15,25 @@ gfx/rle/tilemap_%.rle: gfx/tilemaps/tilemap_%.tilemap tools/gfx.py tools/rle.py
 	@mkdir -p gfx/rle
 	python3 tools/gfx.py bin2rle $< $@
 
+# Dialogue: edit text/dialogue.txt; fonts in gfx/fonts/.
+TEXT_BINS := $(shell grep -ho 'gfx/rle/text_[0-9A-F_]*\.bin' bank_*.asm)
+$(TEXT_BINS) &: text/dialogue.txt $(wildcard gfx/fonts/*) tools/text.py
+	@mkdir -p gfx/rle
+	python3 tools/text.py build text/dialogue.txt gfx/rle
+
 %.2bpp: %.png
 	rgbgfx --colors embedded -o $@ $<
 
 %.1bpp: %.png
 	rgbgfx -d 1 -o $@ $<
 
-ASSET_FILES = $(GFX_RLE) $(SCREEN_OUTPUTS) $(wildcard gfx/tilemaps/*.tilemap gfx/text/*.bin)
+ASSET_FILES = $(GFX_RLE) $(SCREEN_OUTPUTS) $(TEXT_BINS) $(wildcard gfx/tilemaps/*.tilemap)
 
 gfx/rle/asset_sizes.inc: $(ASSET_FILES) bank_*.asm tools/gfx.py
 	@mkdir -p gfx/rle
 	python3 tools/gfx.py sizes $@
 
-game.o: gfx/rle/asset_sizes.inc game.asm bank_*.asm macros.asm $(wildcard text/*.asm) hardware.inc $(IMAGE_DEPS) $(GFX_RLE) $(SCREEN_OUTPUTS) $(wildcard gfx/tilemaps/*.tilemap gfx/text/*.bin)
+game.o: gfx/rle/asset_sizes.inc game.asm bank_*.asm macros.asm $(wildcard text/*.asm) hardware.inc $(IMAGE_DEPS) $(GFX_RLE) $(SCREEN_OUTPUTS) $(TEXT_BINS) $(wildcard gfx/tilemaps/*.tilemap)
 	@# A character missing from a charmap must stop the build. Some rgbasm
 	@# versions print warnings-as-errors but still exit with 0, so also check
 	@# the messages.

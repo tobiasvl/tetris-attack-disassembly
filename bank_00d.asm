@@ -326,39 +326,32 @@ jr_00D_419C:
     ld   [de], a                                  ; $41A1: $12
     ret                                           ; $41A2: $C9
 
-; 1bpp text: 8-byte tile records; $FF,x = newline, $FF,$FF,x = new page, $FF,$FF,$FF = end
-Text_0D_41A3::
-    INCBIN "gfx/text/text_0D_41A3.bin"
+; Pre-rendered 1bpp text, from text/dialogue.txt
+    asset Text_0D_41A3, "gfx/rle/text_0D_41A3.bin", $03B0, $0D
 
 
-; 1bpp text: 8-byte tile records; $FF,x = newline, $FF,$FF,x = new page, $FF,$FF,$FF = end
-Text_0D_4553::
-    INCBIN "gfx/text/text_0D_4553.bin"
+; Pre-rendered 1bpp text, from text/dialogue.txt
+    asset Text_0D_4553, "gfx/rle/text_0D_4553.bin", $02F8, $0D
 
 
-; 1bpp text: 8-byte tile records; $FF,x = newline, $FF,$FF,x = new page, $FF,$FF,$FF = end
-Text_0D_484B::
-    INCBIN "gfx/text/text_0D_484B.bin"
+; Pre-rendered 1bpp text, from text/dialogue.txt
+    asset Text_0D_484B, "gfx/rle/text_0D_484B.bin", $03A0, $0D
 
 
-; 1bpp text: 8-byte tile records; $FF,x = newline, $FF,$FF,x = new page, $FF,$FF,$FF = end
-Text_0D_4BEB::
-    INCBIN "gfx/text/text_0D_4BEB.bin"
+; Pre-rendered 1bpp text, from text/dialogue.txt
+    asset Text_0D_4BEB, "gfx/rle/text_0D_4BEB.bin", $0310, $0D
 
 
-; 1bpp text: 8-byte tile records; $FF,x = newline, $FF,$FF,x = new page, $FF,$FF,$FF = end
-Text_0D_4EFB::
-    INCBIN "gfx/text/text_0D_4EFB.bin"
+; Pre-rendered 1bpp text, from text/dialogue.txt
+    asset Text_0D_4EFB, "gfx/rle/text_0D_4EFB.bin", $0698, $0D
 
 
-; 1bpp text: 8-byte tile records; $FF,x = newline, $FF,$FF,x = new page, $FF,$FF,$FF = end
-Text_0D_5593::
-    INCBIN "gfx/text/text_0D_5593.bin"
+; Pre-rendered 1bpp text, from text/dialogue.txt
+    asset Text_0D_5593, "gfx/rle/text_0D_5593.bin", $0358, $0D
 
 
-; 1bpp text: 8-byte tile records; $FF,x = newline, $FF,$FF,x = new page, $FF,$FF,$FF = end
-Text_0D_58EB::
-    INCBIN "gfx/text/text_0D_58EB.bin"
+; Pre-rendered 1bpp text, from text/dialogue.txt
+    asset Text_0D_58EB, "gfx/rle/text_0D_58EB.bin", $0350, $0D
 
     nop                                           ; $5C3B: $00
     nop                                           ; $5C3C: $00

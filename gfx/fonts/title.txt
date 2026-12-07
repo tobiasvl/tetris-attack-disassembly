@@ -1,0 +1,19 @@
+# Font title: big capitals for stage titles, e.g. "BREEZE STAGE" (write {title} at the start of a line).
+# title.png has 8x8 cells, 16 per row. The "row" lines below name the
+# glyph in each cell, left to right. A glyph starts at the left edge of its
+# cell and is as wide as its rightmost black pixel; an empty cell means the
+# font has no such glyph yet (draw one to add it). Names longer than one
+# character are written {name} in the text.
+
+# Width of a space, in pixels.
+space 5
+
+row A B C D E F G H I J K L M N O P
+row Q R S T U V W X Y Z “ ” ‘ ’ · …
+row a b c d e f g h i j k l m n o p
+row q r s t u v w x y z . , ! ? - :
+row 0 1 2 3 4 5 6 7 8 9 ; ( ) & / +
+row r_low v_alt
+
+# Gap between two glyphs, in pixels (all other pairs: 1).
+# These come from the original text, where spacing was partly done by hand.

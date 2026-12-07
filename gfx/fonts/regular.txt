@@ -1,0 +1,78 @@
+# Font regular: the dialogue font.
+# regular.png has 8x8 cells, 16 per row. The "row" lines below name the
+# glyph in each cell, left to right. A glyph starts at the left edge of its
+# cell and is as wide as its rightmost black pixel; an empty cell means the
+# font has no such glyph yet (draw one to add it). Names longer than one
+# character are written {name} in the text.
+
+# Width of a space, in pixels.
+space 3
+
+row A B C D E F G H I J K L M N O P
+row Q R S T U V W X Y Z “ ” ‘ ’ · …
+row a b c d e f g h i j k l m n o p
+row q r s t u v w x y z . , ! ? - :
+row 0 1 2 3 4 5 6 7 8 9 ; ( ) & / +
+row r_low v_alt
+
+# Gap between two glyphs, in pixels (all other pairs: 1).
+# These come from the original text, where spacing was partly done by hand.
+kern ! ” 2
+kern - - 2
+kern - f 2
+kern . S 2
+kern 4 . 2
+kern ? ” 2
+kern F ! 2
+kern H ! 2
+kern K . 2
+kern S ! 2
+kern S . 2
+kern a ! 2
+kern a . 2
+kern c ! 2
+kern d ! 2
+kern d . 2
+kern d ? 2
+kern e ! 2
+kern e . 2
+kern e ? 2
+kern f ! 2
+kern f , 0
+kern f a 0
+kern f f 0
+kern f o 0
+kern g ! 2
+kern g . 2
+kern g ? 2
+kern h ! 2
+kern h ? 2
+kern i ! 2
+kern k ! 2
+kern k . 2
+kern l ! 2
+kern l . 2
+kern l ? 2
+kern m ! 2
+kern m - 2
+kern m . 2
+kern n ! 2
+kern n . 2
+kern n ? 2
+kern o ! 2
+kern p ? 2
+kern r ! 2
+kern r - 2
+kern s ! 2
+kern s . 2
+kern s ? 2
+kern t ! 2
+kern t ? 2
+kern u ! 2
+kern u - 2
+kern u . 2
+kern w ! 2
+kern w . 2
+kern x . 2
+kern y . 2
+kern y ? 2

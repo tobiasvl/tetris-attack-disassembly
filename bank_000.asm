@@ -10804,4 +10804,55 @@ ENDM
     far_loader FarDecompressPlanarRLE
     far_loader FarDecompressRLE
     far_loader FarCopy
+
+; The credits' Japanese name lists from any bank (tools/credit_names.py): the
+; credits code in banks $1C/$1D calls these instead of reading the list from its
+; own bank. hl = list pointer (for the bank-$1D code, bit 15 set = the hiragana
+; list, see bank $1F), de = VRAM. Copies one tile and returns hl + 16, de + 16
+; and no carry; at a row's end marker ($FF $FF) returns carry and hl unchanged.
+HackCreditNameTile_1C::
+    ld   a, BANK(CreditNamesKatakana)
+    jr   HackCreditNameTile
+HackCreditNameTile_1D::
+    ld   a, BANK(CreditNamesKanji)
+    bit  7, h
+    jr   z, HackCreditNameTile
+    ld   a, BANK(CreditNamesHiragana)
+HackCreditNameTile:
+    push bc
+    ld   c, a
+    ldh  a, [$FFFD]
+    push af
+    ld   a, c
+    ldh  [$FFFD], a
+    ld   [$2100], a
+    push hl
+    res  7, h
+    ld   a, [hl+]
+    and  [hl]
+    dec  hl
+    inc  a                  ; z: both bytes were $FF
+    jr   z, .marker
+    ld   c, 16
+.copy
+    ld   a, [hl+]
+    ld   [de], a
+    inc  de
+    dec  c
+    jr   nz, .copy
+    pop  hl
+    ld   bc, 16
+    add  hl, bc
+    and  a                  ; no carry
+    jr   .done
+.marker
+    pop  hl
+    scf
+.done
+    pop  bc                 ; b = the caller's bank (flags kept)
+    ld   a, b
+    ldh  [$FFFD], a
+    ld   [$2100], a
+    pop  bc
+    ret
 ENDC

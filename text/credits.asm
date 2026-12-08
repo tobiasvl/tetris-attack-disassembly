@@ -27,10 +27,11 @@
 ;                            tiles wide (default 14, at most 16)
 ;   credits_end              end of the credits
 ;
-; The pictures are stored elsewhere, in a fixed order (not found yet), and
-; each credits_block_picture loads the next one. Adding or removing a
-; picture block shifts all the pictures after it, so keep the 24 picture
-; blocks and change their text instead.
+; The pictures are the staff names in Japanese, in gfx/credits/names_*.png
+; (one PNG per version of the credits, one name per picture block, in order;
+; tools/credit_names.py). Each credits_block_picture shows the next name, so
+; when you add or remove a picture block, add or remove its name in all three
+; PNGs at the same place. The build checks that the counts match.
 ;
 ; The credits must stay in one bank, but it can be any bank: if they grow
 ; too big for bank $1E, change BANK[$1E] in bank_01e.asm to e.g. BANK[$18].

@@ -2217,7 +2217,8 @@ Jump_01F_4EE9:
     ld   [$D368], a                               ; $504C: $EA $68 $D3
     ld   a, $48                                   ; $504F: $3E $48
     ld   [$D2C4], a                               ; $5051: $EA $C4 $D2
-    ld   hl, $423F                                ; $5054: $21 $3F $42
+    ld   hl, CreditNamesKanji                     ; $5054: $21 $3F $42
+    ASSERT DEF(HACK) || BANK(CreditNamesKanji) == $1D  ; read by the credits code in bank $1D
     ld   a, h                                     ; $5057: $7C
     ld   [$D2D1], a                               ; $5058: $EA $D1 $D2
     ld   a, l                                     ; $505B: $7D
@@ -2540,7 +2541,12 @@ jr_01F_5287:
     cp   $0C                                      ; $52CE: $FE $0C
     jr   z, jr_01F_52E1                           ; $52D0: $28 $0F
 
-    ld   hl, $5ECF                                ; $52D2: $21 $CF $5E
+IF DEF(HACK)
+    ld   hl, CreditNamesHiragana | $8000          ; bit 15: tells HackCreditNameTile_1D it's this list
+ELSE
+    ld   hl, CreditNamesHiragana                  ; $52D2: $21 $CF $5E
+    ASSERT BANK(CreditNamesHiragana) == $1D  ; read by the credits code in bank $1D
+ENDC
     ld   a, $1F                                   ; $52D5: $3E $1F
     ld   [$D368], a                               ; $52D7: $EA $68 $D3
     ld   a, $03                                   ; $52DA: $3E $03
@@ -2548,7 +2554,8 @@ jr_01F_5287:
     jr   jr_01F_52EE                              ; $52DF: $18 $0D
 
 jr_01F_52E1:
-    ld   hl, $423F                                ; $52E1: $21 $3F $42
+    ld   hl, CreditNamesKanji                     ; $52E1: $21 $3F $42
+    ASSERT DEF(HACK) || BANK(CreditNamesKanji) == $1D  ; read by the credits code in bank $1D
     ld   a, $23                                   ; $52E4: $3E $23
     ld   [$D368], a                               ; $52E6: $EA $68 $D3
     ld   a, $02                                   ; $52E9: $3E $02
@@ -2624,7 +2631,8 @@ jr_01F_52EE:
     ld   [$D368], a                               ; $5376: $EA $68 $D3
     ld   a, $48                                   ; $5379: $3E $48
     ld   [$D2C4], a                               ; $537B: $EA $C4 $D2
-    ld   hl, $4244                                ; $537E: $21 $44 $42
+    ld   hl, CreditNamesKatakana                  ; $537E: $21 $44 $42
+    ASSERT DEF(HACK) || BANK(CreditNamesKatakana) == $1C  ; read by the credits code in bank $1C
     ld   a, h                                     ; $5381: $7C
     ld   [$D2D1], a                               ; $5382: $EA $D1 $D2
     ld   a, l                                     ; $5385: $7D

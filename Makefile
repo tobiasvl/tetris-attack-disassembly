@@ -33,13 +33,19 @@ $(TEXT_BINS) &: text/dialogue.txt $(wildcard gfx/fonts/*) tools/text.py
 %.1bpp: %.png
 	rgbgfx -d 1 -o $@ $<
 
-ASSET_FILES = $(GFX_RLE) $(GFX_RAW) $(SCREEN_OUTPUTS) $(TEXT_BINS) $(wildcard gfx/tilemaps/*.tilemap)
+# The Japanese staff names in the credits (tools/credit_names.py).
+CREDIT_NAMES = gfx/rle/names_hiragana.bin gfx/rle/names_kanji.bin gfx/rle/names_katakana.bin
+gfx/rle/names_%.bin: gfx/credits/names_%.png text/credits.asm tools/credit_names.py tools/sprites.py tools/gfx.py
+	@mkdir -p gfx/rle
+	python3 tools/credit_names.py build names_$* $@
+
+ASSET_FILES = $(CREDIT_NAMES) $(GFX_RLE) $(GFX_RAW) $(SCREEN_OUTPUTS) $(TEXT_BINS) $(wildcard gfx/tilemaps/*.tilemap)
 
 gfx/rle/asset_sizes.inc: $(ASSET_FILES) bank_*.asm tools/gfx.py
 	@mkdir -p gfx/rle
 	python3 tools/gfx.py sizes $@
 
-ASM_DEPS = gfx/rle/asset_sizes.inc game.asm bank_*.asm macros.asm $(wildcard text/*.asm) hardware.inc $(IMAGE_DEPS) $(GFX_RLE) $(GFX_RAW) $(SCREEN_OUTPUTS) $(TEXT_BINS) $(wildcard gfx/tilemaps/*.tilemap)
+ASM_DEPS = gfx/rle/asset_sizes.inc game.asm bank_*.asm macros.asm $(wildcard text/*.asm) hardware.inc $(IMAGE_DEPS) $(CREDIT_NAMES) $(GFX_RLE) $(GFX_RAW) $(SCREEN_OUTPUTS) $(TEXT_BINS) $(wildcard gfx/tilemaps/*.tilemap)
 
 # A character missing from a charmap must stop the build. Some rgbasm versions
 # print warnings-as-errors but still exit with 0, so also check the messages.

@@ -242,8 +242,33 @@ text; the comments at the top explain everything.
 - Rows are at most 16 characters wide.
 - `A`–`Z` use the big heading font, `a`–`z` the name font (which also shows
   capitals). There is no Q or X.
-- Don't add or remove `credits_block_picture` blocks: the pictures that go with
-  them are stored in a fixed order.
+- Each `credits_block_picture` block also shows a staff name in Japanese, the
+  next one from the name pictures below. Blocks can be added or removed, as
+  long as the name pictures get or lose a name at the same place.
+
+#### The Japanese names: `gfx/credits/*.png`
+
+The credits show each name in Japanese as well, as a picture. There are three
+versions of the credits, each with its own list:
+
+- `names_hiragana.png` and `names_kanji.png`: the two versions of the credits
+  with the moving pictures above them (which one you get isn't known yet, so
+  edit both);
+- `names_katakana.png`: the credits that roll under the RESULT box.
+
+Each file has one 128×16 strip per `credits_block_picture` block, in the same
+order, with an 8-pixel striped gap between strips. The last strip is the
+"©1995 NINTENDO" line. To add a name, make the image 24 pixels taller and draw
+the new strip where its block is in `text/credits.asm`, in all three files;
+to remove one, cut its strip and a gap. The build stops if the number of names
+doesn't match the number of picture blocks.
+
+- Draw within the strip; white squares at the right end aren't stored.
+- An 8×8 square whose top pixel row is all black stops the build (the game
+  would read it as the end of the name); change one pixel there.
+- The `credits_picture` row in a block shows the strip (14 squares from column
+  2 by default; `credits_picture 1, 15` shows 15 from column 1).
+- Bigger name lists only fit in `make hack`.
 
 ## Testing your hack
 
@@ -254,8 +279,8 @@ There is also an automatic check that plays through the title screen, menus,
 every Endless stage, Time Trial, Puzzle, every Stage Clear round (intro and
 play), the story dialogue, each VS. Com opponent's select screen and match,
 the game over screen, the Time Trial result, the RESULT box, the
-congratulations screen, the four "TRY THIS" pages and the staff credits, and
-compares 84 screens with the original game. It needs the PyBoy emulator (once:
+congratulations screen, the four "TRY THIS" pages and all three versions of
+the staff credits, and compares 88 screens with the original game. It needs the PyBoy emulator (once:
 `python3 -m venv ~/venvs/pyboy && ~/venvs/pyboy/bin/pip install pyboy pillow`):
 
 ```
@@ -287,6 +312,8 @@ Differences on screens you didn't edit point to a problem.
 | `a word is too wide for the line` | a single word doesn't fit in a text box line |
 | `Unmapped character` | a character the credits font doesn't have |
 | `credits row is longer than 16 tiles` | a credits row is too long |
+| `… has N names, but text/credits.asm has M credits_block_picture blocks …` | add or remove a name in each `gfx/credits/names_*.png` (see Staff credits) |
+| `… has an all-black top row, which the game reads as the end of the name …` | change a pixel in the top row of that square |
 | `Unable to place "…"` | the ROM is out of room where that graphic must go. Use `make hack` if you weren't; if it still happens, make the edit simpler |
 
 ## Limits

@@ -7,7 +7,7 @@ tools/emu.py). The route visits the title screen, the menus, every Endless stage
 Time Trial (and its result screen), Puzzle levels 1 and 2, every Stage Clear round
 (intro and play), story mode (dialogue, each of the 11 opponents' select screen and
 match, and losing, which shows the game over screen), the congratulations, result
-window, the four "TRY THIS" pages and the staff credits, and takes screenshots on
+window, the four "TRY THIS" pages and the three versions of the staff credits, and takes screenshots on
 the way. Locked levels, rounds and
 opponents are reached by setting the game's variables while starting them, and
 screens that need a finished game by setting the mode variables directly. Screens that differ are saved side by side in --out (default:
@@ -151,14 +151,17 @@ def route(rom):
 
     # Screens started by setting the mode [$C0A0] from the mode menu: 10 the
     # congratulations, 13 the result window, 14 a "TRY THIS" page ([$D2D0] = 1-4),
-    # 11 the staff credits.
+    # 11 the staff credits (hiragana names), 12 the same with kanji names, 13 with
+    # [$C0E0] >= 3 the credits with katakana names under the result window.
     for name, mode, pokes, frames in (('congratulations', 10, {}, [240]),
                                       ('result_window', 13, {}, [360]),
                                       ('try_this_a', 14, {0xD2D0: 1}, [240]),
                                       ('try_this_b', 14, {0xD2D0: 2}, [240]),
                                       ('try_this_c', 14, {0xD2D0: 3}, [240]),
                                       ('try_this_d', 14, {0xD2D0: 4}, [240]),
-                                      ('credits', 11, {}, [240, 900, 900, 900, 900, 900])):
+                                      ('credits', 11, {}, [240, 900, 900, 900, 900, 900]),
+                                      ('credits_kanji', 12, {}, [1140, 900]),
+                                      ('credits_katakana', 13, {0xC0E0: 3}, [1140, 900])):
         pb = restore(rom, menu)
         cur['pb'] = pb
         # The credits pick their first picture from rDIV (1F:51F6): reset it there.

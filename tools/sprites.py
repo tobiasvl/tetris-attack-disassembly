@@ -2,8 +2,9 @@
 
     python3 tools/sprites.py extract [--force]
     python3 tools/sprites.py build gfx_BB_AAAA     (a tile set no screen uses)
-    python3 tools/sprites.py sync      (copy a square changed in one place to all its other places,
-                                        and put back stripes drawn over)
+
+sync() (run by `make sync`, tools/sync.py) copies a square changed in one place to
+all its other places and puts back stripes drawn over.
 
 Two kinds of pictures share one build:
 
@@ -273,6 +274,23 @@ def read_indices(path):
     return out
 
 
+def put_block(grid, x, y, tile, xf=False, yf=False):
+    """Draw a 2bpp tile into a picture (the inverse of block())."""
+    for ty in range(8):
+        for tx in range(8):
+            c = ((tile[ty * 2] >> (7 - tx)) & 1) | (((tile[ty * 2 + 1] >> (7 - tx)) & 1) << 1)
+            grid[y + (7 - ty if yf else ty)][x + (7 - tx if xf else tx)] = c
+
+
+def save_indices(path, grid):
+    """Save a picture of shade indices (0 = white ... 3 = black) as a PNG."""
+    from PIL import Image
+    im = Image.new('P', (len(grid[0]), len(grid)))
+    im.putpalette([v for s in gfx.SHADES for v in (s, s, s)])
+    im.putdata([c for row in grid for c in row])
+    im.save(path, optimize=True)
+
+
 def block(grid, x, y, xf, yf):
     """The 2bpp tile a block of the picture shows (undoing the flips)."""
     tile = bytearray(16)
@@ -302,7 +320,7 @@ def overrides(tile_sets):
             for x in range(w):
                 if (x, y) not in covered and grid[y][x] != hatch_px(x, y):
                     sys.exit(f'{png}: drawn outside the sprites at x={x}, y={y}; only the parts the game '
-                             f'draws can change. Run  python3 tools/sprites.py sync  to put the stripes back.')
+                             f'draws can change. Run  make sync  to put the stripes back.')
         for _, x, y, ts, t, xf, yf in mine:
             images.setdefault((ts, t), {}).setdefault(block(grid, x, y, xf, yf), []).append((png, x, y))
     out = {}
@@ -314,7 +332,7 @@ def overrides(tile_sets):
                               for k, pos in enumerate(sorted(by_img.values(), key=len, reverse=True)))
             sys.exit(f'These squares show the same 8x8 tile ({ts} tile {t}) and must look the same, '
                      f'but they differ:\n{lines}\n'
-                     f'If you changed only one of them, run  python3 tools/sprites.py sync  to copy your '
+                     f'If you changed only one of them, run  make sync  to copy your '
                      f'change to the others.')
         out[key] = next(iter(by_img))
     return out
@@ -366,24 +384,15 @@ def sync():
         img = edits.pop()
         for png, x, y, xf, yf, old in occ:
             if old != img:
-                for ty in range(8):
-                    for tx in range(8):
-                        c = ((img[ty * 2] >> (7 - tx)) & 1) | (((img[ty * 2 + 1] >> (7 - tx)) & 1) << 1)
-                        grids[png][y + (7 - ty if yf else ty)][x + (7 - tx if xf else tx)] = c
+                put_block(grids[png], x, y, img, xf, yf)
                 changed.add(png)
-    from PIL import Image
     for png in sorted(changed):
-        im = Image.new('P', sizes[png])
-        im.putpalette([v for s in gfx.SHADES for v in (s, s, s)])
-        im.putdata([c for row in grids[png] for c in row])
-        im.save(p(png), optimize=True)
+        save_indices(p(png), grids[png])
         print(f'updated {png}')
     for ts, t, occ in conflicts:
         print(f'{ts} tile {t} was changed in different ways; make them the same by hand: ' +
               ', '.join(f'{png} at x={x}, y={y}' for png, x, y, *_ in occ[:6]), file=sys.stderr)
-    if not changed and not conflicts:
-        print('nothing to copy')
-    sys.exit(1 if conflicts else 0)
+    return len(changed), len(conflicts)
 
 
 # ---------------------------------------------------------------- extract
@@ -476,8 +485,6 @@ def build(ts):
 def main():
     if len(sys.argv) >= 2 and sys.argv[1] == 'extract':
         extract('--force' in sys.argv)
-    elif len(sys.argv) == 2 and sys.argv[1] == 'sync':
-        sync()
     elif len(sys.argv) == 3 and sys.argv[1] == 'build':
         build(sys.argv[2])
     else:

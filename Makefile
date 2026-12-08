@@ -73,7 +73,12 @@ game_hack.o: $(ASM_DEPS)
 game_hack.gb: game_hack.o
 	$(call link,game_hack.gb,game_hack.o)
 
-.PHONY: all hack clean
+# Copy an edit to every place that shows the same 8x8 tile (characters, sprite
+# pictures, in-game panels); see tools/sync.py.
+sync:
+	python3 tools/sync.py
+
+.PHONY: all hack clean sync
 
 clean:
 	rm -f game.o game.gb game.sym game.map game_hack.o game_hack.gb game_hack.sym game_hack.map *.o.err

@@ -15,6 +15,9 @@ tile sets and tilemaps.
   python3 tools/screens.py build TILESET
       Build all tile sets and tilemaps of the screen group that TILESET is in.
 
+sync() (run by `make sync`, tools/sync.py) copies a tile edited in one cell of an
+in-game panel to every panel cell that shows the same tile.
+
 A screen has one or more layers: tile sets loaded into VRAM, each starting at a
 tile index (0 = $8000, $80 = $8800, $100 = $9000). Later layers cover earlier
 ones. Screens that share a tile set form a group and are built together.
@@ -503,14 +506,16 @@ def build(tileset):
                 continue
             short = len({im for im, _ in pending} | {img})
             offs = {(n, m): off for n in names for m, off in screens[n]['maps']}
-            where = ', '.join(f'{n}.png at x={(offs[n, m] + i) % COLS * 8}, y={(offs[n, m] + i) // COLS * 8}'
+            where = ', '.join(f'gfx/screens/{n}.png at x={(offs[n, m] + i) % COLS * 8}, y={(offs[n, m] + i) // COLS * 8}'
                               for n, m, i in cells[:4]) + (' ...' if len(cells) > 4 else '')
+            if set(tss) & NO_FREE_TILES:
+                sys.exit(f'{where}: this cell shares its 8x8 tile with other cells of the in-game panels, '
+                         f'and the panels have no room for extra tiles, so all of them must look the same. '
+                         f'If you edited only one of them, run  make sync  to copy your change to the others.')
             print(f'An 8x8 tile edited differently from other cells that share it: {where}', file=sys.stderr)
             sys.exit(f'{tss[0]}: the edited screens need about {short} more different 8x8 tiles '
                      f'than these tile sets have room for. Simplify the edits, or reuse identical '
-                     f'8x8 tiles more, in: {", ".join(n + ".png" for n in names)}'
-                     + ('. The in-game panels have no free tiles: edit cells that share a tile '
-                        'the same way in every panel PNG.' if set(tss) & NO_FREE_TILES else ''))
+                     f'8x8 tiles more, in: {", ".join(n + ".png" for n in names)}')
         k, idx = choice
         if k in free:
             free.remove(k)
@@ -525,6 +530,64 @@ def build(tileset):
         open(ts_out(ts), 'wb').write(data if ts in RAW else rle.compress_planar(data))
     for m, data in maps.items():
         open(out_map_path(m), 'wb').write(bytes(data) if m in UNCOMPRESSED else rle.compress(bytes(data)))
+
+
+# ---------------------------------------------------------------- sync
+
+def sync():
+    """In the in-game panels (which have no free tiles), copy a tile edited in one
+    cell to every cell that shows the same tile, in all panel PNGs."""
+    import sprites
+    screens = load_manifest()
+    counts = tile_counts()
+    changed, conflicts, kept = set(), [], []
+    for tss, names in groups(screens):
+        if not set(tss) & NO_FREE_TILES:
+            continue
+        pins = sprites.overrides(set(tss))
+        ref = {ts: built_tiles(ts, counts[ts]) if os.path.exists(ts_out(ts)) else original_tiles(ts, counts[ts])
+               for ts in tss}
+        existing = {img for ts in tss for img in ref[ts]}
+        grids = {n: sprites.read_indices(os.path.join(DIR, n + '.png')) for n in names}
+        users = {}   # (tile set, tile) -> [(screen, x, y, image)]
+        for name in names:
+            vis = visible_tiles(screens[name]['layers'], counts, screens[name]['code'])
+            for m, off in screens[name]['maps']:
+                for i, b in enumerate(open(map_path(m), 'rb').read()):
+                    key = vis.get(vram_index(b))
+                    if key and key not in pins:
+                        x, y = (off + i) % COLS * 8, (off + i) // COLS * 8
+                        users.setdefault(key, []).append(
+                            (name, x, y, sprites.block(grids[name], x, y, False, False)))
+        for key, occ in sorted(users.items()):
+            variants = {img for *_, img in occ}
+            if len(variants) == 1:
+                continue
+            edits = variants - {ref[key[0]][key[1]]}
+            where = ', '.join(f'{n}.png at x={x}, y={y}' for n, x, y, img in occ
+                              if img != ref[key[0]][key[1]])
+            if len(edits) != 1:
+                conflicts.append(f'{key[0]} tile {key[1]} was changed in different ways; make them '
+                                 f'the same by hand: {where}')
+                continue
+            img = edits.pop()
+            if img in existing:
+                # Probably meant as a copy of another tile; the build reuses that tile there.
+                kept.append(f'{where}: now shows a tile that already exists, so only '
+                            f'{"this cell changes" if where.count(" at ") == 1 else "these cells change"}')
+                continue
+            for name, x, y, old in occ:
+                if old != img:
+                    sprites.put_block(grids[name], x, y, img)
+                    changed.add(name)
+        for name in sorted(changed & set(names)):
+            sprites.save_indices(os.path.join(DIR, name + '.png'), grids[name])
+            print(f'updated gfx/screens/{name}.png')
+    for k in kept:
+        print(k)
+    for c in conflicts:
+        print(c, file=sys.stderr)
+    return len(changed), len(conflicts)
 
 
 def main():

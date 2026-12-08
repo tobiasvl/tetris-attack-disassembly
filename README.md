@@ -91,9 +91,18 @@ stage, and each stage has its own frame style:
 **The panels have no room for extra tiles.** You can restyle them (redraw a
 frame, change a label), but every cell that shares a tile must look the same
 in every panel PNG. For example, a stage's frame appears in its Endless,
-Puzzle, Stage Clear, VS. Com and two-player panels. If they don't match, the build tells you
-where:
-*"An 8x8 tile edited differently from other cells that share it: panel_10_4098.png at x=0, y=0, …"*.
+Puzzle, Stage Clear, VS. Com and two-player panels. You don't have to repeat
+your edit everywhere: edit one panel, then run
+
+    make sync
+
+It copies every cell you changed to all the other panel cells that show the
+same tile, in all panel PNGs. Without it, the build stops with *"…this cell
+shares its 8x8 tile with other cells of the in-game panels…"*.
+
+One exception: if you change a cell so that it looks exactly like another
+tile the panel already has (say, plain grey), `make sync` leaves the other
+cells alone and only that cell changes.
 
 ### Characters: `gfx/characters/*.png`
 
@@ -119,7 +128,7 @@ white in the other, so keep that in mind when you use white.
 You don't have to copy your changes by hand. Edit a square in one place, then
 run
 
-    python3 tools/sprites.py sync
+    make sync
 
 It copies every square you changed to all the other places that show the same
 square (mirrored where the game mirrors it), and puts back any stripes you drew
@@ -143,7 +152,7 @@ its pictures come from:
 
 White is **transparent**. The rules are the same as for the characters: draw
 only on the parts that aren't striped, and a square that appears several times
-must look the same everywhere (`python3 tools/sprites.py sync` copies your
+must look the same everywhere (`make sync` copies your
 change to the others, see Characters). A few frames (whose sprites overlap) aren't
 shown; their tiles are still in `gfx/tiles/`.
 
@@ -250,11 +259,11 @@ Differences on screens you didn't edit point to a problem.
 | `… must stay 256x… pixels` | a screen PNG changed size |
 | `… is used by screens; edit it in gfx/screens/*.png instead` | you edited a striped tile in `gfx/tiles/` |
 | `… is used by the poses; edit it in gfx/characters/…` | the same, for a character's tile |
-| `drawn outside the sprites …` | in a character or sprite PNG, you drew on the stripes; `python3 tools/sprites.py sync` puts them back |
-| `… show the same 8x8 tile and must look the same, but they differ …` | a square in a character or sprite PNG appears several times; run `python3 tools/sprites.py sync` to copy your change to the others |
+| `drawn outside the sprites …` | in a character or sprite PNG, you drew on the stripes; `make sync` puts them back |
+| `… show the same 8x8 tile and must look the same, but they differ …` | a square in a character or sprite PNG appears several times; run `make sync` to copy your change to the others |
 | `… is used by sprite pictures …` | you edited a striped tile in `gfx/tiles/` that belongs to a sprite picture |
 | `… need about N more different 8x8 tiles …` | too much new detail; simplify, or reuse the same 8×8 patterns |
-| `An 8x8 tile edited differently …` | in a panel, cells that share a tile must match (see above) |
+| `… shares its 8x8 tile with other cells of the in-game panels …` | run `make sync` to copy your panel edit to the other cells (see above) |
 | `… is drawn by the game …; leave it blank` | you drew in an area the game draws into |
 | `font "regular" has no glyph …` | a letter missing from the font; draw it (see Dialogue) |
 | `a word is too wide for the line` | a single word doesn't fit in a text box line |

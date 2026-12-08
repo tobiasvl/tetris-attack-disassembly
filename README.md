@@ -49,10 +49,12 @@ save, and run `make hack`.
 | `set_level.png`, `select_stage.png` | level and stage select |
 | `round1.png` … `round6.png` | the round intro pictures |
 | `round1_background.png` … | the background during a round |
-| `last_stage.png`, `game_over.png`, `congratulations.png` | |
-| `try_this_1.png` … `try_this_4.png` | the "TRY THIS" hint pages |
+| `last_stage.png` | the intro of Stage Clear round 7 (Bowser) |
+| `game_over.png` | after losing in VS. Com |
+| `congratulations.png` | after beating the last VS. Com opponent |
+| `try_this_1.png` … `try_this_4.png` | the "TRY THIS" secrets shown after the staff credits (see below) |
 | `best_score.png` | the Time Trial result and best scores |
-| `result_window.png` | the RESULT box |
+| `result_window.png` | the RESULT box after an Endless game with 10000 points or more |
 | `story_background.png`, `story_text_box.png` | story mode (VS. Com) |
 | `story_castle.png` | the castle behind the select box, before opponents 8–10 |
 | `panel_10_*.png` | the boxes on the right during play (see below) |
@@ -85,7 +87,7 @@ stage, and each stage has its own frame style. Each file is `panel_10_` + the co
 |---|---|
 | Endless and Time Trial, stages 1–6 (in the stage select order) | `4000`, `4098`, `412F`, `41C4`, `4261`, `42FE` |
 | Puzzle, levels 1–6 | `4395`, `4432`, `44CB`, `4564`, `4601`, `469E` |
-| Puzzle, levels 1–6 of a second set (picked by a game setting not identified yet) | `473B`, `47D8`, `4873`, `48FC`, `4999`, `4A30` |
+| Puzzle, levels 1–6 of the "Extra" set (password J0!J0060) | `473B`, `47D8`, `4873`, `48FC`, `4999`, `4A30` |
 | Stage Clear, rounds 1–7 (7 is Bowser) | `51ED`, `5284`, `531B`, `53AF`, `544C`, `54E9`, `5581` |
 | VS. Com, opponents 1–11 | `56A8`, `5739`, `57CB`, `585E`, `58F1`, `5984`, `5A17`, `5AAA`, `5B32`, `5BC5`, `5C52` |
 | Two-player VS over the link cable | `4ACD` … `5154` (not checked in an emulator; test edits on real hardware or a linked emulator) |
@@ -120,7 +122,7 @@ character's poses, 7 per row:
   Puzzle and Stage Clear. Here white is drawn white. Which character appears
   there depends on the stage: Endless and Time Trial stages 1–6 and Stage
   Clear rounds 1–6 show characters 0, 1, 2, 4, 5 and 7; Puzzle level N shows
-  character N − 1 (N + 5 in the second set).
+  character N − 1 (N + 5 in the Extra set).
 
 Only the 8×8 squares the game draws can change. Everything striped must stay
 striped: a pose can't grow or get more squares. The game reuses some squares
@@ -231,7 +233,18 @@ Yoshi's Island."
 
 ### Staff credits: `text/credits.asm`
 
-The rolling credits after the ending. Despite the `.asm` name it's mostly plain
+The rolling staff credits. They come at the end of four ways to finish the
+game, each with its own version of the Japanese names (below) and its own
+"TRY THIS" secret afterwards:
+
+| How | Japanese names | Then "TRY THIS" |
+|---|---|---|
+| beat the last VS. Com opponent on HARD (after `congratulations.png`) | `names_kanji.png` | `try_this_2.png` |
+| clear the last Puzzle level | `names_kanji.png` | `try_this_1.png` |
+| clear Stage Clear round 7 | `names_hiragana.png` | `try_this_3.png` |
+| score 30000 or more in Endless (under the RESULT box) | `names_katakana.png` | `try_this_4.png` |
+
+All four use the same `text/credits.asm`. Despite the `.asm` name it's mostly plain
 text; the comments at the top explain everything.
 
 ```
@@ -255,10 +268,9 @@ text; the comments at the top explain everything.
 The credits show each name in Japanese as well, as a picture. There are three
 versions of the credits, each with its own list:
 
-- `names_hiragana.png` and `names_kanji.png`: the two versions of the credits
-  with the moving pictures above them (which one you get isn't known yet, so
-  edit both);
-- `names_katakana.png`: the credits that roll under the RESULT box.
+- `names_kanji.png`: after VS. Com on HARD and after Puzzle;
+- `names_hiragana.png`: after Stage Clear;
+- `names_katakana.png`: under the RESULT box after Endless.
 
 Each file has one 128×16 strip per `credits_block_picture` block, in the same
 order, with an 8-pixel striped gap between strips. The last strip is the

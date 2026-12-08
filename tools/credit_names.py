@@ -7,10 +7,14 @@ Every credits_block_picture block in text/credits.asm loads the next entry of a
 name list into tile slot $A0 or $C0 (alternating); the block's credits_picture
 rows show it. There are three lists, each with one entry per picture block:
 
-    names_hiragana.png   1D:5ECF   the credits in mode 11 (1F:52D2)
-    names_kanji.png      1D:423F   the credits in mode 12 (1F:52E1; also set up by 1F:5054)
-    names_katakana.png   1C:4244   the credits under the result window, mode 13
-                                   with [$C0E0] >= 3 (1F:537E)
+    names_hiragana.png   1D:5ECF   mode 11 (1F:52D2): after clearing Stage Clear round 7
+    names_kanji.png      1D:423F   mode 12 (1F:52E1): after clearing the last Puzzle level;
+                                   mode 10 (1F:5054): after the VS. Com ending on HARD
+    names_katakana.png   1C:4244   mode 13 with [$C0E0] >= 3 (1F:537E): under the result
+                                   window after an Endless score of 30000 or more
+                                   ($C0E0-$C0E4 = the score digits)
+
+Each is followed by a "TRY THIS" page (mode 14, page [$D2D0]).
 
 The credits code (bank $1D for the first two, $1C for the last, 1D/1C:$40C3 ...)
 reads the list from its own bank, so each list must stay in that bank.

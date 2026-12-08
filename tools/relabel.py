@@ -260,7 +260,26 @@ PREFIX = {'call': 'Call', 'jp': 'Jump', 'table': 'Jump', 'jr': 'jr', 'ld': 'Data
 # Routines that take a pointer to data in the current bank: address -> register.
 POINTER_ROUTINES = {(0, 0x04A4): 'de',             # sprite frame drawer
                     (1, 0x6605): 'hl',             # character window block copy
-                    (0, 0x043B): 'hl', (0, 0x045E): 'hl', (0, 0x0458): 'hl'}   # decompressors
+                    (0, 0x043B): 'hl', (0, 0x045E): 'hl', (0, 0x0458): 'hl',  # decompressors
+                    # sound effect handlers: store a channel's effect stream pointer
+                    (7, 0x408B): 'hl', (7, 0x4094): 'bc', (7, 0x409D): 'de', (7, 0x40A6): 'de',
+                    # menu/intro objects: de = a 16-byte object record in bank 3
+                    (3, 0x664F): 'de', (3, 0x7021): 'de',
+                    # Super Game Boy (not emulated by PyBoy, so no shift test sees these):
+                    # 3308 sends the packet at hl; 33BF copies tiles from hl and sends the packet at de
+                    (0, 0x3308): 'hl', (0, 0x33BF): ('hl', 'de')}
+# Routines that queue a pointer for code in another bank, which reads it with
+# that bank mapped: address -> (register, bank the pointer points into).
+XBANK_ROUTINES = {(3, 0x676A): ('de', 0x0A),   # command 8: (addr, value) list, run by 0A:40DE
+                  (3, 0x693E): ('hl', 0x0A),   # command 3: copy to VRAM, source read by 0A:4106
+                  (3, 0x691D): ('hl', 0x0A),   # the same command, other entry
+                  (9, 0x4640): ('hl', 0x0A), (9, 0x4683): ('hl', 0x0A),   # bank 9's copies
+                  (0x0C, 0x4809): ('de', 0x0A),  # bank C's command 8
+                  (0, 0x23E6): ('de', 0x03)}     # far call to 03:664F (object record)
+# RAM words that hold a pointer: `ld a, h` / `ld [nn], a` (and the same with d, b)
+# stores the pair's high byte there. Sound effect stream pointers (bank 7).
+POINTER_RAM = {0xD3B9, 0xD3BB, 0xD3BD, 0xD3BF, 0xD3C1, 0xD3DF}
+HIGH = {0x7C: 'hl', 0x7A: 'de', 0x78: 'bc'}     # ld a, h / d / b
 REG = {0x01: 'bc', 0x11: 'de', 0x21: 'hl'}
 # Instructions that read through a register pair.
 READS = {'hl': {0x7E, 0x46, 0x4E, 0x56, 0x5E, 0x66, 0x6E, 0x2A, 0x3A, 0x86, 0x8E, 0x96, 0x9E, 0xA6, 0xAE, 0xB6, 0xBE},
@@ -276,24 +295,70 @@ COPIES = {0x54: ('hl', 'de'), 0x5D: ('hl', 'de'), 0x62: ('de', 'hl'), 0x6B: ('de
           0x42: ('de', 'bc'), 0x4B: ('de', 'bc'), 0x50: ('bc', 'de'), 0x59: ('bc', 'de')}
 
 
-def used_as_pointer(tr, src, reg):
+_CALLS = {}
+
+
+def callers(tr):
+    """call target -> [call sites], and the sorted call targets per bank."""
+    if not _CALLS:
+        by = {}
+        for s, kind, t, raw in tr.refs:
+            if kind == 'call' and t is not None:
+                by.setdefault(t, []).append(s)
+        _CALLS['by'] = by
+        _CALLS['starts'] = sorted(by)
+    return _CALLS['by'], _CALLS['starts']
+
+
+def returns_pointer(tr, bank, a, regs):
+    """The routine holding the `ret` at (bank, a) returns a pointer in regs:
+    some caller uses it as one right after the call."""
+    import bisect
+    by, starts = callers(tr)
+    k = bisect.bisect_right(starts, (bank, a)) - 1
+    if k < 0 or starts[k][0] != bank:
+        return False
+    for site in by[starts[k]]:
+        for r in regs:
+            if used_as_pointer(tr, site, r, start=site[1] + 3, depth=1):
+                return True
+    return False
+
+
+def used_as_pointer(tr, src, reg, routines=None, start=None, depth=0, regs=None, steps=16):
     """Does the code after `ld reg, X` at src read through the pair (or a pair it
     was copied to, e.g. ld d, h / ld e, l), or pass it to a pointer-taking
-    routine, before all copies are overwritten? Straight-line scan of up to 16
-    instructions: falls through conditional jumps, follows jr, stops at jp/ret."""
+    routine, before all copies are overwritten? Scan of up to 16
+    instructions: tries both sides of a conditional jr, follows jr, stops at jp; at a
+    ret, asks whether a caller of the routine uses the register as a pointer
+    (returns_pointer).
+    With `routines` ({address: (register, bank)}), only calls to those count and
+    the result is the bank of the routine called (or None)."""
     bank, a = src
-    a += 3
-    regs = {reg}
-    for _ in range(16):
+    a = start if start is not None else a + 3
+    regs = set(regs) if regs is not None else {reg}
+    for n in range(steps):
         op = tr.byte(bank, a)
-        if any(op in READS[r] for r in regs):
+        if op in (0x20, 0x28, 0x30, 0x38) and steps - n > 1:   # jr cc: also try the branch
+            r = tr.byte(bank, a + 1)
+            got = used_as_pointer(tr, src, reg, routines, a + 2 + (r - 256 if r > 127 else r),
+                                  depth, regs, steps - n - 1)
+            if got:
+                return got
+        if routines is None and any(op in READS[r] for r in regs):
+            return True
+        if routines is None and HIGH.get(op) in regs and tr.byte(bank, a + 1) == 0xEA and tr.word(bank, a + 2) in POINTER_RAM:
             return True
         if op in (0xCD, 0xC3) or op in codemap.CALL_CC:
             t = tr.resolve(bank, None, tr.word(bank, a + 1))
-            if t in POINTER_ROUTINES and POINTER_ROUTINES[t] in regs:
+            if routines is not None:
+                if t in routines and routines[t][0] in regs:
+                    return routines[t][1]
+            elif t in POINTER_ROUTINES and set(POINTER_ROUTINES[t] if isinstance(POINTER_ROUTINES[t], tuple)
+                                               else (POINTER_ROUTINES[t],)) & regs:
                 return True
             if op == 0xC3:
-                return False
+                return None if routines is not None else False
         if op == 0x18:                # jr: follow
             r = tr.byte(bank, a + 1)
             a = a + 2 + (r - 256 if r > 127 else r)
@@ -302,10 +367,12 @@ def used_as_pointer(tr, src, reg):
             regs.add(COPIES[op][1])
         else:
             regs -= {r for r in regs if op in WRITES[r]}
+        if routines is None and not depth and op == 0xC9 and regs:
+            return returns_pointer(tr, bank, a, regs)
         if not regs or op in (0xC9, 0xD9, 0xE9, 0xEF) or op in codemap.JP_CC:
-            return False
+            return None if routines is not None else False
         a += codemap.oplen(op) if op not in (0xCB, 0x10) else 2
-    return False
+    return None if routines is not None else False
 
 
 def log_data():
@@ -330,6 +397,17 @@ def pointer_refs(banks=None):
     data = log_data()
     out = []
     for src, kind, t, raw in tr.refs:
+        if kind != 'ld' or raw < 0x4000 or raw >= 0x8000:
+            pass
+        elif REG.get(tr.byte(*src)):
+            xb = used_as_pointer(tr, src, REG[tr.byte(*src)], XBANK_ROUTINES)
+            if xb is not None:
+                t = (xb, raw)
+                if t in cbytes or banks is not None and xb not in banks:
+                    continue
+                out.append((src, t, raw))
+                EVIDENCE[src] = f'queued for bank {xb:02X}' + ('+read' if t in data else '')
+                continue
         if kind != 'ld' or t is None or t in cbytes or raw < 0x0100:
             continue
         if banks is not None and t[0] not in banks:
@@ -355,17 +433,25 @@ def evidence():
              '# inside a bank are traced and not listed here. These are guesses with evidence:',
              '#   read = the emulator log saw the game read data at the target (in that bank)',
              '#   used = the code reads through the register or passes it to a pointer routine',
+             '#   queued for bank BB = handed to a routine whose consumer reads it with bank BB',
+             '#     mapped (XBANK_ROUTINES: the VRAM/register command queue, the far object call)',
              '#   main-bank = a bank-0 jump whose bank was taken to be the main bank 1',
+             '#   record/list = an object record\'s frame list, or a frame list entry (dw in data)',
              '# A passing tools/shift_test.py for the target bank supports a guess, but only',
-             '# for code the emulator check route runs (it skips e.g. Puzzle levels 3-6,',
-             '# two-player link mode and most difficulty levels).',
+             '# for code the emulator check and sound check run (they skip e.g. two-player',
+             '# link mode, passwords, Stage Clear and Puzzle on other game levels and',
+             '# everything Super Game Boy: PyBoy runs as a plain Game Boy).',
              '']
     for src, t, raw in sorted(refs):
         lines.append(f'{src[0]:02X}:{src[1]:04X} ld -> {t[0]:02X}:{t[1]:04X}  {EVIDENCE[src]}')
     for s, k, t, raw in sorted(r for r in tr.refs if r[2] and r[0][0] == 0 and r[3] in tr.by_log and r[1] != 'ld'):
         lines.append(f'{s[0]:02X}:{s[1]:04X} {k} -> {t[0]:02X}:{t[1]:04X}  main-bank')
+    for loc, t, prefix in sorted(object_words()):
+        lines.append(f'{loc[0]:02X}:{loc[1]:04X} dw -> {t[0]:02X}:{t[1]:04X}  '
+                     + ('record' if prefix == 'ObjFrames' else 'list'))
+    n = sum(1 for l in lines if l and not l.startswith('#'))
     open(os.path.join(ROOT, 'tools', 'pointers.txt'), 'w').write('\n'.join(lines) + '\n')
-    print(f'{len(lines) - 7} entries in tools/pointers.txt')
+    print(f'{n} entries in tools/pointers.txt')
 
 
 def labels(pointers=()):
@@ -373,6 +459,7 @@ def labels(pointers=()):
     and the targets of the given pointer loads (pointer_refs())."""
     tr, code, words = code_layout()
     ptr_src = {s for s, _, _ in pointers}
+    ptr_target = {s: t for s, t, _ in pointers}     # may be in another bank (XBANK_ROUTINES)
     lm = linemap.linemap()
     srcs = {f: open(os.path.join(ROOT, f)).read().split('\n') for f in lm}
     at = {}                            # (bank, addr) -> (file, first line starting there)
@@ -409,6 +496,8 @@ def labels(pointers=()):
             continue
         if kind == 'ld' and src not in ptr_src:
             continue
+        if kind == 'ld':
+            t = ptr_target[src]
         f, i = line_of[src]
         text = edits.get((f, i), srcs[f][i - 1])
         code_part, sep, comment = text.partition(';')
@@ -442,6 +531,221 @@ def labels(pointers=()):
     print(f'{n} operands now use labels, {len(new_labels)} labels added, {len(missing)} targets without a line')
     for src, kind, t in missing[:20]:
         print(f'  {src[0]:02X}:{src[1]:04X} {kind} -> {t[0]:02X}:{t[1]:04X}')
+
+
+# Object records (16 bytes, spawned by 03:664F / 03:7021 / the far call 00:23E6):
+# byte 1 = bank of the frame list, bytes 6-7 = frame list. The frame list
+# (00:2089 maps the bank, 00:20AD reads entry [$D558]) holds dw sprite frames
+# in the same bank, drawn by 00:04A4.
+RECORD_ROUTINES = {(3, 0x664F), (3, 0x7021), (0, 0x23E6)}
+
+
+def frame_ok(bank, a):
+    """A plausible sprite frame: 4-byte entries, the last with flags & $0F."""
+    for k in range(48):
+        if a + 4 * k + 3 >= 0x8000:
+            return False
+        if rom_byte(bank, a + 4 * k + 3) & 0x0F:
+            return True
+    return False
+
+
+def object_words():
+    """[(word location, target, label prefix)] for the records' frame lists and
+    the lists' entries. A list ends at the next list or a word that isn't a
+    plausible frame (checked: covers every bank-4 frame the emulator drew)."""
+    tr, code, words = code_layout()
+    rw = lambda b, a: rom_byte(b, a) | rom_byte(b, a + 1) << 8
+    recs = set()
+    for src, kind, t, raw in tr.refs:
+        if kind == 'ld' and REG.get(tr.byte(*src)) == 'de' and \
+                used_as_pointer(tr, src, 'de', {k: ('de', 3) for k in RECORD_ROUTINES}) is not None:
+            recs.add(raw)
+    out, lists = [], {}
+    for r in sorted(recs):
+        b, fl = rom_byte(3, r + 1), rw(3, r + 6)
+        if not (4 <= b < 0x20 and 0x4000 <= fl < 0x8000):
+            continue
+        out.append(((3, r + 6), (b, fl), 'ObjFrames'))
+        lists[(b, fl)] = None
+    starts = set(lists)
+    taken = set()
+    for (b, fl) in sorted(lists):
+        for i in range(64):
+            p = fl + 2 * i
+            if i and ((b, p) in starts or (b, p) in taken):
+                break
+            w = rw(b, p)
+            if not (0x4000 <= w < 0x8000 and frame_ok(b, w)):
+                break
+            out.append(((b, p), (b, w), 'Frame'))
+            taken.add((b, w))
+    return out
+
+
+def data_words(items):
+    """Write each data word (loc, target, prefix) as `dw Label`, with a label at the target."""
+    cuts = {l for l, _, _ in items} | {(b, a + 2) for (b, a), _, _ in items} | {t for _, t, _ in items}
+    align(cuts=cuts)
+    lm = linemap.linemap()
+    srcs = {f: open(os.path.join(ROOT, f)).read().split('\n') for f in lm}
+    at = {}
+    for f, addrs in lm.items():
+        for i, (b, a) in sorted(addrs.items()):
+            at.setdefault((b if a >= 0x4000 else 0, a), (f, i))
+    new_labels, edits, missing, dropped = {}, {}, [], {}
+
+    def label_for(t, prefix):
+        f, i = at[t]
+        j = i - 1
+        while j >= 1 and (not srcs[f][j - 1].strip() or srcs[f][j - 1].strip().startswith(';')
+                          or LABEL.match(srcs[f][j - 1])):
+            m = LABEL.match(srcs[f][j - 1])
+            if m:
+                return m[1]
+            j -= 1
+        return new_labels.setdefault((f, i), f'{prefix}_{t[0]:03X}_{t[1]:04X}')
+    for loc, t, prefix in items:
+        if loc not in at or t not in at or (loc[0], loc[1] + 2) not in at:
+            missing.append((loc, t))
+            continue
+        f, i = at[loc]
+        f2, j = at[(loc[0], loc[1] + 2)]
+        if (f, i) in edits:
+            continue
+        if DW.match(srcs[f][i - 1]):
+            continue                   # already a word
+        assert f2 == f and j > i, (f, i)
+        assert rom_byte(*loc) | rom_byte(loc[0], loc[1] + 1) << 8 == t[1]
+        edits[(f, i)] = f'    dw   {label_for(t, prefix)}'
+        for k in range(i + 1, j):
+            m = LABEL.match(srcs[f][k - 1])
+            if m:                      # a label inside the word (from junk "code"): uses become raw
+                dropped[m[1]] = loc[1] + 1
+                edits[(f, k)] = None
+            elif k in lm[f]:
+                edits[(f, k)] = None   # the word's second byte
+    for f in srcs:
+        res = []
+        for i, line in enumerate(srcs[f], 1):
+            if (f, i) in new_labels:
+                if res and res[-1].strip():
+                    res.append('')
+                res.append(new_labels[(f, i)] + ':')
+            new = edits.get((f, i), line)
+            if new is not None:
+                res.append(new)
+        text = '\n'.join(res)
+        for name, addr in dropped.items():
+            text = re.sub(r'\b%s\b' % name, f'${addr:04X}', text)
+        if text != '\n'.join(srcs[f]):
+            open(os.path.join(ROOT, f), 'w').write(text)
+    print(f'{len(dropped)} labels inside words dropped')
+    print(f'{sum(e is not None for e in edits.values())} data words now use labels, {len(new_labels)} labels added, {len(missing)} not placed')
+    for loc, t in missing[:20]:
+        print(f'  {loc[0]:02X}:{loc[1]:04X} -> {t[0]:02X}:{t[1]:04X}')
+
+
+LABEL_OPERAND = re.compile(r'\b(?:Call|Jump|jr|Data|Song\w*|Frame|ObjFrames|Gfx|Tilemap|Text|FontDigits)_\w+')
+
+
+def known_data():
+    """(bank, address) bytes known to be data: the emulator log's reads, the
+    sound effect streams (tools/effect_data.json), the object records and
+    frame lists, and the sprite frames the emulator drew (gfx/sprites/frames.json)."""
+    import json
+    out = set(log_data())
+    eff = os.path.join(ROOT, 'tools', 'effect_data.json')
+    if os.path.exists(eff):
+        for b, a, n in json.load(open(eff)):
+            out |= {(b, a + i) for i in range(n)}
+    for loc, t, prefix in object_words():
+        out |= {loc, (loc[0], loc[1] + 1)}
+        if prefix == 'Frame':
+            b, a = t
+            k = 0
+            while a + 4 * k + 3 < 0x8000:
+                out |= {(b, a + 4 * k + j) for j in range(4)}
+                if rom_byte(b, a + 4 * k + 3) & 0x0F:
+                    break
+                k += 1
+    for f in json.load(open(os.path.join(ROOT, 'gfx', 'sprites', 'frames.json'))):
+        b, a = f['bank'] if f['addr'] >= 0x4000 else 0, f['addr']
+        out |= {(b, a + i) for i in range(4 * len(f['entries']))}
+    return out
+
+
+def junk_data():
+    """Unreached "instructions" that are really data (they overlap known_data())
+    and have a label operand: write them as DB, so the bytes don't change when
+    the label's target moves."""
+    tr, code, words = code_layout()
+    data = known_data()
+    lm = linemap.linemap()
+    n = 0
+    for f, addrs in lm.items():
+        src = open(os.path.join(ROOT, f)).read().split('\n')
+        changed = False
+        for i, (b, a) in addrs.items():
+            k = (b if a >= 0x4000 else 0, a)
+            text = src[i - 1]
+            code_part = text.split(';')[0]
+            if k in code or not INSTR.match(text) or not LABEL_OPERAND.search(code_part):
+                continue
+            size = line_len(text, b, a)
+            if not size or not any((k[0], a + j) in data for j in range(size)):
+                continue
+            bs = ', '.join(f'${rom_byte(k[0], a + j):02X}' for j in range(size))
+            src[i - 1] = f'    DB   {bs}'.ljust(50) + f'; ${a:04X}: data, not code'
+            changed = True
+            n += 1
+        if changed:
+            open(os.path.join(ROOT, f), 'w').write('\n'.join(src))
+    print(f'{n} unreached lines that are data written as DB')
+
+
+def cross_junk():
+    """Shift each bank by one byte (tools/shift_test.py) and find bytes in the
+    other banks that change although no reached code holds them: unreached
+    "instructions" whose label operand points into the moved bank. Write
+    those lines as DB (they are data, or dead code)."""
+    import shift_test, tempfile
+    tr, code, words = code_layout()
+    cb = {(b, a + i) for (b, a), n in code.items() for i in range(n)} | \
+         {(b, a + i) for (b, a) in words for i in (0, 1)}
+    orig = ROM
+    hit = set()
+    banks = [0] + [b for b in range(1, 0x20) if os.path.exists(os.path.join(ROOT, f'bank_{b:03x}.asm'))]
+    for bank in banks:
+        out = os.path.join(tempfile.mkdtemp(), 's.gb')
+        shift_test.build(bank, 1, 182 if bank == 0 else None, out)
+        new = open(out, 'rb').read()
+        for o in range(0x150, len(orig)):
+            k = (o // 0x4000 if o >= 0x4000 else 0, o % 0x4000 + (0x4000 if o >= 0x4000 else 0))
+            if k[0] != bank and orig[o] != new[o] and k not in cb:
+                hit.add(k)
+        print(f'bank {bank:02X}: {len(hit)} bytes so far', flush=True)
+    lm = linemap.linemap()
+    n = 0
+    for f, addrs in lm.items():
+        src = open(os.path.join(ROOT, f)).read().split('\n')
+        changed = False
+        for i, (b, a) in addrs.items():
+            k = (b if a >= 0x4000 else 0, a)
+            text = src[i - 1]
+            if k in code or not INSTR.match(text):
+                continue
+            size = line_len(text, b, a)
+            if not size or not any((k[0], a + j) in hit for j in range(size)):
+                continue
+            bs = ', '.join(f'${rom_byte(k[0], a + j):02X}' for j in range(size))
+            src[i - 1] = f'    DB   {bs}'.ljust(50) + f'; ${a:04X}: data, not code'
+            changed = True
+            n += 1
+        if changed:
+            open(os.path.join(ROOT, f), 'w').write('\n'.join(src))
+    left = [k for k in hit]
+    print(f'{n} unreached lines with labels into other banks written as DB')
 
 
 def report():
@@ -493,6 +797,12 @@ if __name__ == '__main__':
         align(sys.argv[2:] or None)
     elif cmd == 'labels':
         labels()
+    elif cmd == 'crossjunk':
+        cross_junk()
+    elif cmd == 'junkdata':
+        junk_data()
+    elif cmd == 'objects':
+        data_words(object_words())
     elif cmd == 'pointers':
         banks = {int(b, 16) for b in sys.argv[2:]} or None
         tr, refs = pointer_refs(banks)

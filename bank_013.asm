@@ -5,6 +5,7 @@
 
 SECTION "ROM Bank $013", ROMX[$4000], BANK[$13]
 
+Data_013_4000:
     nop                                           ; $4000: $00
     nop                                           ; $4001: $00
     nop                                           ; $4002: $00
@@ -3252,7 +3253,7 @@ jr_013_4D61:
     or   [hl]                                     ; $4DE3: $B6
     xor  c                                        ; $4DE4: $A9
     xor  c                                        ; $4DE5: $A9
-    jp   nc, Jump_000_25D2                        ; $4DE6: $D2 $D2 $25
+    DB   $D2, $D2, $25                            ; $4DE6: data, not code
 
     dec  h                                        ; $4DE9: $25
     nop                                           ; $4DEA: $00
@@ -3769,6 +3770,8 @@ jr_013_4F1E:
     nop                                           ; $4FFD: $00
     sbc  a                                        ; $4FFE: $9F
     nop                                           ; $4FFF: $00
+
+Data_013_5000:
     rla                                           ; $5000: $17
     adc  b                                        ; $5001: $88
     dec  sp                                       ; $5002: $3B
@@ -4250,7 +4253,7 @@ jr_013_512F:
     adc  a                                        ; $51F2: $8F
     ld   a, [$E13E]                               ; $51F3: $FA $3E $E1
     DB   $FD                                      ; $51F6: $FD
-    jp   Jump_000_0FF3                            ; $51F7: $C3 $F3 $0F
+    DB   $C3, $F3, $0F                            ; $51F7: data, not code
 
 
     rst  $28                                      ; $51FA: $EF
@@ -7620,6 +7623,8 @@ jr_013_5DBC:
     nop                                           ; $5FFD: $00
     nop                                           ; $5FFE: $00
     nop                                           ; $5FFF: $00
+
+Data_013_6000:
     nop                                           ; $6000: $00
     nop                                           ; $6001: $00
     nop                                           ; $6002: $00
@@ -11630,6 +11635,8 @@ Call_013_6A95:
     nop                                           ; $6FFD: $00
     nop                                           ; $6FFE: $00
     nop                                           ; $6FFF: $00
+
+Data_013_7000:
     nop                                           ; $7000: $00
     nop                                           ; $7001: $00
     nop                                           ; $7002: $00

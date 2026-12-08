@@ -5,6 +5,7 @@
 
 SECTION "ROM Bank $015", ROMX[$4000], BANK[$15]
 
+Data_015_4000:
     nop                                           ; $4000: $00
     nop                                           ; $4001: $00
     nop                                           ; $4002: $00
@@ -2510,7 +2511,7 @@ jr_015_4A7C:
     rst  $38                                      ; $4AFF: $FF
     rst  $38                                      ; $4B00: $FF
     ld   hl, sp-$03                               ; $4B01: $F8 $FD
-    jp   nz, Jump_000_10EF                        ; $4B03: $C2 $EF $10
+    DB   $C2, $EF, $10                            ; $4B03: data, not code
 
     ccf                                           ; $4B06: $3F
     ret  nz                                       ; $4B07: $C0
@@ -3708,6 +3709,8 @@ jr_015_4FF8:
     nop                                           ; $4FFD: $00
     rst  $38                                      ; $4FFE: $FF
     nop                                           ; $4FFF: $00
+
+Data_015_5000:
     rst  $38                                      ; $5000: $FF
     nop                                           ; $5001: $00
     rst  $38                                      ; $5002: $FF
@@ -5589,7 +5592,7 @@ jr_015_5787:
     ldh  a, [$FFF4]                               ; $57E2: $F0 $F4
     ret  nz                                       ; $57E4: $C0
 
-    call z, Call_000_3000                         ; $57E5: $CC $00 $30
+    DB   $CC, $00, $30                            ; $57E5: data, not code
     nop                                           ; $57E8: $00
     ret  nz                                       ; $57E9: $C0
 
@@ -6031,7 +6034,7 @@ jr_015_5987:
     and  c                                        ; $59A7: $A1
     dec  sp                                       ; $59A8: $3B
     inc  b                                        ; $59A9: $04
-    call nz, Call_000_183B                        ; $59AA: $C4 $3B $18
+    DB   $C4, $3B, $18                            ; $59AA: data, not code
     rst  $20                                      ; $59AD: $E7
     ld   b, $F9                                   ; $59AE: $06 $F9
     cpl                                           ; $59B0: $2F
@@ -6042,7 +6045,7 @@ jr_015_5987:
     ld   e, b                                     ; $59B6: $58
     DB   $FD                                      ; $59B7: $FD
     ld   hl, sp-$01                               ; $59B8: $F8 $FF
-    jp   Jump_000_03FF                            ; $59BA: $C3 $FF $03
+    DB   $C3, $FF, $03                            ; $59BA: data, not code
 
 
     rst  $30                                      ; $59BD: $F7
@@ -7535,6 +7538,8 @@ jr_015_5EE5:
     nop                                           ; $5FFD: $00
     nop                                           ; $5FFE: $00
     nop                                           ; $5FFF: $00
+
+Data_015_6000:
     nop                                           ; $6000: $00
     nop                                           ; $6001: $00
     nop                                           ; $6002: $00
@@ -11350,7 +11355,10 @@ jr_015_6FD4:
 
     ld   [bc], a                                  ; $6FFC: $02
     pop  bc                                       ; $6FFD: $C1
-    ld   bc, $F8C2                                ; $6FFE: $01 $C2 $F8
+    DB   $01, $C2
+
+Data_015_7000:
+    DB   $F8
     ld   hl, sp-$21                               ; $7001: $F8 $DF
     ret  nz                                       ; $7003: $C0
 

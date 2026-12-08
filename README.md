@@ -299,11 +299,12 @@ Always play your hack in an emulator. Also check the screens you changed, and
 check the ones you didn't change still look right.
 
 There is also an automatic check that plays through the title screen, menus,
-every Endless stage, Time Trial, Puzzle, every Stage Clear round (intro and
-play), the story dialogue, each VS. Com opponent's select screen and match,
-the game over screen, the Time Trial result, the RESULT box, the
+every Endless stage, an Endless game on HARD until GAME OVER, Time Trial,
+all Puzzle levels (also the Extra set), every Stage Clear round (intro and
+play), the story dialogue, each VS. Com opponent's select screen and match
+(two also on HARD), the game over screen, the Time Trial result, the RESULT box, the
 congratulations screen, the four "TRY THIS" pages and all three versions of
-the staff credits, and compares 89 screens with the original game. It needs
+the staff credits, and compares 108 screens with the original game. It needs
 the PyBoy emulator (once:
 `python3 -m venv ~/venvs/pyboy && ~/venvs/pyboy/bin/pip install pyboy pillow`):
 

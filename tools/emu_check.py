@@ -4,9 +4,11 @@
 
 Defaults: the original ROM in input/ and game_hack.gb. Needs PyBoy (see
 tools/emu.py). The route visits the title screen, the menus, every Endless stage,
-Time Trial (and its result screen), Puzzle levels 1 and 2, every Stage Clear round
+Endless on HARD until GAME OVER (and both TRY AGAIN? answers), Time Trial on EASY
+and NORMAL (and its result screen), Puzzle levels 1-6 and the Extra set's 1-6,
+every Stage Clear round
 (intro and play), story mode (dialogue, each of the 11 opponents' select screen and
-match, and losing, which shows the game over screen), the congratulations, result
+match, two matches on HARD, and losing, which shows the game over screen), the congratulations, result
 window, the four "TRY THIS" pages and the three versions of the staff credits, and takes screenshots on
 the way. Locked levels, rounds and
 opponents are reached by setting the game's variables while starting them, and
@@ -53,6 +55,15 @@ def press_poking(pb, button, pokes, frames=90):
         pb.tick()
         if f == 4:
             pb.button_release(button)
+
+
+def credits_div(rom):
+    """Address of the credits' `ldh a, [rDIV]` / `and 7` / `cp 1` in bank $1F
+    (originally 1F:51F6), found by its bytes so a moved bank $1F still works."""
+    data = open(rom, 'rb').read()[0x1F * 0x4000:0x20 * 0x4000]
+    at = data.find(bytes.fromhex('F004E607FE01'))
+    assert at >= 0 and data.count(bytes.fromhex('F004E607FE01')) == 1, 'credits rDIV read not found'
+    return 0x4000 + at
 
 
 def route(rom):
@@ -118,6 +129,55 @@ def route(rom):
                 emu.press(pb, 'a', wait=120)
                 yield f'story_text{i}', shot()
 
+    # Endless on HARD at speed 5, played (idle) until GAME OVER / TRY AGAIN?,
+    # then both answers; Time Trial on NORMAL.
+    for k, name, diff in ((0, 'endless_hard', 2), (1, 'time_trial_normal', 1)):
+        pb = restore(rom, menu)
+        cur['pb'] = pb
+        for _ in range(k):
+            emu.press(pb, 'down', wait=15)
+        emu.press(pb, 'a', wait=120)
+        for _ in range(4):
+            emu.press(pb, 'right', wait=20)      # speed level 5
+        emu.press(pb, 'down', wait=30)
+        for _ in range(diff):
+            emu.press(pb, 'right', wait=20)      # game level
+        yield f'{name}_level', shot()
+        emu.press(pb, 'a', wait=60)
+        pb.tick(60)
+        emu.press(pb, 'a', wait=90)
+        pb.tick(300)
+        yield f'{name}_play', shot()
+        if name == 'endless_hard':
+            for _ in range(60):                  # about 2400 frames
+                if pb.memory[0xC0A1] not in (1, 2):
+                    break
+                pb.tick(60)
+            pb.tick(200)
+            yield 'endless_game_over', shot()
+            over = snapshot(pb)
+            emu.press(pb, 'a', wait=200)
+            yield 'endless_try_again_yes', shot()
+            pb = restore(rom, over)
+            cur['pb'] = pb
+            emu.press(pb, 'right', wait=30)
+            emu.press(pb, 'a', wait=200)
+            yield 'endless_try_again_no', shot()
+
+    # Puzzle levels 3-6 ([$CF41]) and the Extra set ([$CF40] = 1, from a password).
+    for extra in (0, 1):
+        for level in range(1 if extra else 3, 7):
+            pb = restore(rom, menu)
+            cur['pb'] = pb
+            for _ in range(3):
+                emu.press(pb, 'down', wait=15)
+            for i in range(6):
+                pb.memory[0xCF41] = level
+                pb.memory[0xCF40] = extra
+                emu.press(pb, 'a', wait=90)
+            pb.tick(360)
+            yield f'puzzle{"_extra" if extra else ""}{level}', shot()
+
     # Stage Clear: the intro of each round ([$CF60] = 1-7), then its panel during play.
     for r in range(1, 8):
         pb = restore(rom, menu)
@@ -144,6 +204,19 @@ def route(rom):
             press_poking(pb, 'start', {0xCF51: o}, 60)
         pb.tick(200)
         yield f'vs_com{o + 1}_play', shot()
+        if o in (0, 9):
+            # The same match on HARD ([$CF50] = 2; 10 opponents instead of 8).
+            hard = restore(rom, menu)
+            for _ in range(4):
+                emu.press(hard, 'down', wait=15)
+            for i in range(3):
+                press_poking(hard, 'a', {0xCF51: o, 0xCF50: 2})
+            for i in range(6):
+                press_poking(hard, 'start', {0xCF51: o, 0xCF50: 2}, 60)
+            hard.tick(200)
+            cur['pb'] = hard
+            yield f'vs_com_hard{o + 1}_play', shot()
+            cur['pb'] = pb
         if o == 0:
             pb.tick(3000)              # the computer wins
             yield 'vs_com_lose', shot()
@@ -166,7 +239,7 @@ def route(rom):
         pb = restore(rom, menu)
         cur['pb'] = pb
         # The credits pick their first picture from rDIV (1F:51F6): reset it there.
-        pb.hook_register(0x1F, 0x51F6, lambda p: p.memory.__setitem__(0xFF04, 0), pb)
+        pb.hook_register(0x1F, credits_div(rom), lambda p: p.memory.__setitem__(0xFF04, 0), pb)
         pb.memory[0xC0A0] = mode
         pb.memory[0xC0A1] = 0
         for addr, value in pokes.items():

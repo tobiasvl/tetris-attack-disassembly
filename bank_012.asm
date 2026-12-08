@@ -532,7 +532,7 @@ jr_012_54E6:
     ld   e, $3E                                   ; $54E6: $1E $3E
     ld   l, [hl]                                  ; $54E8: $6E
     DB   $FC                                      ; $54E9: $FC
-    call z, Call_000_0CFE                         ; $54EA: $CC $FE $0C
+    DB   $CC, $FE, $0C                            ; $54EA: data, not code
 
 jr_012_54ED:
     sbc  [hl]                                     ; $54ED: $9E

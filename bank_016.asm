@@ -3895,6 +3895,8 @@ jr_016_4F59:
     nop                                           ; $4FFD: $00
     nop                                           ; $4FFE: $00
     nop                                           ; $4FFF: $00
+
+Data_016_5000:
     nop                                           ; $5000: $00
     rst  $38                                      ; $5001: $FF
     add  b                                        ; $5002: $80
@@ -4552,7 +4554,7 @@ jr_016_527D:
     pop  af                                       ; $52A2: $F1
     ldh  a, [$FFE2]                               ; $52A3: $F0 $E2
     pop  hl                                       ; $52A5: $E1
-    jp   nz, Jump_000_04C1                        ; $52A6: $C2 $C1 $04
+    DB   $C2, $C1, $04                            ; $52A6: data, not code
 
     inc  bc                                       ; $52A9: $03
     inc  b                                        ; $52AA: $04
@@ -7884,6 +7886,8 @@ jr_016_559B:
     nop                                           ; $5FFD: $00
     nop                                           ; $5FFE: $00
     nop                                           ; $5FFF: $00
+
+Data_016_6000:
     nop                                           ; $6000: $00
     nop                                           ; $6001: $00
     nop                                           ; $6002: $00
@@ -11666,7 +11670,10 @@ jr_016_6F7A:
     nop                                           ; $6FFB: $00
     rst  $38                                      ; $6FFC: $FF
     nop                                           ; $6FFD: $00
-    jp   $0300                                    ; $6FFE: $C3 $00 $03
+    DB   $C3, $00
+
+Data_016_7000:
+    DB   $03
 
 
     inc  b                                        ; $7001: $04
@@ -11855,7 +11862,7 @@ jr_016_7064:
     push af                                       ; $70C5: $F5
     ld   c, $F4                                   ; $70C6: $0E $F4
     adc  $35                                      ; $70C8: $CE $35
-    call Call_000_1E37                            ; $70CA: $CD $37 $1E
+    DB   $CD, $37, $1E                            ; $70CA: data, not code
     DB   $EB                                      ; $70CD: $EB
     rst  $38                                      ; $70CE: $FF
     rla                                           ; $70CF: $17
@@ -14072,7 +14079,7 @@ Call_016_78B8:
 
     nop                                           ; $7A2E: $00
     nop                                           ; $7A2F: $00
-    jp   nz, Jump_000_0803                        ; $7A30: $C2 $03 $08
+    DB   $C2, $03, $08                            ; $7A30: data, not code
 
     rrca                                          ; $7A33: $0F
     jr   nz, jr_016_7A75                          ; $7A34: $20 $3F

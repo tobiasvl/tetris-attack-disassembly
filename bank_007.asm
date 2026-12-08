@@ -444,13 +444,13 @@ Jump_007_4255:
     call Call_007_40E0                            ; $425B: $CD $E0 $40
     call Call_007_40F9                            ; $425E: $CD $F9 $40
     call Call_007_4110                            ; $4261: $CD $10 $41
-    ld   hl, $4FDB                                ; $4264: $21 $DB $4F
+    ld   hl, Data_007_4FDB                        ; $4264: $21 $DB $4F
     call Call_007_408B                            ; $4267: $CD $8B $40
-    ld   bc, $4FC2                                ; $426A: $01 $C2 $4F
+    ld   bc, Data_007_4FC2                        ; $426A: $01 $C2 $4F
     call Call_007_4094                            ; $426D: $CD $94 $40
-    ld   de, $5017                                ; $4270: $11 $17 $50
+    ld   de, Data_007_5017                        ; $4270: $11 $17 $50
     call Call_007_409D                            ; $4273: $CD $9D $40
-    ld   hl, $4FF9                                ; $4276: $21 $F9 $4F
+    ld   hl, Data_007_4FF9                        ; $4276: $21 $F9 $4F
     ld   a, h                                     ; $4279: $7C
     ld   [$D3BD], a                               ; $427A: $EA $BD $D3
     ld   a, l                                     ; $427D: $7D
@@ -479,13 +479,13 @@ Jump_007_42A9:
     call Call_007_40E0                            ; $42AF: $CD $E0 $40
     call Call_007_40F9                            ; $42B2: $CD $F9 $40
     call Call_007_4110                            ; $42B5: $CD $10 $41
-    ld   hl, $5054                                ; $42B8: $21 $54 $50
+    ld   hl, Data_007_5054                        ; $42B8: $21 $54 $50
     call Call_007_408B                            ; $42BB: $CD $8B $40
-    ld   bc, $501D                                ; $42BE: $01 $1D $50
+    ld   bc, Data_007_501D                        ; $42BE: $01 $1D $50
     call Call_007_4094                            ; $42C1: $CD $94 $40
-    ld   de, $50D8                                ; $42C4: $11 $D8 $50
+    ld   de, Data_007_50D8                        ; $42C4: $11 $D8 $50
     call Call_007_409D                            ; $42C7: $CD $9D $40
-    ld   hl, $5096                                ; $42CA: $21 $96 $50
+    ld   hl, Data_007_5096                        ; $42CA: $21 $96 $50
     ld   a, h                                     ; $42CD: $7C
     ld   [$D3BD], a                               ; $42CE: $EA $BD $D3
     ld   a, l                                     ; $42D1: $7D
@@ -556,7 +556,7 @@ Jump_007_4351:
 
 Jump_007_4367:
     call Call_007_40C6                            ; $4367: $CD $C6 $40
-    ld   hl, $5402                                ; $436A: $21 $02 $54
+    ld   hl, Data_007_5402                        ; $436A: $21 $02 $54
     call Call_007_408B                            ; $436D: $CD $8B $40
     xor  a                                        ; $4370: $AF
     ld   [$D3AE], a                               ; $4371: $EA $AE $D3
@@ -689,7 +689,7 @@ Jump_007_4452:
 
 Jump_007_446C:
     call Call_007_40C6                            ; $446C: $CD $C6 $40
-    ld   hl, $5510                                ; $446F: $21 $10 $55
+    ld   hl, Data_007_5510                        ; $446F: $21 $10 $55
     call Call_007_408B                            ; $4472: $CD $8B $40
     xor  a                                        ; $4475: $AF
     ld   [$D3AE], a                               ; $4476: $EA $AE $D3
@@ -820,7 +820,7 @@ Jump_007_4556:
 Jump_007_4570:
     call Call_007_40C6                            ; $4570: $CD $C6 $40
     call Call_007_4110                            ; $4573: $CD $10 $41
-    ld   hl, $5678                                ; $4576: $21 $78 $56
+    ld   hl, Data_007_5678                        ; $4576: $21 $78 $56
     call Call_007_408B                            ; $4579: $CD $8B $40
     ld   de, Data_007_569C                        ; $457C: $11 $9C $56
     call Call_007_409D                            ; $457F: $CD $9D $40
@@ -979,7 +979,7 @@ Jump_007_46B2:
 Jump_007_46D6:
     call Call_007_40C6                            ; $46D6: $CD $C6 $40
     call Call_007_40F9                            ; $46D9: $CD $F9 $40
-    ld   hl, $5864                                ; $46DC: $21 $64 $58
+    ld   hl, Data_007_5864                        ; $46DC: $21 $64 $58
     ld   a, h                                     ; $46DF: $7C
     ld   [$D3BD], a                               ; $46E0: $EA $BD $D3
     ld   a, l                                     ; $46E3: $7D
@@ -989,7 +989,7 @@ Jump_007_46D6:
     ld   [$D3C1], a                               ; $46EB: $EA $C1 $D3
     ld   a, l                                     ; $46EE: $7D
     ld   [$D3C2], a                               ; $46EF: $EA $C2 $D3
-    ld   hl, $5840                                ; $46F2: $21 $40 $58
+    ld   hl, Data_007_5840                        ; $46F2: $21 $40 $58
     call Call_007_408B                            ; $46F5: $CD $8B $40
     ld   a, $00                                   ; $46F8: $3E $00
     ld   [$D3AE], a                               ; $46FA: $EA $AE $D3
@@ -1075,7 +1075,7 @@ Jump_007_4772:
 Jump_007_47A6:
     call Call_007_40C6                            ; $47A6: $CD $C6 $40
     call Call_007_40F9                            ; $47A9: $CD $F9 $40
-    ld   hl, $5984                                ; $47AC: $21 $84 $59
+    ld   hl, Data_007_5984                        ; $47AC: $21 $84 $59
     ld   a, h                                     ; $47AF: $7C
     ld   [$D3BD], a                               ; $47B0: $EA $BD $D3
     ld   a, l                                     ; $47B3: $7D
@@ -1085,7 +1085,7 @@ Jump_007_47A6:
     ld   [$D3C1], a                               ; $47BB: $EA $C1 $D3
     ld   a, l                                     ; $47BE: $7D
     ld   [$D3C2], a                               ; $47BF: $EA $C2 $D3
-    ld   hl, $5960                                ; $47C2: $21 $60 $59
+    ld   hl, Data_007_5960                        ; $47C2: $21 $60 $59
     call Call_007_408B                            ; $47C5: $CD $8B $40
     ld   a, $00                                   ; $47C8: $3E $00
     ld   [$D3AE], a                               ; $47CA: $EA $AE $D3
@@ -1099,7 +1099,7 @@ Jump_007_47A6:
 Jump_007_47DA:
     call Call_007_40C6                            ; $47DA: $CD $C6 $40
     call Call_007_40F9                            ; $47DD: $CD $F9 $40
-    ld   hl, $59CC                                ; $47E0: $21 $CC $59
+    ld   hl, Data_007_59CC                        ; $47E0: $21 $CC $59
     ld   a, h                                     ; $47E3: $7C
     ld   [$D3BD], a                               ; $47E4: $EA $BD $D3
     ld   a, l                                     ; $47E7: $7D
@@ -1109,7 +1109,7 @@ Jump_007_47DA:
     ld   [$D3C1], a                               ; $47EF: $EA $C1 $D3
     ld   a, l                                     ; $47F2: $7D
     ld   [$D3C2], a                               ; $47F3: $EA $C2 $D3
-    ld   hl, $59A8                                ; $47F6: $21 $A8 $59
+    ld   hl, Data_007_59A8                        ; $47F6: $21 $A8 $59
     call Call_007_408B                            ; $47F9: $CD $8B $40
     ld   a, $00                                   ; $47FC: $3E $00
     ld   [$D3AE], a                               ; $47FE: $EA $AE $D3
@@ -1123,7 +1123,7 @@ Jump_007_47DA:
 Jump_007_480E:
     call Call_007_40C6                            ; $480E: $CD $C6 $40
     call Call_007_40F9                            ; $4811: $CD $F9 $40
-    ld   hl, $5A20                                ; $4814: $21 $20 $5A
+    ld   hl, Data_007_5A20                        ; $4814: $21 $20 $5A
     ld   a, h                                     ; $4817: $7C
     ld   [$D3BD], a                               ; $4818: $EA $BD $D3
     ld   a, l                                     ; $481B: $7D
@@ -1133,7 +1133,7 @@ Jump_007_480E:
     ld   [$D3C1], a                               ; $4823: $EA $C1 $D3
     ld   a, l                                     ; $4826: $7D
     ld   [$D3C2], a                               ; $4827: $EA $C2 $D3
-    ld   hl, $59F0                                ; $482A: $21 $F0 $59
+    ld   hl, Data_007_59F0                        ; $482A: $21 $F0 $59
     call Call_007_408B                            ; $482D: $CD $8B $40
     ld   a, $00                                   ; $4830: $3E $00
     ld   [$D3AE], a                               ; $4832: $EA $AE $D3
@@ -1147,7 +1147,7 @@ Jump_007_480E:
 Jump_007_4842:
     call Call_007_40C6                            ; $4842: $CD $C6 $40
     call Call_007_40F9                            ; $4845: $CD $F9 $40
-    ld   hl, $5A80                                ; $4848: $21 $80 $5A
+    ld   hl, Data_007_5A80                        ; $4848: $21 $80 $5A
     ld   a, h                                     ; $484B: $7C
     ld   [$D3BD], a                               ; $484C: $EA $BD $D3
     ld   a, l                                     ; $484F: $7D
@@ -1157,7 +1157,7 @@ Jump_007_4842:
     ld   [$D3C1], a                               ; $4857: $EA $C1 $D3
     ld   a, l                                     ; $485A: $7D
     ld   [$D3C2], a                               ; $485B: $EA $C2 $D3
-    ld   hl, $5A50                                ; $485E: $21 $50 $5A
+    ld   hl, Data_007_5A50                        ; $485E: $21 $50 $5A
     call Call_007_408B                            ; $4861: $CD $8B $40
     ld   a, $00                                   ; $4864: $3E $00
     ld   [$D3AE], a                               ; $4866: $EA $AE $D3
@@ -1171,7 +1171,7 @@ Jump_007_4842:
 Jump_007_4876:
     call Call_007_40C6                            ; $4876: $CD $C6 $40
     call Call_007_40F9                            ; $4879: $CD $F9 $40
-    ld   hl, $5AEC                                ; $487C: $21 $EC $5A
+    ld   hl, Data_007_5AEC                        ; $487C: $21 $EC $5A
     ld   a, h                                     ; $487F: $7C
     ld   [$D3BD], a                               ; $4880: $EA $BD $D3
     ld   a, l                                     ; $4883: $7D
@@ -1181,7 +1181,7 @@ Jump_007_4876:
     ld   [$D3C1], a                               ; $488B: $EA $C1 $D3
     ld   a, l                                     ; $488E: $7D
     ld   [$D3C2], a                               ; $488F: $EA $C2 $D3
-    ld   hl, $5AB0                                ; $4892: $21 $B0 $5A
+    ld   hl, Data_007_5AB0                        ; $4892: $21 $B0 $5A
     call Call_007_408B                            ; $4895: $CD $8B $40
     ld   a, $00                                   ; $4898: $3E $00
     ld   [$D3AE], a                               ; $489A: $EA $AE $D3
@@ -1195,7 +1195,7 @@ Jump_007_4876:
 Jump_007_48AA:
     call Call_007_40C6                            ; $48AA: $CD $C6 $40
     call Call_007_40F9                            ; $48AD: $CD $F9 $40
-    ld   hl, $5B64                                ; $48B0: $21 $64 $5B
+    ld   hl, Data_007_5B64                        ; $48B0: $21 $64 $5B
     ld   a, h                                     ; $48B3: $7C
     ld   [$D3BD], a                               ; $48B4: $EA $BD $D3
     ld   a, l                                     ; $48B7: $7D
@@ -1205,7 +1205,7 @@ Jump_007_48AA:
     ld   [$D3C1], a                               ; $48BF: $EA $C1 $D3
     ld   a, l                                     ; $48C2: $7D
     ld   [$D3C2], a                               ; $48C3: $EA $C2 $D3
-    ld   hl, $5B28                                ; $48C6: $21 $28 $5B
+    ld   hl, Data_007_5B28                        ; $48C6: $21 $28 $5B
     call Call_007_408B                            ; $48C9: $CD $8B $40
     ld   a, $00                                   ; $48CC: $3E $00
     ld   [$D3AE], a                               ; $48CE: $EA $AE $D3
@@ -1409,9 +1409,9 @@ Jump_007_4A4A:
 Jump_007_4A6D:
     call Call_007_40C6                            ; $4A6D: $CD $C6 $40
     call Call_007_40F9                            ; $4A70: $CD $F9 $40
-    ld   hl, $60AA                                ; $4A73: $21 $AA $60
+    ld   hl, Data_007_60AA                        ; $4A73: $21 $AA $60
     call Call_007_408B                            ; $4A76: $CD $8B $40
-    ld   hl, $6104                                ; $4A79: $21 $04 $61
+    ld   hl, Data_007_6104                        ; $4A79: $21 $04 $61
     ld   a, h                                     ; $4A7C: $7C
     ld   [$D3BD], a                               ; $4A7D: $EA $BD $D3
     ld   a, l                                     ; $4A80: $7D
@@ -1434,16 +1434,16 @@ Jump_007_4AA0:
     call Call_007_40C6                            ; $4AA0: $CD $C6 $40
     call Call_007_40F9                            ; $4AA3: $CD $F9 $40
     call Call_007_4110                            ; $4AA6: $CD $10 $41
-    ld   hl, $6158                                ; $4AA9: $21 $58 $61
+    ld   hl, Data_007_6158                        ; $4AA9: $21 $58 $61
     call Call_007_408B                            ; $4AAC: $CD $8B $40
-    ld   de, $61DC                                ; $4AAF: $11 $DC $61
+    ld   de, Data_007_61DC                        ; $4AAF: $11 $DC $61
     call Call_007_409D                            ; $4AB2: $CD $9D $40
-    ld   hl, $61B8                                ; $4AB5: $21 $B8 $61
+    ld   hl, Data_007_61B8                        ; $4AB5: $21 $B8 $61
     ld   a, h                                     ; $4AB8: $7C
     ld   [$D3BD], a                               ; $4AB9: $EA $BD $D3
     ld   a, l                                     ; $4ABC: $7D
     ld   [$D3BE], a                               ; $4ABD: $EA $BE $D3
-    ld   hl, $61F7                                ; $4AC0: $21 $F7 $61
+    ld   hl, Data_007_61F7                        ; $4AC0: $21 $F7 $61
     ld   a, h                                     ; $4AC3: $7C
     ld   [$D3C1], a                               ; $4AC4: $EA $C1 $D3
     ld   a, l                                     ; $4AC7: $7D
@@ -1485,7 +1485,7 @@ Jump_007_4AF7:
 
 Jump_007_4B11:
     call Call_007_40C6                            ; $4B11: $CD $C6 $40
-    ld   hl, $5252                                ; $4B14: $21 $52 $52
+    ld   hl, Data_007_5252                        ; $4B14: $21 $52 $52
     ld   a, h                                     ; $4B17: $7C
     ld   [$D3B9], a                               ; $4B18: $EA $B9 $D3
     ld   a, l                                     ; $4B1B: $7D
@@ -1599,7 +1599,7 @@ Jump_007_4BE2:
 
 Jump_007_4BFD:
     call Call_007_4110                            ; $4BFD: $CD $10 $41
-    ld   de, $53BA                                ; $4C00: $11 $BA $53
+    ld   de, Data_007_53BA                        ; $4C00: $11 $BA $53
     call Call_007_409D                            ; $4C03: $CD $9D $40
     ld   a, $10                                   ; $4C06: $3E $10
     ld   [$D3AE], a                               ; $4C08: $EA $AE $D3
@@ -1663,7 +1663,7 @@ Jump_007_4C51:
 
 Jump_007_4C75:
     call Call_007_40C6                            ; $4C75: $CD $C6 $40
-    ld   hl, $62B8                                ; $4C78: $21 $B8 $62
+    ld   hl, Data_007_62B8                        ; $4C78: $21 $B8 $62
     call Call_007_408B                            ; $4C7B: $CD $8B $40
     ld   a, $00                                   ; $4C7E: $3E $00
     ld   [$D3E3], a                               ; $4C80: $EA $E3 $D3
@@ -1679,7 +1679,7 @@ Jump_007_4C75:
 
 Jump_007_4C91:
     call Call_007_4110                            ; $4C91: $CD $10 $41
-    ld   de, $6306                                ; $4C94: $11 $06 $63
+    ld   de, Data_007_6306                        ; $4C94: $11 $06 $63
     call Call_007_409D                            ; $4C97: $CD $9D $40
     xor  a                                        ; $4C9A: $AF
     ld   [$D3E3], a                               ; $4C9B: $EA $E3 $D3
@@ -1734,9 +1734,9 @@ Jump_007_4CE5:
 
 Jump_007_4CFA:
     call Call_007_40C6                            ; $4CFA: $CD $C6 $40
-    ld   hl, $65CA                                ; $4CFD: $21 $CA $65
+    ld   hl, Data_007_65CA                        ; $4CFD: $21 $CA $65
     call Call_007_408B                            ; $4D00: $CD $8B $40
-    ld   bc, $661E                                ; $4D03: $01 $1E $66
+    ld   bc, Data_007_661E                        ; $4D03: $01 $1E $66
     call Call_007_4094                            ; $4D06: $CD $94 $40
     xor  a                                        ; $4D09: $AF
     ld   [$D3E3], a                               ; $4D0A: $EA $E3 $D3
@@ -1760,9 +1760,9 @@ Jump_007_4D15:
 Jump_007_4D2D:
     call Call_007_40C6                            ; $4D2D: $CD $C6 $40
     call Call_007_40E0                            ; $4D30: $CD $E0 $40
-    ld   hl, $6699                                ; $4D33: $21 $99 $66
+    ld   hl, Data_007_6699                        ; $4D33: $21 $99 $66
     call Call_007_408B                            ; $4D36: $CD $8B $40
-    ld   bc, $66DB                                ; $4D39: $01 $DB $66
+    ld   bc, Data_007_66DB                        ; $4D39: $01 $DB $66
     call Call_007_4094                            ; $4D3C: $CD $94 $40
     xor  a                                        ; $4D3F: $AF
     ld   [$D3AE], a                               ; $4D40: $EA $AE $D3
@@ -1774,7 +1774,7 @@ Jump_007_4D2D:
 
 Jump_007_4D4E:
     call Call_007_40F9                            ; $4D4E: $CD $F9 $40
-    ld   hl, $6717                                ; $4D51: $21 $17 $67
+    ld   hl, Data_007_6717                        ; $4D51: $21 $17 $67
     ld   a, h                                     ; $4D54: $7C
     ld   [$D3BD], a                               ; $4D55: $EA $BD $D3
     ld   a, l                                     ; $4D58: $7D
@@ -1814,7 +1814,7 @@ Call_007_4D8E:
     ld   hl, $D3CD                                ; $4D9B: $21 $CD $D3
     ld   [hl], a                                  ; $4D9E: $77
     call Call_007_4110                            ; $4D9F: $CD $10 $41
-    ld   de, $6300                                ; $4DA2: $11 $00 $63
+    ld   de, Data_007_6300                        ; $4DA2: $11 $00 $63
     call Call_007_40A6                            ; $4DA5: $CD $A6 $40
     ld   a, $04                                   ; $4DA8: $3E $04
     ld   [$D3E3], a                               ; $4DAA: $EA $E3 $D3
@@ -2154,6 +2154,7 @@ jr_007_4FAB:
     ret                                           ; $4FC1: $C9
 
 
+Data_007_4FC2:
     add  b                                        ; $4FC2: $80
     pop  af                                       ; $4FC3: $F1
     ld   [hl], d                                  ; $4FC4: $72
@@ -2178,6 +2179,8 @@ jr_007_4FD3:
     add  b                                        ; $4FD6: $80
     ld   [$8739], sp                              ; $4FD7: $08 $39 $87
     rst  $38                                      ; $4FDA: $FF
+
+Data_007_4FDB:
     nop                                           ; $4FDB: $00
     nop                                           ; $4FDC: $00
     pop  af                                       ; $4FDD: $F1
@@ -2206,6 +2209,8 @@ jr_007_4FD3:
     nop                                           ; $4FF4: $00
     ld   [$8706], sp                              ; $4FF5: $08 $06 $87
     rst  $38                                      ; $4FF8: $FF
+
+Data_007_4FF9:
     rst  $38                                      ; $4FF9: $FF
     nop                                           ; $4FFA: $00
     jr   nz, @+$65                                ; $4FFB: $20 $63
@@ -2214,13 +2219,13 @@ jr_007_4FD3:
     rlca                                          ; $4FFE: $07
     nop                                           ; $4FFF: $00
     nop                                           ; $5000: $00
-    jr   nz, jr_007_500D                          ; $5001: $20 $0A
+    DB   $20, $0A                                 ; $5001: data, not code
 
     add  [hl]                                     ; $5003: $86
     rlca                                          ; $5004: $07
     nop                                           ; $5005: $00
     nop                                           ; $5006: $00
-    jr   nz, jr_007_507B                          ; $5007: $20 $72
+    DB   $20, $72                                 ; $5007: data, not code
 
     add  [hl]                                     ; $5009: $86
     rlca                                          ; $500A: $07
@@ -2228,7 +2233,7 @@ jr_007_4FD3:
     nop                                           ; $500C: $00
 
 jr_007_500D:
-    jr   nz, jr_007_4FD3                          ; $500D: $20 $C4
+    DB   $20, $C4                                 ; $500D: data, not code
 
     add  [hl]                                     ; $500F: $86
     inc  h                                        ; $5010: $24
@@ -2237,10 +2242,14 @@ jr_007_500D:
     ld   a, [bc]                                  ; $5014: $0A
     add  [hl]                                     ; $5015: $86
     rst  $38                                      ; $5016: $FF
+
+Data_007_5017:
     nop                                           ; $5017: $00
     nop                                           ; $5018: $00
     add  hl, sp                                   ; $5019: $39
     ld   [$FF00], sp                              ; $501A: $08 $00 $FF
+
+Data_007_501D:
     add  b                                        ; $501D: $80
     pop  af                                       ; $501E: $F1
     ld   [hl], d                                  ; $501F: $72
@@ -2282,6 +2291,8 @@ jr_007_500D:
     add  b                                        ; $504F: $80
     ld   [$8739], sp                              ; $5050: $08 $39 $87
     rst  $38                                      ; $5053: $FF
+
+Data_007_5054:
     nop                                           ; $5054: $00
     nop                                           ; $5055: $00
     pop  af                                       ; $5056: $F1
@@ -2322,7 +2333,7 @@ jr_007_507B:
     ld   b, $00                                   ; $507D: $06 $00
     nop                                           ; $507F: $00
     pop  af                                       ; $5080: $F1
-    call nz, Call_000_0686                        ; $5081: $C4 $86 $06
+    DB   $C4, $86, $06                            ; $5081: data, not code
     nop                                           ; $5084: $00
     nop                                           ; $5085: $00
     pop  af                                       ; $5086: $F1
@@ -2339,6 +2350,8 @@ jr_007_508E:
     nop                                           ; $5091: $00
     ld   [$8706], sp                              ; $5092: $08 $06 $87
     rst  $38                                      ; $5095: $FF
+
+Data_007_5096:
     rst  $38                                      ; $5096: $FF
     nop                                           ; $5097: $00
     jr   nz, @+$65                                ; $5098: $20 $63
@@ -2346,7 +2359,7 @@ jr_007_508E:
     add  l                                        ; $509A: $85
     ld   b, $00                                   ; $509B: $06 $00
     nop                                           ; $509D: $00
-    jr   nz, jr_007_50AA                          ; $509E: $20 $0A
+    DB   $20, $0A                                 ; $509E: data, not code
 
     add  [hl]                                     ; $50A0: $86
     ld   b, $00                                   ; $50A1: $06 $00
@@ -2358,7 +2371,7 @@ jr_007_508E:
     nop                                           ; $50A9: $00
 
 jr_007_50AA:
-    jr   nz, jr_007_50B6                          ; $50AA: $20 $0A
+    DB   $20, $0A                                 ; $50AA: data, not code
 
     add  [hl]                                     ; $50AC: $86
     ld   b, $00                                   ; $50AD: $06 $00
@@ -2370,7 +2383,7 @@ jr_007_50AA:
     nop                                           ; $50B5: $00
 
 jr_007_50B6:
-    jr   nz, jr_007_506A                          ; $50B6: $20 $B2
+    DB   $20, $B2                                 ; $50B6: data, not code
 
     add  [hl]                                     ; $50B8: $86
     ld   b, $00                                   ; $50B9: $06 $00
@@ -2385,12 +2398,12 @@ jr_007_50B6:
     add  [hl]                                     ; $50C4: $86
     ld   b, $00                                   ; $50C5: $06 $00
     nop                                           ; $50C7: $00
-    jr   nz, jr_007_508E                          ; $50C8: $20 $C4
+    DB   $20, $C4                                 ; $50C8: data, not code
 
     add  [hl]                                     ; $50CA: $86
     ld   b, $00                                   ; $50CB: $06 $00
     nop                                           ; $50CD: $00
-    jr   nz, jr_007_50D6                          ; $50CE: $20 $06
+    DB   $20, $06                                 ; $50CE: data, not code
 
     add  a                                        ; $50D0: $87
     inc  h                                        ; $50D1: $24
@@ -2401,6 +2414,8 @@ jr_007_50B6:
 jr_007_50D6:
     add  [hl]                                     ; $50D6: $86
     rst  $38                                      ; $50D7: $FF
+
+Data_007_50D8:
     nop                                           ; $50D8: $00
     nop                                           ; $50D9: $00
     ld   e, d                                     ; $50DA: $5A
@@ -2450,6 +2465,7 @@ Data_007_524C:
     DB   $F1, $5A
     DB   $01, $08, $5A, $FF
 
+Data_007_5252:
     dec  de                                       ; $5252: $1B
     add  b                                        ; $5253: $80
     call nc, $8706                                ; $5254: $D4 $06 $87
@@ -2484,6 +2500,7 @@ Data_007_52E8:
     DB   $8F, $7B, $87, $01, $00, $80, $10, $83, $87, $01, $1F, $80, $8F, $D1, $87, $01
     DB   $17, $80, $8F, $8A, $87, $01, $00, $80, $08, $DF, $87, $FF
 
+Data_007_53BA:
     ldh  a, [c]                                   ; $53BA: $F2
     ld   d, h                                     ; $53BB: $54
     dec  b                                        ; $53BC: $05
@@ -2507,6 +2524,7 @@ Data_007_53F0:
     DB   $1F, $8F, $4F, $42, $C6, $01
     DB   $17, $8F, $F1, $21, $C7, $02, $00, $00, $08, $00, $8F, $FF
 
+Data_007_5402:
     rra                                           ; $5402: $1F
     adc  a                                        ; $5403: $8F
     ld   c, a                                     ; $5404: $4F
@@ -2560,6 +2578,7 @@ Data_007_54EC:
     DB   $F1, $A7, $C7, $02, $00, $00, $08, $00, $8F, $01, $1F, $8F, $3B, $E7, $C6, $01
     DB   $17, $8F, $B1, $73, $C7, $02, $00, $00, $08, $00, $8F, $FF
 
+Data_007_5510:
     nop                                           ; $5510: $00
     adc  a                                        ; $5511: $8F
     ldh  a, [$FF2D]                               ; $5512: $F0 $2D
@@ -2648,6 +2667,7 @@ Data_007_5654:
     DB   $C7, $01, $00, $00, $08, $00, $8F, $05, $00, $8F, $F0, $AC, $C7, $01, $00, $00
     DB   $08, $00, $8F, $FF
 
+Data_007_5678:
     nop                                           ; $5678: $00
     add  b                                        ; $5679: $80
     ldh  a, [$FFE5]                               ; $567A: $F0 $E5
@@ -2817,6 +2837,7 @@ Data_007_5810:
     DB   $86, $02, $00, $00, $08, $00, $8F, $03, $00, $80, $F0, $C4, $86, $02, $00, $00
     DB   $08, $00, $8F, $03, $00, $80, $F0, $C4, $86, $02, $00, $00, $08, $00, $8F, $FF
 
+Data_007_5840:
     nop                                           ; $5840: $00
     ret  nz                                       ; $5841: $C0
 
@@ -2852,9 +2873,11 @@ jr_007_584B:
     nop                                           ; $585F: $00
     ld   [$8F00], sp                              ; $5860: $08 $00 $8F
     rst  $38                                      ; $5863: $FF
+
+Data_007_5864:
     rst  $38                                      ; $5864: $FF
     nop                                           ; $5865: $00
-    jr   nz, jr_007_587E                          ; $5866: $20 $16
+    DB   $20, $16                                 ; $5866: data, not code
 
     add  h                                        ; $5868: $84
     inc  bc                                       ; $5869: $03
@@ -2922,7 +2945,7 @@ Data_007_58AC:
     inc  b                                        ; $58C3: $04
     nop                                           ; $58C4: $00
     nop                                           ; $58C5: $00
-    jr   nz, jr_007_584B                          ; $58C6: $20 $83
+    DB   $20, $83                                 ; $58C6: data, not code
 
     add  h                                        ; $58C8: $84
     inc  bc                                       ; $58C9: $03
@@ -2984,6 +3007,7 @@ Data_007_593C:
     DB   $00, $00, $20, $11, $85, $03, $00, $00, $00, $00, $8F, $04, $00, $00, $20, $11
     DB   $85, $03, $EE, $00, $00, $00, $8F, $FF
 
+Data_007_5960:
     nop                                           ; $5960: $00
     ret  nz                                       ; $5961: $C0
 
@@ -3019,6 +3043,8 @@ jr_007_597C:
     nop                                           ; $597F: $00
     ld   [$8F00], sp                              ; $5980: $08 $00 $8F
     rst  $38                                      ; $5983: $FF
+
+Data_007_5984:
     rst  $38                                      ; $5984: $FF
     nop                                           ; $5985: $00
     jr   nz, @+$65                                ; $5986: $20 $63
@@ -3034,7 +3060,7 @@ jr_007_5988:
     inc  b                                        ; $598F: $04
     nop                                           ; $5990: $00
     nop                                           ; $5991: $00
-    jr   nz, jr_007_59F7                          ; $5992: $20 $63
+    DB   $20, $63                                 ; $5992: data, not code
 
 jr_007_5994:
     add  l                                        ; $5994: $85
@@ -3047,7 +3073,7 @@ jr_007_5994:
     inc  b                                        ; $599B: $04
     nop                                           ; $599C: $00
     nop                                           ; $599D: $00
-    jr   nz, jr_007_5A03                          ; $599E: $20 $63
+    DB   $20, $63                                 ; $599E: data, not code
 
     add  l                                        ; $59A0: $85
     inc  bc                                       ; $59A1: $03
@@ -3056,6 +3082,8 @@ jr_007_5994:
     nop                                           ; $59A5: $00
     adc  a                                        ; $59A6: $8F
     rst  $38                                      ; $59A7: $FF
+
+Data_007_59A8:
     nop                                           ; $59A8: $00
     ret  nz                                       ; $59A9: $C0
 
@@ -3089,9 +3117,11 @@ jr_007_5994:
     nop                                           ; $59C7: $00
     ld   [$8F00], sp                              ; $59C8: $08 $00 $8F
     rst  $38                                      ; $59CB: $FF
+
+Data_007_59CC:
     rst  $38                                      ; $59CC: $FF
     nop                                           ; $59CD: $00
-    jr   nz, jr_007_597C                          ; $59CE: $20 $AC
+    DB   $20, $AC                                 ; $59CE: data, not code
 
     add  l                                        ; $59D0: $85
     inc  bc                                       ; $59D1: $03
@@ -3103,7 +3133,7 @@ jr_007_5994:
     inc  b                                        ; $59D7: $04
     nop                                           ; $59D8: $00
     nop                                           ; $59D9: $00
-    jr   nz, jr_007_5988                          ; $59DA: $20 $AC
+    DB   $20, $AC                                 ; $59DA: data, not code
 
     add  l                                        ; $59DC: $85
     inc  bc                                       ; $59DD: $03
@@ -3115,7 +3145,7 @@ jr_007_5994:
     inc  b                                        ; $59E3: $04
     nop                                           ; $59E4: $00
     nop                                           ; $59E5: $00
-    jr   nz, jr_007_5994                          ; $59E6: $20 $AC
+    DB   $20, $AC                                 ; $59E6: data, not code
 
     add  l                                        ; $59E8: $85
     inc  bc                                       ; $59E9: $03
@@ -3124,6 +3154,8 @@ jr_007_5994:
     nop                                           ; $59ED: $00
     adc  a                                        ; $59EE: $8F
     rst  $38                                      ; $59EF: $FF
+
+Data_007_59F0:
     nop                                           ; $59F0: $00
     ret  nz                                       ; $59F1: $C0
 
@@ -3176,6 +3208,8 @@ jr_007_5A1D:
     nop                                           ; $5A1D: $00
     adc  a                                        ; $5A1E: $8F
     rst  $38                                      ; $5A1F: $FF
+
+Data_007_5A20:
     rst  $38                                      ; $5A20: $FF
     nop                                           ; $5A21: $00
     jr   nz, @-$11                                ; $5A22: $20 $ED
@@ -3192,7 +3226,7 @@ jr_007_5A29:
     inc  b                                        ; $5A2B: $04
     nop                                           ; $5A2C: $00
     nop                                           ; $5A2D: $00
-    jr   nz, jr_007_5A1D                          ; $5A2E: $20 $ED
+    DB   $20, $ED                                 ; $5A2E: data, not code
 
     add  l                                        ; $5A30: $85
     inc  bc                                       ; $5A31: $03
@@ -3206,7 +3240,7 @@ jr_007_5A35:
     inc  b                                        ; $5A37: $04
     nop                                           ; $5A38: $00
     nop                                           ; $5A39: $00
-    jr   nz, jr_007_5A29                          ; $5A3A: $20 $ED
+    DB   $20, $ED                                 ; $5A3A: data, not code
 
     add  l                                        ; $5A3C: $85
     inc  bc                                       ; $5A3D: $03
@@ -3218,7 +3252,7 @@ jr_007_5A35:
     inc  b                                        ; $5A43: $04
     nop                                           ; $5A44: $00
     nop                                           ; $5A45: $00
-    jr   nz, jr_007_5A35                          ; $5A46: $20 $ED
+    DB   $20, $ED                                 ; $5A46: data, not code
 
     add  l                                        ; $5A48: $85
     inc  bc                                       ; $5A49: $03
@@ -3227,11 +3261,13 @@ jr_007_5A35:
     nop                                           ; $5A4D: $00
     adc  a                                        ; $5A4E: $8F
     rst  $38                                      ; $5A4F: $FF
+
+Data_007_5A50:
     nop                                           ; $5A50: $00
     ret  nz                                       ; $5A51: $C0
 
     and  c                                        ; $5A52: $A1
-    call nz, Call_000_0387                        ; $5A53: $C4 $87 $03
+    DB   $C4, $87, $03                            ; $5A53: data, not code
     nop                                           ; $5A56: $00
     nop                                           ; $5A57: $00
     ld   [$8F00], sp                              ; $5A58: $08 $00 $8F
@@ -3240,7 +3276,7 @@ jr_007_5A35:
     ret  nz                                       ; $5A5D: $C0
 
     and  c                                        ; $5A5E: $A1
-    call nz, Call_000_0387                        ; $5A5F: $C4 $87 $03
+    DB   $C4, $87, $03                            ; $5A5F: data, not code
     nop                                           ; $5A62: $00
     nop                                           ; $5A63: $00
     ld   [$8F00], sp                              ; $5A64: $08 $00 $8F
@@ -3249,7 +3285,7 @@ jr_007_5A35:
     ret  nz                                       ; $5A69: $C0
 
     and  c                                        ; $5A6A: $A1
-    call nz, Call_000_0387                        ; $5A6B: $C4 $87 $03
+    DB   $C4, $87, $03                            ; $5A6B: data, not code
     nop                                           ; $5A6E: $00
     nop                                           ; $5A6F: $00
     ld   [$8F00], sp                              ; $5A70: $08 $00 $8F
@@ -3258,14 +3294,16 @@ jr_007_5A35:
     ret  nz                                       ; $5A75: $C0
 
     and  c                                        ; $5A76: $A1
-    call nz, Call_000_0387                        ; $5A77: $C4 $87 $03
+    DB   $C4, $87, $03                            ; $5A77: data, not code
     nop                                           ; $5A7A: $00
     nop                                           ; $5A7B: $00
     ld   [$8F00], sp                              ; $5A7C: $08 $00 $8F
     rst  $38                                      ; $5A7F: $FF
+
+Data_007_5A80:
     rst  $38                                      ; $5A80: $FF
     nop                                           ; $5A81: $00
-    jr   nz, jr_007_5A8E                          ; $5A82: $20 $0A
+    DB   $20, $0A                                 ; $5A82: data, not code
 
     add  [hl]                                     ; $5A84: $86
     inc  bc                                       ; $5A85: $03
@@ -3279,7 +3317,7 @@ jr_007_5A35:
     nop                                           ; $5A8D: $00
 
 jr_007_5A8E:
-    jr   nz, jr_007_5A9A                          ; $5A8E: $20 $0A
+    DB   $20, $0A                                 ; $5A8E: data, not code
 
     add  [hl]                                     ; $5A90: $86
     inc  bc                                       ; $5A91: $03
@@ -3293,7 +3331,7 @@ jr_007_5A8E:
     nop                                           ; $5A99: $00
 
 jr_007_5A9A:
-    jr   nz, jr_007_5AA6                          ; $5A9A: $20 $0A
+    DB   $20, $0A                                 ; $5A9A: data, not code
 
     add  [hl]                                     ; $5A9C: $86
     inc  bc                                       ; $5A9D: $03
@@ -3307,7 +3345,7 @@ jr_007_5A9A:
     nop                                           ; $5AA5: $00
 
 jr_007_5AA6:
-    jr   nz, jr_007_5AB2                          ; $5AA6: $20 $0A
+    DB   $20, $0A                                 ; $5AA6: data, not code
 
     add  [hl]                                     ; $5AA8: $86
     inc  bc                                       ; $5AA9: $03
@@ -3316,6 +3354,8 @@ jr_007_5AA6:
     nop                                           ; $5AAD: $00
     adc  a                                        ; $5AAE: $8F
     rst  $38                                      ; $5AAF: $FF
+
+Data_007_5AB0:
     nop                                           ; $5AB0: $00
     ret  nz                                       ; $5AB1: $C0
 
@@ -3365,6 +3405,8 @@ jr_007_5AB2:
     ld   bc, $0000                                ; $5AE5: $01 $00 $00
     ld   [$8F00], sp                              ; $5AE8: $08 $00 $8F
     rst  $38                                      ; $5AEB: $FF
+
+Data_007_5AEC:
     rst  $38                                      ; $5AEC: $FF
     nop                                           ; $5AED: $00
     jr   nz, @+$44                                ; $5AEE: $20 $42
@@ -3424,6 +3466,8 @@ jr_007_5AB2:
     nop                                           ; $5B25: $00
     adc  a                                        ; $5B26: $8F
     rst  $38                                      ; $5B27: $FF
+
+Data_007_5B28:
     nop                                           ; $5B28: $00
     ret  nz                                       ; $5B29: $C0
 
@@ -3479,6 +3523,8 @@ jr_007_5AB2:
     nop                                           ; $5B5F: $00
     ld   [$8F00], sp                              ; $5B60: $08 $00 $8F
     rst  $38                                      ; $5B63: $FF
+
+Data_007_5B64:
     rst  $38                                      ; $5B64: $FF
     nop                                           ; $5B65: $00
     jr   nz, @+$74                                ; $5B66: $20 $72
@@ -3721,6 +3767,7 @@ Data_007_6046:
     DB   $4B, $87, $01, $40, $70, $43, $87, $01, $40, $50, $3B, $87, $01, $40, $30, $33
     DB   $87, $01, $40, $10, $2B, $87, $01, $00, $08, $00, $8F, $FF
 
+Data_007_60AA:
     rla                                           ; $60AA: $17
     nop                                           ; $60AB: $00
     ld   h, b                                     ; $60AC: $60
@@ -3787,13 +3834,13 @@ Data_007_6046:
     ld   [bc], a                                  ; $60EB: $02
     nop                                           ; $60EC: $00
     nop                                           ; $60ED: $00
-    jr   nc, jr_007_60F6                          ; $60EE: $30 $06
+    DB   $30, $06                                 ; $60EE: data, not code
 
     add  a                                        ; $60F0: $87
     ld   [bc], a                                  ; $60F1: $02
     nop                                           ; $60F2: $00
     nop                                           ; $60F3: $00
-    jr   nz, jr_007_60F6                          ; $60F4: $20 $00
+    DB   $20, $00                                 ; $60F4: data, not code
 
 jr_007_60F6:
     add  a                                        ; $60F6: $87
@@ -3804,6 +3851,8 @@ jr_007_60F6:
     ld   bc, $0000                                ; $60FD: $01 $00 $00
     ld   [$8F00], sp                              ; $6100: $08 $00 $8F
     rst  $38                                      ; $6103: $FF
+
+Data_007_6104:
     rst  $38                                      ; $6104: $FF
     nop                                           ; $6105: $00
     jr   nz, @-$75                                ; $6106: $20 $89
@@ -3812,25 +3861,25 @@ jr_007_60F6:
     inc  bc                                       ; $6109: $03
     nop                                           ; $610A: $00
     nop                                           ; $610B: $00
-    jr   nz, jr_007_617E                          ; $610C: $20 $70
+    DB   $20, $70                                 ; $610C: data, not code
 
     add  [hl]                                     ; $610E: $86
     inc  bc                                       ; $610F: $03
     nop                                           ; $6110: $00
     nop                                           ; $6111: $00
-    jr   nz, jr_007_6186                          ; $6112: $20 $72
+    DB   $20, $72                                 ; $6112: data, not code
 
     add  [hl]                                     ; $6114: $86
     inc  bc                                       ; $6115: $03
     nop                                           ; $6116: $00
     nop                                           ; $6117: $00
-    jr   nz, jr_007_6182                          ; $6118: $20 $68
+    DB   $20, $68                                 ; $6118: data, not code
 
     add  [hl]                                     ; $611A: $86
     inc  bc                                       ; $611B: $03
     nop                                           ; $611C: $00
     nop                                           ; $611D: $00
-    jr   nz, jr_007_617B                          ; $611E: $20 $5B
+    DB   $20, $5B                                 ; $611E: data, not code
 
     add  [hl]                                     ; $6120: $86
     inc  bc                                       ; $6121: $03
@@ -3842,13 +3891,13 @@ jr_007_60F6:
     inc  bc                                       ; $6127: $03
     nop                                           ; $6128: $00
     nop                                           ; $6129: $00
-    jr   nz, jr_007_616E                          ; $612A: $20 $42
+    DB   $20, $42                                 ; $612A: data, not code
 
     add  [hl]                                     ; $612C: $86
     inc  bc                                       ; $612D: $03
     nop                                           ; $612E: $00
     nop                                           ; $612F: $00
-    jr   nz, jr_007_6167                          ; $6130: $20 $35
+    DB   $20, $35                                 ; $6130: data, not code
 
     add  [hl]                                     ; $6132: $86
     ld   [bc], a                                  ; $6133: $02
@@ -3860,13 +3909,13 @@ jr_007_60F6:
     ld   [bc], a                                  ; $6139: $02
     nop                                           ; $613A: $00
     nop                                           ; $613B: $00
-    jr   nz, jr_007_615A                          ; $613C: $20 $1C
+    DB   $20, $1C                                 ; $613C: data, not code
 
     add  a                                        ; $613E: $87
     ld   [bc], a                                  ; $613F: $02
     nop                                           ; $6140: $00
     nop                                           ; $6141: $00
-    jr   nz, jr_007_614E                          ; $6142: $20 $0A
+    DB   $20, $0A                                 ; $6142: data, not code
 
     add  [hl]                                     ; $6144: $86
     ld   [bc], a                                  ; $6145: $02
@@ -3886,11 +3935,13 @@ jr_007_614E:
     nop                                           ; $6155: $00
     adc  a                                        ; $6156: $8F
     rst  $38                                      ; $6157: $FF
+
+Data_007_6158:
     nop                                           ; $6158: $00
     ld   b, b                                     ; $6159: $40
 
 jr_007_615A:
-    jr   nz, jr_007_616C                          ; $615A: $20 $10
+    DB   $20, $10                                 ; $615A: data, not code
 
     add  a                                        ; $615C: $87
 
@@ -3969,6 +4020,8 @@ jr_007_6186:
     ld   bc, $0000                                ; $61B1: $01 $00 $00
     ld   [$8F00], sp                              ; $61B4: $08 $00 $8F
     rst  $38                                      ; $61B7: $FF
+
+Data_007_61B8:
     rst  $38                                      ; $61B8: $FF
     nop                                           ; $61B9: $00
     nop                                           ; $61BA: $00
@@ -3994,7 +4047,7 @@ jr_007_6186:
     add  hl, bc                                   ; $61CF: $09
     nop                                           ; $61D0: $00
     nop                                           ; $61D1: $00
-    jr   nz, jr_007_615D                          ; $61D2: $20 $89
+    DB   $20, $89                                 ; $61D2: data, not code
 
     add  l                                        ; $61D4: $85
     ld   b, $EE                                   ; $61D5: $06 $EE
@@ -4003,6 +4056,8 @@ jr_007_6186:
     nop                                           ; $61D9: $00
     adc  a                                        ; $61DA: $8F
     rst  $38                                      ; $61DB: $FF
+
+Data_007_61DC:
     ld   [$095D], sp                              ; $61DC: $08 $5D $09
     add  c                                        ; $61DF: $81
     ld   e, l                                     ; $61E0: $5D
@@ -4020,6 +4075,8 @@ jr_007_6186:
     ld   [hl-], a                                 ; $61F2: $32
     ld   [$5D00], sp                              ; $61F3: $08 $00 $5D
     rst  $38                                      ; $61F6: $FF
+
+Data_007_61F7:
     add  b                                        ; $61F7: $80
     ld   h, d                                     ; $61F8: $62
     add  c                                        ; $61F9: $81
@@ -4074,6 +4131,7 @@ Data_007_6295:
     DB   $87, $02, $80, $71, $90, $87, $02, $80, $71, $C4, $87, $02, $00, $08, $90, $87
     DB   $FF
 
+Data_007_62B8:
     nop                                           ; $62B8: $00
     add  b                                        ; $62B9: $80
     ldh  a, [rNR21]                               ; $62BA: $F0 $16
@@ -4084,7 +4142,7 @@ Data_007_6295:
     ld   bc, $8000                                ; $62C3: $01 $00 $80
     ret  nc                                       ; $62C6: $D0
 
-    jp   c, Jump_000_0183                         ; $62C7: $DA $83 $01
+    DB   $DA, $83, $01                            ; $62C7: data, not code
 
     nop                                           ; $62CA: $00
     add  b                                        ; $62CB: $80
@@ -4122,10 +4180,14 @@ Data_007_6295:
     nop                                           ; $62FB: $00
     ld   [$8F00], sp                              ; $62FC: $08 $00 $8F
     rst  $38                                      ; $62FF: $FF
+
+Data_007_6300:
     ldh  a, [$FF6D]                               ; $6300: $F0 $6D
     cp   $08                                      ; $6302: $FE $08
     ld   d, c                                     ; $6304: $51
     rst  $38                                      ; $6305: $FF
+
+Data_007_6306:
     ldh  a, [$FF67]                               ; $6306: $F0 $67
     ld   b, $F0                                   ; $6308: $06 $F0
     ld   h, [hl]                                  ; $630A: $66
@@ -4335,6 +4397,7 @@ Data_007_6498:
     DB   $07, $00, $80, $22, $BE, $87, $07, $00, $80, $1F, $BE, $87, $07, $00, $80, $22
     DB   $BE, $87, $07, $00, $80, $08, $BE, $87, $FF
 
+Data_007_65CA:
     nop                                           ; $65CA: $00
     add  b                                        ; $65CB: $80
     pop  af                                       ; $65CC: $F1
@@ -4414,6 +4477,8 @@ Data_007_6498:
     add  b                                        ; $6619: $80
     ld   [$8706], sp                              ; $661A: $08 $06 $87
     rst  $38                                      ; $661D: $FF
+
+Data_007_661E:
     add  b                                        ; $661E: $80
     ld   [$8416], sp                              ; $661F: $08 $16 $84
     dec  c                                        ; $6622: $0D
@@ -4489,13 +4554,14 @@ Data_007_6669:
     DB   $87, $04, $00, $80, $D4, $73, $87, $04, $00, $80, $D4, $A2, $87, $04, $00, $80
     DB   $D4, $C4, $87, $04, $00, $80, $34, $C4, $87, $04, $00, $00, $08, $00, $8F, $FF
 
+Data_007_6699:
     nop                                           ; $6699: $00
     add  b                                        ; $669A: $80
     jr   nz, @+$23                                ; $669B: $20 $21
 
     add  a                                        ; $669D: $87
     ld   bc, $8000                                ; $669E: $01 $00 $80
-    jr   nc, jr_007_66DC                          ; $66A1: $30 $39
+    DB   $30, $39                                 ; $66A1: data, not code
 
     add  a                                        ; $66A3: $87
     ld   bc, $8000                                ; $66A4: $01 $00 $80
@@ -4535,6 +4601,8 @@ Data_007_6669:
     nop                                           ; $66D6: $00
     ld   [$8F00], sp                              ; $66D7: $08 $00 $8F
     rst  $38                                      ; $66DA: $FF
+
+Data_007_66DB:
     nop                                           ; $66DB: $00
 
 jr_007_66DC:
@@ -4575,6 +4643,8 @@ jr_007_66DC:
     nop                                           ; $6712: $00
     ld   [$8F00], sp                              ; $6713: $08 $00 $8F
     rst  $38                                      ; $6716: $FF
+
+Data_007_6717:
     rst  $38                                      ; $6717: $FF
     nop                                           ; $6718: $00
     nop                                           ; $6719: $00
@@ -4728,47 +4798,44 @@ Data_007_67F7:
 
     DB   $54, $54, $44, $44, $44, $34, $34, $34, $24, $24, $24, $14, $14, $14
 
-    ld   sp, $3170                                ; $6816: $31 $70 $31
-    ld   [hl], b                                  ; $6819: $70
-    ld   sp, $3170                                ; $681A: $31 $70 $31
-    ld   [hl], b                                  ; $681D: $70
-    ld   sp, $3170                                ; $681E: $31 $70 $31
-    ld   [hl], b                                  ; $6821: $70
-    ld   sp, $3170                                ; $6822: $31 $70 $31
-    ld   [hl], b                                  ; $6825: $70
-    ld   sp, $3170                                ; $6826: $31 $70 $31
-    ld   [hl], b                                  ; $6829: $70
-    ld   sp, $3170                                ; $682A: $31 $70 $31
-    ld   [hl], b                                  ; $682D: $70
-    ld   sp, $3170                                ; $682E: $31 $70 $31
-    ld   [hl], b                                  ; $6831: $70
-    ld   sp, $3170                                ; $6832: $31 $70 $31
-    ld   [hl], b                                  ; $6835: $70
-    ld   sp, $3170                                ; $6836: $31 $70 $31
-    ld   [hl], b                                  ; $6839: $70
-    ld   sp, $3170                                ; $683A: $31 $70 $31
-    ld   [hl], b                                  ; $683D: $70
-    ld   sp, $3170                                ; $683E: $31 $70 $31
-    ld   [hl], b                                  ; $6841: $70
-    ld   sp, $3170                                ; $6842: $31 $70 $31
-    ld   [hl], b                                  ; $6845: $70
-    ld   sp, $3170                                ; $6846: $31 $70 $31
-    ld   [hl], b                                  ; $6849: $70
-    ld   sp, $3170                                ; $684A: $31 $70 $31
-    ld   [hl], b                                  ; $684D: $70
+SongTable_07::
+    dw   Song_07_7031
+    dw   Song_07_7031
+    dw   Song_07_7031
+    dw   Song_07_7031
+    dw   Song_07_7031
+    dw   Song_07_7031
+    dw   Song_07_7031
+    dw   Song_07_7031
+    dw   Song_07_7031
+    dw   Song_07_7031
+    dw   Song_07_7031
+    dw   Song_07_7031
+    dw   Song_07_7031
+    dw   Song_07_7031
+    dw   Song_07_7031
+    dw   Song_07_7031
+    dw   Song_07_7031
+    dw   Song_07_7031
+    dw   Song_07_7031
+    dw   Song_07_7031
+    dw   Song_07_7031
+    dw   Song_07_7031
+    dw   Song_07_7031
+    dw   Song_07_7031
+    dw   Song_07_7031
+    dw   Song_07_7031
+    dw   Song_07_7031
+    dw   Song_07_7031
+    dw   Song_07_72FA
+    dw   Song_07_7347
+    dw   Song_07_7372
+    dw   Song_07_7C22
+    dw   Song_07_7E88
+    dw   Song_07_7EDA
+    dw   Song_07_7031
+    db   $C5
 
-    DB   $FA, $72, $47, $73
-
-    ld   [hl], d                                  ; $6852: $72
-    ld   [hl], e                                  ; $6853: $73
-    ld   [hl+], a                                 ; $6854: $22
-    ld   a, h                                     ; $6855: $7C
-    adc  b                                        ; $6856: $88
-    ld   a, [hl]                                  ; $6857: $7E
-
-    DB   $DA, $7E
-
-    ld   sp, $C570                                ; $685A: $31 $70 $C5
     ld   c, $10                                   ; $685D: $0E $10
     ld   b, $05                                   ; $685F: $06 $05
     jr   jr_007_6876                              ; $6861: $18 $13
@@ -4892,7 +4959,7 @@ Call_007_68D7:
 
     ld   [hl], a                                  ; $68E2: $77
     ld   b, a                                     ; $68E3: $47
-    ld   hl, $6816                                ; $68E4: $21 $16 $68
+    ld   hl, SongTable_07                         ; $68E4: $21 $16 $68
     and  $3F                                      ; $68E7: $E6 $3F
     call Call_007_6882                            ; $68E9: $CD $82 $68
     call Call_007_6931                            ; $68EC: $CD $31 $69
@@ -4901,7 +4968,7 @@ Call_007_68D7:
 
 Jump_007_68F2:
     ld   a, [$D369]                               ; $68F2: $FA $69 $D3
-    ld   hl, $6994                                ; $68F5: $21 $94 $69
+    ld   hl, Data_007_6994                        ; $68F5: $21 $94 $69
 
 jr_007_68F8:
     dec  a                                        ; $68F8: $3D
@@ -5013,6 +5080,7 @@ jr_007_6981:
     ret                                           ; $6993: $C9
 
 
+Data_007_6994:
     ld   bc, $FF00                                ; $6994: $01 $00 $FF
     ld   d, [hl]                                  ; $6997: $56
     nop                                           ; $6998: $00
@@ -6241,3229 +6309,534 @@ Data_007_6F2B:
     ld   h, c                                     ; $6FBF: $61
     ld   de, $6666                                ; $6FC0: $11 $66 $66
     nop                                           ; $6FC3: $00
-    ld   bc, $0402                                ; $6FC4: $01 $02 $04
-    ld   [$0310], sp                              ; $6FC7: $08 $10 $03
-    ld   b, $0C                                   ; $6FCA: $06 $0C
-    ld   bc, $0402                                ; $6FCC: $01 $02 $04
-    ld   [$2010], sp                              ; $6FCF: $08 $10 $20
-    ld   b, $0C                                   ; $6FD2: $06 $0C
-    jr   @+$04                                    ; $6FD4: $18 $02
-
-    inc  bc                                       ; $6FD6: $03
-    ld   b, $0C                                   ; $6FD7: $06 $0C
-    jr   jr_007_700B                              ; $6FD9: $18 $30
-
-    add  hl, bc                                   ; $6FDB: $09
-    ld   [de], a                                  ; $6FDC: $12
-    inc  h                                        ; $6FDD: $24
-    inc  b                                        ; $6FDE: $04
-    ld   [$0402], sp                              ; $6FDF: $08 $02 $04
-    ld   [$2010], sp                              ; $6FE2: $08 $10 $20
-    ld   b, b                                     ; $6FE5: $40
-    inc  c                                        ; $6FE6: $0C
-    jr   jr_007_7019                              ; $6FE7: $18 $30
-
-    dec  b                                        ; $6FE9: $05
-    inc  bc                                       ; $6FEA: $03
-    ld   bc, $0503                                ; $6FEB: $01 $03 $05
-    ld   a, [bc]                                  ; $6FEE: $0A
-    inc  d                                        ; $6FEF: $14
-    jr   z, jr_007_7042                           ; $6FF0: $28 $50
-
-    rrca                                          ; $6FF2: $0F
-    ld   e, $3C                                   ; $6FF3: $1E $3C
-    inc  bc                                       ; $6FF5: $03
-
-    DB   $06
-
-    inc  c                                        ; $6FF7: $0C
-    jr   @+$32                                    ; $6FF8: $18 $30
-
-    DB   $60
-
-    ld   [de], a                                  ; $6FFB: $12
-    inc  h                                        ; $6FFC: $24
-    ld   c, b                                     ; $6FFD: $48
-    ld   [de], a                                  ; $6FFE: $12
-    ld   a, [hl+]                                 ; $6FFF: $2A
-    ld   [bc], a                                  ; $7000: $02
-
-    DB   $C0
-
-    xor  b                                        ; $7002: $A8
-    nop                                           ; $7003: $00
-    nop                                           ; $7004: $00
-    inc  bc                                       ; $7005: $03
-    rlca                                          ; $7006: $07
-    ld   c, $1C                                   ; $7007: $0E $1C
-    jr   c, @+$72                                 ; $7009: $38 $70
-
-jr_007_700B:
-    dec  d                                        ; $700B: $15
-    ld   a, [hl+]                                 ; $700C: $2A
-    ld   d, h                                     ; $700D: $54
-    add  hl, bc                                   ; $700E: $09
-    ld   [de], a                                  ; $700F: $12
-    ld   [bc], a                                  ; $7010: $02
-    ld   bc, $050A                                ; $7011: $01 $0A $05
-    inc  b                                        ; $7014: $04
-    ld   [$2010], sp                              ; $7015: $08 $10 $20
-    ld   b, b                                     ; $7018: $40
-
-jr_007_7019:
-    add  b                                        ; $7019: $80
-    jr   jr_007_704C                              ; $701A: $18 $30
-
-    ld   h, b                                     ; $701C: $60
-    jr   jr_007_7057                              ; $701D: $18 $38
-
-    inc  b                                        ; $701F: $04
-    add  hl, bc                                   ; $7020: $09
-    ld   [de], a                                  ; $7021: $12
-    inc  h                                        ; $7022: $24
-    ld   c, b                                     ; $7023: $48
-
-    DB   $90
-
-    dec  de                                       ; $7025: $1B
-    ld   [hl], $6C                                ; $7026: $36 $6C
-    inc  c                                        ; $7028: $0C
-    DB   $18
-
+    db   $01, $02, $04, $08, $10, $03, $06, $0C, $01, $02, $04, $08, $10, $20, $06, $0C
+    db   $18, $02, $03, $06, $0C, $18, $30, $09, $12, $24, $04, $08
+SongLengths_07_6FE0:
+    db   $02, $04, $08, $10, $20, $40, $0C, $18, $30, $05, $03, $01, $03, $05, $0A, $14
+    db   $28, $50, $0F, $1E, $3C
+SongLengths_07_6FF5:
+    db   $03, $06, $0C, $18, $30, $60, $12, $24, $48, $12, $2A, $02, $C0, $A8, $00, $00
+    db   $03, $07, $0E, $1C, $38, $70, $15, $2A, $54, $09, $12, $02, $01, $0A, $05, $04
+    db   $08, $10, $20, $40, $80, $18, $30, $60, $18, $38
+SongLengths_07_701F:
+    db   $04, $09, $12, $24, $48, $90, $1B, $36, $6C, $0C, $18
 Data_007_702A:
-    DB   $52
+    db   $52, $31, $21, $00, $00, $00, $00
+Song_07_7031:
+    db   $00
+    dw   SongLengths_07_6FF5
+    dw   SongOrder_07_7042
+    dw   SongOrder_07_703C
+    dw   SongOrder_07_7048
+    dw   SongOrder_07_704E
+SongOrder_07_703C:
+    dw   SongPattern_07_7054
+    db   $FF, $FF
+    dw   SongOrder_07_703C
+SongOrder_07_7042:
+    dw   SongPattern_07_7113
+    db   $FF, $FF
+    dw   SongOrder_07_7042
+SongOrder_07_7048:
+    dw   SongPattern_07_71A8
+    db   $FF, $FF
+    dw   SongOrder_07_7048
+SongOrder_07_704E:
+    dw   SongPattern_07_72F4
+    db   $FF, $FF
+    dw   SongOrder_07_704E
+SongPattern_07_7054:
+    db   $9D, $90, $00, $81, $A5, $3C, $A8, $3C, $A2, $01, $A1, $38, $3A, $A5, $3C, $A8
+    db   $3C, $A3, $01, $A5, $3C, $A8, $3C, $A2, $01, $A1, $38, $3A, $A5, $3C, $A8, $3C
+    db   $A2, $01, $A1, $3E, $3C, $A5, $3E, $A4, $42, $A7, $46, $A1, $46, $48, $A5, $46
+    db   $A8, $3C, $A2, $01, $A1, $46, $44, $A5, $46, $A4, $48, $A7, $4C, $A1, $46, $48
+    db   $A5, $46, $A8, $38, $A2, $01, $A1, $50, $4E, $A5, $50, $A4, $54, $A7, $56, $A1
+    db   $56, $54, $A5, $56, $A8, $3E, $A3, $01, $A4, $50, $A3, $4C, $48, $A4, $46, $42
+    db   $A7, $46, $A1, $44, $46, $A7, $48, $A1, $46, $48, $A7, $4C, $A1, $4A, $4C, $A7
+    db   $4E, $A1, $3E, $3C, $A5, $3E, $A4, $42, $A7, $46, $A1, $46, $48, $A5, $46, $A8
+    db   $3C, $A2, $01, $A1, $46, $44, $A5, $46, $A4, $48, $A7, $4C, $A1, $46, $48, $A5
+    db   $46, $A8, $38, $A2, $01, $A1, $50, $4E, $A5, $50, $A4, $54, $A7, $56, $A1, $56
+    db   $54, $A5, $56, $A3, $01, $56, $54, $52, $A4, $50, $A3, $4C, $48, $A4, $46, $42
+    db   $A5, $4C, $A8, $4C, $A3, $01, $A4, $50, $A3, $4C, $48, $A4, $46, $42, $00
+SongPattern_07_7113:
+    db   $9D, $C1, $00, $80, $9B, $02, $A2, $26, $34, $2A, $34, $26, $34, $2A, $34, $26
+    db   $34, $2A, $34, $26, $34, $2A, $34, $28, $36, $2E, $36, $28, $36, $2E, $36, $28
+    db   $36, $2E, $36, $28, $36, $2E, $36, $9C, $9D, $90, $00, $81, $A5, $2E, $A4, $3C
+    db   $3E, $A5, $3C, $A8, $2E, $A3, $01, $A5, $3A, $3A, $38, $A8, $2A, $A3, $01, $A5
+    db   $42, $A4, $42, $4E, $A5, $4C, $A8, $32, $A3, $01, $A4, $48, $A3, $38, $3E, $A5
+    db   $36, $A2, $36, $40, $36, $2E, $34, $3E, $34, $2C, $38, $46, $38, $30, $3E, $48
+    db   $3E, $30, $A5, $2E, $A4, $3C, $3E, $A5, $3C, $A8, $2E, $A3, $01, $A5, $3A, $3A
+    db   $38, $A8, $2A, $A3, $01, $A5, $42, $A4, $42, $4E, $A5, $4C, $4A, $A4, $48, $A3
+    db   $30, $38, $A5, $36, $A3, $3A, $34, $A8, $42, $A3, $40, $42, $46, $A4, $48, $A3
+    db   $38, $3E, $A5, $36, $00
+SongPattern_07_71A8:
+    db   $9D
+    dw   SongWave_07_7F21
+    db   $20, $A2, $20, $A1, $38, $01, $01, $01, $38, $01, $9B, $13, $A2, $20, $A1, $38
+    db   $01, $01, $01, $38, $01, $9C, $9B, $04, $A2, $1E, $A1, $36, $01, $01, $01, $36
+    db   $01, $9C, $9B, $04, $A2, $1C, $A1, $34, $01, $01, $01, $34, $01, $9C, $9B, $04
+    db   $A2, $1A, $A1, $32, $01, $01, $01, $32, $01, $9C, $9B, $04, $A2, $18, $A1, $30
+    db   $01, $01, $01, $30, $01, $9C, $9B, $02, $A2, $16, $A1, $2E, $01, $01, $01, $2E
+    db   $01, $9C, $9B, $02, $A2, $14, $A1, $2C, $01, $01, $01, $2C, $01, $9C, $9B, $02
+    db   $A2, $12, $A1, $2A, $01, $01, $01, $2A, $01, $9C, $A2, $18, $A1, $30, $01, $01
+    db   $01, $30, $01, $A2, $22, $A1, $3A, $01, $01, $01, $3A, $01, $A2, $42, $A1, $42
+    db   $01, $01, $01, $42, $01, $A2, $40, $A1, $40, $01, $01, $01, $40, $01, $A2, $3E
+    db   $A1, $3E, $01, $01, $01, $3E, $01, $A2, $42, $A1, $42, $01, $01, $01, $42, $01
+    db   $9B, $04, $A2, $20, $A1, $38, $01, $01, $01, $38, $01, $9C, $9B, $04, $A2, $1E
+    db   $A1, $36, $01, $01, $01, $36, $01, $9C, $9B, $04, $A2, $1C, $A1, $34, $01, $01
+    db   $01, $34, $01, $9C, $9B, $04, $A2, $1A, $A1, $32, $01, $01, $01, $32, $01, $9C
+    db   $9B, $04, $A2, $18, $A1, $30, $01, $01, $01, $30, $01, $9C, $9B, $02, $A2, $16
+    db   $A1, $2E, $01, $01, $01, $2E, $01, $9C, $9B, $02, $A2, $14, $A1, $2C, $01, $01
+    db   $01, $2C, $01, $9C, $9B, $02, $A2, $12, $A1, $2A, $01, $01, $01, $2A, $01, $9C
+    db   $A2, $18, $A1, $30, $01, $01, $01, $30, $01, $A2, $22, $A1, $3A, $01, $01, $01
+    db   $3A, $01, $9B, $02, $A2, $16, $A1, $2E, $01, $01, $01, $2E, $01, $9C, $9B, $02
+    db   $A2, $20, $A1, $38, $01, $01, $01, $38, $01, $9C, $9B, $02, $A2, $12, $A1, $2A
+    db   $01, $01, $01, $2A, $01, $9C, $A2, $18, $A1, $30, $01, $01, $01, $30, $01, $A2
+    db   $22, $A1, $3A, $01, $01, $01, $3A, $01, $00
+SongPattern_07_72F4:
+    db   $A2, $2E, $01, $33, $01, $00
+Song_07_72FA:
+    db   $00
+    dw   SongLengths_07_6FF5
+    dw   SongOrder_07_730B
+    dw   SongOrder_07_7305
+    dw   SongOrder_07_7311
+    db   $00, $00
+SongOrder_07_7305:
+    dw   SongPattern_07_7317
+    db   $FF, $FF
+    dw   SongOrder_07_7305
+SongOrder_07_730B:
+    dw   SongPattern_07_733A
+    db   $FF, $FF
+    dw   SongOrder_07_730B
+SongOrder_07_7311:
+    dw   SongPattern_07_7324
+    db   $FF, $FF
+    dw   SongOrder_07_7311
+SongPattern_07_7317:
+    db   $9D, $1F, $00, $81, $A5, $3A, $3C, $40, $4A, $AC, $44, $40, $00
+SongPattern_07_7324:
+    db   $9D
+    dw   SongWave_07_7F21
+    db   $61, $A1, $1A, $01, $1A, $01, $28, $01, $32, $01, $01, $01, $32, $01, $28, $01
+    db   $40, $01, $00
+SongPattern_07_733A:
+    db   $9D, $30, $00, $81, $A5, $28, $2C, $30, $2E, $AC, $3C, $30, $00
+Song_07_7347:
+    db   $00
+    dw   SongLengths_07_6FF5
+    dw   SongOrder_07_7358
+    dw   SongOrder_07_7352
+    db   $00, $00, $00, $00
+SongOrder_07_7352:
+    dw   SongPattern_07_735E
+    db   $FF, $FF
+    dw   SongOrder_07_7352
+SongOrder_07_7358:
+    dw   SongPattern_07_7368
+    db   $FF, $FF
+    dw   SongOrder_07_7358
+SongPattern_07_735E:
+    db   $9D, $1D, $00, $81, $A5, $46, $4C, $46, $40, $00
+SongPattern_07_7368:
+    db   $9D, $1D, $00, $81, $A5, $3A, $40, $3A, $34, $00
+Song_07_7372:
+    db   $00
+    dw   SongLengths_07_6FF5
+    dw   SongOrder_07_738F
+    dw   SongOrder_07_737D
+    dw   SongOrder_07_73A1
+    dw   SongOrder_07_73B3
+SongOrder_07_737D:
+    dw   SongPattern_07_73C5
+    dw   SongPattern_07_74BB
+    dw   SongPattern_07_752E
+    dw   SongPattern_07_74BB
+    dw   SongPattern_07_75A3
+    dw   SongPattern_07_7613
+SongOrder_07_7389:
+    dw   SongPattern_07_743C
+    db   $FF, $FF
+    dw   SongOrder_07_7389
+SongOrder_07_738F:
+    dw   SongPattern_07_76E7
+    dw   SongPattern_07_7792
+    dw   SongPattern_07_7820
+    dw   SongPattern_07_7792
+    dw   SongPattern_07_7820
+    dw   SongPattern_07_78A6
+SongOrder_07_739B:
+    dw   SongPattern_07_773F
+    db   $FF, $FF
+    dw   SongOrder_07_739B
+SongOrder_07_73A1:
+    dw   SongPattern_07_7A28
+    dw   SongPattern_07_7A56
+    dw   SongPattern_07_7A88
+    dw   SongPattern_07_7A56
+    dw   SongPattern_07_7A88
+    dw   SongPattern_07_7AED
+SongOrder_07_73AD:
+    dw   SongPattern_07_7A3F
+    db   $FF, $FF
+    dw   SongOrder_07_73AD
+SongOrder_07_73B3:
+    dw   SongPattern_07_7BD4
+    dw   SongPattern_07_7BE7
+    dw   SongPattern_07_7BFA
+    dw   SongPattern_07_7BE7
+    dw   SongPattern_07_7BFA
+    dw   SongPattern_07_7C0D
+SongOrder_07_73BF:
+    dw   SongPattern_07_7BD4
+    db   $FF, $FF
+    dw   SongOrder_07_73BF
+SongPattern_07_73C5:
+    db   $9D, $71, $83, $80, $A2, $62, $66, $78, $62, $66, $70, $62, $66, $78, $62, $66
+    db   $70, $7A, $78, $70, $66, $9B, $02, $60, $66, $74, $60, $66, $6E, $9C, $70, $6E
+    db   $66, $60, $9B, $02, $62, $66, $78, $62, $66, $70, $9C, $7A, $78, $70, $66, $60
+    db   $66, $74, $60, $66, $6E, $60, $66, $70, $6E, $66, $60, $58, $56, $4E, $48, $9D
+    db   $81, $83, $80, $9B, $02, $4A, $4E, $60, $4A, $4E, $58, $9C, $62, $60, $58, $4E
+    db   $9B, $02, $48, $4E, $5C, $48, $4E, $56, $9C, $58, $56, $4E, $48, $9B, $02, $4A
+    db   $4E, $60, $4A, $4E, $58, $9C, $62, $60, $58, $4E, $48, $4E, $5C, $48, $4E, $56
+    db   $58, $5C, $A3, $66, $A8, $01, $00
+SongPattern_07_743C:
+    db   $9D, $71, $83, $80, $A2, $62, $66, $78, $62, $66, $70, $62, $66, $78, $62, $66
+    db   $70, $7A, $78, $70, $66, $9B, $02, $60, $66, $74, $60, $66, $6E, $9C, $70, $6E
+    db   $66, $60, $9B, $02, $62, $66, $78, $62, $66, $70, $9C, $7A, $78, $70, $66, $60
+    db   $66, $74, $60, $66, $6E, $60, $66, $70, $6E, $66, $60, $58, $56, $4E, $48, $9D
+    db   $81, $83, $80, $A2, $4A, $4E, $60, $4A, $4E, $58, $4A, $4E, $60, $4A, $4E, $58
+    db   $62, $60, $58, $4E, $9B, $02, $48, $4E, $5C, $48, $4E, $56, $9C, $58, $56, $4E
+    db   $48, $9B, $02, $4A, $4E, $60, $4A, $4E, $58, $9C, $62, $60, $58, $4E, $48, $4E
+    db   $5C, $48, $4E, $56, $48, $4E, $56, $58, $5C, $66, $6E, $70, $74, $7E, $00
+SongPattern_07_74BB:
+    db   $9D, $92, $00, $80, $A2, $32, $36, $48, $32, $36, $40, $32, $36, $48, $32, $36
+    db   $40, $4A, $48, $40, $36, $9B, $02, $30, $3E, $4E, $30, $3E, $40, $9C, $4E, $48
+    db   $40, $36, $9B, $02, $2C, $32, $48, $2C, $32, $40, $9C, $4A, $48, $40, $36, $22
+    db   $30, $3E, $40, $4E, $44, $48, $56, $58, $56, $4E, $44, $40, $3E, $36, $2C, $9B
+    db   $02, $32, $36, $48, $32, $36, $40, $9C, $4A, $48, $40, $36, $9B, $02, $30, $3E
+    db   $4E, $30, $3E, $40, $9C, $4E, $48, $40, $36, $9B, $02, $2C, $32, $48, $2C, $32
+    db   $40, $9C, $4A, $48, $40, $36, $28, $36, $44, $48, $4E, $44, $48, $56, $A3, $58
+    db   $A8, $01, $00
+SongPattern_07_752E:
+    db   $9D, $70, $00, $81, $A4, $48, $A2, $48, $44, $40, $3E, $A4, $40, $A3, $01, $3A
+    db   $A4, $48, $A2, $48, $44, $40, $3E, $A4, $40, $A3, $01, $3A, $A4, $48, $A2, $48
+    db   $44, $40, $3E, $A4, $40, $A3, $01, $40, $A5, $46, $A2, $40, $3A, $3E, $40, $3E
+    db   $01, $01, $01, $9D, $70, $00, $81, $A2, $58, $52, $56, $58, $A3, $5A, $5C, $A2
+    db   $56, $4E, $52, $56, $A3, $52, $01, $A2, $58, $52, $56, $58, $A3, $5C, $A2, $60
+    db   $62, $A8, $66, $A3, $01, $A2, $58, $52, $56, $58, $A4, $56, $A2, $56, $4E, $52
+    db   $56, $A3, $52, $01, $A5, $46, $A2, $40, $3A, $40, $48, $44, $9D, $84, $00, $81
+    db   $A2, $58, $58, $56, $00
+SongPattern_07_75A3:
+    db   $9D, $70, $00, $81, $A4, $48, $A2, $48, $44, $40, $3E, $A4, $40, $A3, $01, $3A
+    db   $A4, $48, $A2, $48, $44, $40, $3E, $A4, $40, $A3, $01, $3A, $A4, $48, $A2, $48
+    db   $44, $40, $3E, $A4, $40, $A3, $01, $40, $A5, $46, $A2, $40, $3A, $3E, $40, $3E
+    db   $01, $01, $01, $9D, $70, $00, $81, $A2, $58, $52, $56, $58, $A3, $5A, $5C, $A2
+    db   $56, $4E, $52, $56, $A3, $52, $01, $A2, $58, $52, $56, $58, $A3, $5C, $A2, $60
+    db   $62, $A8, $66, $A3, $01, $A2, $58, $52, $56, $58, $A4, $56, $A2, $56, $4E, $52
+    db   $56, $A3, $52, $01, $A5, $46, $A2, $40, $3A, $40, $48, $44, $01, $01, $01, $00
+SongPattern_07_7613:
+    db   $9D, $A0, $00, $81, $A4, $48, $A3, $44, $48, $A4, $44, $3E, $A4, $40, $A3, $3E
+    db   $40, $A4, $3E, $A7, $30, $A2, $01, $A4, $3A, $A3, $36, $3A, $A4, $36, $36, $A4
+    db   $3A, $3A, $3A, $36, $A4, $48, $A3, $44, $48, $A4, $44, $3E, $A4, $40, $A3, $3E
+    db   $40, $A4, $3E, $A7, $30, $A2, $01, $A3, $3A, $36, $32, $36, $3A, $36, $32, $2C
+    db   $A5, $38, $A4, $32, $A3, $2C, $01, $9D, $B0, $00, $81, $A4, $48, $A3, $44, $48
+    db   $A4, $44, $3E, $A4, $40, $A3, $3E, $40, $A4, $3E, $A7, $30, $A2, $01, $A4, $3A
+    db   $A3, $36, $3A, $A4, $36, $36, $A4, $3A, $3A, $38, $38, $9D, $C0, $00, $81, $A4
+    db   $70, $A3, $6E, $6A, $A4, $6E, $70, $A4, $74, $A3, $70, $6E, $A4, $70, $A7, $78
+    db   $A2, $01, $A4, $78, $A3, $70, $74, $A4, $78, $A3, $70, $74, $A5, $78, $A8, $78
+    db   $A3, $01, $9D, $F0, $00, $81, $A4, $76, $A3, $74, $76, $A4, $74, $6C, $A4, $70
+    db   $A3, $6C, $70, $A4, $6C, $5E, $A4, $68, $A3, $66, $68, $A4, $66, $5E, $A3, $62
+    db   $5E, $5C, $5E, $A8, $5C, $A3, $01, $A4, $70, $A3, $6E, $70, $A4, $6E, $66, $A4
+    db   $6A, $A3, $66, $6A, $A4, $66, $A7, $58, $A2, $01, $A3, $62, $60, $5C, $60, $62
+    db   $60, $5C, $56, $00
+SongPattern_07_76E7:
+    db   $9D, $62, $00, $80, $A2, $44, $44, $01, $44, $44, $01, $44, $44, $01, $44, $44
+    db   $01, $44, $44, $01, $44, $9B, $05, $3A, $3A, $01, $9C, $3A, $9B, $05, $44, $44
+    db   $01, $9C, $44, $9B, $05, $40, $40, $01, $9C, $40, $9D, $62, $00, $80, $9B, $05
+    db   $2C, $2C, $01, $9C, $2C, $9B, $05, $22, $22, $01, $9C, $22, $9B, $05, $2C, $2C
+    db   $01, $9C, $2C, $9B, $02, $28, $28, $01, $9C, $30, $36, $A3, $3E, $9D, $64, $00
+    db   $80, $01, $A2, $01, $58, $58, $56, $00
+SongPattern_07_773F:
+    db   $9D, $62, $00, $80, $A2, $44, $44, $01, $44, $44, $01, $44, $44, $01, $44, $44
+    db   $01, $44, $44, $01, $44, $9B, $05, $3A, $3A, $01, $9C, $3A, $9B, $05, $44, $44
+    db   $01, $9C, $44, $9B, $05, $3A, $3A, $01, $9C, $3A, $2C, $2C, $01, $9B, $04, $2C
+    db   $2C, $01, $9C, $2C, $9B, $05, $22, $22, $01, $9C, $22, $9B, $05, $2C, $2C, $01
+    db   $9C, $2C, $9B, $02, $22, $22, $01, $9C, $22, $22, $44, $48, $4E, $56, $5C, $60
+    db   $66, $6E, $00
+SongPattern_07_7792:
+    db   $9D, $80, $00, $81, $A7, $58, $A2, $5C, $01, $01, $A8, $58, $9D, $94, $00, $81
+    db   $A2, $01, $58, $58, $56, $9D, $80, $00, $81, $A7, $58, $A2, $66, $01, $01, $A8
+    db   $58, $9D, $94, $00, $81, $A2, $01, $58, $58, $56, $9D, $80, $00, $81, $A7, $58
+    db   $A2, $5C, $01, $01, $A5, $58, $A2, $01, $A1, $58, $5C, $A7, $60, $A2, $62, $01
+    db   $01, $A8, $66, $9D, $94, $00, $81, $A2, $01, $58, $58, $56, $9D, $80, $00, $81
+    db   $A7, $58, $A2, $5C, $01, $01, $A8, $58, $9D, $94, $00, $81, $A2, $01, $58, $58
+    db   $56, $9D, $80, $00, $81, $A7, $58, $A2, $66, $01, $01, $A8, $58, $9D, $94, $00
+    db   $81, $A2, $01, $58, $58, $56, $9D, $80, $00, $81, $A7, $58, $A2, $5C, $01, $01
+    db   $A8, $60, $A2, $62, $60, $5C, $56, $A5, $58, $A8, $01, $A3, $01, $00
+SongPattern_07_7820:
+    db   $9D, $A3, $00, $80, $A2, $2C, $32, $3A, $40, $1E, $32, $3A, $3E, $28, $30, $36
+    db   $3E, $22, $30, $3A, $40, $1A, $28, $3A, $40, $1A, $44, $38, $3E, $28, $30, $36
+    db   $3E, $22, $30, $3A, $40, $2C, $32, $3A, $40, $1E, $32, $3A, $3E, $28, $30, $36
+    db   $3E, $28, $3E, $36, $30, $1A, $28, $36, $38, $40, $38, $32, $28, $14, $28, $32
+    db   $3A, $1E, $2C, $32, $3A, $14, $32, $3A, $40, $1E, $32, $3A, $3E, $10, $30, $36
+    db   $3E, $0A, $30, $3A, $40, $1A, $28, $3A, $40, $1A, $2C, $38, $3E, $10, $30, $36
+    db   $3E, $0A, $30, $3A, $40, $14, $32, $3A, $40, $1E, $32, $3A, $3E, $10, $30, $36
+    db   $3E, $28, $3E, $36, $30, $1A, $28, $36, $38, $40, $38, $32, $28, $14, $28, $32
+    db   $3A, $1E, $2C, $32, $3E, $00
+SongPattern_07_78A6:
+    db   $9D, $A3, $00, $80, $A2, $10, $1E, $2C, $30, $36, $30, $28, $1E, $18, $26, $2C
+    db   $36, $3E, $36, $2C, $26, $1A, $28, $32, $3A, $40, $3A, $32, $28, $18, $2C, $36
+    db   $3E, $22, $28, $36, $3E, $14, $22, $28, $32, $40, $32, $28, $22, $18, $28, $2C
+    db   $36, $3E, $36, $2C, $28, $1C, $28, $30, $3A, $22, $28, $30, $34, $1E, $28, $32
+    db   $3A, $3E, $36, $32, $2C, $10, $1E, $2C, $30, $36, $30, $28, $1E, $18, $26, $2C
+    db   $36, $3E, $36, $2C, $26, $1A, $28, $32, $3A, $40, $3A, $32, $28, $18, $2C, $36
+    db   $3E, $22, $28, $36, $3E, $14, $22, $28, $32, $40, $32, $28, $22, $1E, $28, $32
+    db   $3A, $3E, $36, $32, $2C, $0C, $1A, $28, $2E, $38, $2E, $28, $20, $06, $14, $22
+    db   $28, $32, $2C, $26, $1E, $10, $1E, $2C, $30, $36, $30, $28, $1E, $18, $26, $2C
+    db   $36, $3E, $36, $2C, $26, $1A, $28, $32, $3A, $40, $3A, $32, $28, $18, $2C, $36
+    db   $3E, $22, $28, $36, $3E, $14, $22, $28, $32, $40, $32, $28, $22, $18, $28, $2C
+    db   $36, $3E, $36, $2C, $28, $1C, $28, $30, $3A, $22, $28, $30, $34, $1A, $28, $2C
+    db   $38, $18, $26, $2C, $38, $9D, $B3, $00, $80, $22, $28, $30, $3A, $40, $3A, $30
+    db   $28, $22, $2C, $32, $3A, $44, $3A, $32, $2C, $20, $2C, $32, $3E, $44, $3E, $38
+    db   $32, $1E, $28, $30, $36, $40, $36, $30, $28, $1C, $28, $30, $3A, $40, $3A, $30
+    db   $28, $22, $2C, $34, $40, $48, $40, $34, $2C, $18, $26, $2C, $34, $3A, $34, $2C
+    db   $26, $18, $26, $2C, $30, $3E, $40, $44, $48, $9D, $C3, $00, $80, $10, $1E, $2C
+    db   $2E, $3C, $2E, $2C, $1E, $0C, $1E, $2C, $36, $3C, $36, $2C, $1E, $08, $16, $28
+    db   $2E, $38, $2E, $28, $16, $06, $1E, $24, $2E, $36, $2E, $24, $1E, $02, $1A, $28
+    db   $32, $38, $32, $28, $20, $06, $1E, $24, $2E, $36, $2E, $24, $1E, $10, $28, $32
+    db   $3A, $46, $3A, $32, $28, $06, $2C, $32, $3A, $44, $3E, $32, $36, $9D, $B3, $00
+    db   $80, $10, $1E, $2C, $30, $36, $30, $28, $1E, $18, $26, $2C, $36, $3E, $36, $2C
+    db   $26, $1A, $28, $32, $3A, $40, $3A, $32, $28, $18, $2C, $36, $3E, $22, $28, $36
+    db   $3E, $14, $22, $28, $32, $40, $32, $28, $22, $1E, $28, $32, $3A, $3E, $36, $32
+    db   $2C, $00
+SongPattern_07_7A28:
+    db   $9D
+    dw   SongWave_07_7F51
+    db   $21, $A5, $01, $01, $01, $01, $01, $01, $01, $01, $A5, $01, $01, $01, $01, $01
+    db   $01, $01, $01, $00
+SongPattern_07_7A3F:
+    db   $9D
+    dw   SongWave_07_7F51
+    db   $61, $A8, $01, $A5, $01, $01, $01, $01, $01, $01, $A5, $01, $01, $01, $01, $01
+    db   $01, $01, $01, $00
+SongPattern_07_7A56:
+    db   $9D
+    dw   SongWave_07_7F51
+    db   $41, $A5, $6A, $6A, $66, $66, $62, $62, $A7, $66, $A2, $6A, $01, $01, $A8, $6E
+    db   $A4, $01, $A5, $6A, $6A, $66, $66, $A7, $62, $A2, $62, $01, $01, $A8, $66, $A2
+    db   $6A, $66, $62, $5C, $A5, $60, $A8, $01, $9D
+    dw   SongWave_07_7F41
+    db   $41, $A3, $58, $00
+SongPattern_07_7A88:
+    db   $9D
+    dw   SongWave_07_7F41
+    db   $41, $A4, $66, $A2, $66, $62, $60, $5C, $A4, $60, $A3, $01, $58, $A4, $66, $A2
+    db   $66, $62, $60, $5C, $A4, $60, $A3, $01, $58, $A4, $66, $A2, $66, $62, $60, $5C
+    db   $A4, $60, $A3, $01, $58, $A4, $6C, $A2, $6C, $68, $66, $62, $A4, $66, $A3, $01
+    db   $A3, $58, $A4, $66, $A2, $66, $62, $60, $5C, $A4, $60, $A3, $01, $58, $A4, $66
+    db   $A2, $66, $62, $60, $5C, $A4, $60, $A3, $01, $58, $A4, $66, $A2, $66, $62, $60
+    db   $5C, $A4, $60, $A3, $01, $58, $A4, $6C, $A2, $6C, $68, $66, $62, $A8, $66, $A3
+    db   $01, $00
+SongPattern_07_7AED:
+    db   $9D
+    dw   SongWave_07_7F41
+    db   $21, $A4, $70, $A3, $6E, $70, $A4, $6E, $66, $A4, $6A, $A3, $66, $6A, $A4, $66
+    db   $A7, $58, $A2, $01, $A4, $62, $A3, $60, $62, $A4, $60, $58, $A3, $5C, $58, $56
+    db   $58, $A8, $5C, $A3, $01, $A4, $70, $A3, $6E, $70, $A4, $6E, $66, $A4, $6A, $A3
+    db   $66, $6A, $A4, $66, $A7, $58, $A2, $01, $A3, $62, $60, $5C, $60, $62, $60, $5C
+    db   $56, $A5, $58, $A8, $58, $A3, $01, $A4, $70, $A3, $6E, $70, $A4, $6E, $66, $A4
+    db   $6A, $A3, $66, $6A, $A4, $66, $A7, $58, $A2, $01, $A4, $62, $A3, $60, $62, $A4
+    db   $60, $58, $A3, $60, $5C, $5A, $5C, $A4, $70, $A7, $6E, $A2, $01, $9D
+    dw   SongWave_07_7F41
+    db   $41, $A4, $60, $A3, $5C, $58, $A4, $5C, $A3, $5C, $60, $A4, $62, $A3, $60, $5C
+    db   $A4, $60, $A7, $66, $A2, $01, $A3, $01, $60, $A4, $6A, $A2, $6A, $01, $A3, $64
+    db   $A4, $6A, $A2, $6A, $01, $A3, $5C, $64, $6A, $A8, $68, $A3, $01, $A4, $7E, $A3
+    db   $7A, $7E, $A4, $7A, $74, $A4, $76, $A3, $74, $76, $A4, $74, $66, $A4, $70, $A3
+    db   $6C, $70, $A4, $6C, $6C, $A5, $6A, $9D
+    dw   SongWave_07_7F51
+    db   $21, $A3, $70, $6E, $6A, $6E, $9D
+    dw   SongWave_07_7F41
+    db   $41, $A4, $78, $A3, $74, $78, $A4, $74, $6E, $A4, $70, $A3, $6E, $70, $A4, $6E
+    db   $A3, $60, $01, $A3, $6A, $66, $62, $66, $6A, $66, $62, $5C, $A5, $70, $A3, $01
+    db   $00
+SongPattern_07_7BD4:
+    db   $A5, $01, $01, $01, $01, $01, $01, $01, $01, $A5, $01, $01, $01, $01, $01, $01
+    db   $01, $01, $00
+SongPattern_07_7BE7:
+    db   $A5, $01, $01, $01, $01, $01, $01, $01, $01, $A5, $01, $01, $01, $01, $01, $01
+    db   $01, $01, $00
+SongPattern_07_7BFA:
+    db   $A5, $01, $01, $01, $01, $01, $01, $01, $01, $A5, $01, $01, $01, $01, $01, $01
+    db   $01, $01, $00
+SongPattern_07_7C0D:
+    db   $9B, $17, $A2, $2E, $29, $29, $29, $33, $29, $29, $29, $2E, $29, $0B, $29, $33
+    db   $29, $29, $2E, $9C, $00
+Song_07_7C22:
+    db   $00
+    dw   SongLengths_07_6FF5
+    dw   SongOrder_07_7C35
+    dw   SongOrder_07_7C2D
+    dw   SongOrder_07_7C3D
+    dw   SongOrder_07_7C45
+SongOrder_07_7C2D:
+    dw   SongPattern_07_7C4D
+SongOrder_07_7C2F:
+    dw   SongPattern_07_7C62
+    db   $FF, $FF
+    dw   SongOrder_07_7C2F
+SongOrder_07_7C35:
+    dw   SongPattern_07_7CE5
+SongOrder_07_7C37:
+    dw   SongPattern_07_7D0E
+    db   $FF, $FF
+    dw   SongOrder_07_7C37
+SongOrder_07_7C3D:
+    dw   SongPattern_07_7DB2
+SongOrder_07_7C3F:
+    dw   SongPattern_07_7DCA
+    db   $FF, $FF
+    dw   SongOrder_07_7C3F
+SongOrder_07_7C45:
+    dw   SongPattern_07_7E4D
+SongOrder_07_7C47:
+    dw   SongPattern_07_7E76
+    db   $FF, $FF
+    dw   SongOrder_07_7C47
+SongPattern_07_7C4D:
+    db   $9D, $60, $00, $81, $A5, $56, $54, $48, $AC, $46, $9D, $A1, $00, $80, $9B, $10
+    db   $A1, $2E, $38, $9C, $00
+SongPattern_07_7C62:
+    db   $9D, $73, $00, $80, $9B, $0E, $A1, $2E, $38, $9C, $9B, $02, $2E, $3C, $9C, $9B
+    db   $10, $2E, $3E, $9C, $9B, $20, $2E, $3C, $9C, $9B, $08, $2A, $3A, $9C, $9B, $08
+    db   $2C, $3A, $9C, $9B, $08, $2E, $3A, $9C, $9B, $08, $30, $3A, $9C, $9B, $04, $2A
+    db   $38, $9C, $9B, $0C, $2A, $32, $9C, $9B, $10, $32, $38, $9C, $9B, $08, $36, $3E
+    db   $9C, $9B, $08, $34, $3C, $9C, $9B, $08, $36, $3E, $9C, $9B, $08, $34, $3C, $9C
+    db   $9B, $06, $34, $46, $9C, $9B, $02, $34, $42, $9C, $9B, $18, $34, $3E, $9C, $9B
+    db   $08, $38, $42, $9C, $9B, $08, $32, $42, $9C, $9B, $08, $38, $4A, $9C, $9B, $04
+    db   $32, $42, $9C, $9B, $04, $38, $42, $9C, $9B, $10, $30, $42, $9C, $9B, $10, $2E
+    db   $42, $9C, $00
+SongPattern_07_7CE5:
+    db   $9D, $E1, $00, $40, $A1, $20, $01, $01, $20, $01, $01, $20, $01, $01, $01, $20
+    db   $01, $20, $01, $01, $01, $9B, $06, $20, $01, $01, $20, $01, $01, $20, $01, $01
+    db   $01, $20, $01, $20, $01, $01, $01, $9C, $00
+SongPattern_07_7D0E:
+    db   $9D, $E1, $00, $40, $20, $01, $01, $20, $01, $01, $20, $01, $01, $01, $20, $01
+    db   $20, $01, $01, $01, $9B, $03, $20, $01, $01, $20, $01, $01, $20, $01, $01, $01
+    db   $20, $01, $20, $01, $01, $01, $9C, $9B, $04, $1E, $01, $01, $1E, $01, $01, $1E
+    db   $01, $01, $01, $1E, $01, $1E, $01, $01, $01, $9C, $9B, $04, $1C, $01, $01, $1C
+    db   $01, $01, $1C, $01, $01, $01, $1C, $01, $1C, $01, $01, $01, $9C, $9B, $08, $2A
+    db   $01, $01, $2A, $01, $01, $2A, $01, $01, $01, $2A, $01, $2A, $01, $01, $01, $9C
+    db   $9B, $09, $26, $01, $01, $26, $01, $01, $26, $01, $01, $01, $26, $01, $26, $01
+    db   $01, $01, $9C, $24, $01, $01, $24, $01, $01, $24, $01, $01, $01, $24, $01, $20
+    db   $01, $01, $01, $1E, $01, $01, $1E, $01, $01, $1E, $01, $01, $01, $1E, $01, $1E
+    db   $01, $01, $01, $1E, $01, $01, $1E, $01, $01, $1E, $01, $01, $01, $1E, $01, $1E
+    db   $01, $01, $01, $00
+SongPattern_07_7DB2:
+    db   $9D
+    dw   SongWave_07_7F51
+    db   $21, $A5, $76, $72, $6C, $AC, $6E, $A5, $01, $A8, $01, $9D
+    dw   SongWave_07_7F41
+    db   $41, $A2, $01, $A1, $56, $54, $00
+SongPattern_07_7DCA:
+    db   $9D
+    dw   SongWave_07_7F41
+    db   $41, $A5, $56, $A8, $56, $A3, $5A, $A5, $5E, $A8, $5E, $A2, $01, $A1, $5E, $60
+    db   $A5, $5E, $A8, $5E, $A3, $60, $A5, $5E, $A8, $5E, $A3, $60, $A5, $64, $68, $72
+    db   $A8, $64, $A2, $01, $A1, $68, $64, $A4, $62, $68, $A1, $7A, $72, $68, $62, $72
+    db   $68, $62, $5A, $68, $62, $5A, $50, $62, $5A, $50, $4A, $A5, $5A, $A8, $5A, $A3
+    db   $5E, $A5, $60, $A8, $60, $A2, $01, $A1, $5A, $5E, $9B, $04, $A2, $60, $A1, $5A
+    db   $5E, $9C, $A4, $60, $A3, $64, $60, $A8, $64, $A3, $60, $A8, $5E, $A2, $01, $A1
+    db   $5C, $5E, $A4, $60, $5E, $A3, $60, $5E, $5A, $5E, $A5, $62, $68, $72, $A4, $68
+    db   $62, $A5, $66, $A4, $66, $6E, $A5, $6C, $A8, $5E, $A2, $01, $A1, $56, $54, $00
+SongPattern_07_7E4D:
+    db   $A5, $01, $01, $01, $01, $01, $A1, $33, $29, $29, $2E, $29, $29, $33, $29, $29
+    db   $29, $2E, $29, $33, $29, $29, $29, $A1, $33, $29, $29, $2E, $29, $29, $33, $29
+    db   $29, $29, $2E, $29, $33, $29, $29, $29, $00
+SongPattern_07_7E76:
+    db   $A1, $33, $29, $29, $2E, $29, $29, $1A, $29, $29, $29, $2E, $29, $33, $29, $29
+    db   $29, $00
+Song_07_7E88:
+    db   $00
+    dw   SongLengths_07_6FE0
+    dw   SongOrder_07_7E93
+    dw   SongOrder_07_7E9B
+    dw   SongOrder_07_7EA1
+    dw   SongOrder_07_7EA7
+SongOrder_07_7E93:
+    dw   SongPattern_07_7EAD
+SongOrder_07_7E95:
+    dw   SongPattern_07_7ECE
+    db   $FF, $FF
+    dw   SongOrder_07_7E95
+SongOrder_07_7E9B:
+    dw   SongPattern_07_7ED1
+    db   $FF, $FF
+    dw   SongOrder_07_7E9B
+SongOrder_07_7EA1:
+    dw   SongPattern_07_7ED4
+    db   $FF, $FF
+    dw   SongOrder_07_7EA1
+SongOrder_07_7EA7:
+    dw   SongPattern_07_7ED7
+    db   $FF, $FF
+    dw   SongOrder_07_7EA7
+SongPattern_07_7EAD:
+    db   $9D, $40, $00, $40, $9B, $03, $A0, $5A, $9D, $A0, $00, $40, $A1, $5C, $01, $A3
+    db   $01, $A4, $01, $9D, $40, $00, $40, $9C, $A0, $72, $9D, $E5, $00, $40, $A4, $74
+    db   $00
+SongPattern_07_7ECE:
+    db   $A0, $01, $00
+SongPattern_07_7ED1:
+    db   $A0, $01, $00
+SongPattern_07_7ED4:
+    db   $A0, $01, $00
+SongPattern_07_7ED7:
+    db   $A0, $01, $00
+Song_07_7EDA:
+    db   $00
+    dw   SongLengths_07_701F
+    dw   SongOrder_07_7EE5
+    dw   SongOrder_07_7EEB
+    dw   SongOrder_07_7EF1
+    dw   SongOrder_07_7EF7
+SongOrder_07_7EE5:
+    dw   SongPattern_07_7EFD
+    db   $FF, $FF
+    dw   SongOrder_07_7EE5
+SongOrder_07_7EEB:
+    dw   SongPattern_07_7F07
+    db   $FF, $FF
+    dw   SongOrder_07_7EEB
+SongOrder_07_7EF1:
+    dw   SongPattern_07_7F11
+    db   $FF, $FF
+    dw   SongOrder_07_7EF1
+SongOrder_07_7EF7:
+    dw   SongPattern_07_7F1B
+    db   $FF, $FF
+    dw   SongOrder_07_7EF7
+SongPattern_07_7EFD:
+    db   $9D, $08, $00, $00, $A5, $01, $01, $01, $01, $00
+SongPattern_07_7F07:
+    db   $9D, $08, $00, $00, $A5, $01, $01, $01, $01, $00
+SongPattern_07_7F11:
+    db   $9D
+    dw   SongWave_07_7F61
+    db   $00, $A5, $01, $01, $01, $01, $00
+SongPattern_07_7F1B:
+    db   $A5, $01, $01, $01, $01, $00
+SongWave_07_7F21:
+    db   $00, $11, $22, $33, $44, $55, $66, $77, $88, $99, $AA, $BB, $CC, $DD, $EE, $FF
+    db   $9A, $BC, $DE, $00, $00, $00, $00, $00, $00, $00, $00, $00, $12, $34, $56, $78
+SongWave_07_7F41:
+    db   $00, $00, $00, $00, $00, $00, $00, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+SongWave_07_7F51:
+    db   $01, $23, $45, $67, $89, $AB, $CD, $EF, $FE, $DC, $BA, $98, $76, $54, $32, $10
+SongWave_07_7F61:
+    db   $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-    ld   sp, $0021                                ; $702B: $31 $21 $00
-    nop                                           ; $702E: $00
-    nop                                           ; $702F: $00
-    nop                                           ; $7030: $00
-    nop                                           ; $7031: $00
-    push af                                       ; $7032: $F5
-    ld   l, a                                     ; $7033: $6F
-    ld   b, d                                     ; $7034: $42
-    ld   [hl], b                                  ; $7035: $70
-    inc  a                                        ; $7036: $3C
-    ld   [hl], b                                  ; $7037: $70
-    ld   c, b                                     ; $7038: $48
-    ld   [hl], b                                  ; $7039: $70
-    ld   c, [hl]                                  ; $703A: $4E
-
-jr_007_703B:
-    ld   [hl], b                                  ; $703B: $70
-    ld   d, h                                     ; $703C: $54
-    ld   [hl], b                                  ; $703D: $70
-    rst  $38                                      ; $703E: $FF
-    rst  $38                                      ; $703F: $FF
-    inc  a                                        ; $7040: $3C
-    ld   [hl], b                                  ; $7041: $70
-
-jr_007_7042:
-    inc  de                                       ; $7042: $13
-    ld   [hl], c                                  ; $7043: $71
-    rst  $38                                      ; $7044: $FF
-    rst  $38                                      ; $7045: $FF
-    ld   b, d                                     ; $7046: $42
-    ld   [hl], b                                  ; $7047: $70
-    xor  b                                        ; $7048: $A8
-    ld   [hl], c                                  ; $7049: $71
-    rst  $38                                      ; $704A: $FF
-    rst  $38                                      ; $704B: $FF
-
-jr_007_704C:
-    ld   c, b                                     ; $704C: $48
-    ld   [hl], b                                  ; $704D: $70
-    DB   $F4                                      ; $704E: $F4
-    ld   [hl], d                                  ; $704F: $72
-    rst  $38                                      ; $7050: $FF
-    rst  $38                                      ; $7051: $FF
-    ld   c, [hl]                                  ; $7052: $4E
-    ld   [hl], b                                  ; $7053: $70
-    sbc  l                                        ; $7054: $9D
-    sub  b                                        ; $7055: $90
-    nop                                           ; $7056: $00
-
-jr_007_7057:
-    add  c                                        ; $7057: $81
-    and  l                                        ; $7058: $A5
-    inc  a                                        ; $7059: $3C
-    xor  b                                        ; $705A: $A8
-    inc  a                                        ; $705B: $3C
-    and  d                                        ; $705C: $A2
-    ld   bc, $38A1                                ; $705D: $01 $A1 $38
-    ld   a, [hl-]                                 ; $7060: $3A
-    and  l                                        ; $7061: $A5
-    inc  a                                        ; $7062: $3C
-    xor  b                                        ; $7063: $A8
-    inc  a                                        ; $7064: $3C
-    and  e                                        ; $7065: $A3
-    ld   bc, $3CA5                                ; $7066: $01 $A5 $3C
-    xor  b                                        ; $7069: $A8
-    inc  a                                        ; $706A: $3C
-    and  d                                        ; $706B: $A2
-    ld   bc, $38A1                                ; $706C: $01 $A1 $38
-    ld   a, [hl-]                                 ; $706F: $3A
-    and  l                                        ; $7070: $A5
-    inc  a                                        ; $7071: $3C
-    xor  b                                        ; $7072: $A8
-    inc  a                                        ; $7073: $3C
-    and  d                                        ; $7074: $A2
-    ld   bc, $3EA1                                ; $7075: $01 $A1 $3E
-    inc  a                                        ; $7078: $3C
-    and  l                                        ; $7079: $A5
-    ld   a, $A4                                   ; $707A: $3E $A4
-    ld   b, d                                     ; $707C: $42
-
-jr_007_707D:
-    and  a                                        ; $707D: $A7
-    ld   b, [hl]                                  ; $707E: $46
-    and  c                                        ; $707F: $A1
-    ld   b, [hl]                                  ; $7080: $46
-    ld   c, b                                     ; $7081: $48
-    and  l                                        ; $7082: $A5
-    ld   b, [hl]                                  ; $7083: $46
-    xor  b                                        ; $7084: $A8
-    inc  a                                        ; $7085: $3C
-    and  d                                        ; $7086: $A2
-    ld   bc, $46A1                                ; $7087: $01 $A1 $46
-
-jr_007_708A:
-    ld   b, h                                     ; $708A: $44
-    and  l                                        ; $708B: $A5
-    ld   b, [hl]                                  ; $708C: $46
-    and  h                                        ; $708D: $A4
-    ld   c, b                                     ; $708E: $48
-    and  a                                        ; $708F: $A7
-    ld   c, h                                     ; $7090: $4C
-    and  c                                        ; $7091: $A1
-    ld   b, [hl]                                  ; $7092: $46
-    ld   c, b                                     ; $7093: $48
-    and  l                                        ; $7094: $A5
-    ld   b, [hl]                                  ; $7095: $46
-    xor  b                                        ; $7096: $A8
-    jr   c, jr_007_703B                           ; $7097: $38 $A2
-
-    ld   bc, $50A1                                ; $7099: $01 $A1 $50
-    ld   c, [hl]                                  ; $709C: $4E
-    and  l                                        ; $709D: $A5
-    ld   d, b                                     ; $709E: $50
-    and  h                                        ; $709F: $A4
-    ld   d, h                                     ; $70A0: $54
-    and  a                                        ; $70A1: $A7
-    ld   d, [hl]                                  ; $70A2: $56
-    and  c                                        ; $70A3: $A1
-    ld   d, [hl]                                  ; $70A4: $56
-    ld   d, h                                     ; $70A5: $54
-    and  l                                        ; $70A6: $A5
-    ld   d, [hl]                                  ; $70A7: $56
-    xor  b                                        ; $70A8: $A8
-    ld   a, $A3                                   ; $70A9: $3E $A3
-    ld   bc, $50A4                                ; $70AB: $01 $A4 $50
-    and  e                                        ; $70AE: $A3
-    ld   c, h                                     ; $70AF: $4C
-    ld   c, b                                     ; $70B0: $48
-    and  h                                        ; $70B1: $A4
-    ld   b, [hl]                                  ; $70B2: $46
-    ld   b, d                                     ; $70B3: $42
-    and  a                                        ; $70B4: $A7
-    ld   b, [hl]                                  ; $70B5: $46
-    and  c                                        ; $70B6: $A1
-    ld   b, h                                     ; $70B7: $44
-    ld   b, [hl]                                  ; $70B8: $46
-    and  a                                        ; $70B9: $A7
-    ld   c, b                                     ; $70BA: $48
-    and  c                                        ; $70BB: $A1
-    ld   b, [hl]                                  ; $70BC: $46
-    ld   c, b                                     ; $70BD: $48
-    and  a                                        ; $70BE: $A7
-    ld   c, h                                     ; $70BF: $4C
-    and  c                                        ; $70C0: $A1
-    ld   c, d                                     ; $70C1: $4A
-    ld   c, h                                     ; $70C2: $4C
-    and  a                                        ; $70C3: $A7
-    ld   c, [hl]                                  ; $70C4: $4E
-    and  c                                        ; $70C5: $A1
-    ld   a, $3C                                   ; $70C6: $3E $3C
-    and  l                                        ; $70C8: $A5
-    ld   a, $A4                                   ; $70C9: $3E $A4
-    ld   b, d                                     ; $70CB: $42
-    and  a                                        ; $70CC: $A7
-    ld   b, [hl]                                  ; $70CD: $46
-    and  c                                        ; $70CE: $A1
-    ld   b, [hl]                                  ; $70CF: $46
-    ld   c, b                                     ; $70D0: $48
-    and  l                                        ; $70D1: $A5
-    ld   b, [hl]                                  ; $70D2: $46
-    xor  b                                        ; $70D3: $A8
-    inc  a                                        ; $70D4: $3C
-    and  d                                        ; $70D5: $A2
-    ld   bc, $46A1                                ; $70D6: $01 $A1 $46
-    ld   b, h                                     ; $70D9: $44
-    and  l                                        ; $70DA: $A5
-    ld   b, [hl]                                  ; $70DB: $46
-    and  h                                        ; $70DC: $A4
-    ld   c, b                                     ; $70DD: $48
-    and  a                                        ; $70DE: $A7
-    ld   c, h                                     ; $70DF: $4C
-    and  c                                        ; $70E0: $A1
-    ld   b, [hl]                                  ; $70E1: $46
-    ld   c, b                                     ; $70E2: $48
-    and  l                                        ; $70E3: $A5
-    ld   b, [hl]                                  ; $70E4: $46
-    xor  b                                        ; $70E5: $A8
-    jr   c, jr_007_708A                           ; $70E6: $38 $A2
-
-    ld   bc, $50A1                                ; $70E8: $01 $A1 $50
-    ld   c, [hl]                                  ; $70EB: $4E
-    and  l                                        ; $70EC: $A5
-    ld   d, b                                     ; $70ED: $50
-    and  h                                        ; $70EE: $A4
-    ld   d, h                                     ; $70EF: $54
-    and  a                                        ; $70F0: $A7
-    ld   d, [hl]                                  ; $70F1: $56
-    and  c                                        ; $70F2: $A1
-    ld   d, [hl]                                  ; $70F3: $56
-    ld   d, h                                     ; $70F4: $54
-    and  l                                        ; $70F5: $A5
-    ld   d, [hl]                                  ; $70F6: $56
-
-jr_007_70F7:
-    and  e                                        ; $70F7: $A3
-    ld   bc, $5456                                ; $70F8: $01 $56 $54
-    ld   d, d                                     ; $70FB: $52
-    and  h                                        ; $70FC: $A4
-    ld   d, b                                     ; $70FD: $50
-    and  e                                        ; $70FE: $A3
-    ld   c, h                                     ; $70FF: $4C
-    ld   c, b                                     ; $7100: $48
-    and  h                                        ; $7101: $A4
-    ld   b, [hl]                                  ; $7102: $46
-    ld   b, d                                     ; $7103: $42
-    and  l                                        ; $7104: $A5
-    ld   c, h                                     ; $7105: $4C
-    xor  b                                        ; $7106: $A8
-    ld   c, h                                     ; $7107: $4C
-    and  e                                        ; $7108: $A3
-    ld   bc, $50A4                                ; $7109: $01 $A4 $50
-    and  e                                        ; $710C: $A3
-    ld   c, h                                     ; $710D: $4C
-    ld   c, b                                     ; $710E: $48
-    and  h                                        ; $710F: $A4
-    ld   b, [hl]                                  ; $7110: $46
-    ld   b, d                                     ; $7111: $42
-    nop                                           ; $7112: $00
-    sbc  l                                        ; $7113: $9D
-    pop  bc                                       ; $7114: $C1
-    nop                                           ; $7115: $00
-    add  b                                        ; $7116: $80
-    sbc  e                                        ; $7117: $9B
-    ld   [bc], a                                  ; $7118: $02
-    and  d                                        ; $7119: $A2
-    ld   h, $34                                   ; $711A: $26 $34
-    ld   a, [hl+]                                 ; $711C: $2A
-    inc  [hl]                                     ; $711D: $34
-    ld   h, $34                                   ; $711E: $26 $34
-    ld   a, [hl+]                                 ; $7120: $2A
-    inc  [hl]                                     ; $7121: $34
-    ld   h, $34                                   ; $7122: $26 $34
-    ld   a, [hl+]                                 ; $7124: $2A
-    inc  [hl]                                     ; $7125: $34
-    ld   h, $34                                   ; $7126: $26 $34
-    ld   a, [hl+]                                 ; $7128: $2A
-    inc  [hl]                                     ; $7129: $34
-    jr   z, jr_007_7162                           ; $712A: $28 $36
-
-    ld   l, $36                                   ; $712C: $2E $36
-    jr   z, @+$38                                 ; $712E: $28 $36
-
-    ld   l, $36                                   ; $7130: $2E $36
-    jr   z, jr_007_716A                           ; $7132: $28 $36
-
-    ld   l, $36                                   ; $7134: $2E $36
-    jr   z, @+$38                                 ; $7136: $28 $36
-
-    ld   l, $36                                   ; $7138: $2E $36
-    sbc  h                                        ; $713A: $9C
-    sbc  l                                        ; $713B: $9D
-    sub  b                                        ; $713C: $90
-    nop                                           ; $713D: $00
-    add  c                                        ; $713E: $81
-    and  l                                        ; $713F: $A5
-    ld   l, $A4                                   ; $7140: $2E $A4
-    inc  a                                        ; $7142: $3C
-    ld   a, $A5                                   ; $7143: $3E $A5
-    inc  a                                        ; $7145: $3C
-    xor  b                                        ; $7146: $A8
-    ld   l, $A3                                   ; $7147: $2E $A3
-    ld   bc, $3AA5                                ; $7149: $01 $A5 $3A
-    ld   a, [hl-]                                 ; $714C: $3A
-    jr   c, jr_007_70F7                           ; $714D: $38 $A8
-
-    ld   a, [hl+]                                 ; $714F: $2A
-
-jr_007_7150:
-    and  e                                        ; $7150: $A3
-    ld   bc, $42A5                                ; $7151: $01 $A5 $42
-    and  h                                        ; $7154: $A4
-    ld   b, d                                     ; $7155: $42
-    ld   c, [hl]                                  ; $7156: $4E
-    and  l                                        ; $7157: $A5
-    ld   c, h                                     ; $7158: $4C
-    xor  b                                        ; $7159: $A8
-    ld   [hl-], a                                 ; $715A: $32
-
-jr_007_715B:
-    and  e                                        ; $715B: $A3
-    ld   bc, $48A4                                ; $715C: $01 $A4 $48
-    and  e                                        ; $715F: $A3
-    jr   c, jr_007_71A0                           ; $7160: $38 $3E
-
-jr_007_7162:
-    and  l                                        ; $7162: $A5
-    ld   [hl], $A2                                ; $7163: $36 $A2
-    ld   [hl], $40                                ; $7165: $36 $40
-    ld   [hl], $2E                                ; $7167: $36 $2E
-    inc  [hl]                                     ; $7169: $34
-
-jr_007_716A:
-    ld   a, $34                                   ; $716A: $3E $34
-    inc  l                                        ; $716C: $2C
-    jr   c, @+$48                                 ; $716D: $38 $46
-
-    jr   c, jr_007_71A1                           ; $716F: $38 $30
-
-    ld   a, $48                                   ; $7171: $3E $48
-    ld   a, $30                                   ; $7173: $3E $30
-    and  l                                        ; $7175: $A5
-    ld   l, $A4                                   ; $7176: $2E $A4
-    inc  a                                        ; $7178: $3C
-    ld   a, $A5                                   ; $7179: $3E $A5
-    inc  a                                        ; $717B: $3C
-    xor  b                                        ; $717C: $A8
-    ld   l, $A3                                   ; $717D: $2E $A3
-    ld   bc, $3AA5                                ; $717F: $01 $A5 $3A
-    ld   a, [hl-]                                 ; $7182: $3A
-    jr   c, @-$56                                 ; $7183: $38 $A8
-
-    ld   a, [hl+]                                 ; $7185: $2A
-    and  e                                        ; $7186: $A3
-    ld   bc, $42A5                                ; $7187: $01 $A5 $42
-    and  h                                        ; $718A: $A4
-
-jr_007_718B:
-    ld   b, d                                     ; $718B: $42
-    ld   c, [hl]                                  ; $718C: $4E
-    and  l                                        ; $718D: $A5
-    ld   c, h                                     ; $718E: $4C
-    ld   c, d                                     ; $718F: $4A
-    and  h                                        ; $7190: $A4
-    ld   c, b                                     ; $7191: $48
-    and  e                                        ; $7192: $A3
-    jr   nc, @+$3A                                ; $7193: $30 $38
-
-    and  l                                        ; $7195: $A5
-    ld   [hl], $A3                                ; $7196: $36 $A3
-    ld   a, [hl-]                                 ; $7198: $3A
-    inc  [hl]                                     ; $7199: $34
-    xor  b                                        ; $719A: $A8
-    ld   b, d                                     ; $719B: $42
-    and  e                                        ; $719C: $A3
-    ld   b, b                                     ; $719D: $40
-    ld   b, d                                     ; $719E: $42
-    ld   b, [hl]                                  ; $719F: $46
-
-jr_007_71A0:
-    and  h                                        ; $71A0: $A4
-
-jr_007_71A1:
-    ld   c, b                                     ; $71A1: $48
-    and  e                                        ; $71A2: $A3
-    jr   c, jr_007_71E3                           ; $71A3: $38 $3E
-
-    and  l                                        ; $71A5: $A5
-    ld   [hl], $00                                ; $71A6: $36 $00
-    sbc  l                                        ; $71A8: $9D
-    ld   hl, $207F                                ; $71A9: $21 $7F $20
-    and  d                                        ; $71AC: $A2
-    jr   nz, jr_007_7150                          ; $71AD: $20 $A1
-
-    jr   c, @+$03                                 ; $71AF: $38 $01
-
-    ld   bc, $3801                                ; $71B1: $01 $01 $38
-    ld   bc, $139B                                ; $71B4: $01 $9B $13
-    and  d                                        ; $71B7: $A2
-    jr   nz, jr_007_715B                          ; $71B8: $20 $A1
-
-    jr   c, @+$03                                 ; $71BA: $38 $01
-
-    ld   bc, $3801                                ; $71BC: $01 $01 $38
-    ld   bc, $9B9C                                ; $71BF: $01 $9C $9B
-    inc  b                                        ; $71C2: $04
-    and  d                                        ; $71C3: $A2
-    ld   e, $A1                                   ; $71C4: $1E $A1
-    ld   [hl], $01                                ; $71C6: $36 $01
-    ld   bc, $3601                                ; $71C8: $01 $01 $36
-    ld   bc, $9B9C                                ; $71CB: $01 $9C $9B
-    inc  b                                        ; $71CE: $04
-    and  d                                        ; $71CF: $A2
-    inc  e                                        ; $71D0: $1C
-    and  c                                        ; $71D1: $A1
-    inc  [hl]                                     ; $71D2: $34
-    ld   bc, $0101                                ; $71D3: $01 $01 $01
-    inc  [hl]                                     ; $71D6: $34
-    ld   bc, $9B9C                                ; $71D7: $01 $9C $9B
-    inc  b                                        ; $71DA: $04
-    and  d                                        ; $71DB: $A2
-    ld   a, [de]                                  ; $71DC: $1A
-    and  c                                        ; $71DD: $A1
-    ld   [hl-], a                                 ; $71DE: $32
-    ld   bc, $0101                                ; $71DF: $01 $01 $01
-    ld   [hl-], a                                 ; $71E2: $32
-
-jr_007_71E3:
-    ld   bc, $9B9C                                ; $71E3: $01 $9C $9B
-    inc  b                                        ; $71E6: $04
-    and  d                                        ; $71E7: $A2
-    jr   jr_007_718B                              ; $71E8: $18 $A1
-
-    jr   nc, @+$03                                ; $71EA: $30 $01
-
-    ld   bc, $3001                                ; $71EC: $01 $01 $30
-    ld   bc, $9B9C                                ; $71EF: $01 $9C $9B
-    ld   [bc], a                                  ; $71F2: $02
-    and  d                                        ; $71F3: $A2
-    ld   d, $A1                                   ; $71F4: $16 $A1
-    ld   l, $01                                   ; $71F6: $2E $01
-    ld   bc, $2E01                                ; $71F8: $01 $01 $2E
-    ld   bc, $9B9C                                ; $71FB: $01 $9C $9B
-    ld   [bc], a                                  ; $71FE: $02
-    and  d                                        ; $71FF: $A2
-    inc  d                                        ; $7200: $14
-    and  c                                        ; $7201: $A1
-    inc  l                                        ; $7202: $2C
-    ld   bc, $0101                                ; $7203: $01 $01 $01
-    inc  l                                        ; $7206: $2C
-    ld   bc, $9B9C                                ; $7207: $01 $9C $9B
-    ld   [bc], a                                  ; $720A: $02
-    and  d                                        ; $720B: $A2
-    ld   [de], a                                  ; $720C: $12
-    and  c                                        ; $720D: $A1
-    ld   a, [hl+]                                 ; $720E: $2A
-    ld   bc, $0101                                ; $720F: $01 $01 $01
-    ld   a, [hl+]                                 ; $7212: $2A
-    ld   bc, $A29C                                ; $7213: $01 $9C $A2
-    jr   @-$5D                                    ; $7216: $18 $A1
-
-    jr   nc, @+$03                                ; $7218: $30 $01
-
-    ld   bc, $3001                                ; $721A: $01 $01 $30
-    ld   bc, $22A2                                ; $721D: $01 $A2 $22
-    and  c                                        ; $7220: $A1
-
-jr_007_7221:
-    ld   a, [hl-]                                 ; $7221: $3A
-    ld   bc, $0101                                ; $7222: $01 $01 $01
-    ld   a, [hl-]                                 ; $7225: $3A
-    ld   bc, $42A2                                ; $7226: $01 $A2 $42
-    and  c                                        ; $7229: $A1
-    ld   b, d                                     ; $722A: $42
-    ld   bc, $0101                                ; $722B: $01 $01 $01
-    ld   b, d                                     ; $722E: $42
-    ld   bc, $40A2                                ; $722F: $01 $A2 $40
-    and  c                                        ; $7232: $A1
-    ld   b, b                                     ; $7233: $40
-    ld   bc, $0101                                ; $7234: $01 $01 $01
-    ld   b, b                                     ; $7237: $40
-    ld   bc, $3EA2                                ; $7238: $01 $A2 $3E
-    and  c                                        ; $723B: $A1
-    ld   a, $01                                   ; $723C: $3E $01
-    ld   bc, $3E01                                ; $723E: $01 $01 $3E
-    ld   bc, $42A2                                ; $7241: $01 $A2 $42
-    and  c                                        ; $7244: $A1
-    ld   b, d                                     ; $7245: $42
-    ld   bc, $0101                                ; $7246: $01 $01 $01
-    ld   b, d                                     ; $7249: $42
-    ld   bc, $049B                                ; $724A: $01 $9B $04
-    and  d                                        ; $724D: $A2
-    jr   nz, @-$5D                                ; $724E: $20 $A1
-
-    jr   c, @+$03                                 ; $7250: $38 $01
-
-    ld   bc, $3801                                ; $7252: $01 $01 $38
-    ld   bc, $9B9C                                ; $7255: $01 $9C $9B
-    inc  b                                        ; $7258: $04
-    and  d                                        ; $7259: $A2
-    ld   e, $A1                                   ; $725A: $1E $A1
-    ld   [hl], $01                                ; $725C: $36 $01
-    ld   bc, $3601                                ; $725E: $01 $01 $36
-    ld   bc, $9B9C                                ; $7261: $01 $9C $9B
-    inc  b                                        ; $7264: $04
-    and  d                                        ; $7265: $A2
-    inc  e                                        ; $7266: $1C
-    and  c                                        ; $7267: $A1
-    inc  [hl]                                     ; $7268: $34
-    ld   bc, $0101                                ; $7269: $01 $01 $01
-    inc  [hl]                                     ; $726C: $34
-    ld   bc, $9B9C                                ; $726D: $01 $9C $9B
-    inc  b                                        ; $7270: $04
-    and  d                                        ; $7271: $A2
-    ld   a, [de]                                  ; $7272: $1A
-    and  c                                        ; $7273: $A1
-    ld   [hl-], a                                 ; $7274: $32
-    ld   bc, $0101                                ; $7275: $01 $01 $01
-    ld   [hl-], a                                 ; $7278: $32
-    ld   bc, $9B9C                                ; $7279: $01 $9C $9B
-    inc  b                                        ; $727C: $04
-    and  d                                        ; $727D: $A2
-    jr   jr_007_7221                              ; $727E: $18 $A1
-
-    jr   nc, @+$03                                ; $7280: $30 $01
-
-    ld   bc, $3001                                ; $7282: $01 $01 $30
-
-jr_007_7285:
-    ld   bc, $9B9C                                ; $7285: $01 $9C $9B
-    ld   [bc], a                                  ; $7288: $02
-    and  d                                        ; $7289: $A2
-    ld   d, $A1                                   ; $728A: $16 $A1
-    ld   l, $01                                   ; $728C: $2E $01
-    ld   bc, $2E01                                ; $728E: $01 $01 $2E
-    ld   bc, $9B9C                                ; $7291: $01 $9C $9B
-    ld   [bc], a                                  ; $7294: $02
-    and  d                                        ; $7295: $A2
-    inc  d                                        ; $7296: $14
-    and  c                                        ; $7297: $A1
-    inc  l                                        ; $7298: $2C
-    ld   bc, $0101                                ; $7299: $01 $01 $01
-    inc  l                                        ; $729C: $2C
-    ld   bc, $9B9C                                ; $729D: $01 $9C $9B
-    ld   [bc], a                                  ; $72A0: $02
-    and  d                                        ; $72A1: $A2
-    ld   [de], a                                  ; $72A2: $12
-    and  c                                        ; $72A3: $A1
-    ld   a, [hl+]                                 ; $72A4: $2A
-    ld   bc, $0101                                ; $72A5: $01 $01 $01
-    ld   a, [hl+]                                 ; $72A8: $2A
-    ld   bc, $A29C                                ; $72A9: $01 $9C $A2
-    jr   @-$5D                                    ; $72AC: $18 $A1
-
-    jr   nc, @+$03                                ; $72AE: $30 $01
-
-    ld   bc, $3001                                ; $72B0: $01 $01 $30
-    ld   bc, $22A2                                ; $72B3: $01 $A2 $22
-    and  c                                        ; $72B6: $A1
-    ld   a, [hl-]                                 ; $72B7: $3A
-    ld   bc, $0101                                ; $72B8: $01 $01 $01
-    ld   a, [hl-]                                 ; $72BB: $3A
-    ld   bc, $029B                                ; $72BC: $01 $9B $02
-    and  d                                        ; $72BF: $A2
-    ld   d, $A1                                   ; $72C0: $16 $A1
-    ld   l, $01                                   ; $72C2: $2E $01
-    ld   bc, $2E01                                ; $72C4: $01 $01 $2E
-    ld   bc, $9B9C                                ; $72C7: $01 $9C $9B
-    ld   [bc], a                                  ; $72CA: $02
-    and  d                                        ; $72CB: $A2
-    jr   nz, @-$5D                                ; $72CC: $20 $A1
-
-    jr   c, @+$03                                 ; $72CE: $38 $01
-
-    ld   bc, $3801                                ; $72D0: $01 $01 $38
-    ld   bc, $9B9C                                ; $72D3: $01 $9C $9B
-    ld   [bc], a                                  ; $72D6: $02
-    and  d                                        ; $72D7: $A2
-    ld   [de], a                                  ; $72D8: $12
-    and  c                                        ; $72D9: $A1
-    ld   a, [hl+]                                 ; $72DA: $2A
-    ld   bc, $0101                                ; $72DB: $01 $01 $01
-    ld   a, [hl+]                                 ; $72DE: $2A
-    ld   bc, $A29C                                ; $72DF: $01 $9C $A2
-    jr   jr_007_7285                              ; $72E2: $18 $A1
-
-    jr   nc, @+$03                                ; $72E4: $30 $01
-
-    ld   bc, $3001                                ; $72E6: $01 $01 $30
-    ld   bc, $22A2                                ; $72E9: $01 $A2 $22
-    and  c                                        ; $72EC: $A1
-    ld   a, [hl-]                                 ; $72ED: $3A
-    ld   bc, $0101                                ; $72EE: $01 $01 $01
-    ld   a, [hl-]                                 ; $72F1: $3A
-    ld   bc, $A200                                ; $72F2: $01 $00 $A2
-    ld   l, $01                                   ; $72F5: $2E $01
-    inc  sp                                       ; $72F7: $33
-    DB   $01                                      ; $72F8: $01
-    nop                                           ; $72F9: $00
-
-    DB   $00, $F5, $6F, $0B, $73, $05, $73, $11, $73, $00, $00, $17, $73, $FF, $FF, $05
-    DB   $73, $3A, $73, $FF, $FF, $0B, $73, $24, $73, $FF, $FF, $11, $73, $9D, $1F, $00
-    DB   $81, $A5, $3A, $3C, $40, $4A, $AC, $44, $40, $00, $9D, $21, $7F, $61, $A1, $1A
-    DB   $01, $1A, $01, $28, $01, $32, $01, $01, $01, $32, $01, $28, $01, $40, $01, $00
-    DB   $9D, $30, $00, $81, $A5, $28, $2C, $30, $2E, $AC, $3C, $30, $00, $00, $F5, $6F
-    DB   $58, $73, $52, $73, $00, $00, $00, $00, $5E, $73, $FF, $FF, $52, $73, $68, $73
-    DB   $FF, $FF, $58, $73, $9D, $1D, $00, $81, $A5, $46, $4C, $46, $40, $00, $9D, $1D
-    DB   $00, $81, $A5, $3A, $40, $3A, $34, $00
-
-    nop                                           ; $7372: $00
-    push af                                       ; $7373: $F5
-    ld   l, a                                     ; $7374: $6F
-    adc  a                                        ; $7375: $8F
-    ld   [hl], e                                  ; $7376: $73
-    ld   a, l                                     ; $7377: $7D
-    ld   [hl], e                                  ; $7378: $73
-    and  c                                        ; $7379: $A1
-    ld   [hl], e                                  ; $737A: $73
-    or   e                                        ; $737B: $B3
-    ld   [hl], e                                  ; $737C: $73
-    push bc                                       ; $737D: $C5
-    ld   [hl], e                                  ; $737E: $73
-    cp   e                                        ; $737F: $BB
-    ld   [hl], h                                  ; $7380: $74
-    ld   l, $75                                   ; $7381: $2E $75
-    cp   e                                        ; $7383: $BB
-    ld   [hl], h                                  ; $7384: $74
-    and  e                                        ; $7385: $A3
-    ld   [hl], l                                  ; $7386: $75
-    inc  de                                       ; $7387: $13
-    halt                                          ; $7388: $76
-    inc  a                                        ; $7389: $3C
-    ld   [hl], h                                  ; $738A: $74
-    rst  $38                                      ; $738B: $FF
-    rst  $38                                      ; $738C: $FF
-    adc  c                                        ; $738D: $89
-    ld   [hl], e                                  ; $738E: $73
-    rst  $20                                      ; $738F: $E7
-    halt                                          ; $7390: $76
-    sub  d                                        ; $7391: $92
-    ld   [hl], a                                  ; $7392: $77
-    jr   nz, jr_007_740D                          ; $7393: $20 $78
-
-    sub  d                                        ; $7395: $92
-    ld   [hl], a                                  ; $7396: $77
-    jr   nz, jr_007_7411                          ; $7397: $20 $78
-
-    and  [hl]                                     ; $7399: $A6
-    ld   a, b                                     ; $739A: $78
-    ccf                                           ; $739B: $3F
-    ld   [hl], a                                  ; $739C: $77
-    rst  $38                                      ; $739D: $FF
-    rst  $38                                      ; $739E: $FF
-    sbc  e                                        ; $739F: $9B
-    ld   [hl], e                                  ; $73A0: $73
-    jr   z, jr_007_741D                           ; $73A1: $28 $7A
-
-    ld   d, [hl]                                  ; $73A3: $56
-    ld   a, d                                     ; $73A4: $7A
-    adc  b                                        ; $73A5: $88
-    ld   a, d                                     ; $73A6: $7A
-    ld   d, [hl]                                  ; $73A7: $56
-    ld   a, d                                     ; $73A8: $7A
-    adc  b                                        ; $73A9: $88
-    ld   a, d                                     ; $73AA: $7A
-    DB   $ED                                      ; $73AB: $ED
-    ld   a, d                                     ; $73AC: $7A
-    ccf                                           ; $73AD: $3F
-    ld   a, d                                     ; $73AE: $7A
-    rst  $38                                      ; $73AF: $FF
-    rst  $38                                      ; $73B0: $FF
-    xor  l                                        ; $73B1: $AD
-    ld   [hl], e                                  ; $73B2: $73
-    call nc, $E77B                                ; $73B3: $D4 $7B $E7
-    ld   a, e                                     ; $73B6: $7B
-    ld   a, [$E77B]                               ; $73B7: $FA $7B $E7
-    ld   a, e                                     ; $73BA: $7B
-    ld   a, [$0D7B]                               ; $73BB: $FA $7B $0D
-    ld   a, h                                     ; $73BE: $7C
-    call nc, $FF7B                                ; $73BF: $D4 $7B $FF
-    rst  $38                                      ; $73C2: $FF
-    cp   a                                        ; $73C3: $BF
-    ld   [hl], e                                  ; $73C4: $73
-    sbc  l                                        ; $73C5: $9D
-    ld   [hl], c                                  ; $73C6: $71
-    add  e                                        ; $73C7: $83
-    add  b                                        ; $73C8: $80
-    and  d                                        ; $73C9: $A2
-    ld   h, d                                     ; $73CA: $62
-    ld   h, [hl]                                  ; $73CB: $66
-    ld   a, b                                     ; $73CC: $78
-    ld   h, d                                     ; $73CD: $62
-    ld   h, [hl]                                  ; $73CE: $66
-    ld   [hl], b                                  ; $73CF: $70
-    ld   h, d                                     ; $73D0: $62
-    ld   h, [hl]                                  ; $73D1: $66
-    ld   a, b                                     ; $73D2: $78
-    ld   h, d                                     ; $73D3: $62
-    ld   h, [hl]                                  ; $73D4: $66
-    ld   [hl], b                                  ; $73D5: $70
-    ld   a, d                                     ; $73D6: $7A
-    ld   a, b                                     ; $73D7: $78
-    ld   [hl], b                                  ; $73D8: $70
-    ld   h, [hl]                                  ; $73D9: $66
-    sbc  e                                        ; $73DA: $9B
-    ld   [bc], a                                  ; $73DB: $02
-    ld   h, b                                     ; $73DC: $60
-    ld   h, [hl]                                  ; $73DD: $66
-    ld   [hl], h                                  ; $73DE: $74
-    ld   h, b                                     ; $73DF: $60
-    ld   h, [hl]                                  ; $73E0: $66
-    ld   l, [hl]                                  ; $73E1: $6E
-    sbc  h                                        ; $73E2: $9C
-    ld   [hl], b                                  ; $73E3: $70
-    ld   l, [hl]                                  ; $73E4: $6E
-    ld   h, [hl]                                  ; $73E5: $66
-    ld   h, b                                     ; $73E6: $60
-    sbc  e                                        ; $73E7: $9B
-    ld   [bc], a                                  ; $73E8: $02
-    ld   h, d                                     ; $73E9: $62
-    ld   h, [hl]                                  ; $73EA: $66
-    ld   a, b                                     ; $73EB: $78
-    ld   h, d                                     ; $73EC: $62
-    ld   h, [hl]                                  ; $73ED: $66
-    ld   [hl], b                                  ; $73EE: $70
-    sbc  h                                        ; $73EF: $9C
-    ld   a, d                                     ; $73F0: $7A
-    ld   a, b                                     ; $73F1: $78
-    ld   [hl], b                                  ; $73F2: $70
-    ld   h, [hl]                                  ; $73F3: $66
-    ld   h, b                                     ; $73F4: $60
-    ld   h, [hl]                                  ; $73F5: $66
-    ld   [hl], h                                  ; $73F6: $74
-    ld   h, b                                     ; $73F7: $60
-    ld   h, [hl]                                  ; $73F8: $66
-    ld   l, [hl]                                  ; $73F9: $6E
-    ld   h, b                                     ; $73FA: $60
-    ld   h, [hl]                                  ; $73FB: $66
-    ld   [hl], b                                  ; $73FC: $70
-    ld   l, [hl]                                  ; $73FD: $6E
-    ld   h, [hl]                                  ; $73FE: $66
-    ld   h, b                                     ; $73FF: $60
-    ld   e, b                                     ; $7400: $58
-    ld   d, [hl]                                  ; $7401: $56
-    ld   c, [hl]                                  ; $7402: $4E
-    ld   c, b                                     ; $7403: $48
-    sbc  l                                        ; $7404: $9D
-    add  c                                        ; $7405: $81
-    add  e                                        ; $7406: $83
-    add  b                                        ; $7407: $80
-    sbc  e                                        ; $7408: $9B
-    ld   [bc], a                                  ; $7409: $02
-    ld   c, d                                     ; $740A: $4A
-    ld   c, [hl]                                  ; $740B: $4E
-    ld   h, b                                     ; $740C: $60
-
-jr_007_740D:
-    ld   c, d                                     ; $740D: $4A
-    ld   c, [hl]                                  ; $740E: $4E
-    ld   e, b                                     ; $740F: $58
-    sbc  h                                        ; $7410: $9C
-
-jr_007_7411:
-    ld   h, d                                     ; $7411: $62
-    ld   h, b                                     ; $7412: $60
-    ld   e, b                                     ; $7413: $58
-    ld   c, [hl]                                  ; $7414: $4E
-    sbc  e                                        ; $7415: $9B
-    ld   [bc], a                                  ; $7416: $02
-    ld   c, b                                     ; $7417: $48
-    ld   c, [hl]                                  ; $7418: $4E
-    ld   e, h                                     ; $7419: $5C
-    ld   c, b                                     ; $741A: $48
-    ld   c, [hl]                                  ; $741B: $4E
-    ld   d, [hl]                                  ; $741C: $56
-
-jr_007_741D:
-    sbc  h                                        ; $741D: $9C
-    ld   e, b                                     ; $741E: $58
-    ld   d, [hl]                                  ; $741F: $56
-    ld   c, [hl]                                  ; $7420: $4E
-    ld   c, b                                     ; $7421: $48
-    sbc  e                                        ; $7422: $9B
-    ld   [bc], a                                  ; $7423: $02
-    ld   c, d                                     ; $7424: $4A
-    ld   c, [hl]                                  ; $7425: $4E
-    ld   h, b                                     ; $7426: $60
-    ld   c, d                                     ; $7427: $4A
-    ld   c, [hl]                                  ; $7428: $4E
-    ld   e, b                                     ; $7429: $58
-    sbc  h                                        ; $742A: $9C
-    ld   h, d                                     ; $742B: $62
-    ld   h, b                                     ; $742C: $60
-    ld   e, b                                     ; $742D: $58
-    ld   c, [hl]                                  ; $742E: $4E
-    ld   c, b                                     ; $742F: $48
-    ld   c, [hl]                                  ; $7430: $4E
-    ld   e, h                                     ; $7431: $5C
-    ld   c, b                                     ; $7432: $48
-    ld   c, [hl]                                  ; $7433: $4E
-    ld   d, [hl]                                  ; $7434: $56
-    ld   e, b                                     ; $7435: $58
-    ld   e, h                                     ; $7436: $5C
-    and  e                                        ; $7437: $A3
-    ld   h, [hl]                                  ; $7438: $66
-    xor  b                                        ; $7439: $A8
-    ld   bc, $9D00                                ; $743A: $01 $00 $9D
-    ld   [hl], c                                  ; $743D: $71
-    add  e                                        ; $743E: $83
-    add  b                                        ; $743F: $80
-    and  d                                        ; $7440: $A2
-    ld   h, d                                     ; $7441: $62
-    ld   h, [hl]                                  ; $7442: $66
-    ld   a, b                                     ; $7443: $78
-    ld   h, d                                     ; $7444: $62
-    ld   h, [hl]                                  ; $7445: $66
-    ld   [hl], b                                  ; $7446: $70
-    ld   h, d                                     ; $7447: $62
-    ld   h, [hl]                                  ; $7448: $66
-    ld   a, b                                     ; $7449: $78
-    ld   h, d                                     ; $744A: $62
-    ld   h, [hl]                                  ; $744B: $66
-    ld   [hl], b                                  ; $744C: $70
-    ld   a, d                                     ; $744D: $7A
-    ld   a, b                                     ; $744E: $78
-    ld   [hl], b                                  ; $744F: $70
-    ld   h, [hl]                                  ; $7450: $66
-    sbc  e                                        ; $7451: $9B
-    ld   [bc], a                                  ; $7452: $02
-    ld   h, b                                     ; $7453: $60
-    ld   h, [hl]                                  ; $7454: $66
-    ld   [hl], h                                  ; $7455: $74
-    ld   h, b                                     ; $7456: $60
-    ld   h, [hl]                                  ; $7457: $66
-    ld   l, [hl]                                  ; $7458: $6E
-    sbc  h                                        ; $7459: $9C
-    ld   [hl], b                                  ; $745A: $70
-    ld   l, [hl]                                  ; $745B: $6E
-    ld   h, [hl]                                  ; $745C: $66
-    ld   h, b                                     ; $745D: $60
-    sbc  e                                        ; $745E: $9B
-    ld   [bc], a                                  ; $745F: $02
-    ld   h, d                                     ; $7460: $62
-    ld   h, [hl]                                  ; $7461: $66
-    ld   a, b                                     ; $7462: $78
-    ld   h, d                                     ; $7463: $62
-    ld   h, [hl]                                  ; $7464: $66
-    ld   [hl], b                                  ; $7465: $70
-    sbc  h                                        ; $7466: $9C
-    ld   a, d                                     ; $7467: $7A
-    ld   a, b                                     ; $7468: $78
-    ld   [hl], b                                  ; $7469: $70
-    ld   h, [hl]                                  ; $746A: $66
-    ld   h, b                                     ; $746B: $60
-    ld   h, [hl]                                  ; $746C: $66
-    ld   [hl], h                                  ; $746D: $74
-    ld   h, b                                     ; $746E: $60
-    ld   h, [hl]                                  ; $746F: $66
-    ld   l, [hl]                                  ; $7470: $6E
-    ld   h, b                                     ; $7471: $60
-    ld   h, [hl]                                  ; $7472: $66
-    ld   [hl], b                                  ; $7473: $70
-    ld   l, [hl]                                  ; $7474: $6E
-    ld   h, [hl]                                  ; $7475: $66
-    ld   h, b                                     ; $7476: $60
-    ld   e, b                                     ; $7477: $58
-    ld   d, [hl]                                  ; $7478: $56
-    ld   c, [hl]                                  ; $7479: $4E
-    ld   c, b                                     ; $747A: $48
-    sbc  l                                        ; $747B: $9D
-    add  c                                        ; $747C: $81
-    add  e                                        ; $747D: $83
-    add  b                                        ; $747E: $80
-    and  d                                        ; $747F: $A2
-    ld   c, d                                     ; $7480: $4A
-    ld   c, [hl]                                  ; $7481: $4E
-    ld   h, b                                     ; $7482: $60
-    ld   c, d                                     ; $7483: $4A
-    ld   c, [hl]                                  ; $7484: $4E
-    ld   e, b                                     ; $7485: $58
-    ld   c, d                                     ; $7486: $4A
-    ld   c, [hl]                                  ; $7487: $4E
-    ld   h, b                                     ; $7488: $60
-    ld   c, d                                     ; $7489: $4A
-    ld   c, [hl]                                  ; $748A: $4E
-    ld   e, b                                     ; $748B: $58
-    ld   h, d                                     ; $748C: $62
-    ld   h, b                                     ; $748D: $60
-    ld   e, b                                     ; $748E: $58
-    ld   c, [hl]                                  ; $748F: $4E
-    sbc  e                                        ; $7490: $9B
-    ld   [bc], a                                  ; $7491: $02
-    ld   c, b                                     ; $7492: $48
-    ld   c, [hl]                                  ; $7493: $4E
-    ld   e, h                                     ; $7494: $5C
-    ld   c, b                                     ; $7495: $48
-    ld   c, [hl]                                  ; $7496: $4E
-    ld   d, [hl]                                  ; $7497: $56
-    sbc  h                                        ; $7498: $9C
-    ld   e, b                                     ; $7499: $58
-    ld   d, [hl]                                  ; $749A: $56
-    ld   c, [hl]                                  ; $749B: $4E
-    ld   c, b                                     ; $749C: $48
-    sbc  e                                        ; $749D: $9B
-    ld   [bc], a                                  ; $749E: $02
-    ld   c, d                                     ; $749F: $4A
-    ld   c, [hl]                                  ; $74A0: $4E
-    ld   h, b                                     ; $74A1: $60
-    ld   c, d                                     ; $74A2: $4A
-    ld   c, [hl]                                  ; $74A3: $4E
-    ld   e, b                                     ; $74A4: $58
-    sbc  h                                        ; $74A5: $9C
-    ld   h, d                                     ; $74A6: $62
-    ld   h, b                                     ; $74A7: $60
-    ld   e, b                                     ; $74A8: $58
-    ld   c, [hl]                                  ; $74A9: $4E
-    ld   c, b                                     ; $74AA: $48
-    ld   c, [hl]                                  ; $74AB: $4E
-    ld   e, h                                     ; $74AC: $5C
-    ld   c, b                                     ; $74AD: $48
-    ld   c, [hl]                                  ; $74AE: $4E
-    ld   d, [hl]                                  ; $74AF: $56
-    ld   c, b                                     ; $74B0: $48
-    ld   c, [hl]                                  ; $74B1: $4E
-    ld   d, [hl]                                  ; $74B2: $56
-    ld   e, b                                     ; $74B3: $58
-    ld   e, h                                     ; $74B4: $5C
-    ld   h, [hl]                                  ; $74B5: $66
-    ld   l, [hl]                                  ; $74B6: $6E
-    ld   [hl], b                                  ; $74B7: $70
-    ld   [hl], h                                  ; $74B8: $74
-    ld   a, [hl]                                  ; $74B9: $7E
-    nop                                           ; $74BA: $00
-    sbc  l                                        ; $74BB: $9D
-    sub  d                                        ; $74BC: $92
-    nop                                           ; $74BD: $00
-    add  b                                        ; $74BE: $80
-    and  d                                        ; $74BF: $A2
-    ld   [hl-], a                                 ; $74C0: $32
-    ld   [hl], $48                                ; $74C1: $36 $48
-    ld   [hl-], a                                 ; $74C3: $32
-    ld   [hl], $40                                ; $74C4: $36 $40
-    ld   [hl-], a                                 ; $74C6: $32
-    ld   [hl], $48                                ; $74C7: $36 $48
-    ld   [hl-], a                                 ; $74C9: $32
-    ld   [hl], $40                                ; $74CA: $36 $40
-    ld   c, d                                     ; $74CC: $4A
-    ld   c, b                                     ; $74CD: $48
-    ld   b, b                                     ; $74CE: $40
-    ld   [hl], $9B                                ; $74CF: $36 $9B
-    ld   [bc], a                                  ; $74D1: $02
-    jr   nc, jr_007_7512                          ; $74D2: $30 $3E
-
-    ld   c, [hl]                                  ; $74D4: $4E
-    jr   nc, jr_007_7515                          ; $74D5: $30 $3E
-
-    ld   b, b                                     ; $74D7: $40
-    sbc  h                                        ; $74D8: $9C
-    ld   c, [hl]                                  ; $74D9: $4E
-    ld   c, b                                     ; $74DA: $48
-    ld   b, b                                     ; $74DB: $40
-    ld   [hl], $9B                                ; $74DC: $36 $9B
-    ld   [bc], a                                  ; $74DE: $02
-    inc  l                                        ; $74DF: $2C
-    ld   [hl-], a                                 ; $74E0: $32
-    ld   c, b                                     ; $74E1: $48
-    inc  l                                        ; $74E2: $2C
-    ld   [hl-], a                                 ; $74E3: $32
-    ld   b, b                                     ; $74E4: $40
-    sbc  h                                        ; $74E5: $9C
-    ld   c, d                                     ; $74E6: $4A
-    ld   c, b                                     ; $74E7: $48
-    ld   b, b                                     ; $74E8: $40
-    ld   [hl], $22                                ; $74E9: $36 $22
-    jr   nc, jr_007_752B                          ; $74EB: $30 $3E
-
-    ld   b, b                                     ; $74ED: $40
-    ld   c, [hl]                                  ; $74EE: $4E
-    ld   b, h                                     ; $74EF: $44
-    ld   c, b                                     ; $74F0: $48
-    ld   d, [hl]                                  ; $74F1: $56
-    ld   e, b                                     ; $74F2: $58
-    ld   d, [hl]                                  ; $74F3: $56
-    ld   c, [hl]                                  ; $74F4: $4E
-    ld   b, h                                     ; $74F5: $44
-    ld   b, b                                     ; $74F6: $40
-    ld   a, $36                                   ; $74F7: $3E $36
-    inc  l                                        ; $74F9: $2C
-    sbc  e                                        ; $74FA: $9B
-    ld   [bc], a                                  ; $74FB: $02
-    ld   [hl-], a                                 ; $74FC: $32
-    ld   [hl], $48                                ; $74FD: $36 $48
-    ld   [hl-], a                                 ; $74FF: $32
-    ld   [hl], $40                                ; $7500: $36 $40
-    sbc  h                                        ; $7502: $9C
-    ld   c, d                                     ; $7503: $4A
-    ld   c, b                                     ; $7504: $48
-    ld   b, b                                     ; $7505: $40
-    ld   [hl], $9B                                ; $7506: $36 $9B
-    ld   [bc], a                                  ; $7508: $02
-    jr   nc, @+$40                                ; $7509: $30 $3E
-
-    ld   c, [hl]                                  ; $750B: $4E
-    jr   nc, jr_007_754C                          ; $750C: $30 $3E
-
-    ld   b, b                                     ; $750E: $40
-    sbc  h                                        ; $750F: $9C
-    ld   c, [hl]                                  ; $7510: $4E
-    ld   c, b                                     ; $7511: $48
-
-jr_007_7512:
-    ld   b, b                                     ; $7512: $40
-    ld   [hl], $9B                                ; $7513: $36 $9B
-
-jr_007_7515:
-    ld   [bc], a                                  ; $7515: $02
-    inc  l                                        ; $7516: $2C
-    ld   [hl-], a                                 ; $7517: $32
-    ld   c, b                                     ; $7518: $48
-    inc  l                                        ; $7519: $2C
-    ld   [hl-], a                                 ; $751A: $32
-    ld   b, b                                     ; $751B: $40
-    sbc  h                                        ; $751C: $9C
-    ld   c, d                                     ; $751D: $4A
-    ld   c, b                                     ; $751E: $48
-    ld   b, b                                     ; $751F: $40
-    ld   [hl], $28                                ; $7520: $36 $28
-    ld   [hl], $44                                ; $7522: $36 $44
-    ld   c, b                                     ; $7524: $48
-    ld   c, [hl]                                  ; $7525: $4E
-    ld   b, h                                     ; $7526: $44
-    ld   c, b                                     ; $7527: $48
-    ld   d, [hl]                                  ; $7528: $56
-    and  e                                        ; $7529: $A3
-    ld   e, b                                     ; $752A: $58
-
-jr_007_752B:
-    xor  b                                        ; $752B: $A8
-    ld   bc, $9D00                                ; $752C: $01 $00 $9D
-    ld   [hl], b                                  ; $752F: $70
-    nop                                           ; $7530: $00
-    add  c                                        ; $7531: $81
-    and  h                                        ; $7532: $A4
-    ld   c, b                                     ; $7533: $48
-    and  d                                        ; $7534: $A2
-    ld   c, b                                     ; $7535: $48
-    ld   b, h                                     ; $7536: $44
-    ld   b, b                                     ; $7537: $40
-    ld   a, $A4                                   ; $7538: $3E $A4
-    ld   b, b                                     ; $753A: $40
-    and  e                                        ; $753B: $A3
-    ld   bc, $A43A                                ; $753C: $01 $3A $A4
-    ld   c, b                                     ; $753F: $48
-    and  d                                        ; $7540: $A2
-    ld   c, b                                     ; $7541: $48
-    ld   b, h                                     ; $7542: $44
-    ld   b, b                                     ; $7543: $40
-    ld   a, $A4                                   ; $7544: $3E $A4
-    ld   b, b                                     ; $7546: $40
-    and  e                                        ; $7547: $A3
-    ld   bc, $A43A                                ; $7548: $01 $3A $A4
-    ld   c, b                                     ; $754B: $48
-
-jr_007_754C:
-    and  d                                        ; $754C: $A2
-    ld   c, b                                     ; $754D: $48
-    ld   b, h                                     ; $754E: $44
-    ld   b, b                                     ; $754F: $40
-    ld   a, $A4                                   ; $7550: $3E $A4
-    ld   b, b                                     ; $7552: $40
-    and  e                                        ; $7553: $A3
-    ld   bc, $A540                                ; $7554: $01 $40 $A5
-    ld   b, [hl]                                  ; $7557: $46
-    and  d                                        ; $7558: $A2
-    ld   b, b                                     ; $7559: $40
-    ld   a, [hl-]                                 ; $755A: $3A
-    ld   a, $40                                   ; $755B: $3E $40
-    ld   a, $01                                   ; $755D: $3E $01
-    ld   bc, $9D01                                ; $755F: $01 $01 $9D
-    ld   [hl], b                                  ; $7562: $70
-    nop                                           ; $7563: $00
-    add  c                                        ; $7564: $81
-    and  d                                        ; $7565: $A2
-    ld   e, b                                     ; $7566: $58
-    ld   d, d                                     ; $7567: $52
-    ld   d, [hl]                                  ; $7568: $56
-    ld   e, b                                     ; $7569: $58
-    and  e                                        ; $756A: $A3
-    ld   e, d                                     ; $756B: $5A
-    ld   e, h                                     ; $756C: $5C
-    and  d                                        ; $756D: $A2
-    ld   d, [hl]                                  ; $756E: $56
-    ld   c, [hl]                                  ; $756F: $4E
-    ld   d, d                                     ; $7570: $52
-    ld   d, [hl]                                  ; $7571: $56
-    and  e                                        ; $7572: $A3
-    ld   d, d                                     ; $7573: $52
-    ld   bc, $58A2                                ; $7574: $01 $A2 $58
-    ld   d, d                                     ; $7577: $52
-    ld   d, [hl]                                  ; $7578: $56
-    ld   e, b                                     ; $7579: $58
-    and  e                                        ; $757A: $A3
-    ld   e, h                                     ; $757B: $5C
-    and  d                                        ; $757C: $A2
-    ld   h, b                                     ; $757D: $60
-    ld   h, d                                     ; $757E: $62
-    xor  b                                        ; $757F: $A8
-    ld   h, [hl]                                  ; $7580: $66
-    and  e                                        ; $7581: $A3
-    ld   bc, $58A2                                ; $7582: $01 $A2 $58
-    ld   d, d                                     ; $7585: $52
-    ld   d, [hl]                                  ; $7586: $56
-    ld   e, b                                     ; $7587: $58
-    and  h                                        ; $7588: $A4
-    ld   d, [hl]                                  ; $7589: $56
-    and  d                                        ; $758A: $A2
-    ld   d, [hl]                                  ; $758B: $56
-    ld   c, [hl]                                  ; $758C: $4E
-    ld   d, d                                     ; $758D: $52
-    ld   d, [hl]                                  ; $758E: $56
-    and  e                                        ; $758F: $A3
-    ld   d, d                                     ; $7590: $52
-    ld   bc, $46A5                                ; $7591: $01 $A5 $46
-    and  d                                        ; $7594: $A2
-    ld   b, b                                     ; $7595: $40
-    ld   a, [hl-]                                 ; $7596: $3A
-    ld   b, b                                     ; $7597: $40
-    ld   c, b                                     ; $7598: $48
-    ld   b, h                                     ; $7599: $44
-    sbc  l                                        ; $759A: $9D
-    add  h                                        ; $759B: $84
-    nop                                           ; $759C: $00
-    add  c                                        ; $759D: $81
-    and  d                                        ; $759E: $A2
-    ld   e, b                                     ; $759F: $58
-    ld   e, b                                     ; $75A0: $58
-    ld   d, [hl]                                  ; $75A1: $56
-    nop                                           ; $75A2: $00
-    sbc  l                                        ; $75A3: $9D
-    ld   [hl], b                                  ; $75A4: $70
-    nop                                           ; $75A5: $00
-    add  c                                        ; $75A6: $81
-    and  h                                        ; $75A7: $A4
-    ld   c, b                                     ; $75A8: $48
-    and  d                                        ; $75A9: $A2
-    ld   c, b                                     ; $75AA: $48
-    ld   b, h                                     ; $75AB: $44
-    ld   b, b                                     ; $75AC: $40
-    ld   a, $A4                                   ; $75AD: $3E $A4
-    ld   b, b                                     ; $75AF: $40
-    and  e                                        ; $75B0: $A3
-    ld   bc, $A43A                                ; $75B1: $01 $3A $A4
-    ld   c, b                                     ; $75B4: $48
-    and  d                                        ; $75B5: $A2
-    ld   c, b                                     ; $75B6: $48
-    ld   b, h                                     ; $75B7: $44
-    ld   b, b                                     ; $75B8: $40
-    ld   a, $A4                                   ; $75B9: $3E $A4
-    ld   b, b                                     ; $75BB: $40
-    and  e                                        ; $75BC: $A3
-    ld   bc, $A43A                                ; $75BD: $01 $3A $A4
-    ld   c, b                                     ; $75C0: $48
-    and  d                                        ; $75C1: $A2
-    ld   c, b                                     ; $75C2: $48
-    ld   b, h                                     ; $75C3: $44
-    ld   b, b                                     ; $75C4: $40
-    ld   a, $A4                                   ; $75C5: $3E $A4
-    ld   b, b                                     ; $75C7: $40
-    and  e                                        ; $75C8: $A3
-    ld   bc, $A540                                ; $75C9: $01 $40 $A5
-    ld   b, [hl]                                  ; $75CC: $46
-    and  d                                        ; $75CD: $A2
-    ld   b, b                                     ; $75CE: $40
-    ld   a, [hl-]                                 ; $75CF: $3A
-    ld   a, $40                                   ; $75D0: $3E $40
-    ld   a, $01                                   ; $75D2: $3E $01
-    ld   bc, $9D01                                ; $75D4: $01 $01 $9D
-    ld   [hl], b                                  ; $75D7: $70
-    nop                                           ; $75D8: $00
-    add  c                                        ; $75D9: $81
-    and  d                                        ; $75DA: $A2
-    ld   e, b                                     ; $75DB: $58
-    ld   d, d                                     ; $75DC: $52
-    ld   d, [hl]                                  ; $75DD: $56
-    ld   e, b                                     ; $75DE: $58
-    and  e                                        ; $75DF: $A3
-    ld   e, d                                     ; $75E0: $5A
-    ld   e, h                                     ; $75E1: $5C
-    and  d                                        ; $75E2: $A2
-    ld   d, [hl]                                  ; $75E3: $56
-    ld   c, [hl]                                  ; $75E4: $4E
-    ld   d, d                                     ; $75E5: $52
-    ld   d, [hl]                                  ; $75E6: $56
-    and  e                                        ; $75E7: $A3
-    ld   d, d                                     ; $75E8: $52
-    ld   bc, $58A2                                ; $75E9: $01 $A2 $58
-    ld   d, d                                     ; $75EC: $52
-    ld   d, [hl]                                  ; $75ED: $56
-    ld   e, b                                     ; $75EE: $58
-    and  e                                        ; $75EF: $A3
-    ld   e, h                                     ; $75F0: $5C
-    and  d                                        ; $75F1: $A2
-    ld   h, b                                     ; $75F2: $60
-    ld   h, d                                     ; $75F3: $62
-    xor  b                                        ; $75F4: $A8
-    ld   h, [hl]                                  ; $75F5: $66
-    and  e                                        ; $75F6: $A3
-    ld   bc, $58A2                                ; $75F7: $01 $A2 $58
-
-jr_007_75FA:
-    ld   d, d                                     ; $75FA: $52
-    ld   d, [hl]                                  ; $75FB: $56
-    ld   e, b                                     ; $75FC: $58
-    and  h                                        ; $75FD: $A4
-    ld   d, [hl]                                  ; $75FE: $56
-    and  d                                        ; $75FF: $A2
-    ld   d, [hl]                                  ; $7600: $56
-    ld   c, [hl]                                  ; $7601: $4E
-    ld   d, d                                     ; $7602: $52
-    ld   d, [hl]                                  ; $7603: $56
-    and  e                                        ; $7604: $A3
-    ld   d, d                                     ; $7605: $52
-    ld   bc, $46A5                                ; $7606: $01 $A5 $46
-    and  d                                        ; $7609: $A2
-    ld   b, b                                     ; $760A: $40
-    ld   a, [hl-]                                 ; $760B: $3A
-    ld   b, b                                     ; $760C: $40
-    ld   c, b                                     ; $760D: $48
-    ld   b, h                                     ; $760E: $44
-    ld   bc, $0101                                ; $760F: $01 $01 $01
-
-jr_007_7612:
-    nop                                           ; $7612: $00
-    sbc  l                                        ; $7613: $9D
-    and  b                                        ; $7614: $A0
-    nop                                           ; $7615: $00
-    add  c                                        ; $7616: $81
-    and  h                                        ; $7617: $A4
-    ld   c, b                                     ; $7618: $48
-    and  e                                        ; $7619: $A3
-    ld   b, h                                     ; $761A: $44
-    ld   c, b                                     ; $761B: $48
-    and  h                                        ; $761C: $A4
-    ld   b, h                                     ; $761D: $44
-    ld   a, $A4                                   ; $761E: $3E $A4
-    ld   b, b                                     ; $7620: $40
-    and  e                                        ; $7621: $A3
-    ld   a, $40                                   ; $7622: $3E $40
-    and  h                                        ; $7624: $A4
-    ld   a, $A7                                   ; $7625: $3E $A7
-    jr   nc, @-$5C                                ; $7627: $30 $A2
-
-    ld   bc, $3AA4                                ; $7629: $01 $A4 $3A
-    and  e                                        ; $762C: $A3
-    ld   [hl], $3A                                ; $762D: $36 $3A
-    and  h                                        ; $762F: $A4
-    ld   [hl], $36                                ; $7630: $36 $36
-    and  h                                        ; $7632: $A4
-    ld   a, [hl-]                                 ; $7633: $3A
-    ld   a, [hl-]                                 ; $7634: $3A
-    ld   a, [hl-]                                 ; $7635: $3A
-    ld   [hl], $A4                                ; $7636: $36 $A4
-    ld   c, b                                     ; $7638: $48
-    and  e                                        ; $7639: $A3
-    ld   b, h                                     ; $763A: $44
-    ld   c, b                                     ; $763B: $48
-    and  h                                        ; $763C: $A4
-    ld   b, h                                     ; $763D: $44
-    ld   a, $A4                                   ; $763E: $3E $A4
-    ld   b, b                                     ; $7640: $40
-    and  e                                        ; $7641: $A3
-    ld   a, $40                                   ; $7642: $3E $40
-    and  h                                        ; $7644: $A4
-    ld   a, $A7                                   ; $7645: $3E $A7
-    jr   nc, @-$5C                                ; $7647: $30 $A2
-
-    ld   bc, $3AA3                                ; $7649: $01 $A3 $3A
-    ld   [hl], $32                                ; $764C: $36 $32
-    ld   [hl], $3A                                ; $764E: $36 $3A
-    ld   [hl], $32                                ; $7650: $36 $32
-    inc  l                                        ; $7652: $2C
-    and  l                                        ; $7653: $A5
-    jr   c, jr_007_75FA                           ; $7654: $38 $A4
-
-    ld   [hl-], a                                 ; $7656: $32
-    and  e                                        ; $7657: $A3
-    inc  l                                        ; $7658: $2C
-    ld   bc, $B09D                                ; $7659: $01 $9D $B0
-    nop                                           ; $765C: $00
-    add  c                                        ; $765D: $81
-    and  h                                        ; $765E: $A4
-    ld   c, b                                     ; $765F: $48
-    and  e                                        ; $7660: $A3
-    ld   b, h                                     ; $7661: $44
-    ld   c, b                                     ; $7662: $48
-    and  h                                        ; $7663: $A4
-    ld   b, h                                     ; $7664: $44
-    ld   a, $A4                                   ; $7665: $3E $A4
-    ld   b, b                                     ; $7667: $40
-    and  e                                        ; $7668: $A3
-    ld   a, $40                                   ; $7669: $3E $40
-    and  h                                        ; $766B: $A4
-    ld   a, $A7                                   ; $766C: $3E $A7
-    jr   nc, jr_007_7612                          ; $766E: $30 $A2
-
-    ld   bc, $3AA4                                ; $7670: $01 $A4 $3A
-    and  e                                        ; $7673: $A3
-    ld   [hl], $3A                                ; $7674: $36 $3A
-    and  h                                        ; $7676: $A4
-    ld   [hl], $36                                ; $7677: $36 $36
-    and  h                                        ; $7679: $A4
-    ld   a, [hl-]                                 ; $767A: $3A
-    ld   a, [hl-]                                 ; $767B: $3A
-    jr   c, jr_007_76B6                           ; $767C: $38 $38
-
-    sbc  l                                        ; $767E: $9D
-    ret  nz                                       ; $767F: $C0
-
-    nop                                           ; $7680: $00
-    add  c                                        ; $7681: $81
-    and  h                                        ; $7682: $A4
-    ld   [hl], b                                  ; $7683: $70
-    and  e                                        ; $7684: $A3
-    ld   l, [hl]                                  ; $7685: $6E
-    ld   l, d                                     ; $7686: $6A
-    and  h                                        ; $7687: $A4
-    ld   l, [hl]                                  ; $7688: $6E
-    ld   [hl], b                                  ; $7689: $70
-    and  h                                        ; $768A: $A4
-    ld   [hl], h                                  ; $768B: $74
-    and  e                                        ; $768C: $A3
-    ld   [hl], b                                  ; $768D: $70
-    ld   l, [hl]                                  ; $768E: $6E
-    and  h                                        ; $768F: $A4
-    ld   [hl], b                                  ; $7690: $70
-    and  a                                        ; $7691: $A7
-    ld   a, b                                     ; $7692: $78
-    and  d                                        ; $7693: $A2
-    ld   bc, $78A4                                ; $7694: $01 $A4 $78
-    and  e                                        ; $7697: $A3
-    ld   [hl], b                                  ; $7698: $70
-    ld   [hl], h                                  ; $7699: $74
-    and  h                                        ; $769A: $A4
-    ld   a, b                                     ; $769B: $78
-    and  e                                        ; $769C: $A3
-    ld   [hl], b                                  ; $769D: $70
-    ld   [hl], h                                  ; $769E: $74
-    and  l                                        ; $769F: $A5
-    ld   a, b                                     ; $76A0: $78
-    xor  b                                        ; $76A1: $A8
-    ld   a, b                                     ; $76A2: $78
-    and  e                                        ; $76A3: $A3
-    ld   bc, $F09D                                ; $76A4: $01 $9D $F0
-    nop                                           ; $76A7: $00
-    add  c                                        ; $76A8: $81
-    and  h                                        ; $76A9: $A4
-    halt                                          ; $76AA: $76
-    and  e                                        ; $76AB: $A3
-    ld   [hl], h                                  ; $76AC: $74
-    halt                                          ; $76AD: $76
-    and  h                                        ; $76AE: $A4
-    ld   [hl], h                                  ; $76AF: $74
-    ld   l, h                                     ; $76B0: $6C
-    and  h                                        ; $76B1: $A4
-    ld   [hl], b                                  ; $76B2: $70
-    and  e                                        ; $76B3: $A3
-    ld   l, h                                     ; $76B4: $6C
-    ld   [hl], b                                  ; $76B5: $70
-
-jr_007_76B6:
-    and  h                                        ; $76B6: $A4
-    ld   l, h                                     ; $76B7: $6C
-    ld   e, [hl]                                  ; $76B8: $5E
-    and  h                                        ; $76B9: $A4
-    ld   l, b                                     ; $76BA: $68
-    and  e                                        ; $76BB: $A3
-    ld   h, [hl]                                  ; $76BC: $66
-    ld   l, b                                     ; $76BD: $68
-    and  h                                        ; $76BE: $A4
-    ld   h, [hl]                                  ; $76BF: $66
-    ld   e, [hl]                                  ; $76C0: $5E
-    and  e                                        ; $76C1: $A3
-    ld   h, d                                     ; $76C2: $62
-    ld   e, [hl]                                  ; $76C3: $5E
-    ld   e, h                                     ; $76C4: $5C
-    ld   e, [hl]                                  ; $76C5: $5E
-    xor  b                                        ; $76C6: $A8
-    ld   e, h                                     ; $76C7: $5C
-    and  e                                        ; $76C8: $A3
-    ld   bc, $70A4                                ; $76C9: $01 $A4 $70
-    and  e                                        ; $76CC: $A3
-    ld   l, [hl]                                  ; $76CD: $6E
-    ld   [hl], b                                  ; $76CE: $70
-    and  h                                        ; $76CF: $A4
-    ld   l, [hl]                                  ; $76D0: $6E
-    ld   h, [hl]                                  ; $76D1: $66
-    and  h                                        ; $76D2: $A4
-    ld   l, d                                     ; $76D3: $6A
-    and  e                                        ; $76D4: $A3
-    ld   h, [hl]                                  ; $76D5: $66
-    ld   l, d                                     ; $76D6: $6A
-    and  h                                        ; $76D7: $A4
-    ld   h, [hl]                                  ; $76D8: $66
-    and  a                                        ; $76D9: $A7
-    ld   e, b                                     ; $76DA: $58
-    and  d                                        ; $76DB: $A2
-    ld   bc, $62A3                                ; $76DC: $01 $A3 $62
-    ld   h, b                                     ; $76DF: $60
-    ld   e, h                                     ; $76E0: $5C
-    ld   h, b                                     ; $76E1: $60
-    ld   h, d                                     ; $76E2: $62
-    ld   h, b                                     ; $76E3: $60
-    ld   e, h                                     ; $76E4: $5C
-    ld   d, [hl]                                  ; $76E5: $56
-    nop                                           ; $76E6: $00
-    sbc  l                                        ; $76E7: $9D
-    ld   h, d                                     ; $76E8: $62
-    nop                                           ; $76E9: $00
-    add  b                                        ; $76EA: $80
-    and  d                                        ; $76EB: $A2
-    ld   b, h                                     ; $76EC: $44
-    ld   b, h                                     ; $76ED: $44
-    ld   bc, $4444                                ; $76EE: $01 $44 $44
-    ld   bc, $4444                                ; $76F1: $01 $44 $44
-    ld   bc, $4444                                ; $76F4: $01 $44 $44
-    ld   bc, $4444                                ; $76F7: $01 $44 $44
-    ld   bc, $9B44                                ; $76FA: $01 $44 $9B
-    dec  b                                        ; $76FD: $05
-    ld   a, [hl-]                                 ; $76FE: $3A
-    ld   a, [hl-]                                 ; $76FF: $3A
-    ld   bc, $3A9C                                ; $7700: $01 $9C $3A
-    sbc  e                                        ; $7703: $9B
-    dec  b                                        ; $7704: $05
-    ld   b, h                                     ; $7705: $44
-    ld   b, h                                     ; $7706: $44
-    ld   bc, $449C                                ; $7707: $01 $9C $44
-    sbc  e                                        ; $770A: $9B
-    dec  b                                        ; $770B: $05
-    ld   b, b                                     ; $770C: $40
-    ld   b, b                                     ; $770D: $40
-    ld   bc, $409C                                ; $770E: $01 $9C $40
-    sbc  l                                        ; $7711: $9D
-    ld   h, d                                     ; $7712: $62
-    nop                                           ; $7713: $00
-    add  b                                        ; $7714: $80
-    sbc  e                                        ; $7715: $9B
-    dec  b                                        ; $7716: $05
-    inc  l                                        ; $7717: $2C
-    inc  l                                        ; $7718: $2C
-    ld   bc, $2C9C                                ; $7719: $01 $9C $2C
-    sbc  e                                        ; $771C: $9B
-    dec  b                                        ; $771D: $05
-    ld   [hl+], a                                 ; $771E: $22
-    ld   [hl+], a                                 ; $771F: $22
-    ld   bc, $229C                                ; $7720: $01 $9C $22
-    sbc  e                                        ; $7723: $9B
-    dec  b                                        ; $7724: $05
-    inc  l                                        ; $7725: $2C
-    inc  l                                        ; $7726: $2C
-    ld   bc, $2C9C                                ; $7727: $01 $9C $2C
-    sbc  e                                        ; $772A: $9B
-    ld   [bc], a                                  ; $772B: $02
-    jr   z, jr_007_7756                           ; $772C: $28 $28
-
-    ld   bc, $309C                                ; $772E: $01 $9C $30
-    ld   [hl], $A3                                ; $7731: $36 $A3
-    ld   a, $9D                                   ; $7733: $3E $9D
-    ld   h, h                                     ; $7735: $64
-    nop                                           ; $7736: $00
-    add  b                                        ; $7737: $80
-    ld   bc, $01A2                                ; $7738: $01 $A2 $01
-    ld   e, b                                     ; $773B: $58
-    ld   e, b                                     ; $773C: $58
-    ld   d, [hl]                                  ; $773D: $56
-    nop                                           ; $773E: $00
-    sbc  l                                        ; $773F: $9D
-    ld   h, d                                     ; $7740: $62
-    nop                                           ; $7741: $00
-    add  b                                        ; $7742: $80
-    and  d                                        ; $7743: $A2
-    ld   b, h                                     ; $7744: $44
-    ld   b, h                                     ; $7745: $44
-    ld   bc, $4444                                ; $7746: $01 $44 $44
-    ld   bc, $4444                                ; $7749: $01 $44 $44
-    ld   bc, $4444                                ; $774C: $01 $44 $44
-    ld   bc, $4444                                ; $774F: $01 $44 $44
-    ld   bc, $9B44                                ; $7752: $01 $44 $9B
-    dec  b                                        ; $7755: $05
-
-jr_007_7756:
-    ld   a, [hl-]                                 ; $7756: $3A
-    ld   a, [hl-]                                 ; $7757: $3A
-    ld   bc, $3A9C                                ; $7758: $01 $9C $3A
-    sbc  e                                        ; $775B: $9B
-    dec  b                                        ; $775C: $05
-    ld   b, h                                     ; $775D: $44
-    ld   b, h                                     ; $775E: $44
-    ld   bc, $449C                                ; $775F: $01 $9C $44
-    sbc  e                                        ; $7762: $9B
-    dec  b                                        ; $7763: $05
-    ld   a, [hl-]                                 ; $7764: $3A
-    ld   a, [hl-]                                 ; $7765: $3A
-    ld   bc, $3A9C                                ; $7766: $01 $9C $3A
-    inc  l                                        ; $7769: $2C
-    inc  l                                        ; $776A: $2C
-    ld   bc, $049B                                ; $776B: $01 $9B $04
-    inc  l                                        ; $776E: $2C
-    inc  l                                        ; $776F: $2C
-    ld   bc, $2C9C                                ; $7770: $01 $9C $2C
-    sbc  e                                        ; $7773: $9B
-    dec  b                                        ; $7774: $05
-    ld   [hl+], a                                 ; $7775: $22
-    ld   [hl+], a                                 ; $7776: $22
-    ld   bc, $229C                                ; $7777: $01 $9C $22
-    sbc  e                                        ; $777A: $9B
-    dec  b                                        ; $777B: $05
-    inc  l                                        ; $777C: $2C
-    inc  l                                        ; $777D: $2C
-    ld   bc, $2C9C                                ; $777E: $01 $9C $2C
-    sbc  e                                        ; $7781: $9B
-    ld   [bc], a                                  ; $7782: $02
-    ld   [hl+], a                                 ; $7783: $22
-    ld   [hl+], a                                 ; $7784: $22
-    ld   bc, $229C                                ; $7785: $01 $9C $22
-    ld   [hl+], a                                 ; $7788: $22
-    ld   b, h                                     ; $7789: $44
-    ld   c, b                                     ; $778A: $48
-    ld   c, [hl]                                  ; $778B: $4E
-    ld   d, [hl]                                  ; $778C: $56
-    ld   e, h                                     ; $778D: $5C
-    ld   h, b                                     ; $778E: $60
-    ld   h, [hl]                                  ; $778F: $66
-    ld   l, [hl]                                  ; $7790: $6E
-    nop                                           ; $7791: $00
-    sbc  l                                        ; $7792: $9D
-    add  b                                        ; $7793: $80
-    nop                                           ; $7794: $00
-    add  c                                        ; $7795: $81
-    and  a                                        ; $7796: $A7
-    ld   e, b                                     ; $7797: $58
-    and  d                                        ; $7798: $A2
-    ld   e, h                                     ; $7799: $5C
-    ld   bc, $A801                                ; $779A: $01 $01 $A8
-    ld   e, b                                     ; $779D: $58
-    sbc  l                                        ; $779E: $9D
-    sub  h                                        ; $779F: $94
-    nop                                           ; $77A0: $00
-    add  c                                        ; $77A1: $81
-    and  d                                        ; $77A2: $A2
-    ld   bc, $5858                                ; $77A3: $01 $58 $58
-    ld   d, [hl]                                  ; $77A6: $56
-    sbc  l                                        ; $77A7: $9D
-    add  b                                        ; $77A8: $80
-    nop                                           ; $77A9: $00
-    add  c                                        ; $77AA: $81
-    and  a                                        ; $77AB: $A7
-    ld   e, b                                     ; $77AC: $58
-    and  d                                        ; $77AD: $A2
-    ld   h, [hl]                                  ; $77AE: $66
-    ld   bc, $A801                                ; $77AF: $01 $01 $A8
-    ld   e, b                                     ; $77B2: $58
-    sbc  l                                        ; $77B3: $9D
-    sub  h                                        ; $77B4: $94
-    nop                                           ; $77B5: $00
-    add  c                                        ; $77B6: $81
-    and  d                                        ; $77B7: $A2
-    ld   bc, $5858                                ; $77B8: $01 $58 $58
-    ld   d, [hl]                                  ; $77BB: $56
-    sbc  l                                        ; $77BC: $9D
-    add  b                                        ; $77BD: $80
-    nop                                           ; $77BE: $00
-    add  c                                        ; $77BF: $81
-    and  a                                        ; $77C0: $A7
-    ld   e, b                                     ; $77C1: $58
-    and  d                                        ; $77C2: $A2
-    ld   e, h                                     ; $77C3: $5C
-    ld   bc, $A501                                ; $77C4: $01 $01 $A5
-    ld   e, b                                     ; $77C7: $58
-    and  d                                        ; $77C8: $A2
-    ld   bc, $58A1                                ; $77C9: $01 $A1 $58
-    ld   e, h                                     ; $77CC: $5C
-    and  a                                        ; $77CD: $A7
-    ld   h, b                                     ; $77CE: $60
-    and  d                                        ; $77CF: $A2
-    ld   h, d                                     ; $77D0: $62
-    ld   bc, $A801                                ; $77D1: $01 $01 $A8
-    ld   h, [hl]                                  ; $77D4: $66
-    sbc  l                                        ; $77D5: $9D
-    sub  h                                        ; $77D6: $94
-    nop                                           ; $77D7: $00
-    add  c                                        ; $77D8: $81
-    and  d                                        ; $77D9: $A2
-    ld   bc, $5858                                ; $77DA: $01 $58 $58
-    ld   d, [hl]                                  ; $77DD: $56
-    sbc  l                                        ; $77DE: $9D
-    add  b                                        ; $77DF: $80
-    nop                                           ; $77E0: $00
-    add  c                                        ; $77E1: $81
-    and  a                                        ; $77E2: $A7
-    ld   e, b                                     ; $77E3: $58
-    and  d                                        ; $77E4: $A2
-    ld   e, h                                     ; $77E5: $5C
-    ld   bc, $A801                                ; $77E6: $01 $01 $A8
-    ld   e, b                                     ; $77E9: $58
-    sbc  l                                        ; $77EA: $9D
-    sub  h                                        ; $77EB: $94
-    nop                                           ; $77EC: $00
-    add  c                                        ; $77ED: $81
-    and  d                                        ; $77EE: $A2
-    ld   bc, $5858                                ; $77EF: $01 $58 $58
-    ld   d, [hl]                                  ; $77F2: $56
-    sbc  l                                        ; $77F3: $9D
-    add  b                                        ; $77F4: $80
-    nop                                           ; $77F5: $00
-    add  c                                        ; $77F6: $81
-    and  a                                        ; $77F7: $A7
-    ld   e, b                                     ; $77F8: $58
-    and  d                                        ; $77F9: $A2
-    ld   h, [hl]                                  ; $77FA: $66
-    ld   bc, $A801                                ; $77FB: $01 $01 $A8
-    ld   e, b                                     ; $77FE: $58
-    sbc  l                                        ; $77FF: $9D
-    sub  h                                        ; $7800: $94
-    nop                                           ; $7801: $00
-    add  c                                        ; $7802: $81
-    and  d                                        ; $7803: $A2
-    ld   bc, $5858                                ; $7804: $01 $58 $58
-    ld   d, [hl]                                  ; $7807: $56
-    sbc  l                                        ; $7808: $9D
-    add  b                                        ; $7809: $80
-    nop                                           ; $780A: $00
-    add  c                                        ; $780B: $81
-    and  a                                        ; $780C: $A7
-    ld   e, b                                     ; $780D: $58
-    and  d                                        ; $780E: $A2
-    ld   e, h                                     ; $780F: $5C
-    ld   bc, $A801                                ; $7810: $01 $01 $A8
-    ld   h, b                                     ; $7813: $60
-    and  d                                        ; $7814: $A2
-    ld   h, d                                     ; $7815: $62
-    ld   h, b                                     ; $7816: $60
-    ld   e, h                                     ; $7817: $5C
-    ld   d, [hl]                                  ; $7818: $56
-    and  l                                        ; $7819: $A5
-    ld   e, b                                     ; $781A: $58
-    xor  b                                        ; $781B: $A8
-    ld   bc, $01A3                                ; $781C: $01 $A3 $01
-    nop                                           ; $781F: $00
-    sbc  l                                        ; $7820: $9D
-    and  e                                        ; $7821: $A3
-    nop                                           ; $7822: $00
-    add  b                                        ; $7823: $80
-    and  d                                        ; $7824: $A2
-    inc  l                                        ; $7825: $2C
-    ld   [hl-], a                                 ; $7826: $32
-    ld   a, [hl-]                                 ; $7827: $3A
-    ld   b, b                                     ; $7828: $40
-    ld   e, $32                                   ; $7829: $1E $32
-    ld   a, [hl-]                                 ; $782B: $3A
-    ld   a, $28                                   ; $782C: $3E $28
-    jr   nc, jr_007_7866                          ; $782E: $30 $36
-
-    ld   a, $22                                   ; $7830: $3E $22
-    jr   nc, jr_007_786E                          ; $7832: $30 $3A
-
-    ld   b, b                                     ; $7834: $40
-    ld   a, [de]                                  ; $7835: $1A
-    jr   z, jr_007_7872                           ; $7836: $28 $3A
-
-    ld   b, b                                     ; $7838: $40
-    ld   a, [de]                                  ; $7839: $1A
-    ld   b, h                                     ; $783A: $44
-    jr   c, jr_007_787B                           ; $783B: $38 $3E
-
-    jr   z, @+$32                                 ; $783D: $28 $30
-
-    ld   [hl], $3E                                ; $783F: $36 $3E
-    ld   [hl+], a                                 ; $7841: $22
-    jr   nc, jr_007_787E                          ; $7842: $30 $3A
-
-    ld   b, b                                     ; $7844: $40
-    inc  l                                        ; $7845: $2C
-    ld   [hl-], a                                 ; $7846: $32
-    ld   a, [hl-]                                 ; $7847: $3A
-    ld   b, b                                     ; $7848: $40
-    ld   e, $32                                   ; $7849: $1E $32
-    ld   a, [hl-]                                 ; $784B: $3A
-    ld   a, $28                                   ; $784C: $3E $28
-    jr   nc, jr_007_7886                          ; $784E: $30 $36
-
-    ld   a, $28                                   ; $7850: $3E $28
-    ld   a, $36                                   ; $7852: $3E $36
-    jr   nc, jr_007_7870                          ; $7854: $30 $1A
-
-    jr   z, jr_007_788E                           ; $7856: $28 $36
-
-    jr   c, jr_007_789A                           ; $7858: $38 $40
-
-    jr   c, jr_007_788E                           ; $785A: $38 $32
-
-    jr   z, jr_007_7872                           ; $785C: $28 $14
-
-    jr   z, jr_007_7892                           ; $785E: $28 $32
-
-    ld   a, [hl-]                                 ; $7860: $3A
-    ld   e, $2C                                   ; $7861: $1E $2C
-    ld   [hl-], a                                 ; $7863: $32
-    ld   a, [hl-]                                 ; $7864: $3A
-    inc  d                                        ; $7865: $14
-
-jr_007_7866:
-    ld   [hl-], a                                 ; $7866: $32
-    ld   a, [hl-]                                 ; $7867: $3A
-    ld   b, b                                     ; $7868: $40
-    ld   e, $32                                   ; $7869: $1E $32
-    ld   a, [hl-]                                 ; $786B: $3A
-    ld   a, $10                                   ; $786C: $3E $10
-
-jr_007_786E:
-    jr   nc, jr_007_78A6                          ; $786E: $30 $36
-
-jr_007_7870:
-    ld   a, $0A                                   ; $7870: $3E $0A
-
-jr_007_7872:
-    jr   nc, jr_007_78AE                          ; $7872: $30 $3A
-
-    ld   b, b                                     ; $7874: $40
-    ld   a, [de]                                  ; $7875: $1A
-    jr   z, jr_007_78B2                           ; $7876: $28 $3A
-
-    ld   b, b                                     ; $7878: $40
-    ld   a, [de]                                  ; $7879: $1A
-    inc  l                                        ; $787A: $2C
-
-jr_007_787B:
-    jr   c, @+$40                                 ; $787B: $38 $3E
-
-    DB   $10                                      ; $787D: $10
-
-jr_007_787E:
-    jr   nc, jr_007_78B6                          ; $787E: $30 $36
-
-    ld   a, $0A                                   ; $7880: $3E $0A
-    jr   nc, jr_007_78BE                          ; $7882: $30 $3A
-
-    ld   b, b                                     ; $7884: $40
-    inc  d                                        ; $7885: $14
-
-jr_007_7886:
-    ld   [hl-], a                                 ; $7886: $32
-    ld   a, [hl-]                                 ; $7887: $3A
-    ld   b, b                                     ; $7888: $40
-    ld   e, $32                                   ; $7889: $1E $32
-    ld   a, [hl-]                                 ; $788B: $3A
-    ld   a, $10                                   ; $788C: $3E $10
-
-jr_007_788E:
-    jr   nc, @+$38                                ; $788E: $30 $36
-
-    ld   a, $28                                   ; $7890: $3E $28
-
-jr_007_7892:
-    ld   a, $36                                   ; $7892: $3E $36
-    jr   nc, jr_007_78B0                          ; $7894: $30 $1A
-
-    jr   z, @+$38                                 ; $7896: $28 $36
-
-    jr   c, jr_007_78DA                           ; $7898: $38 $40
-
-jr_007_789A:
-    jr   c, @+$34                                 ; $789A: $38 $32
-
-    jr   z, jr_007_78B2                           ; $789C: $28 $14
-
-    jr   z, @+$34                                 ; $789E: $28 $32
-
-    ld   a, [hl-]                                 ; $78A0: $3A
-    ld   e, $2C                                   ; $78A1: $1E $2C
-    ld   [hl-], a                                 ; $78A3: $32
-    ld   a, $00                                   ; $78A4: $3E $00
-
-jr_007_78A6:
-    sbc  l                                        ; $78A6: $9D
-    and  e                                        ; $78A7: $A3
-    nop                                           ; $78A8: $00
-    add  b                                        ; $78A9: $80
-    and  d                                        ; $78AA: $A2
-    DB   $10                                      ; $78AB: $10
-    ld   e, $2C                                   ; $78AC: $1E $2C
-
-jr_007_78AE:
-    jr   nc, jr_007_78E6                          ; $78AE: $30 $36
-
-jr_007_78B0:
-    jr   nc, jr_007_78DA                          ; $78B0: $30 $28
-
-jr_007_78B2:
-    ld   e, $18                                   ; $78B2: $1E $18
-    ld   h, $2C                                   ; $78B4: $26 $2C
-
-jr_007_78B6:
-    ld   [hl], $3E                                ; $78B6: $36 $3E
-    ld   [hl], $2C                                ; $78B8: $36 $2C
-    ld   h, $1A                                   ; $78BA: $26 $1A
-    jr   z, jr_007_78F0                           ; $78BC: $28 $32
-
-jr_007_78BE:
-    ld   a, [hl-]                                 ; $78BE: $3A
-    ld   b, b                                     ; $78BF: $40
-    ld   a, [hl-]                                 ; $78C0: $3A
-    ld   [hl-], a                                 ; $78C1: $32
-    jr   z, jr_007_78DC                           ; $78C2: $28 $18
-
-    inc  l                                        ; $78C4: $2C
-    ld   [hl], $3E                                ; $78C5: $36 $3E
-    ld   [hl+], a                                 ; $78C7: $22
-    jr   z, jr_007_7900                           ; $78C8: $28 $36
-
-    ld   a, $14                                   ; $78CA: $3E $14
-    ld   [hl+], a                                 ; $78CC: $22
-    jr   z, jr_007_7901                           ; $78CD: $28 $32
-
-    ld   b, b                                     ; $78CF: $40
-    ld   [hl-], a                                 ; $78D0: $32
-    jr   z, @+$24                                 ; $78D1: $28 $22
-
-    jr   @+$2A                                    ; $78D3: $18 $28
-
-    inc  l                                        ; $78D5: $2C
-    ld   [hl], $3E                                ; $78D6: $36 $3E
-    ld   [hl], $2C                                ; $78D8: $36 $2C
-
-jr_007_78DA:
-    jr   z, jr_007_78F8                           ; $78DA: $28 $1C
-
-jr_007_78DC:
-    jr   z, @+$32                                 ; $78DC: $28 $30
-
-    ld   a, [hl-]                                 ; $78DE: $3A
-    ld   [hl+], a                                 ; $78DF: $22
-    jr   z, @+$32                                 ; $78E0: $28 $30
-
-    inc  [hl]                                     ; $78E2: $34
-    ld   e, $28                                   ; $78E3: $1E $28
-    ld   [hl-], a                                 ; $78E5: $32
-
-jr_007_78E6:
-    ld   a, [hl-]                                 ; $78E6: $3A
-    ld   a, $36                                   ; $78E7: $3E $36
-    ld   [hl-], a                                 ; $78E9: $32
-    inc  l                                        ; $78EA: $2C
-    DB   $10                                      ; $78EB: $10
-    ld   e, $2C                                   ; $78EC: $1E $2C
-    jr   nc, jr_007_7926                          ; $78EE: $30 $36
-
-jr_007_78F0:
-    jr   nc, jr_007_791A                          ; $78F0: $30 $28
-
-    ld   e, $18                                   ; $78F2: $1E $18
-    ld   h, $2C                                   ; $78F4: $26 $2C
-    ld   [hl], $3E                                ; $78F6: $36 $3E
-
-jr_007_78F8:
-    ld   [hl], $2C                                ; $78F8: $36 $2C
-    ld   h, $1A                                   ; $78FA: $26 $1A
-    jr   z, jr_007_7930                           ; $78FC: $28 $32
-
-    ld   a, [hl-]                                 ; $78FE: $3A
-    ld   b, b                                     ; $78FF: $40
-
-jr_007_7900:
-    ld   a, [hl-]                                 ; $7900: $3A
-
-jr_007_7901:
-    ld   [hl-], a                                 ; $7901: $32
-    jr   z, jr_007_791C                           ; $7902: $28 $18
-
-    inc  l                                        ; $7904: $2C
-    ld   [hl], $3E                                ; $7905: $36 $3E
-    ld   [hl+], a                                 ; $7907: $22
-    jr   z, jr_007_7940                           ; $7908: $28 $36
-
-    ld   a, $14                                   ; $790A: $3E $14
-    ld   [hl+], a                                 ; $790C: $22
-    jr   z, jr_007_7941                           ; $790D: $28 $32
-
-    ld   b, b                                     ; $790F: $40
-    ld   [hl-], a                                 ; $7910: $32
-    jr   z, @+$24                                 ; $7911: $28 $22
-
-    ld   e, $28                                   ; $7913: $1E $28
-    ld   [hl-], a                                 ; $7915: $32
-    ld   a, [hl-]                                 ; $7916: $3A
-    ld   a, $36                                   ; $7917: $3E $36
-    ld   [hl-], a                                 ; $7919: $32
-
-jr_007_791A:
-    inc  l                                        ; $791A: $2C
-    inc  c                                        ; $791B: $0C
-
-jr_007_791C:
-    ld   a, [de]                                  ; $791C: $1A
-    jr   z, jr_007_794D                           ; $791D: $28 $2E
-
-    jr   c, jr_007_794F                           ; $791F: $38 $2E
-
-    jr   z, @+$22                                 ; $7921: $28 $20
-
-    ld   b, $14                                   ; $7923: $06 $14
-    ld   [hl+], a                                 ; $7925: $22
-
-jr_007_7926:
-    jr   z, jr_007_795A                           ; $7926: $28 $32
-
-    inc  l                                        ; $7928: $2C
-    ld   h, $1E                                   ; $7929: $26 $1E
-    DB   $10                                      ; $792B: $10
-    ld   e, $2C                                   ; $792C: $1E $2C
-    jr   nc, jr_007_7966                          ; $792E: $30 $36
-
-jr_007_7930:
-    jr   nc, jr_007_795A                          ; $7930: $30 $28
-
-    ld   e, $18                                   ; $7932: $1E $18
-    ld   h, $2C                                   ; $7934: $26 $2C
-    ld   [hl], $3E                                ; $7936: $36 $3E
-    ld   [hl], $2C                                ; $7938: $36 $2C
-    ld   h, $1A                                   ; $793A: $26 $1A
-    jr   z, jr_007_7970                           ; $793C: $28 $32
-
-    ld   a, [hl-]                                 ; $793E: $3A
-    ld   b, b                                     ; $793F: $40
-
-jr_007_7940:
-    ld   a, [hl-]                                 ; $7940: $3A
-
-jr_007_7941:
-    ld   [hl-], a                                 ; $7941: $32
-    jr   z, jr_007_795C                           ; $7942: $28 $18
-
-    inc  l                                        ; $7944: $2C
-    ld   [hl], $3E                                ; $7945: $36 $3E
-    ld   [hl+], a                                 ; $7947: $22
-    jr   z, @+$38                                 ; $7948: $28 $36
-
-    ld   a, $14                                   ; $794A: $3E $14
-    ld   [hl+], a                                 ; $794C: $22
-
-jr_007_794D:
-    jr   z, jr_007_7981                           ; $794D: $28 $32
-
-jr_007_794F:
-    ld   b, b                                     ; $794F: $40
-    ld   [hl-], a                                 ; $7950: $32
-    jr   z, jr_007_7975                           ; $7951: $28 $22
-
-    jr   jr_007_797D                              ; $7953: $18 $28
-
-    inc  l                                        ; $7955: $2C
-    ld   [hl], $3E                                ; $7956: $36 $3E
-    ld   [hl], $2C                                ; $7958: $36 $2C
-
-jr_007_795A:
-    jr   z, jr_007_7978                           ; $795A: $28 $1C
-
-jr_007_795C:
-    jr   z, jr_007_798E                           ; $795C: $28 $30
-
-    ld   a, [hl-]                                 ; $795E: $3A
-    ld   [hl+], a                                 ; $795F: $22
-    jr   z, jr_007_7992                           ; $7960: $28 $30
-
-    inc  [hl]                                     ; $7962: $34
-    ld   a, [de]                                  ; $7963: $1A
-    jr   z, jr_007_7992                           ; $7964: $28 $2C
-
-jr_007_7966:
-    jr   c, @+$1A                                 ; $7966: $38 $18
-
-    ld   h, $2C                                   ; $7968: $26 $2C
-    jr   c, @-$61                                 ; $796A: $38 $9D
-
-    or   e                                        ; $796C: $B3
-    nop                                           ; $796D: $00
-    add  b                                        ; $796E: $80
-    ld   [hl+], a                                 ; $796F: $22
-
-jr_007_7970:
-    jr   z, jr_007_79A2                           ; $7970: $28 $30
-
-    ld   a, [hl-]                                 ; $7972: $3A
-    ld   b, b                                     ; $7973: $40
-    ld   a, [hl-]                                 ; $7974: $3A
-
-jr_007_7975:
-    jr   nc, jr_007_799F                          ; $7975: $30 $28
-
-    ld   [hl+], a                                 ; $7977: $22
-
-jr_007_7978:
-    inc  l                                        ; $7978: $2C
-    ld   [hl-], a                                 ; $7979: $32
-    ld   a, [hl-]                                 ; $797A: $3A
-    ld   b, h                                     ; $797B: $44
-    ld   a, [hl-]                                 ; $797C: $3A
-
-jr_007_797D:
-    ld   [hl-], a                                 ; $797D: $32
-    inc  l                                        ; $797E: $2C
-    jr   nz, jr_007_79AD                          ; $797F: $20 $2C
-
-jr_007_7981:
-    ld   [hl-], a                                 ; $7981: $32
-    ld   a, $44                                   ; $7982: $3E $44
-    ld   a, $38                                   ; $7984: $3E $38
-    ld   [hl-], a                                 ; $7986: $32
-    ld   e, $28                                   ; $7987: $1E $28
-    jr   nc, @+$38                                ; $7989: $30 $36
-
-    ld   b, b                                     ; $798B: $40
-    ld   [hl], $30                                ; $798C: $36 $30
-
-jr_007_798E:
-    jr   z, jr_007_79AC                           ; $798E: $28 $1C
-
-    jr   z, jr_007_79C2                           ; $7990: $28 $30
-
-jr_007_7992:
-    ld   a, [hl-]                                 ; $7992: $3A
-    ld   b, b                                     ; $7993: $40
-    ld   a, [hl-]                                 ; $7994: $3A
-    jr   nc, @+$2A                                ; $7995: $30 $28
-
-    ld   [hl+], a                                 ; $7997: $22
-    inc  l                                        ; $7998: $2C
-    inc  [hl]                                     ; $7999: $34
-    ld   b, b                                     ; $799A: $40
-    ld   c, b                                     ; $799B: $48
-    ld   b, b                                     ; $799C: $40
-    inc  [hl]                                     ; $799D: $34
-    inc  l                                        ; $799E: $2C
-
-jr_007_799F:
-    jr   @+$28                                    ; $799F: $18 $26
-
-    inc  l                                        ; $79A1: $2C
-
-jr_007_79A2:
-    inc  [hl]                                     ; $79A2: $34
-    ld   a, [hl-]                                 ; $79A3: $3A
-    inc  [hl]                                     ; $79A4: $34
-    inc  l                                        ; $79A5: $2C
-    ld   h, $18                                   ; $79A6: $26 $18
-    ld   h, $2C                                   ; $79A8: $26 $2C
-    jr   nc, jr_007_79EA                          ; $79AA: $30 $3E
-
-jr_007_79AC:
-    ld   b, b                                     ; $79AC: $40
-
-jr_007_79AD:
-    ld   b, h                                     ; $79AD: $44
-    ld   c, b                                     ; $79AE: $48
-    sbc  l                                        ; $79AF: $9D
-    jp   $8000                                    ; $79B0: $C3 $00 $80
-
-
-    DB   $10                                      ; $79B3: $10
-    ld   e, $2C                                   ; $79B4: $1E $2C
-    ld   l, $3C                                   ; $79B6: $2E $3C
-    ld   l, $2C                                   ; $79B8: $2E $2C
-    ld   e, $0C                                   ; $79BA: $1E $0C
-    ld   e, $2C                                   ; $79BC: $1E $2C
-    ld   [hl], $3C                                ; $79BE: $36 $3C
-    ld   [hl], $2C                                ; $79C0: $36 $2C
-
-jr_007_79C2:
-    ld   e, $08                                   ; $79C2: $1E $08
-    ld   d, $28                                   ; $79C4: $16 $28
-    ld   l, $38                                   ; $79C6: $2E $38
-    ld   l, $28                                   ; $79C8: $2E $28
-    ld   d, $06                                   ; $79CA: $16 $06
-    ld   e, $24                                   ; $79CC: $1E $24
-    ld   l, $36                                   ; $79CE: $2E $36
-    ld   l, $24                                   ; $79D0: $2E $24
-    ld   e, $02                                   ; $79D2: $1E $02
-    ld   a, [de]                                  ; $79D4: $1A
-    jr   z, @+$34                                 ; $79D5: $28 $32
-
-    jr   c, jr_007_7A0B                           ; $79D7: $38 $32
-
-    jr   z, @+$22                                 ; $79D9: $28 $20
-
-    ld   b, $1E                                   ; $79DB: $06 $1E
-    inc  h                                        ; $79DD: $24
-    ld   l, $36                                   ; $79DE: $2E $36
-    ld   l, $24                                   ; $79E0: $2E $24
-    ld   e, $10                                   ; $79E2: $1E $10
-    jr   z, jr_007_7A18                           ; $79E4: $28 $32
-
-    ld   a, [hl-]                                 ; $79E6: $3A
-    ld   b, [hl]                                  ; $79E7: $46
-    ld   a, [hl-]                                 ; $79E8: $3A
-    ld   [hl-], a                                 ; $79E9: $32
-
-jr_007_79EA:
-    jr   z, jr_007_79F2                           ; $79EA: $28 $06
-
-    inc  l                                        ; $79EC: $2C
-    ld   [hl-], a                                 ; $79ED: $32
-    ld   a, [hl-]                                 ; $79EE: $3A
-    ld   b, h                                     ; $79EF: $44
-    ld   a, $32                                   ; $79F0: $3E $32
-
-jr_007_79F2:
-    ld   [hl], $9D                                ; $79F2: $36 $9D
-    or   e                                        ; $79F4: $B3
-    nop                                           ; $79F5: $00
-    add  b                                        ; $79F6: $80
-    DB   $10                                      ; $79F7: $10
-    ld   e, $2C                                   ; $79F8: $1E $2C
-    jr   nc, @+$38                                ; $79FA: $30 $36
-
-    jr   nc, jr_007_7A26                          ; $79FC: $30 $28
-
-    ld   e, $18                                   ; $79FE: $1E $18
-    ld   h, $2C                                   ; $7A00: $26 $2C
-    ld   [hl], $3E                                ; $7A02: $36 $3E
-    ld   [hl], $2C                                ; $7A04: $36 $2C
-    ld   h, $1A                                   ; $7A06: $26 $1A
-    jr   z, @+$34                                 ; $7A08: $28 $32
-
-    ld   a, [hl-]                                 ; $7A0A: $3A
-
-jr_007_7A0B:
-    ld   b, b                                     ; $7A0B: $40
-    ld   a, [hl-]                                 ; $7A0C: $3A
-    ld   [hl-], a                                 ; $7A0D: $32
-    jr   z, jr_007_7A28                           ; $7A0E: $28 $18
-
-    inc  l                                        ; $7A10: $2C
-    ld   [hl], $3E                                ; $7A11: $36 $3E
-    ld   [hl+], a                                 ; $7A13: $22
-    jr   z, @+$38                                 ; $7A14: $28 $36
-
-    ld   a, $14                                   ; $7A16: $3E $14
-
-jr_007_7A18:
-    ld   [hl+], a                                 ; $7A18: $22
-    jr   z, jr_007_7A4D                           ; $7A19: $28 $32
-
-    ld   b, b                                     ; $7A1B: $40
-    ld   [hl-], a                                 ; $7A1C: $32
-    jr   z, jr_007_7A41                           ; $7A1D: $28 $22
-
-    ld   e, $28                                   ; $7A1F: $1E $28
-    ld   [hl-], a                                 ; $7A21: $32
-    ld   a, [hl-]                                 ; $7A22: $3A
-    ld   a, $36                                   ; $7A23: $3E $36
-    ld   [hl-], a                                 ; $7A25: $32
-
-jr_007_7A26:
-    inc  l                                        ; $7A26: $2C
-    nop                                           ; $7A27: $00
-
-jr_007_7A28:
-    sbc  l                                        ; $7A28: $9D
-    ld   d, c                                     ; $7A29: $51
-    ld   a, a                                     ; $7A2A: $7F
-    ld   hl, $01A5                                ; $7A2B: $21 $A5 $01
-    ld   bc, $0101                                ; $7A2E: $01 $01 $01
-    ld   bc, $0101                                ; $7A31: $01 $01 $01
-    ld   bc, $01A5                                ; $7A34: $01 $A5 $01
-    ld   bc, $0101                                ; $7A37: $01 $01 $01
-    ld   bc, $0101                                ; $7A3A: $01 $01 $01
-    ld   bc, $9D00                                ; $7A3D: $01 $00 $9D
-    ld   d, c                                     ; $7A40: $51
-
-jr_007_7A41:
-    ld   a, a                                     ; $7A41: $7F
-    ld   h, c                                     ; $7A42: $61
-    xor  b                                        ; $7A43: $A8
-    ld   bc, $01A5                                ; $7A44: $01 $A5 $01
-    ld   bc, $0101                                ; $7A47: $01 $01 $01
-    ld   bc, $A501                                ; $7A4A: $01 $01 $A5
-
-jr_007_7A4D:
-    ld   bc, $0101                                ; $7A4D: $01 $01 $01
-    ld   bc, $0101                                ; $7A50: $01 $01 $01
-    ld   bc, $0001                                ; $7A53: $01 $01 $00
-    sbc  l                                        ; $7A56: $9D
-    ld   d, c                                     ; $7A57: $51
-    ld   a, a                                     ; $7A58: $7F
-    ld   b, c                                     ; $7A59: $41
-    and  l                                        ; $7A5A: $A5
-    ld   l, d                                     ; $7A5B: $6A
-    ld   l, d                                     ; $7A5C: $6A
-    ld   h, [hl]                                  ; $7A5D: $66
-    ld   h, [hl]                                  ; $7A5E: $66
-    ld   h, d                                     ; $7A5F: $62
-    ld   h, d                                     ; $7A60: $62
-    and  a                                        ; $7A61: $A7
-    ld   h, [hl]                                  ; $7A62: $66
-    and  d                                        ; $7A63: $A2
-    ld   l, d                                     ; $7A64: $6A
-    ld   bc, $A801                                ; $7A65: $01 $01 $A8
-    ld   l, [hl]                                  ; $7A68: $6E
-    and  h                                        ; $7A69: $A4
-    ld   bc, $6AA5                                ; $7A6A: $01 $A5 $6A
-    ld   l, d                                     ; $7A6D: $6A
-    ld   h, [hl]                                  ; $7A6E: $66
-    ld   h, [hl]                                  ; $7A6F: $66
-    and  a                                        ; $7A70: $A7
-    ld   h, d                                     ; $7A71: $62
-    and  d                                        ; $7A72: $A2
-    ld   h, d                                     ; $7A73: $62
-    ld   bc, $A801                                ; $7A74: $01 $01 $A8
-    ld   h, [hl]                                  ; $7A77: $66
-    and  d                                        ; $7A78: $A2
-    ld   l, d                                     ; $7A79: $6A
-    ld   h, [hl]                                  ; $7A7A: $66
-    ld   h, d                                     ; $7A7B: $62
-    ld   e, h                                     ; $7A7C: $5C
-    and  l                                        ; $7A7D: $A5
-    ld   h, b                                     ; $7A7E: $60
-    xor  b                                        ; $7A7F: $A8
-    ld   bc, $419D                                ; $7A80: $01 $9D $41
-    ld   a, a                                     ; $7A83: $7F
-    ld   b, c                                     ; $7A84: $41
-    and  e                                        ; $7A85: $A3
-    ld   e, b                                     ; $7A86: $58
-    nop                                           ; $7A87: $00
-    sbc  l                                        ; $7A88: $9D
-    ld   b, c                                     ; $7A89: $41
-    ld   a, a                                     ; $7A8A: $7F
-    ld   b, c                                     ; $7A8B: $41
-    and  h                                        ; $7A8C: $A4
-    ld   h, [hl]                                  ; $7A8D: $66
-    and  d                                        ; $7A8E: $A2
-    ld   h, [hl]                                  ; $7A8F: $66
-    ld   h, d                                     ; $7A90: $62
-    ld   h, b                                     ; $7A91: $60
-    ld   e, h                                     ; $7A92: $5C
-    and  h                                        ; $7A93: $A4
-    ld   h, b                                     ; $7A94: $60
-    and  e                                        ; $7A95: $A3
-    ld   bc, $A458                                ; $7A96: $01 $58 $A4
-    ld   h, [hl]                                  ; $7A99: $66
-    and  d                                        ; $7A9A: $A2
-    ld   h, [hl]                                  ; $7A9B: $66
-    ld   h, d                                     ; $7A9C: $62
-    ld   h, b                                     ; $7A9D: $60
-    ld   e, h                                     ; $7A9E: $5C
-    and  h                                        ; $7A9F: $A4
-    ld   h, b                                     ; $7AA0: $60
-    and  e                                        ; $7AA1: $A3
-    ld   bc, $A458                                ; $7AA2: $01 $58 $A4
-    ld   h, [hl]                                  ; $7AA5: $66
-    and  d                                        ; $7AA6: $A2
-    ld   h, [hl]                                  ; $7AA7: $66
-    ld   h, d                                     ; $7AA8: $62
-    ld   h, b                                     ; $7AA9: $60
-    ld   e, h                                     ; $7AAA: $5C
-    and  h                                        ; $7AAB: $A4
-    ld   h, b                                     ; $7AAC: $60
-    and  e                                        ; $7AAD: $A3
-    ld   bc, $A458                                ; $7AAE: $01 $58 $A4
-    ld   l, h                                     ; $7AB1: $6C
-    and  d                                        ; $7AB2: $A2
-    ld   l, h                                     ; $7AB3: $6C
-    ld   l, b                                     ; $7AB4: $68
-    ld   h, [hl]                                  ; $7AB5: $66
-    ld   h, d                                     ; $7AB6: $62
-    and  h                                        ; $7AB7: $A4
-    ld   h, [hl]                                  ; $7AB8: $66
-    and  e                                        ; $7AB9: $A3
-    ld   bc, $58A3                                ; $7ABA: $01 $A3 $58
-    and  h                                        ; $7ABD: $A4
-    ld   h, [hl]                                  ; $7ABE: $66
-    and  d                                        ; $7ABF: $A2
-    ld   h, [hl]                                  ; $7AC0: $66
-    ld   h, d                                     ; $7AC1: $62
-    ld   h, b                                     ; $7AC2: $60
-    ld   e, h                                     ; $7AC3: $5C
-    and  h                                        ; $7AC4: $A4
-    ld   h, b                                     ; $7AC5: $60
-    and  e                                        ; $7AC6: $A3
-    ld   bc, $A458                                ; $7AC7: $01 $58 $A4
-    ld   h, [hl]                                  ; $7ACA: $66
-    and  d                                        ; $7ACB: $A2
-    ld   h, [hl]                                  ; $7ACC: $66
-    ld   h, d                                     ; $7ACD: $62
-    ld   h, b                                     ; $7ACE: $60
-    ld   e, h                                     ; $7ACF: $5C
-    and  h                                        ; $7AD0: $A4
-    ld   h, b                                     ; $7AD1: $60
-    and  e                                        ; $7AD2: $A3
-    ld   bc, $A458                                ; $7AD3: $01 $58 $A4
-    ld   h, [hl]                                  ; $7AD6: $66
-    and  d                                        ; $7AD7: $A2
-    ld   h, [hl]                                  ; $7AD8: $66
-    ld   h, d                                     ; $7AD9: $62
-    ld   h, b                                     ; $7ADA: $60
-    ld   e, h                                     ; $7ADB: $5C
-    and  h                                        ; $7ADC: $A4
-    ld   h, b                                     ; $7ADD: $60
-    and  e                                        ; $7ADE: $A3
-    ld   bc, $A458                                ; $7ADF: $01 $58 $A4
-    ld   l, h                                     ; $7AE2: $6C
-    and  d                                        ; $7AE3: $A2
-    ld   l, h                                     ; $7AE4: $6C
-    ld   l, b                                     ; $7AE5: $68
-    ld   h, [hl]                                  ; $7AE6: $66
-    ld   h, d                                     ; $7AE7: $62
-    xor  b                                        ; $7AE8: $A8
-    ld   h, [hl]                                  ; $7AE9: $66
-    and  e                                        ; $7AEA: $A3
-    ld   bc, $9D00                                ; $7AEB: $01 $00 $9D
-    ld   b, c                                     ; $7AEE: $41
-    ld   a, a                                     ; $7AEF: $7F
-    ld   hl, $70A4                                ; $7AF0: $21 $A4 $70
-    and  e                                        ; $7AF3: $A3
-    ld   l, [hl]                                  ; $7AF4: $6E
-    ld   [hl], b                                  ; $7AF5: $70
-    and  h                                        ; $7AF6: $A4
-    ld   l, [hl]                                  ; $7AF7: $6E
-    ld   h, [hl]                                  ; $7AF8: $66
-    and  h                                        ; $7AF9: $A4
-    ld   l, d                                     ; $7AFA: $6A
-    and  e                                        ; $7AFB: $A3
-    ld   h, [hl]                                  ; $7AFC: $66
-    ld   l, d                                     ; $7AFD: $6A
-    and  h                                        ; $7AFE: $A4
-    ld   h, [hl]                                  ; $7AFF: $66
-    and  a                                        ; $7B00: $A7
-    ld   e, b                                     ; $7B01: $58
-    and  d                                        ; $7B02: $A2
-    ld   bc, $62A4                                ; $7B03: $01 $A4 $62
-    and  e                                        ; $7B06: $A3
-    ld   h, b                                     ; $7B07: $60
-    ld   h, d                                     ; $7B08: $62
-    and  h                                        ; $7B09: $A4
-    ld   h, b                                     ; $7B0A: $60
-    ld   e, b                                     ; $7B0B: $58
-    and  e                                        ; $7B0C: $A3
-    ld   e, h                                     ; $7B0D: $5C
-    ld   e, b                                     ; $7B0E: $58
-    ld   d, [hl]                                  ; $7B0F: $56
-    ld   e, b                                     ; $7B10: $58
-    xor  b                                        ; $7B11: $A8
-    ld   e, h                                     ; $7B12: $5C
-    and  e                                        ; $7B13: $A3
-    ld   bc, $70A4                                ; $7B14: $01 $A4 $70
-    and  e                                        ; $7B17: $A3
-    ld   l, [hl]                                  ; $7B18: $6E
-    ld   [hl], b                                  ; $7B19: $70
-    and  h                                        ; $7B1A: $A4
-    ld   l, [hl]                                  ; $7B1B: $6E
-    ld   h, [hl]                                  ; $7B1C: $66
-    and  h                                        ; $7B1D: $A4
-    ld   l, d                                     ; $7B1E: $6A
-    and  e                                        ; $7B1F: $A3
-    ld   h, [hl]                                  ; $7B20: $66
-    ld   l, d                                     ; $7B21: $6A
-    and  h                                        ; $7B22: $A4
-    ld   h, [hl]                                  ; $7B23: $66
-    and  a                                        ; $7B24: $A7
-    ld   e, b                                     ; $7B25: $58
-    and  d                                        ; $7B26: $A2
-    ld   bc, $62A3                                ; $7B27: $01 $A3 $62
-    ld   h, b                                     ; $7B2A: $60
-    ld   e, h                                     ; $7B2B: $5C
-    ld   h, b                                     ; $7B2C: $60
-    ld   h, d                                     ; $7B2D: $62
-    ld   h, b                                     ; $7B2E: $60
-    ld   e, h                                     ; $7B2F: $5C
-    ld   d, [hl]                                  ; $7B30: $56
-    and  l                                        ; $7B31: $A5
-    ld   e, b                                     ; $7B32: $58
-    xor  b                                        ; $7B33: $A8
-    ld   e, b                                     ; $7B34: $58
-    and  e                                        ; $7B35: $A3
-    ld   bc, $70A4                                ; $7B36: $01 $A4 $70
-    and  e                                        ; $7B39: $A3
-    ld   l, [hl]                                  ; $7B3A: $6E
-    ld   [hl], b                                  ; $7B3B: $70
-    and  h                                        ; $7B3C: $A4
-    ld   l, [hl]                                  ; $7B3D: $6E
-    ld   h, [hl]                                  ; $7B3E: $66
-    and  h                                        ; $7B3F: $A4
-    ld   l, d                                     ; $7B40: $6A
-    and  e                                        ; $7B41: $A3
-    ld   h, [hl]                                  ; $7B42: $66
-    ld   l, d                                     ; $7B43: $6A
-    and  h                                        ; $7B44: $A4
-    ld   h, [hl]                                  ; $7B45: $66
-    and  a                                        ; $7B46: $A7
-    ld   e, b                                     ; $7B47: $58
-    and  d                                        ; $7B48: $A2
-    ld   bc, $62A4                                ; $7B49: $01 $A4 $62
-    and  e                                        ; $7B4C: $A3
-    ld   h, b                                     ; $7B4D: $60
-    ld   h, d                                     ; $7B4E: $62
-    and  h                                        ; $7B4F: $A4
-    ld   h, b                                     ; $7B50: $60
-    ld   e, b                                     ; $7B51: $58
-    and  e                                        ; $7B52: $A3
-    ld   h, b                                     ; $7B53: $60
-    ld   e, h                                     ; $7B54: $5C
-    ld   e, d                                     ; $7B55: $5A
-    ld   e, h                                     ; $7B56: $5C
-    and  h                                        ; $7B57: $A4
-    ld   [hl], b                                  ; $7B58: $70
-    and  a                                        ; $7B59: $A7
-    ld   l, [hl]                                  ; $7B5A: $6E
-    and  d                                        ; $7B5B: $A2
-    ld   bc, $419D                                ; $7B5C: $01 $9D $41
-    ld   a, a                                     ; $7B5F: $7F
-    ld   b, c                                     ; $7B60: $41
-    and  h                                        ; $7B61: $A4
-    ld   h, b                                     ; $7B62: $60
-    and  e                                        ; $7B63: $A3
-    ld   e, h                                     ; $7B64: $5C
-    ld   e, b                                     ; $7B65: $58
-    and  h                                        ; $7B66: $A4
-    ld   e, h                                     ; $7B67: $5C
-    and  e                                        ; $7B68: $A3
-    ld   e, h                                     ; $7B69: $5C
-    ld   h, b                                     ; $7B6A: $60
-    and  h                                        ; $7B6B: $A4
-    ld   h, d                                     ; $7B6C: $62
-    and  e                                        ; $7B6D: $A3
-    ld   h, b                                     ; $7B6E: $60
-    ld   e, h                                     ; $7B6F: $5C
-    and  h                                        ; $7B70: $A4
-    ld   h, b                                     ; $7B71: $60
-    and  a                                        ; $7B72: $A7
-    ld   h, [hl]                                  ; $7B73: $66
-    and  d                                        ; $7B74: $A2
-    ld   bc, $01A3                                ; $7B75: $01 $A3 $01
-    ld   h, b                                     ; $7B78: $60
-    and  h                                        ; $7B79: $A4
-    ld   l, d                                     ; $7B7A: $6A
-    and  d                                        ; $7B7B: $A2
-    ld   l, d                                     ; $7B7C: $6A
-    ld   bc, $64A3                                ; $7B7D: $01 $A3 $64
-    and  h                                        ; $7B80: $A4
-    ld   l, d                                     ; $7B81: $6A
-    and  d                                        ; $7B82: $A2
-    ld   l, d                                     ; $7B83: $6A
-    ld   bc, $5CA3                                ; $7B84: $01 $A3 $5C
-    ld   h, h                                     ; $7B87: $64
-    ld   l, d                                     ; $7B88: $6A
-    xor  b                                        ; $7B89: $A8
-    ld   l, b                                     ; $7B8A: $68
-    and  e                                        ; $7B8B: $A3
-    ld   bc, $7EA4                                ; $7B8C: $01 $A4 $7E
-    and  e                                        ; $7B8F: $A3
-    ld   a, d                                     ; $7B90: $7A
-    ld   a, [hl]                                  ; $7B91: $7E
-    and  h                                        ; $7B92: $A4
-    ld   a, d                                     ; $7B93: $7A
-    ld   [hl], h                                  ; $7B94: $74
-    and  h                                        ; $7B95: $A4
-    halt                                          ; $7B96: $76
-    and  e                                        ; $7B97: $A3
-    ld   [hl], h                                  ; $7B98: $74
-    halt                                          ; $7B99: $76
-    and  h                                        ; $7B9A: $A4
-    ld   [hl], h                                  ; $7B9B: $74
-    ld   h, [hl]                                  ; $7B9C: $66
-    and  h                                        ; $7B9D: $A4
-    ld   [hl], b                                  ; $7B9E: $70
-    and  e                                        ; $7B9F: $A3
-    ld   l, h                                     ; $7BA0: $6C
-    ld   [hl], b                                  ; $7BA1: $70
-    and  h                                        ; $7BA2: $A4
-    ld   l, h                                     ; $7BA3: $6C
-    ld   l, h                                     ; $7BA4: $6C
-    and  l                                        ; $7BA5: $A5
-    ld   l, d                                     ; $7BA6: $6A
-    sbc  l                                        ; $7BA7: $9D
-    ld   d, c                                     ; $7BA8: $51
-    ld   a, a                                     ; $7BA9: $7F
-    ld   hl, $70A3                                ; $7BAA: $21 $A3 $70
-    ld   l, [hl]                                  ; $7BAD: $6E
-    ld   l, d                                     ; $7BAE: $6A
-    ld   l, [hl]                                  ; $7BAF: $6E
-    sbc  l                                        ; $7BB0: $9D
-    ld   b, c                                     ; $7BB1: $41
-    ld   a, a                                     ; $7BB2: $7F
-    ld   b, c                                     ; $7BB3: $41
-    and  h                                        ; $7BB4: $A4
-    ld   a, b                                     ; $7BB5: $78
-    and  e                                        ; $7BB6: $A3
-    ld   [hl], h                                  ; $7BB7: $74
-    ld   a, b                                     ; $7BB8: $78
-    and  h                                        ; $7BB9: $A4
-    ld   [hl], h                                  ; $7BBA: $74
-    ld   l, [hl]                                  ; $7BBB: $6E
-    and  h                                        ; $7BBC: $A4
-    ld   [hl], b                                  ; $7BBD: $70
-    and  e                                        ; $7BBE: $A3
-    ld   l, [hl]                                  ; $7BBF: $6E
-    ld   [hl], b                                  ; $7BC0: $70
-    and  h                                        ; $7BC1: $A4
-    ld   l, [hl]                                  ; $7BC2: $6E
-    and  e                                        ; $7BC3: $A3
-    ld   h, b                                     ; $7BC4: $60
-    ld   bc, $6AA3                                ; $7BC5: $01 $A3 $6A
-    ld   h, [hl]                                  ; $7BC8: $66
-    ld   h, d                                     ; $7BC9: $62
-    ld   h, [hl]                                  ; $7BCA: $66
-    ld   l, d                                     ; $7BCB: $6A
-    ld   h, [hl]                                  ; $7BCC: $66
-    ld   h, d                                     ; $7BCD: $62
-    ld   e, h                                     ; $7BCE: $5C
-    and  l                                        ; $7BCF: $A5
-    ld   [hl], b                                  ; $7BD0: $70
-    and  e                                        ; $7BD1: $A3
-    ld   bc, $A500                                ; $7BD2: $01 $00 $A5
-    ld   bc, $0101                                ; $7BD5: $01 $01 $01
-    ld   bc, $0101                                ; $7BD8: $01 $01 $01
-    ld   bc, $A501                                ; $7BDB: $01 $01 $A5
-    ld   bc, $0101                                ; $7BDE: $01 $01 $01
-    ld   bc, $0101                                ; $7BE1: $01 $01 $01
-    ld   bc, $0001                                ; $7BE4: $01 $01 $00
-    and  l                                        ; $7BE7: $A5
-    ld   bc, $0101                                ; $7BE8: $01 $01 $01
-    ld   bc, $0101                                ; $7BEB: $01 $01 $01
-    ld   bc, $A501                                ; $7BEE: $01 $01 $A5
-    ld   bc, $0101                                ; $7BF1: $01 $01 $01
-    ld   bc, $0101                                ; $7BF4: $01 $01 $01
-    ld   bc, $0001                                ; $7BF7: $01 $01 $00
-    and  l                                        ; $7BFA: $A5
-    ld   bc, $0101                                ; $7BFB: $01 $01 $01
-    ld   bc, $0101                                ; $7BFE: $01 $01 $01
-    ld   bc, $A501                                ; $7C01: $01 $01 $A5
-    ld   bc, $0101                                ; $7C04: $01 $01 $01
-    ld   bc, $0101                                ; $7C07: $01 $01 $01
-    ld   bc, $0001                                ; $7C0A: $01 $01 $00
-    sbc  e                                        ; $7C0D: $9B
-    rla                                           ; $7C0E: $17
-    and  d                                        ; $7C0F: $A2
-    ld   l, $29                                   ; $7C10: $2E $29
-    add  hl, hl                                   ; $7C12: $29
-    add  hl, hl                                   ; $7C13: $29
-    inc  sp                                       ; $7C14: $33
-    add  hl, hl                                   ; $7C15: $29
-    add  hl, hl                                   ; $7C16: $29
-    add  hl, hl                                   ; $7C17: $29
-    ld   l, $29                                   ; $7C18: $2E $29
-    dec  bc                                       ; $7C1A: $0B
-    add  hl, hl                                   ; $7C1B: $29
-    inc  sp                                       ; $7C1C: $33
-    add  hl, hl                                   ; $7C1D: $29
-    add  hl, hl                                   ; $7C1E: $29
-    ld   l, $9C                                   ; $7C1F: $2E $9C
-    nop                                           ; $7C21: $00
-    nop                                           ; $7C22: $00
-    push af                                       ; $7C23: $F5
-    ld   l, a                                     ; $7C24: $6F
-    dec  [hl]                                     ; $7C25: $35
-    ld   a, h                                     ; $7C26: $7C
-    dec  l                                        ; $7C27: $2D
-    ld   a, h                                     ; $7C28: $7C
-    dec  a                                        ; $7C29: $3D
-    ld   a, h                                     ; $7C2A: $7C
-    ld   b, l                                     ; $7C2B: $45
-    ld   a, h                                     ; $7C2C: $7C
-    ld   c, l                                     ; $7C2D: $4D
-    ld   a, h                                     ; $7C2E: $7C
-    ld   h, d                                     ; $7C2F: $62
-
-jr_007_7C30:
-    ld   a, h                                     ; $7C30: $7C
-    rst  $38                                      ; $7C31: $FF
-    rst  $38                                      ; $7C32: $FF
-    cpl                                           ; $7C33: $2F
-    ld   a, h                                     ; $7C34: $7C
-    push hl                                       ; $7C35: $E5
-    ld   a, h                                     ; $7C36: $7C
-    ld   c, $7D                                   ; $7C37: $0E $7D
-    rst  $38                                      ; $7C39: $FF
-
-jr_007_7C3A:
-    rst  $38                                      ; $7C3A: $FF
-    scf                                           ; $7C3B: $37
-    ld   a, h                                     ; $7C3C: $7C
-    or   d                                        ; $7C3D: $B2
-    ld   a, l                                     ; $7C3E: $7D
-    jp   z, $FF7D                                 ; $7C3F: $CA $7D $FF
-
-    rst  $38                                      ; $7C42: $FF
-    ccf                                           ; $7C43: $3F
-    ld   a, h                                     ; $7C44: $7C
-    ld   c, l                                     ; $7C45: $4D
-    ld   a, [hl]                                  ; $7C46: $7E
-    halt                                          ; $7C47: $76
-    ld   a, [hl]                                  ; $7C48: $7E
-    rst  $38                                      ; $7C49: $FF
-    rst  $38                                      ; $7C4A: $FF
-    ld   b, a                                     ; $7C4B: $47
-    ld   a, h                                     ; $7C4C: $7C
-    sbc  l                                        ; $7C4D: $9D
-    ld   h, b                                     ; $7C4E: $60
-    nop                                           ; $7C4F: $00
-    add  c                                        ; $7C50: $81
-    and  l                                        ; $7C51: $A5
-    ld   d, [hl]                                  ; $7C52: $56
-    ld   d, h                                     ; $7C53: $54
-    ld   c, b                                     ; $7C54: $48
-    xor  h                                        ; $7C55: $AC
-    ld   b, [hl]                                  ; $7C56: $46
-    sbc  l                                        ; $7C57: $9D
-    and  c                                        ; $7C58: $A1
-    nop                                           ; $7C59: $00
-    add  b                                        ; $7C5A: $80
-    sbc  e                                        ; $7C5B: $9B
-    DB   $10                                      ; $7C5C: $10
-    and  c                                        ; $7C5D: $A1
-    ld   l, $38                                   ; $7C5E: $2E $38
-    sbc  h                                        ; $7C60: $9C
-    nop                                           ; $7C61: $00
-    sbc  l                                        ; $7C62: $9D
-    ld   [hl], e                                  ; $7C63: $73
-    nop                                           ; $7C64: $00
-    add  b                                        ; $7C65: $80
-    sbc  e                                        ; $7C66: $9B
-    ld   c, $A1                                   ; $7C67: $0E $A1
-    ld   l, $38                                   ; $7C69: $2E $38
-    sbc  h                                        ; $7C6B: $9C
-    sbc  e                                        ; $7C6C: $9B
-    ld   [bc], a                                  ; $7C6D: $02
-    ld   l, $3C                                   ; $7C6E: $2E $3C
-    sbc  h                                        ; $7C70: $9C
-    sbc  e                                        ; $7C71: $9B
-    DB   $10                                      ; $7C72: $10
-    ld   l, $3E                                   ; $7C73: $2E $3E
-    sbc  h                                        ; $7C75: $9C
-    sbc  e                                        ; $7C76: $9B
-    jr   nz, jr_007_7CA7                          ; $7C77: $20 $2E
-
-    inc  a                                        ; $7C79: $3C
-    sbc  h                                        ; $7C7A: $9C
-    sbc  e                                        ; $7C7B: $9B
-    ld   [$3A2A], sp                              ; $7C7C: $08 $2A $3A
-    sbc  h                                        ; $7C7F: $9C
-    sbc  e                                        ; $7C80: $9B
-    ld   [$3A2C], sp                              ; $7C81: $08 $2C $3A
-    sbc  h                                        ; $7C84: $9C
-    sbc  e                                        ; $7C85: $9B
-    ld   [$3A2E], sp                              ; $7C86: $08 $2E $3A
-    sbc  h                                        ; $7C89: $9C
-    sbc  e                                        ; $7C8A: $9B
-    ld   [$3A30], sp                              ; $7C8B: $08 $30 $3A
-    sbc  h                                        ; $7C8E: $9C
-    sbc  e                                        ; $7C8F: $9B
-    inc  b                                        ; $7C90: $04
-    ld   a, [hl+]                                 ; $7C91: $2A
-    jr   c, jr_007_7C30                           ; $7C92: $38 $9C
-
-    sbc  e                                        ; $7C94: $9B
-    inc  c                                        ; $7C95: $0C
-    ld   a, [hl+]                                 ; $7C96: $2A
-    ld   [hl-], a                                 ; $7C97: $32
-    sbc  h                                        ; $7C98: $9C
-    sbc  e                                        ; $7C99: $9B
-    DB   $10                                      ; $7C9A: $10
-    ld   [hl-], a                                 ; $7C9B: $32
-    jr   c, jr_007_7C3A                           ; $7C9C: $38 $9C
-
-    sbc  e                                        ; $7C9E: $9B
-    ld   [$3E36], sp                              ; $7C9F: $08 $36 $3E
-    sbc  h                                        ; $7CA2: $9C
-    sbc  e                                        ; $7CA3: $9B
-    ld   [$3C34], sp                              ; $7CA4: $08 $34 $3C
-
-jr_007_7CA7:
-    sbc  h                                        ; $7CA7: $9C
-    sbc  e                                        ; $7CA8: $9B
-    ld   [$3E36], sp                              ; $7CA9: $08 $36 $3E
-    sbc  h                                        ; $7CAC: $9C
-    sbc  e                                        ; $7CAD: $9B
-    ld   [$3C34], sp                              ; $7CAE: $08 $34 $3C
-    sbc  h                                        ; $7CB1: $9C
-    sbc  e                                        ; $7CB2: $9B
-    ld   b, $34                                   ; $7CB3: $06 $34
-    ld   b, [hl]                                  ; $7CB5: $46
-    sbc  h                                        ; $7CB6: $9C
-    sbc  e                                        ; $7CB7: $9B
-    ld   [bc], a                                  ; $7CB8: $02
-    inc  [hl]                                     ; $7CB9: $34
-    ld   b, d                                     ; $7CBA: $42
-    sbc  h                                        ; $7CBB: $9C
-    sbc  e                                        ; $7CBC: $9B
-    jr   @+$36                                    ; $7CBD: $18 $34
-
-    ld   a, $9C                                   ; $7CBF: $3E $9C
-    sbc  e                                        ; $7CC1: $9B
-    ld   [$4238], sp                              ; $7CC2: $08 $38 $42
-    sbc  h                                        ; $7CC5: $9C
-    sbc  e                                        ; $7CC6: $9B
-    ld   [$4232], sp                              ; $7CC7: $08 $32 $42
-    sbc  h                                        ; $7CCA: $9C
-    sbc  e                                        ; $7CCB: $9B
-    ld   [$4A38], sp                              ; $7CCC: $08 $38 $4A
-    sbc  h                                        ; $7CCF: $9C
-    sbc  e                                        ; $7CD0: $9B
-    inc  b                                        ; $7CD1: $04
-    ld   [hl-], a                                 ; $7CD2: $32
-    ld   b, d                                     ; $7CD3: $42
-    sbc  h                                        ; $7CD4: $9C
-    sbc  e                                        ; $7CD5: $9B
-    inc  b                                        ; $7CD6: $04
-    jr   c, @+$44                                 ; $7CD7: $38 $42
-
-    sbc  h                                        ; $7CD9: $9C
-    sbc  e                                        ; $7CDA: $9B
-    DB   $10                                      ; $7CDB: $10
-    jr   nc, jr_007_7D20                          ; $7CDC: $30 $42
-
-    sbc  h                                        ; $7CDE: $9C
-    sbc  e                                        ; $7CDF: $9B
-    DB   $10                                      ; $7CE0: $10
-    ld   l, $42                                   ; $7CE1: $2E $42
-    sbc  h                                        ; $7CE3: $9C
-    nop                                           ; $7CE4: $00
-    sbc  l                                        ; $7CE5: $9D
-    pop  hl                                       ; $7CE6: $E1
-    nop                                           ; $7CE7: $00
-    ld   b, b                                     ; $7CE8: $40
-    and  c                                        ; $7CE9: $A1
-    jr   nz, @+$03                                ; $7CEA: $20 $01
-
-    ld   bc, $0120                                ; $7CEC: $01 $20 $01
-    ld   bc, $0120                                ; $7CEF: $01 $20 $01
-    ld   bc, $2001                                ; $7CF2: $01 $01 $20
-    ld   bc, $0120                                ; $7CF5: $01 $20 $01
-    ld   bc, $9B01                                ; $7CF8: $01 $01 $9B
-    ld   b, $20                                   ; $7CFB: $06 $20
-    ld   bc, $2001                                ; $7CFD: $01 $01 $20
-    ld   bc, $2001                                ; $7D00: $01 $01 $20
-    ld   bc, $0101                                ; $7D03: $01 $01 $01
-    jr   nz, @+$03                                ; $7D06: $20 $01
-
-    jr   nz, @+$03                                ; $7D08: $20 $01
-
-    ld   bc, $9C01                                ; $7D0A: $01 $01 $9C
-    nop                                           ; $7D0D: $00
-    sbc  l                                        ; $7D0E: $9D
-    pop  hl                                       ; $7D0F: $E1
-    nop                                           ; $7D10: $00
-    ld   b, b                                     ; $7D11: $40
-    jr   nz, @+$03                                ; $7D12: $20 $01
-
-    ld   bc, $0120                                ; $7D14: $01 $20 $01
-    ld   bc, $0120                                ; $7D17: $01 $20 $01
-    ld   bc, $2001                                ; $7D1A: $01 $01 $20
-    ld   bc, $0120                                ; $7D1D: $01 $20 $01
-
-jr_007_7D20:
-    ld   bc, $9B01                                ; $7D20: $01 $01 $9B
-    inc  bc                                       ; $7D23: $03
-    jr   nz, @+$03                                ; $7D24: $20 $01
-
-    ld   bc, $0120                                ; $7D26: $01 $20 $01
-    ld   bc, $0120                                ; $7D29: $01 $20 $01
-    ld   bc, $2001                                ; $7D2C: $01 $01 $20
-    ld   bc, $0120                                ; $7D2F: $01 $20 $01
-    ld   bc, $9C01                                ; $7D32: $01 $01 $9C
-    sbc  e                                        ; $7D35: $9B
-    inc  b                                        ; $7D36: $04
-    ld   e, $01                                   ; $7D37: $1E $01
-    ld   bc, $011E                                ; $7D39: $01 $1E $01
-    ld   bc, $011E                                ; $7D3C: $01 $1E $01
-    ld   bc, $1E01                                ; $7D3F: $01 $01 $1E
-    ld   bc, $011E                                ; $7D42: $01 $1E $01
-    ld   bc, $9C01                                ; $7D45: $01 $01 $9C
-    sbc  e                                        ; $7D48: $9B
-    inc  b                                        ; $7D49: $04
-    inc  e                                        ; $7D4A: $1C
-    ld   bc, $1C01                                ; $7D4B: $01 $01 $1C
-    ld   bc, $1C01                                ; $7D4E: $01 $01 $1C
-    ld   bc, $0101                                ; $7D51: $01 $01 $01
-    inc  e                                        ; $7D54: $1C
-    ld   bc, $011C                                ; $7D55: $01 $1C $01
-    ld   bc, $9C01                                ; $7D58: $01 $01 $9C
-    sbc  e                                        ; $7D5B: $9B
-    ld   [$012A], sp                              ; $7D5C: $08 $2A $01
-    ld   bc, $012A                                ; $7D5F: $01 $2A $01
-    ld   bc, $012A                                ; $7D62: $01 $2A $01
-    ld   bc, $2A01                                ; $7D65: $01 $01 $2A
-    ld   bc, $012A                                ; $7D68: $01 $2A $01
-    ld   bc, $9C01                                ; $7D6B: $01 $01 $9C
-    sbc  e                                        ; $7D6E: $9B
-    add  hl, bc                                   ; $7D6F: $09
-    ld   h, $01                                   ; $7D70: $26 $01
-    ld   bc, $0126                                ; $7D72: $01 $26 $01
-    ld   bc, $0126                                ; $7D75: $01 $26 $01
-    ld   bc, $2601                                ; $7D78: $01 $01 $26
-    ld   bc, $0126                                ; $7D7B: $01 $26 $01
-    ld   bc, $9C01                                ; $7D7E: $01 $01 $9C
-    inc  h                                        ; $7D81: $24
-    ld   bc, $2401                                ; $7D82: $01 $01 $24
-    ld   bc, $2401                                ; $7D85: $01 $01 $24
-    ld   bc, $0101                                ; $7D88: $01 $01 $01
-    inc  h                                        ; $7D8B: $24
-    ld   bc, $0120                                ; $7D8C: $01 $20 $01
-    ld   bc, $1E01                                ; $7D8F: $01 $01 $1E
-    ld   bc, $1E01                                ; $7D92: $01 $01 $1E
-    ld   bc, $1E01                                ; $7D95: $01 $01 $1E
-    ld   bc, $0101                                ; $7D98: $01 $01 $01
-    ld   e, $01                                   ; $7D9B: $1E $01
-    ld   e, $01                                   ; $7D9D: $1E $01
-    ld   bc, $1E01                                ; $7D9F: $01 $01 $1E
-    ld   bc, $1E01                                ; $7DA2: $01 $01 $1E
-    ld   bc, $1E01                                ; $7DA5: $01 $01 $1E
-    ld   bc, $0101                                ; $7DA8: $01 $01 $01
-    ld   e, $01                                   ; $7DAB: $1E $01
-    ld   e, $01                                   ; $7DAD: $1E $01
-    ld   bc, $0001                                ; $7DAF: $01 $01 $00
-    sbc  l                                        ; $7DB2: $9D
-    ld   d, c                                     ; $7DB3: $51
-    ld   a, a                                     ; $7DB4: $7F
-    ld   hl, $76A5                                ; $7DB5: $21 $A5 $76
-    ld   [hl], d                                  ; $7DB8: $72
-    ld   l, h                                     ; $7DB9: $6C
-    xor  h                                        ; $7DBA: $AC
-    ld   l, [hl]                                  ; $7DBB: $6E
-    and  l                                        ; $7DBC: $A5
-    ld   bc, $01A8                                ; $7DBD: $01 $A8 $01
-    sbc  l                                        ; $7DC0: $9D
-    ld   b, c                                     ; $7DC1: $41
-    ld   a, a                                     ; $7DC2: $7F
-    ld   b, c                                     ; $7DC3: $41
-    and  d                                        ; $7DC4: $A2
-    ld   bc, $56A1                                ; $7DC5: $01 $A1 $56
-    ld   d, h                                     ; $7DC8: $54
-    nop                                           ; $7DC9: $00
-    sbc  l                                        ; $7DCA: $9D
-    ld   b, c                                     ; $7DCB: $41
-    ld   a, a                                     ; $7DCC: $7F
-    ld   b, c                                     ; $7DCD: $41
-    and  l                                        ; $7DCE: $A5
-    ld   d, [hl]                                  ; $7DCF: $56
-    xor  b                                        ; $7DD0: $A8
-    ld   d, [hl]                                  ; $7DD1: $56
-    and  e                                        ; $7DD2: $A3
-    ld   e, d                                     ; $7DD3: $5A
-    and  l                                        ; $7DD4: $A5
-    ld   e, [hl]                                  ; $7DD5: $5E
-    xor  b                                        ; $7DD6: $A8
-    ld   e, [hl]                                  ; $7DD7: $5E
-    and  d                                        ; $7DD8: $A2
-    ld   bc, $5EA1                                ; $7DD9: $01 $A1 $5E
-    ld   h, b                                     ; $7DDC: $60
-    and  l                                        ; $7DDD: $A5
-    ld   e, [hl]                                  ; $7DDE: $5E
-    xor  b                                        ; $7DDF: $A8
-    ld   e, [hl]                                  ; $7DE0: $5E
-    and  e                                        ; $7DE1: $A3
-    ld   h, b                                     ; $7DE2: $60
-    and  l                                        ; $7DE3: $A5
-    ld   e, [hl]                                  ; $7DE4: $5E
-    xor  b                                        ; $7DE5: $A8
-    ld   e, [hl]                                  ; $7DE6: $5E
-    and  e                                        ; $7DE7: $A3
-    ld   h, b                                     ; $7DE8: $60
-    and  l                                        ; $7DE9: $A5
-    ld   h, h                                     ; $7DEA: $64
-    ld   l, b                                     ; $7DEB: $68
-    ld   [hl], d                                  ; $7DEC: $72
-    xor  b                                        ; $7DED: $A8
-    ld   h, h                                     ; $7DEE: $64
-    and  d                                        ; $7DEF: $A2
-    ld   bc, $68A1                                ; $7DF0: $01 $A1 $68
-    ld   h, h                                     ; $7DF3: $64
-    and  h                                        ; $7DF4: $A4
-    ld   h, d                                     ; $7DF5: $62
-    ld   l, b                                     ; $7DF6: $68
-    and  c                                        ; $7DF7: $A1
-    ld   a, d                                     ; $7DF8: $7A
-    ld   [hl], d                                  ; $7DF9: $72
-    ld   l, b                                     ; $7DFA: $68
-    ld   h, d                                     ; $7DFB: $62
-    ld   [hl], d                                  ; $7DFC: $72
-    ld   l, b                                     ; $7DFD: $68
-    ld   h, d                                     ; $7DFE: $62
-    ld   e, d                                     ; $7DFF: $5A
-    ld   l, b                                     ; $7E00: $68
-    ld   h, d                                     ; $7E01: $62
-    ld   e, d                                     ; $7E02: $5A
-    ld   d, b                                     ; $7E03: $50
-    ld   h, d                                     ; $7E04: $62
-    ld   e, d                                     ; $7E05: $5A
-    ld   d, b                                     ; $7E06: $50
-    ld   c, d                                     ; $7E07: $4A
-    and  l                                        ; $7E08: $A5
-    ld   e, d                                     ; $7E09: $5A
-    xor  b                                        ; $7E0A: $A8
-    ld   e, d                                     ; $7E0B: $5A
-    and  e                                        ; $7E0C: $A3
-    ld   e, [hl]                                  ; $7E0D: $5E
-    and  l                                        ; $7E0E: $A5
-    ld   h, b                                     ; $7E0F: $60
-    xor  b                                        ; $7E10: $A8
-    ld   h, b                                     ; $7E11: $60
-    and  d                                        ; $7E12: $A2
-    ld   bc, $5AA1                                ; $7E13: $01 $A1 $5A
-    ld   e, [hl]                                  ; $7E16: $5E
-    sbc  e                                        ; $7E17: $9B
-    inc  b                                        ; $7E18: $04
-    and  d                                        ; $7E19: $A2
-    ld   h, b                                     ; $7E1A: $60
-    and  c                                        ; $7E1B: $A1
-    ld   e, d                                     ; $7E1C: $5A
-    ld   e, [hl]                                  ; $7E1D: $5E
-    sbc  h                                        ; $7E1E: $9C
-    and  h                                        ; $7E1F: $A4
-    ld   h, b                                     ; $7E20: $60
-    and  e                                        ; $7E21: $A3
-    ld   h, h                                     ; $7E22: $64
-    ld   h, b                                     ; $7E23: $60
-    xor  b                                        ; $7E24: $A8
-    ld   h, h                                     ; $7E25: $64
-    and  e                                        ; $7E26: $A3
-    ld   h, b                                     ; $7E27: $60
-    xor  b                                        ; $7E28: $A8
-    ld   e, [hl]                                  ; $7E29: $5E
-    and  d                                        ; $7E2A: $A2
-    ld   bc, $5CA1                                ; $7E2B: $01 $A1 $5C
-    ld   e, [hl]                                  ; $7E2E: $5E
-    and  h                                        ; $7E2F: $A4
-    ld   h, b                                     ; $7E30: $60
-    ld   e, [hl]                                  ; $7E31: $5E
-    and  e                                        ; $7E32: $A3
-    ld   h, b                                     ; $7E33: $60
-    ld   e, [hl]                                  ; $7E34: $5E
-    ld   e, d                                     ; $7E35: $5A
-    ld   e, [hl]                                  ; $7E36: $5E
-    and  l                                        ; $7E37: $A5
-    ld   h, d                                     ; $7E38: $62
-    ld   l, b                                     ; $7E39: $68
-    ld   [hl], d                                  ; $7E3A: $72
-    and  h                                        ; $7E3B: $A4
-    ld   l, b                                     ; $7E3C: $68
-    ld   h, d                                     ; $7E3D: $62
-    and  l                                        ; $7E3E: $A5
-    ld   h, [hl]                                  ; $7E3F: $66
-    and  h                                        ; $7E40: $A4
-    ld   h, [hl]                                  ; $7E41: $66
-    ld   l, [hl]                                  ; $7E42: $6E
-    and  l                                        ; $7E43: $A5
-    ld   l, h                                     ; $7E44: $6C
-    xor  b                                        ; $7E45: $A8
-    ld   e, [hl]                                  ; $7E46: $5E
-    and  d                                        ; $7E47: $A2
-    ld   bc, $56A1                                ; $7E48: $01 $A1 $56
-    ld   d, h                                     ; $7E4B: $54
-    nop                                           ; $7E4C: $00
-    and  l                                        ; $7E4D: $A5
-    ld   bc, $0101                                ; $7E4E: $01 $01 $01
-    ld   bc, $A101                                ; $7E51: $01 $01 $A1
-    inc  sp                                       ; $7E54: $33
-    add  hl, hl                                   ; $7E55: $29
-    add  hl, hl                                   ; $7E56: $29
-    ld   l, $29                                   ; $7E57: $2E $29
-    add  hl, hl                                   ; $7E59: $29
-    inc  sp                                       ; $7E5A: $33
-    add  hl, hl                                   ; $7E5B: $29
-    add  hl, hl                                   ; $7E5C: $29
-    add  hl, hl                                   ; $7E5D: $29
-    ld   l, $29                                   ; $7E5E: $2E $29
-    inc  sp                                       ; $7E60: $33
-    add  hl, hl                                   ; $7E61: $29
-    add  hl, hl                                   ; $7E62: $29
-    add  hl, hl                                   ; $7E63: $29
-    and  c                                        ; $7E64: $A1
-    inc  sp                                       ; $7E65: $33
-    add  hl, hl                                   ; $7E66: $29
-    add  hl, hl                                   ; $7E67: $29
-    ld   l, $29                                   ; $7E68: $2E $29
-    add  hl, hl                                   ; $7E6A: $29
-    inc  sp                                       ; $7E6B: $33
-    add  hl, hl                                   ; $7E6C: $29
-    add  hl, hl                                   ; $7E6D: $29
-    add  hl, hl                                   ; $7E6E: $29
-    ld   l, $29                                   ; $7E6F: $2E $29
-    inc  sp                                       ; $7E71: $33
-    add  hl, hl                                   ; $7E72: $29
-    add  hl, hl                                   ; $7E73: $29
-    add  hl, hl                                   ; $7E74: $29
-    nop                                           ; $7E75: $00
-    and  c                                        ; $7E76: $A1
-    inc  sp                                       ; $7E77: $33
-    add  hl, hl                                   ; $7E78: $29
-    add  hl, hl                                   ; $7E79: $29
-    ld   l, $29                                   ; $7E7A: $2E $29
-    add  hl, hl                                   ; $7E7C: $29
-    ld   a, [de]                                  ; $7E7D: $1A
-    add  hl, hl                                   ; $7E7E: $29
-    add  hl, hl                                   ; $7E7F: $29
-    add  hl, hl                                   ; $7E80: $29
-    ld   l, $29                                   ; $7E81: $2E $29
-    inc  sp                                       ; $7E83: $33
-    add  hl, hl                                   ; $7E84: $29
-    add  hl, hl                                   ; $7E85: $29
-    add  hl, hl                                   ; $7E86: $29
-    nop                                           ; $7E87: $00
-    nop                                           ; $7E88: $00
-    ldh  [$FF6F], a                               ; $7E89: $E0 $6F
-    sub  e                                        ; $7E8B: $93
-    ld   a, [hl]                                  ; $7E8C: $7E
-    sbc  e                                        ; $7E8D: $9B
-    ld   a, [hl]                                  ; $7E8E: $7E
-    and  c                                        ; $7E8F: $A1
-    ld   a, [hl]                                  ; $7E90: $7E
-    and  a                                        ; $7E91: $A7
-    ld   a, [hl]                                  ; $7E92: $7E
-    xor  l                                        ; $7E93: $AD
-    ld   a, [hl]                                  ; $7E94: $7E
-    adc  $7E                                      ; $7E95: $CE $7E
-    rst  $38                                      ; $7E97: $FF
-    rst  $38                                      ; $7E98: $FF
-    sub  l                                        ; $7E99: $95
-    ld   a, [hl]                                  ; $7E9A: $7E
-    pop  de                                       ; $7E9B: $D1
-    ld   a, [hl]                                  ; $7E9C: $7E
-    rst  $38                                      ; $7E9D: $FF
-    rst  $38                                      ; $7E9E: $FF
-    sbc  e                                        ; $7E9F: $9B
-    ld   a, [hl]                                  ; $7EA0: $7E
-    call nc, $FF7E                                ; $7EA1: $D4 $7E $FF
-    rst  $38                                      ; $7EA4: $FF
-    and  c                                        ; $7EA5: $A1
-    ld   a, [hl]                                  ; $7EA6: $7E
-    rst  $10                                      ; $7EA7: $D7
-    ld   a, [hl]                                  ; $7EA8: $7E
-    rst  $38                                      ; $7EA9: $FF
-    rst  $38                                      ; $7EAA: $FF
-    and  a                                        ; $7EAB: $A7
-    ld   a, [hl]                                  ; $7EAC: $7E
-    sbc  l                                        ; $7EAD: $9D
-    ld   b, b                                     ; $7EAE: $40
-    nop                                           ; $7EAF: $00
-    ld   b, b                                     ; $7EB0: $40
-    sbc  e                                        ; $7EB1: $9B
-    inc  bc                                       ; $7EB2: $03
-    and  b                                        ; $7EB3: $A0
-    ld   e, d                                     ; $7EB4: $5A
-    sbc  l                                        ; $7EB5: $9D
-    and  b                                        ; $7EB6: $A0
-    nop                                           ; $7EB7: $00
-    ld   b, b                                     ; $7EB8: $40
-    and  c                                        ; $7EB9: $A1
-    ld   e, h                                     ; $7EBA: $5C
-    ld   bc, $01A3                                ; $7EBB: $01 $A3 $01
-    and  h                                        ; $7EBE: $A4
-    ld   bc, $409D                                ; $7EBF: $01 $9D $40
-    nop                                           ; $7EC2: $00
-    ld   b, b                                     ; $7EC3: $40
-    sbc  h                                        ; $7EC4: $9C
-    and  b                                        ; $7EC5: $A0
-    ld   [hl], d                                  ; $7EC6: $72
-    sbc  l                                        ; $7EC7: $9D
-    push hl                                       ; $7EC8: $E5
-    nop                                           ; $7EC9: $00
-    ld   b, b                                     ; $7ECA: $40
-    and  h                                        ; $7ECB: $A4
-    ld   [hl], h                                  ; $7ECC: $74
-    nop                                           ; $7ECD: $00
-    and  b                                        ; $7ECE: $A0
-    ld   bc, $A000                                ; $7ECF: $01 $00 $A0
-    ld   bc, $A000                                ; $7ED2: $01 $00 $A0
-    ld   bc, $A000                                ; $7ED5: $01 $00 $A0
-    DB   $01                                      ; $7ED8: $01
-    nop                                           ; $7ED9: $00
-
-    DB   $00, $1F, $70, $E5, $7E, $EB, $7E, $F1, $7E, $F7, $7E, $FD, $7E
-
-    rst  $38                                      ; $7EE7: $FF
-    rst  $38                                      ; $7EE8: $FF
-    push hl                                       ; $7EE9: $E5
-    ld   a, [hl]                                  ; $7EEA: $7E
-
-    DB   $07, $7F
-
-    rst  $38                                      ; $7EED: $FF
-    rst  $38                                      ; $7EEE: $FF
-    DB   $EB                                      ; $7EEF: $EB
-    ld   a, [hl]                                  ; $7EF0: $7E
-
-    DB   $11, $7F
-
-    rst  $38                                      ; $7EF3: $FF
-    rst  $38                                      ; $7EF4: $FF
-    pop  af                                       ; $7EF5: $F1
-    ld   a, [hl]                                  ; $7EF6: $7E
-
-    DB   $1B, $7F
-
-    rst  $38                                      ; $7EF9: $FF
-    rst  $38                                      ; $7EFA: $FF
-    rst  $30                                      ; $7EFB: $F7
-    ld   a, [hl]                                  ; $7EFC: $7E
-
-    DB   $9D, $08, $00, $00, $A5, $01
-
-    ld   bc, $0101                                ; $7F03: $01 $01 $01
-    nop                                           ; $7F06: $00
-
-    DB   $9D, $08, $00, $00, $A5, $01
-
-    ld   bc, $0101                                ; $7F0D: $01 $01 $01
-    nop                                           ; $7F10: $00
-
-    DB   $9D, $61, $7F, $00, $A5, $01
-
-    ld   bc, $0101                                ; $7F17: $01 $01 $01
-    nop                                           ; $7F1A: $00
-
-    DB   $A5, $01
-
-    ld   bc, $0101                                ; $7F1D: $01 $01 $01
-    nop                                           ; $7F20: $00
-
-    DB   $00, $11, $22, $33, $44, $55, $66, $77, $88, $99, $AA, $BB, $CC, $DD, $EE, $FF
-
-    sbc  d                                        ; $7F31: $9A
-    cp   h                                        ; $7F32: $BC
-    sbc  $00                                      ; $7F33: $DE $00
-    nop                                           ; $7F35: $00
-    nop                                           ; $7F36: $00
-    nop                                           ; $7F37: $00
-    nop                                           ; $7F38: $00
-    nop                                           ; $7F39: $00
-    nop                                           ; $7F3A: $00
-    nop                                           ; $7F3B: $00
-    nop                                           ; $7F3C: $00
-    ld   [de], a                                  ; $7F3D: $12
-    inc  [hl]                                     ; $7F3E: $34
-    ld   d, [hl]                                  ; $7F3F: $56
-    ld   a, b                                     ; $7F40: $78
-    nop                                           ; $7F41: $00
-    nop                                           ; $7F42: $00
-    nop                                           ; $7F43: $00
-    nop                                           ; $7F44: $00
-    nop                                           ; $7F45: $00
-    nop                                           ; $7F46: $00
-    nop                                           ; $7F47: $00
-    nop                                           ; $7F48: $00
-    rst  $38                                      ; $7F49: $FF
-    rst  $38                                      ; $7F4A: $FF
-    rst  $38                                      ; $7F4B: $FF
-    rst  $38                                      ; $7F4C: $FF
-    rst  $38                                      ; $7F4D: $FF
-    rst  $38                                      ; $7F4E: $FF
-    rst  $38                                      ; $7F4F: $FF
-    rst  $38                                      ; $7F50: $FF
-    ld   bc, $4523                                ; $7F51: $01 $23 $45
-    ld   h, a                                     ; $7F54: $67
-    adc  c                                        ; $7F55: $89
-    xor  e                                        ; $7F56: $AB
-    call $FEEF                                    ; $7F57: $CD $EF $FE
-    call c, $98BA                                 ; $7F5A: $DC $BA $98
-    halt                                          ; $7F5D: $76
-    ld   d, h                                     ; $7F5E: $54
-    ld   [hl-], a                                 ; $7F5F: $32
-    DB   $10                                      ; $7F60: $10
-
-    DB   $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
 ; $8F bytes of free space start at $7F71.
 ; The first 16 are kept as $FF in case the data above ends with a $FF terminator.

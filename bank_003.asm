@@ -619,32 +619,32 @@ jr_003_4396:
     jr   nz, jr_003_439F                          ; $4398: $20 $05
 
 jr_003_439A:
-    ld   de, $4645                                ; $439A: $11 $45 $46
+    ld   de, Data_00A_4645                        ; $439A: $11 $45 $46
     jr   jr_003_43BD                              ; $439D: $18 $1E
 
 jr_003_439F:
     cp   $02                                      ; $439F: $FE $02
     jr   nz, jr_003_43A8                          ; $43A1: $20 $05
 
-    ld   de, $4661                                ; $43A3: $11 $61 $46
+    ld   de, Data_00A_4661                        ; $43A3: $11 $61 $46
     jr   jr_003_43BD                              ; $43A6: $18 $15
 
 jr_003_43A8:
     cp   $03                                      ; $43A8: $FE $03
     jr   nz, jr_003_43B1                          ; $43AA: $20 $05
 
-    ld   de, $467D                                ; $43AC: $11 $7D $46
+    ld   de, Data_00A_467D                        ; $43AC: $11 $7D $46
     jr   jr_003_43BD                              ; $43AF: $18 $0C
 
 jr_003_43B1:
     cp   $04                                      ; $43B1: $FE $04
     jr   nz, jr_003_43BA                          ; $43B3: $20 $05
 
-    ld   de, $469C                                ; $43B5: $11 $9C $46
+    ld   de, Data_00A_469C                        ; $43B5: $11 $9C $46
     jr   jr_003_43BD                              ; $43B8: $18 $03
 
 jr_003_43BA:
-    ld   de, $46AF                                ; $43BA: $11 $AF $46
+    ld   de, Data_00A_46AF                        ; $43BA: $11 $AF $46
 
 jr_003_43BD:
     call Call_003_676A                            ; $43BD: $CD $6A $67
@@ -690,7 +690,7 @@ Jump_003_4415:
     ld   [$D360], a                               ; $441D: $EA $60 $D3
     ld   a, [$D50D]                               ; $4420: $FA $0D $D5
     call Call_003_5779                            ; $4423: $CD $79 $57
-    ld   de, $4894                                ; $4426: $11 $94 $48
+    ld   de, Data_00A_4894                        ; $4426: $11 $94 $48
     call Call_003_676A                            ; $4429: $CD $6A $67
     ld   a, $12                                   ; $442C: $3E $12
     ld   [$D501], a                               ; $442E: $EA $01 $D5
@@ -723,7 +723,7 @@ jr_003_4448:
 
     ld   a, $01                                   ; $4459: $3E $01
     ld   [$D50D], a                               ; $445B: $EA $0D $D5
-    ld   de, $4783                                ; $445E: $11 $83 $47
+    ld   de, Data_00A_4783                        ; $445E: $11 $83 $47
     call Call_003_676A                            ; $4461: $CD $6A $67
     ld   de, $99E4                                ; $4464: $11 $E4 $99
     ld   a, $7F                                   ; $4467: $3E $7F
@@ -743,7 +743,7 @@ jr_003_4477:
     dec  a                                        ; $4482: $3D
     jr   nz, jr_003_449E                          ; $4483: $20 $19
 
-    ld   de, $46C2                                ; $4485: $11 $C2 $46
+    ld   de, Data_00A_46C2                        ; $4485: $11 $C2 $46
     call Call_003_676A                            ; $4488: $CD $6A $67
     ld   de, $98E4                                ; $448B: $11 $E4 $98
     ld   a, $7F                                   ; $448E: $3E $7F
@@ -758,7 +758,7 @@ jr_003_449E:
     dec  a                                        ; $449E: $3D
     jr   nz, jr_003_44BA                          ; $449F: $20 $19
 
-    ld   de, $46F3                                ; $44A1: $11 $F3 $46
+    ld   de, Data_00A_46F3                        ; $44A1: $11 $F3 $46
     call Call_003_676A                            ; $44A4: $CD $6A $67
     ld   de, $9924                                ; $44A7: $11 $24 $99
     ld   a, $7F                                   ; $44AA: $3E $7F
@@ -773,7 +773,7 @@ jr_003_44BA:
     dec  a                                        ; $44BA: $3D
     jr   nz, jr_003_44D6                          ; $44BB: $20 $19
 
-    ld   de, $472D                                ; $44BD: $11 $2D $47
+    ld   de, Data_00A_472D                        ; $44BD: $11 $2D $47
     call Call_003_676A                            ; $44C0: $CD $6A $67
     ld   de, $9964                                ; $44C3: $11 $64 $99
     ld   a, $7F                                   ; $44C6: $3E $7F
@@ -785,7 +785,7 @@ jr_003_44BA:
 
 
 jr_003_44D6:
-    ld   de, $475E                                ; $44D6: $11 $5E $47
+    ld   de, Data_00A_475E                        ; $44D6: $11 $5E $47
     call Call_003_676A                            ; $44D9: $CD $6A $67
     ld   de, $99A4                                ; $44DC: $11 $A4 $99
     ld   a, $7F                                   ; $44DF: $3E $7F
@@ -809,7 +809,7 @@ Jump_003_44EF:
 
     ld   a, $05                                   ; $4502: $3E $05
     ld   [$D50D], a                               ; $4504: $EA $0D $D5
-    ld   de, $486C                                ; $4507: $11 $6C $48
+    ld   de, Data_00A_486C                        ; $4507: $11 $6C $48
     call Call_003_676A                            ; $450A: $CD $6A $67
     ld   de, $98E4                                ; $450D: $11 $E4 $98
     ld   a, $7F                                   ; $4510: $3E $7F
@@ -825,7 +825,7 @@ jr_003_451F:
     dec  a                                        ; $4523: $3D
     jr   nz, jr_003_453E                          ; $4524: $20 $18
 
-    ld   de, $483B                                ; $4526: $11 $3B $48
+    ld   de, Data_00A_483B                        ; $4526: $11 $3B $48
     call Call_003_676A                            ; $4529: $CD $6A $67
     ld   de, $9924                                ; $452C: $11 $24 $99
     ld   a, $7F                                   ; $452F: $3E $7F
@@ -839,7 +839,7 @@ jr_003_453E:
     dec  a                                        ; $453E: $3D
     jr   nz, jr_003_4559                          ; $453F: $20 $18
 
-    ld   de, $4801                                ; $4541: $11 $01 $48
+    ld   de, Data_00A_4801                        ; $4541: $11 $01 $48
     call Call_003_676A                            ; $4544: $CD $6A $67
     ld   de, $9964                                ; $4547: $11 $64 $99
     ld   a, $7F                                   ; $454A: $3E $7F
@@ -853,7 +853,7 @@ jr_003_4559:
     dec  a                                        ; $4559: $3D
     jr   nz, jr_003_4574                          ; $455A: $20 $18
 
-    ld   de, $47D0                                ; $455C: $11 $D0 $47
+    ld   de, Data_00A_47D0                        ; $455C: $11 $D0 $47
     call Call_003_676A                            ; $455F: $CD $6A $67
     ld   de, $99A4                                ; $4562: $11 $A4 $99
     ld   a, $7F                                   ; $4565: $3E $7F
@@ -864,7 +864,7 @@ jr_003_4559:
     jr   jr_003_4592                              ; $4572: $18 $1E
 
 jr_003_4574:
-    ld   de, $47AB                                ; $4574: $11 $AB $47
+    ld   de, Data_00A_47AB                        ; $4574: $11 $AB $47
     call Call_003_676A                            ; $4577: $CD $6A $67
     ld   de, $99E4                                ; $457A: $11 $E4 $99
     ld   a, $7F                                   ; $457D: $3E $7F
@@ -906,7 +906,7 @@ Jump_003_45B2:
     cp   $20                                      ; $45BB: $FE $20
     jr   nz, jr_003_45C6                          ; $45BD: $20 $07
 
-    ld   de, $4980                                ; $45BF: $11 $80 $49
+    ld   de, Data_00A_4980                        ; $45BF: $11 $80 $49
     call Call_003_676A                            ; $45C2: $CD $6A $67
     ret                                           ; $45C5: $C9
 
@@ -915,7 +915,7 @@ jr_003_45C6:
     cp   $30                                      ; $45C6: $FE $30
     jr   nz, jr_003_45D1                          ; $45C8: $20 $07
 
-    ld   de, $4996                                ; $45CA: $11 $96 $49
+    ld   de, Data_00A_4996                        ; $45CA: $11 $96 $49
     call Call_003_676A                            ; $45CD: $CD $6A $67
     ret                                           ; $45D0: $C9
 
@@ -924,7 +924,7 @@ jr_003_45D1:
     cp   $40                                      ; $45D1: $FE $40
     jr   nz, jr_003_45DC                          ; $45D3: $20 $07
 
-    ld   de, $49B2                                ; $45D5: $11 $B2 $49
+    ld   de, Data_00A_49B2                        ; $45D5: $11 $B2 $49
     call Call_003_676A                            ; $45D8: $CD $6A $67
     ret                                           ; $45DB: $C9
 
@@ -933,13 +933,13 @@ jr_003_45DC:
     cp   $50                                      ; $45DC: $FE $50
     jr   nz, jr_003_45E7                          ; $45DE: $20 $07
 
-    ld   de, $49D1                                ; $45E0: $11 $D1 $49
+    ld   de, Data_00A_49D1                        ; $45E0: $11 $D1 $49
     call Call_003_676A                            ; $45E3: $CD $6A $67
     ret                                           ; $45E6: $C9
 
 
 jr_003_45E7:
-    ld   de, $49E4                                ; $45E7: $11 $E4 $49
+    ld   de, Data_00A_49E4                        ; $45E7: $11 $E4 $49
     call Call_003_676A                            ; $45EA: $CD $6A $67
     ret                                           ; $45ED: $C9
 
@@ -948,7 +948,7 @@ Jump_003_45EE:
     ld   a, $03                                   ; $45EE: $3E $03
     ld   [$D368], a                               ; $45F0: $EA $68 $D3
     call Call_003_6259                            ; $45F3: $CD $59 $62
-    ld   hl, $5BCC                                ; $45F6: $21 $CC $5B
+    ld   hl, Data_00A_5BCC                        ; $45F6: $21 $CC $5B
     ld   bc, $98C0                                ; $45F9: $01 $C0 $98
     ld   de, $0180                                ; $45FC: $11 $80 $01
     call Call_003_691D                            ; $45FF: $CD $1D $69
@@ -1001,7 +1001,7 @@ jr_003_463B:
 Jump_003_4657:
     ld   de, Data_003_71F5                        ; $4657: $11 $F5 $71
     call Call_003_664F                            ; $465A: $CD $4F $66
-    ld   hl, $5D4C                                ; $465D: $21 $4C $5D
+    ld   hl, Data_00A_5D4C                        ; $465D: $21 $4C $5D
     ld   bc, $98C0                                ; $4660: $01 $C0 $98
     ld   de, $0180                                ; $4663: $11 $80 $01
     call Call_003_691D                            ; $4666: $CD $1D $69
@@ -1069,7 +1069,7 @@ jr_003_46BF:
 Jump_003_46D2:
     call Call_003_6278                            ; $46D2: $CD $78 $62
     call Call_003_47C5                            ; $46D5: $CD $C5 $47
-    ld   hl, $5A4C                                ; $46D8: $21 $4C $5A
+    ld   hl, Data_00A_5A4C                        ; $46D8: $21 $4C $5A
     ld   bc, $98C0                                ; $46DB: $01 $C0 $98
     ld   de, $0180                                ; $46DE: $11 $80 $01
     call Call_003_691D                            ; $46E1: $CD $1D $69
@@ -1090,7 +1090,7 @@ Jump_003_46FE:
     ld   [$D501], a                               ; $4700: $EA $01 $D5
     xor  a                                        ; $4703: $AF
     ld   [$D6D9], a                               ; $4704: $EA $D9 $D6
-    ld   de, $4626                                ; $4707: $11 $26 $46
+    ld   de, Data_00A_4626                        ; $4707: $11 $26 $46
     call Call_003_676A                            ; $470A: $CD $6A $67
     call Call_003_6695                            ; $470D: $CD $95 $66
     call Call_003_66E3                            ; $4710: $CD $E3 $66
@@ -1124,7 +1124,7 @@ Jump_003_472D:
 
 Jump_003_4748:
     call Call_003_6278                            ; $4748: $CD $78 $62
-    ld   hl, $5BCC                                ; $474B: $21 $CC $5B
+    ld   hl, Data_00A_5BCC                        ; $474B: $21 $CC $5B
     ld   bc, $98C0                                ; $474E: $01 $C0 $98
     ld   de, $0180                                ; $4751: $11 $80 $01
     call Call_003_691D                            ; $4754: $CD $1D $69
@@ -1167,11 +1167,11 @@ Call_003_4771:
     and  a                                        ; $47B6: $A7
     jr   nz, jr_003_47BE                          ; $47B7: $20 $05
 
-    ld   de, $4C58                                ; $47B9: $11 $58 $4C
+    ld   de, Data_00A_4C58                        ; $47B9: $11 $58 $4C
     jr   jr_003_47C1                              ; $47BC: $18 $03
 
 jr_003_47BE:
-    ld   de, $4C1E                                ; $47BE: $11 $1E $4C
+    ld   de, Data_00A_4C1E                        ; $47BE: $11 $1E $4C
 
 jr_003_47C1:
     call Call_003_676A                            ; $47C1: $CD $6A $67
@@ -1179,25 +1179,25 @@ jr_003_47C1:
 
 
 Call_003_47C5:
-    ld   de, $7275                                ; $47C5: $11 $75 $72
+    ld   de, Data_003_7275                        ; $47C5: $11 $75 $72
     call Call_003_664F                            ; $47C8: $CD $4F $66
-    ld   de, $7285                                ; $47CB: $11 $85 $72
+    ld   de, Data_003_7285                        ; $47CB: $11 $85 $72
     call Call_003_664F                            ; $47CE: $CD $4F $66
-    ld   de, $7295                                ; $47D1: $11 $95 $72
+    ld   de, Data_003_7295                        ; $47D1: $11 $95 $72
     call Call_003_664F                            ; $47D4: $CD $4F $66
-    ld   de, $72A5                                ; $47D7: $11 $A5 $72
+    ld   de, Data_003_72A5                        ; $47D7: $11 $A5 $72
     call Call_003_664F                            ; $47DA: $CD $4F $66
-    ld   de, $72B5                                ; $47DD: $11 $B5 $72
+    ld   de, Data_003_72B5                        ; $47DD: $11 $B5 $72
     call Call_003_664F                            ; $47E0: $CD $4F $66
-    ld   de, $72C5                                ; $47E3: $11 $C5 $72
+    ld   de, Data_003_72C5                        ; $47E3: $11 $C5 $72
     call Call_003_664F                            ; $47E6: $CD $4F $66
-    ld   de, $72D5                                ; $47E9: $11 $D5 $72
+    ld   de, Data_003_72D5                        ; $47E9: $11 $D5 $72
     call Call_003_664F                            ; $47EC: $CD $4F $66
-    ld   de, $73E5                                ; $47EF: $11 $E5 $73
+    ld   de, Data_003_73E5                        ; $47EF: $11 $E5 $73
     call Call_003_7021                            ; $47F2: $CD $21 $70
-    ld   de, $73F5                                ; $47F5: $11 $F5 $73
+    ld   de, Data_003_73F5                        ; $47F5: $11 $F5 $73
     call Call_003_7021                            ; $47F8: $CD $21 $70
-    ld   de, $7405                                ; $47FB: $11 $05 $74
+    ld   de, Data_003_7405                        ; $47FB: $11 $05 $74
     call Call_003_7021                            ; $47FE: $CD $21 $70
     ret                                           ; $4801: $C9
 
@@ -1262,7 +1262,7 @@ Call_003_4851:
     and  a                                        ; $489F: $A7
     jr   nz, jr_003_48A9                          ; $48A0: $20 $07
 
-    ld   de, $4645                                ; $48A2: $11 $45 $46
+    ld   de, Data_00A_4645                        ; $48A2: $11 $45 $46
     call Call_003_676A                            ; $48A5: $CD $6A $67
     ret                                           ; $48A8: $C9
 
@@ -1271,20 +1271,20 @@ jr_003_48A9:
     cp   $01                                      ; $48A9: $FE $01
     jr   nz, jr_003_48B4                          ; $48AB: $20 $07
 
-    ld   de, $4661                                ; $48AD: $11 $61 $46
+    ld   de, Data_00A_4661                        ; $48AD: $11 $61 $46
     call Call_003_676A                            ; $48B0: $CD $6A $67
     ret                                           ; $48B3: $C9
 
 
 jr_003_48B4:
-    ld   de, $467D                                ; $48B4: $11 $7D $46
+    ld   de, Data_00A_467D                        ; $48B4: $11 $7D $46
     call Call_003_676A                            ; $48B7: $CD $6A $67
     ret                                           ; $48BA: $C9
 
 
 Jump_003_48BB:
     call Call_003_6297                            ; $48BB: $CD $97 $62
-    ld   hl, $5BCC                                ; $48BE: $21 $CC $5B
+    ld   hl, Data_00A_5BCC                        ; $48BE: $21 $CC $5B
     ld   bc, $98C0                                ; $48C1: $01 $C0 $98
     ld   de, $0180                                ; $48C4: $11 $80 $01
     call Call_003_691D                            ; $48C7: $CD $1D $69
@@ -1335,7 +1335,7 @@ jr_003_4902:
 Jump_003_491D:
     ld   de, Data_003_71F5                        ; $491D: $11 $F5 $71
     call Call_003_664F                            ; $4920: $CD $4F $66
-    ld   hl, $5D4C                                ; $4923: $21 $4C $5D
+    ld   hl, Data_00A_5D4C                        ; $4923: $21 $4C $5D
     ld   bc, $98C0                                ; $4926: $01 $C0 $98
     ld   de, $0180                                ; $4929: $11 $80 $01
     call Call_003_691D                            ; $492C: $CD $1D $69
@@ -1403,7 +1403,7 @@ jr_003_4980:
 Jump_003_4998:
     call Call_003_62B6                            ; $4998: $CD $B6 $62
     call Call_003_47C5                            ; $499B: $CD $C5 $47
-    ld   hl, $5A4C                                ; $499E: $21 $4C $5A
+    ld   hl, Data_00A_5A4C                        ; $499E: $21 $4C $5A
     ld   bc, $98C0                                ; $49A1: $01 $C0 $98
     ld   de, $0180                                ; $49A4: $11 $80 $01
     call Call_003_691D                            ; $49A7: $CD $1D $69
@@ -1424,7 +1424,7 @@ Jump_003_49C4:
     ld   [$D501], a                               ; $49C6: $EA $01 $D5
     xor  a                                        ; $49C9: $AF
     ld   [$D6D9], a                               ; $49CA: $EA $D9 $D6
-    ld   de, $4626                                ; $49CD: $11 $26 $46
+    ld   de, Data_00A_4626                        ; $49CD: $11 $26 $46
     call Call_003_676A                            ; $49D0: $CD $6A $67
     call Call_003_6695                            ; $49D3: $CD $95 $66
     call Call_003_66E3                            ; $49D6: $CD $E3 $66
@@ -1458,7 +1458,7 @@ Jump_003_49F3:
 
 Jump_003_4A0E:
     call Call_003_62B6                            ; $4A0E: $CD $B6 $62
-    ld   hl, $5BCC                                ; $4A11: $21 $CC $5B
+    ld   hl, Data_00A_5BCC                        ; $4A11: $21 $CC $5B
     ld   bc, $98C0                                ; $4A14: $01 $C0 $98
     ld   de, $0180                                ; $4A17: $11 $80 $01
     call Call_003_691D                            ; $4A1A: $CD $1D $69
@@ -1478,7 +1478,7 @@ Jump_003_4A37:
     ld   a, $03                                   ; $4A37: $3E $03
     ld   [$D368], a                               ; $4A39: $EA $68 $D3
     call Call_003_62D5                            ; $4A3C: $CD $D5 $62
-    ld   hl, $5ECC                                ; $4A3F: $21 $CC $5E
+    ld   hl, Data_00A_5ECC                        ; $4A3F: $21 $CC $5E
     ld   bc, $98C0                                ; $4A42: $01 $C0 $98
     ld   de, $0180                                ; $4A45: $11 $80 $01
     call Call_003_691D                            ; $4A48: $CD $1D $69
@@ -1632,9 +1632,9 @@ Jump_003_4B58:
 
 
 Call_003_4B5C:
-    ld   de, $7355                                ; $4B5C: $11 $55 $73
+    ld   de, Data_003_7355                        ; $4B5C: $11 $55 $73
     call Call_003_664F                            ; $4B5F: $CD $4F $66
-    ld   de, $7375                                ; $4B62: $11 $75 $73
+    ld   de, Data_003_7375                        ; $4B62: $11 $75 $73
     call Call_003_664F                            ; $4B65: $CD $4F $66
     ld   a, $10                                   ; $4B68: $3E $10
     ld   [$D760], a                               ; $4B6A: $EA $60 $D7
@@ -1671,7 +1671,7 @@ Call_003_4BAC:
     and  a                                        ; $4BAF: $A7
     ret  z                                        ; $4BB0: $C8
 
-    ld   de, $7365                                ; $4BB1: $11 $65 $73
+    ld   de, Data_003_7365                        ; $4BB1: $11 $65 $73
     call Call_003_664F                            ; $4BB4: $CD $4F $66
     xor  a                                        ; $4BB7: $AF
     ld   [$D763], a                               ; $4BB8: $EA $63 $D7
@@ -1718,7 +1718,7 @@ jr_003_4BE7:
 Jump_003_4BF7:
     call Call_003_62EE                            ; $4BF7: $CD $EE $62
     call Call_003_47C5                            ; $4BFA: $CD $C5 $47
-    ld   hl, $5A4C                                ; $4BFD: $21 $4C $5A
+    ld   hl, Data_00A_5A4C                        ; $4BFD: $21 $4C $5A
     ld   bc, $98C0                                ; $4C00: $01 $C0 $98
     ld   de, $0180                                ; $4C03: $11 $80 $01
     call Call_003_691D                            ; $4C06: $CD $1D $69
@@ -1733,7 +1733,7 @@ Jump_003_4C14:
     call Call_003_584C                            ; $4C14: $CD $4C $58
     xor  a                                        ; $4C17: $AF
     ld   [$D6D9], a                               ; $4C18: $EA $D9 $D6
-    ld   de, $4626                                ; $4C1B: $11 $26 $46
+    ld   de, Data_00A_4626                        ; $4C1B: $11 $26 $46
     call Call_003_676A                            ; $4C1E: $CD $6A $67
     call Call_003_6695                            ; $4C21: $CD $95 $66
     call Call_003_66E3                            ; $4C24: $CD $E3 $66
@@ -1767,7 +1767,7 @@ Jump_003_4C41:
 
 Jump_003_4C5C:
     call Call_003_62EE                            ; $4C5C: $CD $EE $62
-    ld   hl, $5ECC                                ; $4C5F: $21 $CC $5E
+    ld   hl, Data_00A_5ECC                        ; $4C5F: $21 $CC $5E
     ld   bc, $98C0                                ; $4C62: $01 $C0 $98
     ld   de, $0180                                ; $4C65: $11 $80 $01
     call Call_003_691D                            ; $4C68: $CD $1D $69
@@ -1793,7 +1793,7 @@ Jump_003_4C8B:
     ld   a, $03                                   ; $4C8B: $3E $03
     ld   [$D368], a                               ; $4C8D: $EA $68 $D3
     call Call_003_6307                            ; $4C90: $CD $07 $63
-    ld   hl, $5ECC                                ; $4C93: $21 $CC $5E
+    ld   hl, Data_00A_5ECC                        ; $4C93: $21 $CC $5E
     ld   bc, $98C0                                ; $4C96: $01 $C0 $98
     ld   de, $0180                                ; $4C99: $11 $80 $01
     call Call_003_691D                            ; $4C9C: $CD $1D $69
@@ -1958,7 +1958,7 @@ Jump_003_4DB3:
 Jump_003_4DC6:
     call Call_003_6320                            ; $4DC6: $CD $20 $63
     call Call_003_47C5                            ; $4DC9: $CD $C5 $47
-    ld   hl, $5A4C                                ; $4DCC: $21 $4C $5A
+    ld   hl, Data_00A_5A4C                        ; $4DCC: $21 $4C $5A
     ld   bc, $98C0                                ; $4DCF: $01 $C0 $98
     ld   de, $0180                                ; $4DD2: $11 $80 $01
     call Call_003_691D                            ; $4DD5: $CD $1D $69
@@ -1974,7 +1974,7 @@ Jump_003_4DE3:
     call Call_003_584C                            ; $4DE6: $CD $4C $58
     xor  a                                        ; $4DE9: $AF
     ld   [$D6D9], a                               ; $4DEA: $EA $D9 $D6
-    ld   de, $4626                                ; $4DED: $11 $26 $46
+    ld   de, Data_00A_4626                        ; $4DED: $11 $26 $46
     call Call_003_676A                            ; $4DF0: $CD $6A $67
     call Call_003_6695                            ; $4DF3: $CD $95 $66
     call Call_003_66E3                            ; $4DF6: $CD $E3 $66
@@ -2008,7 +2008,7 @@ Jump_003_4E13:
 
 Jump_003_4E2E:
     call Call_003_6320                            ; $4E2E: $CD $20 $63
-    ld   hl, $5ECC                                ; $4E31: $21 $CC $5E
+    ld   hl, Data_00A_5ECC                        ; $4E31: $21 $CC $5E
     ld   bc, $98C0                                ; $4E34: $01 $C0 $98
     ld   de, $0180                                ; $4E37: $11 $80 $01
     call Call_003_691D                            ; $4E3A: $CD $1D $69
@@ -2029,7 +2029,7 @@ Jump_003_4E51:
 
 
 Jump_003_4E57:
-    ld   hl, $5ECC                                ; $4E57: $21 $CC $5E
+    ld   hl, Data_00A_5ECC                        ; $4E57: $21 $CC $5E
     ld   bc, $98C0                                ; $4E5A: $01 $C0 $98
     ld   de, $0180                                ; $4E5D: $11 $80 $01
     call Call_003_691D                            ; $4E60: $CD $1D $69
@@ -2103,31 +2103,31 @@ jr_003_4EB4:
     ld   [$CF59], a                               ; $4EDB: $EA $59 $CF
     ld   [$D767], a                               ; $4EDE: $EA $67 $D7
     ld   [$D2B7], a                               ; $4EE1: $EA $B7 $D2
-    ld   hl, $7CCC                                ; $4EE4: $21 $CC $7C
+    ld   hl, Data_00A_7CCC                        ; $4EE4: $21 $CC $7C
     ld   bc, $98C0                                ; $4EE7: $01 $C0 $98
     ld   de, $0180                                ; $4EEA: $11 $80 $01
     call Call_003_691D                            ; $4EED: $CD $1D $69
     ld   a, $64                                   ; $4EF0: $3E $64
     ld   [$D535], a                               ; $4EF2: $EA $35 $D5
-    ld   de, $7465                                ; $4EF5: $11 $65 $74
+    ld   de, Data_003_7465                        ; $4EF5: $11 $65 $74
     call Call_003_664F                            ; $4EF8: $CD $4F $66
-    ld   de, $7475                                ; $4EFB: $11 $75 $74
+    ld   de, Data_003_7475                        ; $4EFB: $11 $75 $74
     call Call_003_664F                            ; $4EFE: $CD $4F $66
-    ld   de, $7485                                ; $4F01: $11 $85 $74
+    ld   de, Data_003_7485                        ; $4F01: $11 $85 $74
     call Call_003_664F                            ; $4F04: $CD $4F $66
-    ld   de, $7495                                ; $4F07: $11 $95 $74
+    ld   de, Data_003_7495                        ; $4F07: $11 $95 $74
     call Call_003_664F                            ; $4F0A: $CD $4F $66
-    ld   de, $74A5                                ; $4F0D: $11 $A5 $74
+    ld   de, Data_003_74A5                        ; $4F0D: $11 $A5 $74
     call Call_003_664F                            ; $4F10: $CD $4F $66
-    ld   de, $74B5                                ; $4F13: $11 $B5 $74
+    ld   de, Data_003_74B5                        ; $4F13: $11 $B5 $74
     call Call_003_664F                            ; $4F16: $CD $4F $66
-    ld   de, $74C5                                ; $4F19: $11 $C5 $74
+    ld   de, Data_003_74C5                        ; $4F19: $11 $C5 $74
     call Call_003_664F                            ; $4F1C: $CD $4F $66
-    ld   de, $74D5                                ; $4F1F: $11 $D5 $74
+    ld   de, Data_003_74D5                        ; $4F1F: $11 $D5 $74
     call Call_003_664F                            ; $4F22: $CD $4F $66
-    ld   de, $74E5                                ; $4F25: $11 $E5 $74
+    ld   de, Data_003_74E5                        ; $4F25: $11 $E5 $74
     call Call_003_7021                            ; $4F28: $CD $21 $70
-    ld   de, $74F5                                ; $4F2B: $11 $F5 $74
+    ld   de, Data_003_74F5                        ; $4F2B: $11 $F5 $74
     call Call_003_7021                            ; $4F2E: $CD $21 $70
     ret                                           ; $4F31: $C9
 
@@ -2139,7 +2139,7 @@ jr_003_4F32:
     ld   [$D501], a                               ; $4F39: $EA $01 $D5
     ld   a, $65                                   ; $4F3C: $3E $65
     ld   [$D535], a                               ; $4F3E: $EA $35 $D5
-    ld   hl, $604C                                ; $4F41: $21 $4C $60
+    ld   hl, Data_00A_604C                        ; $4F41: $21 $4C $60
     ld   bc, $98C0                                ; $4F44: $01 $C0 $98
     ld   de, $0180                                ; $4F47: $11 $80 $01
     call Call_003_691D                            ; $4F4A: $CD $1D $69
@@ -2151,7 +2151,7 @@ Jump_003_4F4E:
     and  a                                        ; $4F51: $A7
     jr   nz, jr_003_4F60                          ; $4F52: $20 $0C
 
-    ld   de, $5698                                ; $4F54: $11 $98 $56
+    ld   de, Data_00A_5698                        ; $4F54: $11 $98 $56
     call Call_003_676A                            ; $4F57: $CD $6A $67
     ld   a, $01                                   ; $4F5A: $3E $01
     ld   [$D765], a                               ; $4F5C: $EA $65 $D7
@@ -2265,7 +2265,7 @@ Jump_003_4FFE:
 
 Jump_003_5009:
     call Call_003_47C5                            ; $5009: $CD $C5 $47
-    ld   hl, $5A4C                                ; $500C: $21 $4C $5A
+    ld   hl, Data_00A_5A4C                        ; $500C: $21 $4C $5A
     ld   bc, $98C0                                ; $500F: $01 $C0 $98
     ld   de, $0180                                ; $5012: $11 $80 $01
     call Call_003_691D                            ; $5015: $CD $1D $69
@@ -2280,7 +2280,7 @@ Jump_003_5023:
     call Call_003_584C                            ; $5023: $CD $4C $58
     xor  a                                        ; $5026: $AF
     ld   [$D6D9], a                               ; $5027: $EA $D9 $D6
-    ld   de, $4626                                ; $502A: $11 $26 $46
+    ld   de, Data_00A_4626                        ; $502A: $11 $26 $46
     call Call_003_676A                            ; $502D: $CD $6A $67
     call Call_003_6695                            ; $5030: $CD $95 $66
     call Call_003_66E3                            ; $5033: $CD $E3 $66
@@ -2313,7 +2313,7 @@ Jump_003_5050:
 
 
 Jump_003_506B:
-    ld   hl, $5ECC                                ; $506B: $21 $CC $5E
+    ld   hl, Data_00A_5ECC                        ; $506B: $21 $CC $5E
     ld   bc, $98C0                                ; $506E: $01 $C0 $98
     ld   de, $0180                                ; $5071: $11 $80 $01
     call Call_003_691D                            ; $5074: $CD $1D $69
@@ -2667,9 +2667,9 @@ Jump_003_5223:
 Jump_003_52B7:
     ld   a, $83                                   ; $52B7: $3E $83
     ldh  [rLCDC], a                               ; $52B9: $E0 $40
-    ld   de, $71D5                                ; $52BB: $11 $D5 $71
+    ld   de, Data_003_71D5                        ; $52BB: $11 $D5 $71
     call Call_003_664F                            ; $52BE: $CD $4F $66
-    ld   de, $71E5                                ; $52C1: $11 $E5 $71
+    ld   de, Data_003_71E5                        ; $52C1: $11 $E5 $71
     call Call_003_664F                            ; $52C4: $CD $4F $66
     jp   Jump_000_04D0                            ; $52C7: $C3 $D0 $04
 
@@ -2957,7 +2957,7 @@ Jump_003_547F:
     ld   [$D535], a                               ; $548D: $EA $35 $D5
     ld   a, $7F                                   ; $5490: $3E $7F
     ld   [$D501], a                               ; $5492: $EA $01 $D5
-    ld   de, $7445                                ; $5495: $11 $45 $74
+    ld   de, Data_003_7445                        ; $5495: $11 $45 $74
     call Call_003_664F                            ; $5498: $CD $4F $66
     ret                                           ; $549B: $C9
 
@@ -3041,35 +3041,35 @@ Call_003_5517:
     cp   $01                                      ; $551B: $FE $01
     jr   nz, jr_003_5524                          ; $551D: $20 $05
 
-    ld   hl, $61CC                                ; $551F: $21 $CC $61
+    ld   hl, Data_00A_61CC                        ; $551F: $21 $CC $61
     jr   jr_003_5552                              ; $5522: $18 $2E
 
 jr_003_5524:
     cp   $02                                      ; $5524: $FE $02
     jr   nz, jr_003_552D                          ; $5526: $20 $05
 
-    ld   hl, $634C                                ; $5528: $21 $4C $63
+    ld   hl, Data_00A_634C                        ; $5528: $21 $4C $63
     jr   jr_003_5552                              ; $552B: $18 $25
 
 jr_003_552D:
     cp   $03                                      ; $552D: $FE $03
     jr   nz, jr_003_5536                          ; $552F: $20 $05
 
-    ld   hl, $64CC                                ; $5531: $21 $CC $64
+    ld   hl, Data_00A_64CC                        ; $5531: $21 $CC $64
     jr   jr_003_5552                              ; $5534: $18 $1C
 
 jr_003_5536:
     cp   $04                                      ; $5536: $FE $04
     jr   nz, jr_003_553F                          ; $5538: $20 $05
 
-    ld   hl, $664C                                ; $553A: $21 $4C $66
+    ld   hl, Data_00A_664C                        ; $553A: $21 $4C $66
     jr   jr_003_5552                              ; $553D: $18 $13
 
 jr_003_553F:
     cp   $05                                      ; $553F: $FE $05
     jr   nz, jr_003_5548                          ; $5541: $20 $05
 
-    ld   hl, $67CC                                ; $5543: $21 $CC $67
+    ld   hl, Data_00A_67CC                        ; $5543: $21 $CC $67
     jr   jr_003_5552                              ; $5546: $18 $0A
 
 jr_003_5548:
@@ -3079,7 +3079,7 @@ jr_003_5548:
     ld   hl, $694C                                ; $554C: $21 $4C $69
 
 jr_003_554F:
-    ld   hl, $694C                                ; $554F: $21 $4C $69
+    ld   hl, Data_00A_694C                        ; $554F: $21 $4C $69
 
 jr_003_5552:
     ld   bc, $98C0                                ; $5552: $01 $C0 $98
@@ -3097,13 +3097,13 @@ Call_003_555C:
     bit  4, a                                     ; $5565: $CB $67
     jr   nz, jr_003_5570                          ; $5567: $20 $07
 
-    ld   de, $4E47                                ; $5569: $11 $47 $4E
+    ld   de, Data_00A_4E47                        ; $5569: $11 $47 $4E
     call Call_003_676A                            ; $556C: $CD $6A $67
     ret                                           ; $556F: $C9
 
 
 jr_003_5570:
-    ld   de, $4DAC                                ; $5570: $11 $AC $4D
+    ld   de, Data_00A_4DAC                        ; $5570: $11 $AC $4D
     call Call_003_676A                            ; $5573: $CD $6A $67
     ret                                           ; $5576: $C9
 
@@ -3113,35 +3113,35 @@ Call_003_5577:
     cp   $01                                      ; $557A: $FE $01
     jr   nz, jr_003_5583                          ; $557C: $20 $05
 
-    ld   hl, $61CC                                ; $557E: $21 $CC $61
+    ld   hl, Data_00A_61CC                        ; $557E: $21 $CC $61
     jr   jr_003_55B1                              ; $5581: $18 $2E
 
 jr_003_5583:
     cp   $02                                      ; $5583: $FE $02
     jr   nz, jr_003_558C                          ; $5585: $20 $05
 
-    ld   hl, $634C                                ; $5587: $21 $4C $63
+    ld   hl, Data_00A_634C                        ; $5587: $21 $4C $63
     jr   jr_003_55B1                              ; $558A: $18 $25
 
 jr_003_558C:
     cp   $03                                      ; $558C: $FE $03
     jr   nz, jr_003_5595                          ; $558E: $20 $05
 
-    ld   hl, $64CC                                ; $5590: $21 $CC $64
+    ld   hl, Data_00A_64CC                        ; $5590: $21 $CC $64
     jr   jr_003_55B1                              ; $5593: $18 $1C
 
 jr_003_5595:
     cp   $04                                      ; $5595: $FE $04
     jr   nz, jr_003_559E                          ; $5597: $20 $05
 
-    ld   hl, $664C                                ; $5599: $21 $4C $66
+    ld   hl, Data_00A_664C                        ; $5599: $21 $4C $66
     jr   jr_003_55B1                              ; $559C: $18 $13
 
 jr_003_559E:
     cp   $05                                      ; $559E: $FE $05
     jr   nz, jr_003_55A7                          ; $55A0: $20 $05
 
-    ld   hl, $67CC                                ; $55A2: $21 $CC $67
+    ld   hl, Data_00A_67CC                        ; $55A2: $21 $CC $67
     jr   jr_003_55B1                              ; $55A5: $18 $0A
 
 jr_003_55A7:
@@ -3151,7 +3151,7 @@ jr_003_55A7:
     ld   hl, $694C                                ; $55AB: $21 $4C $69
 
 jr_003_55AE:
-    ld   hl, $694C                                ; $55AE: $21 $4C $69
+    ld   hl, Data_00A_694C                        ; $55AE: $21 $4C $69
 
 jr_003_55B1:
     ld   bc, $98C0                                ; $55B1: $01 $C0 $98
@@ -3311,7 +3311,7 @@ jr_003_5678:
     and  a                                        ; $568D: $A7
     jr   nz, jr_003_5697                          ; $568E: $20 $07
 
-    ld   de, $4D4D                                ; $5690: $11 $4D $4D
+    ld   de, Data_00A_4D4D                        ; $5690: $11 $4D $4D
     call Call_003_676A                            ; $5693: $CD $6A $67
     ret                                           ; $5696: $C9
 
@@ -3320,13 +3320,13 @@ jr_003_5697:
     cp   $01                                      ; $5697: $FE $01
     jr   nz, jr_003_56A2                          ; $5699: $20 $07
 
-    ld   de, $4D1F                                ; $569B: $11 $1F $4D
+    ld   de, Data_00A_4D1F                        ; $569B: $11 $1F $4D
     call Call_003_676A                            ; $569E: $CD $6A $67
     ret                                           ; $56A1: $C9
 
 
 jr_003_56A2:
-    ld   de, $4D7B                                ; $56A2: $11 $7B $4D
+    ld   de, Data_00A_4D7B                        ; $56A2: $11 $7B $4D
     call Call_003_676A                            ; $56A5: $CD $6A $67
     ret                                           ; $56A8: $C9
 
@@ -3344,7 +3344,7 @@ jr_003_56A9:
     and  a                                        ; $56BE: $A7
     jr   nz, jr_003_56C8                          ; $56BF: $20 $07
 
-    ld   de, $4CEE                                ; $56C1: $11 $EE $4C
+    ld   de, Data_00A_4CEE                        ; $56C1: $11 $EE $4C
     call Call_003_676A                            ; $56C4: $CD $6A $67
     ret                                           ; $56C7: $C9
 
@@ -3353,13 +3353,13 @@ jr_003_56C8:
     cp   $01                                      ; $56C8: $FE $01
     jr   nz, jr_003_56D3                          ; $56CA: $20 $07
 
-    ld   de, $4C92                                ; $56CC: $11 $92 $4C
+    ld   de, Data_00A_4C92                        ; $56CC: $11 $92 $4C
     call Call_003_676A                            ; $56CF: $CD $6A $67
     ret                                           ; $56D2: $C9
 
 
 jr_003_56D3:
-    ld   de, $4CC0                                ; $56D3: $11 $C0 $4C
+    ld   de, Data_00A_4CC0                        ; $56D3: $11 $C0 $4C
     call Call_003_676A                            ; $56D6: $CD $6A $67
     ret                                           ; $56D9: $C9
 
@@ -3377,7 +3377,7 @@ jr_003_56DA:
     and  a                                        ; $56EF: $A7
     jr   nz, jr_003_56F9                          ; $56F0: $20 $07
 
-    ld   de, $4CEE                                ; $56F2: $11 $EE $4C
+    ld   de, Data_00A_4CEE                        ; $56F2: $11 $EE $4C
     call Call_003_676A                            ; $56F5: $CD $6A $67
     ret                                           ; $56F8: $C9
 
@@ -3386,13 +3386,13 @@ jr_003_56F9:
     cp   $01                                      ; $56F9: $FE $01
     jr   nz, jr_003_5704                          ; $56FB: $20 $07
 
-    ld   de, $4C92                                ; $56FD: $11 $92 $4C
+    ld   de, Data_00A_4C92                        ; $56FD: $11 $92 $4C
     call Call_003_676A                            ; $5700: $CD $6A $67
     ret                                           ; $5703: $C9
 
 
 jr_003_5704:
-    ld   de, $4CC0                                ; $5704: $11 $C0 $4C
+    ld   de, Data_00A_4CC0                        ; $5704: $11 $C0 $4C
     call Call_003_676A                            ; $5707: $CD $6A $67
     ret                                           ; $570A: $C9
 
@@ -3814,7 +3814,7 @@ Call_003_5919:
     ld   de, $98E2                                ; $591F: $11 $E2 $98
     ld   a, $7A                                   ; $5922: $3E $7A
     call Call_003_67DC                            ; $5924: $CD $DC $67
-    ld   de, $4C58                                ; $5927: $11 $58 $4C
+    ld   de, Data_00A_4C58                        ; $5927: $11 $58 $4C
     call Call_003_676A                            ; $592A: $CD $6A $67
     ret                                           ; $592D: $C9
 
@@ -3823,7 +3823,7 @@ jr_003_592E:
     ld   de, $9982                                ; $592E: $11 $82 $99
     ld   a, $7A                                   ; $5931: $3E $7A
     call Call_003_67DC                            ; $5933: $CD $DC $67
-    ld   de, $4C1E                                ; $5936: $11 $1E $4C
+    ld   de, Data_00A_4C1E                        ; $5936: $11 $1E $4C
     call Call_003_676A                            ; $5939: $CD $6A $67
     ret                                           ; $593C: $C9
 
@@ -4016,7 +4016,7 @@ Call_003_5A27:
     and  a                                        ; $5A2A: $A7
     jr   nz, jr_003_5A3A                          ; $5A2B: $20 $0D
 
-    ld   hl, $61CC                                ; $5A2D: $21 $CC $61
+    ld   hl, Data_00A_61CC                        ; $5A2D: $21 $CC $61
     ld   bc, $98C0                                ; $5A30: $01 $C0 $98
     ld   de, $0180                                ; $5A33: $11 $80 $01
     call Call_003_693E                            ; $5A36: $CD $3E $69
@@ -4032,7 +4032,7 @@ jr_003_5A3A:
     ld   [$D2AF], a                               ; $5A42: $EA $AF $D2
     ld   [$D2B0], a                               ; $5A45: $EA $B0 $D2
     ld   [$D2B1], a                               ; $5A48: $EA $B1 $D2
-    ld   hl, $61CC                                ; $5A4B: $21 $CC $61
+    ld   hl, Data_00A_61CC                        ; $5A4B: $21 $CC $61
     ld   bc, $98C0                                ; $5A4E: $01 $C0 $98
     ld   de, $0180                                ; $5A51: $11 $80 $01
     call Call_003_693E                            ; $5A54: $CD $3E $69
@@ -4040,7 +4040,7 @@ jr_003_5A3A:
 
 
 jr_003_5A58:
-    ld   hl, $604C                                ; $5A58: $21 $4C $60
+    ld   hl, Data_00A_604C                        ; $5A58: $21 $4C $60
     ld   bc, $98C0                                ; $5A5B: $01 $C0 $98
     ld   de, $0180                                ; $5A5E: $11 $80 $01
     call Call_003_691D                            ; $5A61: $CD $1D $69
@@ -4204,39 +4204,39 @@ jr_003_5B2D:
     cp   $01                                      ; $5B3F: $FE $01
     jr   nz, jr_003_5B48                          ; $5B41: $20 $05
 
-    ld   hl, $61CC                                ; $5B43: $21 $CC $61
+    ld   hl, Data_00A_61CC                        ; $5B43: $21 $CC $61
     jr   jr_003_5B6F                              ; $5B46: $18 $27
 
 jr_003_5B48:
     cp   $02                                      ; $5B48: $FE $02
     jr   nz, jr_003_5B51                          ; $5B4A: $20 $05
 
-    ld   hl, $634C                                ; $5B4C: $21 $4C $63
+    ld   hl, Data_00A_634C                        ; $5B4C: $21 $4C $63
     jr   jr_003_5B6F                              ; $5B4F: $18 $1E
 
 jr_003_5B51:
     cp   $03                                      ; $5B51: $FE $03
     jr   nz, jr_003_5B5A                          ; $5B53: $20 $05
 
-    ld   hl, $64CC                                ; $5B55: $21 $CC $64
+    ld   hl, Data_00A_64CC                        ; $5B55: $21 $CC $64
     jr   jr_003_5B6F                              ; $5B58: $18 $15
 
 jr_003_5B5A:
     cp   $04                                      ; $5B5A: $FE $04
     jr   nz, jr_003_5B63                          ; $5B5C: $20 $05
 
-    ld   hl, $664C                                ; $5B5E: $21 $4C $66
+    ld   hl, Data_00A_664C                        ; $5B5E: $21 $4C $66
     jr   jr_003_5B6F                              ; $5B61: $18 $0C
 
 jr_003_5B63:
     cp   $05                                      ; $5B63: $FE $05
     jr   nz, jr_003_5B6C                          ; $5B65: $20 $05
 
-    ld   hl, $67CC                                ; $5B67: $21 $CC $67
+    ld   hl, Data_00A_67CC                        ; $5B67: $21 $CC $67
     jr   jr_003_5B6F                              ; $5B6A: $18 $03
 
 jr_003_5B6C:
-    ld   hl, $694C                                ; $5B6C: $21 $4C $69
+    ld   hl, Data_00A_694C                        ; $5B6C: $21 $4C $69
 
 jr_003_5B6F:
     ld   bc, $98C0                                ; $5B6F: $01 $C0 $98
@@ -5140,7 +5140,7 @@ jr_003_6057:
 
     dec  a                                        ; $605E: $3D
     ld   [$D6E6], a                               ; $605F: $EA $E6 $D6
-    ld   de, $55B7                                ; $6062: $11 $B7 $55
+    ld   de, Data_00A_55B7                        ; $6062: $11 $B7 $55
     call Call_003_676A                            ; $6065: $CD $6A $67
     ret                                           ; $6068: $C9
 
@@ -5151,7 +5151,7 @@ jr_003_6069:
 
     dec  a                                        ; $606D: $3D
     ld   [$D6E6], a                               ; $606E: $EA $E6 $D6
-    ld   de, $55C4                                ; $6071: $11 $C4 $55
+    ld   de, Data_00A_55C4                        ; $6071: $11 $C4 $55
     call Call_003_676A                            ; $6074: $CD $6A $67
     ret                                           ; $6077: $C9
 
@@ -5162,7 +5162,7 @@ jr_003_6078:
 
     dec  a                                        ; $607C: $3D
     ld   [$D6E6], a                               ; $607D: $EA $E6 $D6
-    ld   de, $55B7                                ; $6080: $11 $B7 $55
+    ld   de, Data_00A_55B7                        ; $6080: $11 $B7 $55
     call Call_003_676A                            ; $6083: $CD $6A $67
     ret                                           ; $6086: $C9
 
@@ -5173,7 +5173,7 @@ jr_003_6087:
 
     dec  a                                        ; $608B: $3D
     ld   [$D6E6], a                               ; $608C: $EA $E6 $D6
-    ld   de, $55C4                                ; $608F: $11 $C4 $55
+    ld   de, Data_00A_55C4                        ; $608F: $11 $C4 $55
     call Call_003_676A                            ; $6092: $CD $6A $67
     ret                                           ; $6095: $C9
 
@@ -5184,7 +5184,7 @@ jr_003_6096:
 
     dec  a                                        ; $609A: $3D
     ld   [$D6E6], a                               ; $609B: $EA $E6 $D6
-    ld   de, $55B7                                ; $609E: $11 $B7 $55
+    ld   de, Data_00A_55B7                        ; $609E: $11 $B7 $55
     call Call_003_676A                            ; $60A1: $CD $6A $67
     ret                                           ; $60A4: $C9
 
@@ -5195,7 +5195,7 @@ jr_003_60A5:
 
     dec  a                                        ; $60A9: $3D
     ld   [$D6E6], a                               ; $60AA: $EA $E6 $D6
-    ld   de, $55C4                                ; $60AD: $11 $C4 $55
+    ld   de, Data_00A_55C4                        ; $60AD: $11 $C4 $55
     call Call_003_676A                            ; $60B0: $CD $6A $67
     ret                                           ; $60B3: $C9
 
@@ -5206,7 +5206,7 @@ jr_003_60B4:
 
     dec  a                                        ; $60B8: $3D
     ld   [$D6E6], a                               ; $60B9: $EA $E6 $D6
-    ld   de, $55B7                                ; $60BC: $11 $B7 $55
+    ld   de, Data_00A_55B7                        ; $60BC: $11 $B7 $55
     call Call_003_676A                            ; $60BF: $CD $6A $67
     ret                                           ; $60C2: $C9
 
@@ -5217,7 +5217,7 @@ jr_003_60C3:
 
     xor  a                                        ; $60C7: $AF
     ld   [$D6E6], a                               ; $60C8: $EA $E6 $D6
-    ld   de, $55B7                                ; $60CB: $11 $B7 $55
+    ld   de, Data_00A_55B7                        ; $60CB: $11 $B7 $55
     call Call_003_676A                            ; $60CE: $CD $6A $67
     ret                                           ; $60D1: $C9
 
@@ -5228,7 +5228,7 @@ jr_003_60D2:
 
     dec  a                                        ; $60D6: $3D
     ld   [$D6E6], a                               ; $60D7: $EA $E6 $D6
-    ld   de, $55D1                                ; $60DA: $11 $D1 $55
+    ld   de, Data_00A_55D1                        ; $60DA: $11 $D1 $55
     call Call_003_676A                            ; $60DD: $CD $6A $67
     ret                                           ; $60E0: $C9
 
@@ -5239,7 +5239,7 @@ jr_003_60E1:
 
     dec  a                                        ; $60E5: $3D
     ld   [$D6E6], a                               ; $60E6: $EA $E6 $D6
-    ld   de, $55B7                                ; $60E9: $11 $B7 $55
+    ld   de, Data_00A_55B7                        ; $60E9: $11 $B7 $55
     call Call_003_676A                            ; $60EC: $CD $6A $67
     ret                                           ; $60EF: $C9
 
@@ -5250,7 +5250,7 @@ jr_003_60F0:
 
     dec  a                                        ; $60F4: $3D
     ld   [$D6E6], a                               ; $60F5: $EA $E6 $D6
-    ld   de, $55D1                                ; $60F8: $11 $D1 $55
+    ld   de, Data_00A_55D1                        ; $60F8: $11 $D1 $55
     call Call_003_676A                            ; $60FB: $CD $6A $67
     ret                                           ; $60FE: $C9
 
@@ -5261,7 +5261,7 @@ jr_003_60FF:
 
     dec  a                                        ; $6103: $3D
     ld   [$D6E6], a                               ; $6104: $EA $E6 $D6
-    ld   de, $55B7                                ; $6107: $11 $B7 $55
+    ld   de, Data_00A_55B7                        ; $6107: $11 $B7 $55
     call Call_003_676A                            ; $610A: $CD $6A $67
     ret                                           ; $610D: $C9
 
@@ -5272,7 +5272,7 @@ jr_003_610E:
 
     dec  a                                        ; $6112: $3D
     ld   [$D6E6], a                               ; $6113: $EA $E6 $D6
-    ld   de, $55D1                                ; $6116: $11 $D1 $55
+    ld   de, Data_00A_55D1                        ; $6116: $11 $D1 $55
     call Call_003_676A                            ; $6119: $CD $6A $67
     ret                                           ; $611C: $C9
 
@@ -5283,7 +5283,7 @@ jr_003_611D:
 
     dec  a                                        ; $6121: $3D
     ld   [$D6E6], a                               ; $6122: $EA $E6 $D6
-    ld   de, $55B7                                ; $6125: $11 $B7 $55
+    ld   de, Data_00A_55B7                        ; $6125: $11 $B7 $55
     call Call_003_676A                            ; $6128: $CD $6A $67
     ret                                           ; $612B: $C9
 
@@ -5291,7 +5291,7 @@ jr_003_611D:
 jr_003_612C:
     dec  a                                        ; $612C: $3D
     ld   [$D6E6], a                               ; $612D: $EA $E6 $D6
-    ld   de, $55D1                                ; $6130: $11 $D1 $55
+    ld   de, Data_00A_55D1                        ; $6130: $11 $D1 $55
     call Call_003_676A                            ; $6133: $CD $6A $67
     ret                                           ; $6136: $C9
 
@@ -5313,7 +5313,7 @@ jr_003_6143:
 
     dec  a                                        ; $614A: $3D
     ld   [$D6E7], a                               ; $614B: $EA $E7 $D6
-    ld   de, $55DE                                ; $614E: $11 $DE $55
+    ld   de, Data_00A_55DE                        ; $614E: $11 $DE $55
     call Call_003_676A                            ; $6151: $CD $6A $67
     ret                                           ; $6154: $C9
 
@@ -5324,7 +5324,7 @@ jr_003_6155:
 
     dec  a                                        ; $6159: $3D
     ld   [$D6E7], a                               ; $615A: $EA $E7 $D6
-    ld   de, $55EB                                ; $615D: $11 $EB $55
+    ld   de, Data_00A_55EB                        ; $615D: $11 $EB $55
     call Call_003_676A                            ; $6160: $CD $6A $67
     ret                                           ; $6163: $C9
 
@@ -5335,7 +5335,7 @@ jr_003_6164:
 
     dec  a                                        ; $6168: $3D
     ld   [$D6E7], a                               ; $6169: $EA $E7 $D6
-    ld   de, $55DE                                ; $616C: $11 $DE $55
+    ld   de, Data_00A_55DE                        ; $616C: $11 $DE $55
     call Call_003_676A                            ; $616F: $CD $6A $67
     ret                                           ; $6172: $C9
 
@@ -5346,7 +5346,7 @@ jr_003_6173:
 
     dec  a                                        ; $6177: $3D
     ld   [$D6E7], a                               ; $6178: $EA $E7 $D6
-    ld   de, $55EB                                ; $617B: $11 $EB $55
+    ld   de, Data_00A_55EB                        ; $617B: $11 $EB $55
     call Call_003_676A                            ; $617E: $CD $6A $67
     ret                                           ; $6181: $C9
 
@@ -5357,7 +5357,7 @@ jr_003_6182:
 
     dec  a                                        ; $6186: $3D
     ld   [$D6E7], a                               ; $6187: $EA $E7 $D6
-    ld   de, $55DE                                ; $618A: $11 $DE $55
+    ld   de, Data_00A_55DE                        ; $618A: $11 $DE $55
     call Call_003_676A                            ; $618D: $CD $6A $67
     ret                                           ; $6190: $C9
 
@@ -5368,7 +5368,7 @@ jr_003_6191:
 
     dec  a                                        ; $6195: $3D
     ld   [$D6E7], a                               ; $6196: $EA $E7 $D6
-    ld   de, $55EB                                ; $6199: $11 $EB $55
+    ld   de, Data_00A_55EB                        ; $6199: $11 $EB $55
     call Call_003_676A                            ; $619C: $CD $6A $67
     ret                                           ; $619F: $C9
 
@@ -5379,7 +5379,7 @@ jr_003_61A0:
 
     dec  a                                        ; $61A4: $3D
     ld   [$D6E7], a                               ; $61A5: $EA $E7 $D6
-    ld   de, $55DE                                ; $61A8: $11 $DE $55
+    ld   de, Data_00A_55DE                        ; $61A8: $11 $DE $55
     call Call_003_676A                            ; $61AB: $CD $6A $67
     ret                                           ; $61AE: $C9
 
@@ -5390,7 +5390,7 @@ jr_003_61AF:
 
     xor  a                                        ; $61B3: $AF
     ld   [$D6E7], a                               ; $61B4: $EA $E7 $D6
-    ld   de, $55DE                                ; $61B7: $11 $DE $55
+    ld   de, Data_00A_55DE                        ; $61B7: $11 $DE $55
     call Call_003_676A                            ; $61BA: $CD $6A $67
     ret                                           ; $61BD: $C9
 
@@ -5401,7 +5401,7 @@ jr_003_61BE:
 
     dec  a                                        ; $61C2: $3D
     ld   [$D6E7], a                               ; $61C3: $EA $E7 $D6
-    ld   de, $55F8                                ; $61C6: $11 $F8 $55
+    ld   de, Data_00A_55F8                        ; $61C6: $11 $F8 $55
     call Call_003_676A                            ; $61C9: $CD $6A $67
     ret                                           ; $61CC: $C9
 
@@ -5412,7 +5412,7 @@ jr_003_61CD:
 
     dec  a                                        ; $61D1: $3D
     ld   [$D6E7], a                               ; $61D2: $EA $E7 $D6
-    ld   de, $55DE                                ; $61D5: $11 $DE $55
+    ld   de, Data_00A_55DE                        ; $61D5: $11 $DE $55
     call Call_003_676A                            ; $61D8: $CD $6A $67
     ret                                           ; $61DB: $C9
 
@@ -5423,7 +5423,7 @@ jr_003_61DC:
 
     dec  a                                        ; $61E0: $3D
     ld   [$D6E7], a                               ; $61E1: $EA $E7 $D6
-    ld   de, $55F8                                ; $61E4: $11 $F8 $55
+    ld   de, Data_00A_55F8                        ; $61E4: $11 $F8 $55
     call Call_003_676A                            ; $61E7: $CD $6A $67
     ret                                           ; $61EA: $C9
 
@@ -5434,7 +5434,7 @@ jr_003_61EB:
 
     dec  a                                        ; $61EF: $3D
     ld   [$D6E7], a                               ; $61F0: $EA $E7 $D6
-    ld   de, $55DE                                ; $61F3: $11 $DE $55
+    ld   de, Data_00A_55DE                        ; $61F3: $11 $DE $55
     call Call_003_676A                            ; $61F6: $CD $6A $67
     ret                                           ; $61F9: $C9
 
@@ -5445,7 +5445,7 @@ jr_003_61FA:
 
     dec  a                                        ; $61FE: $3D
     ld   [$D6E7], a                               ; $61FF: $EA $E7 $D6
-    ld   de, $55F8                                ; $6202: $11 $F8 $55
+    ld   de, Data_00A_55F8                        ; $6202: $11 $F8 $55
     call Call_003_676A                            ; $6205: $CD $6A $67
     ret                                           ; $6208: $C9
 
@@ -5456,7 +5456,7 @@ jr_003_6209:
 
     dec  a                                        ; $620D: $3D
     ld   [$D6E7], a                               ; $620E: $EA $E7 $D6
-    ld   de, $55DE                                ; $6211: $11 $DE $55
+    ld   de, Data_00A_55DE                        ; $6211: $11 $DE $55
     call Call_003_676A                            ; $6214: $CD $6A $67
     ret                                           ; $6217: $C9
 
@@ -5464,7 +5464,7 @@ jr_003_6209:
 jr_003_6218:
     dec  a                                        ; $6218: $3D
     ld   [$D6E7], a                               ; $6219: $EA $E7 $D6
-    ld   de, $55F8                                ; $621C: $11 $F8 $55
+    ld   de, Data_00A_55F8                        ; $621C: $11 $F8 $55
     call Call_003_676A                            ; $621F: $CD $6A $67
     ret                                           ; $6222: $C9
 
@@ -5474,7 +5474,7 @@ Call_003_6223:
     cp   $01                                      ; $6226: $FE $01
     jr   nz, jr_003_6231                          ; $6228: $20 $07
 
-    ld   de, $49F7                                ; $622A: $11 $F7 $49
+    ld   de, Data_00A_49F7                        ; $622A: $11 $F7 $49
     call Call_003_676A                            ; $622D: $CD $6A $67
     ret                                           ; $6230: $C9
 
@@ -5483,7 +5483,7 @@ jr_003_6231:
     cp   $02                                      ; $6231: $FE $02
     jr   nz, jr_003_623C                          ; $6233: $20 $07
 
-    ld   de, $4A67                                ; $6235: $11 $67 $4A
+    ld   de, Data_00A_4A67                        ; $6235: $11 $67 $4A
     call Call_003_676A                            ; $6238: $CD $6A $67
     ret                                           ; $623B: $C9
 
@@ -5492,7 +5492,7 @@ jr_003_623C:
     cp   $03                                      ; $623C: $FE $03
     jr   nz, jr_003_6247                          ; $623E: $20 $07
 
-    ld   de, $4AD1                                ; $6240: $11 $D1 $4A
+    ld   de, Data_00A_4AD1                        ; $6240: $11 $D1 $4A
     call Call_003_676A                            ; $6243: $CD $6A $67
     ret                                           ; $6246: $C9
 
@@ -5501,13 +5501,13 @@ jr_003_6247:
     cp   $04                                      ; $6247: $FE $04
     jr   nz, jr_003_6252                          ; $6249: $20 $07
 
-    ld   de, $4B38                                ; $624B: $11 $38 $4B
+    ld   de, Data_00A_4B38                        ; $624B: $11 $38 $4B
     call Call_003_676A                            ; $624E: $CD $6A $67
     ret                                           ; $6251: $C9
 
 
 jr_003_6252:
-    ld   de, $4BAB                                ; $6252: $11 $AB $4B
+    ld   de, Data_00A_4BAB                        ; $6252: $11 $AB $4B
     call Call_003_676A                            ; $6255: $CD $6A $67
     ret                                           ; $6258: $C9
 
@@ -5649,7 +5649,7 @@ Call_003_636D:
     and  a                                        ; $6370: $A7
     jr   nz, jr_003_6380                          ; $6371: $20 $0D
 
-    ld   hl, $6ACC                                ; $6373: $21 $CC $6A
+    ld   hl, Data_00A_6ACC                        ; $6373: $21 $CC $6A
     ld   bc, $98C0                                ; $6376: $01 $C0 $98
     ld   de, $0180                                ; $6379: $11 $80 $01
     call Call_003_693E                            ; $637C: $CD $3E $69
@@ -5665,7 +5665,7 @@ jr_003_6380:
     ld   [$D2AF], a                               ; $6388: $EA $AF $D2
     ld   [$D2B0], a                               ; $638B: $EA $B0 $D2
     ld   [$D2B1], a                               ; $638E: $EA $B1 $D2
-    ld   hl, $6ACC                                ; $6391: $21 $CC $6A
+    ld   hl, Data_00A_6ACC                        ; $6391: $21 $CC $6A
     ld   bc, $98C0                                ; $6394: $01 $C0 $98
     ld   de, $0180                                ; $6397: $11 $80 $01
     call Call_003_693E                            ; $639A: $CD $3E $69
@@ -5673,7 +5673,7 @@ jr_003_6380:
 
 
 jr_003_639E:
-    ld   hl, $604C                                ; $639E: $21 $4C $60
+    ld   hl, Data_00A_604C                        ; $639E: $21 $4C $60
     ld   bc, $98C0                                ; $63A1: $01 $C0 $98
     ld   de, $0180                                ; $63A4: $11 $80 $01
     call Call_003_691D                            ; $63A7: $CD $1D $69
@@ -5852,39 +5852,39 @@ jr_003_6488:
     cp   $01                                      ; $649B: $FE $01
     jr   nz, jr_003_64A4                          ; $649D: $20 $05
 
-    ld   hl, Data_003_73CC                        ; $649F: $21 $CC $73
+    ld   hl, Data_00A_73CC                        ; $649F: $21 $CC $73
     jr   jr_003_6500                              ; $64A2: $18 $5C
 
 jr_003_64A4:
     cp   $02                                      ; $64A4: $FE $02
     jr   nz, jr_003_64AD                          ; $64A6: $20 $05
 
-    ld   hl, Data_003_754C                        ; $64A8: $21 $4C $75
+    ld   hl, Data_00A_754C                        ; $64A8: $21 $4C $75
     jr   jr_003_6500                              ; $64AB: $18 $53
 
 jr_003_64AD:
     cp   $03                                      ; $64AD: $FE $03
     jr   nz, jr_003_64B6                          ; $64AF: $20 $05
 
-    ld   hl, $76CC                                ; $64B1: $21 $CC $76
+    ld   hl, Data_00A_76CC                        ; $64B1: $21 $CC $76
     jr   jr_003_6500                              ; $64B4: $18 $4A
 
 jr_003_64B6:
     cp   $04                                      ; $64B6: $FE $04
     jr   nz, jr_003_64BF                          ; $64B8: $20 $05
 
-    ld   hl, $784C                                ; $64BA: $21 $4C $78
+    ld   hl, Data_00A_784C                        ; $64BA: $21 $4C $78
     jr   jr_003_6500                              ; $64BD: $18 $41
 
 jr_003_64BF:
     cp   $05                                      ; $64BF: $FE $05
     jr   nz, jr_003_64C8                          ; $64C1: $20 $05
 
-    ld   hl, $79CC                                ; $64C3: $21 $CC $79
+    ld   hl, Data_00A_79CC                        ; $64C3: $21 $CC $79
     jr   jr_003_6500                              ; $64C6: $18 $38
 
 jr_003_64C8:
-    ld   hl, $7B4C                                ; $64C8: $21 $4C $7B
+    ld   hl, Data_00A_7B4C                        ; $64C8: $21 $4C $7B
     jr   jr_003_6500                              ; $64CB: $18 $33
 
 jr_003_64CD:
@@ -5892,39 +5892,39 @@ jr_003_64CD:
     cp   $01                                      ; $64D0: $FE $01
     jr   nz, jr_003_64D9                          ; $64D2: $20 $05
 
-    ld   hl, $6ACC                                ; $64D4: $21 $CC $6A
+    ld   hl, Data_00A_6ACC                        ; $64D4: $21 $CC $6A
     jr   jr_003_6500                              ; $64D7: $18 $27
 
 jr_003_64D9:
     cp   $02                                      ; $64D9: $FE $02
     jr   nz, jr_003_64E2                          ; $64DB: $20 $05
 
-    ld   hl, $6C4C                                ; $64DD: $21 $4C $6C
+    ld   hl, Data_00A_6C4C                        ; $64DD: $21 $4C $6C
     jr   jr_003_6500                              ; $64E0: $18 $1E
 
 jr_003_64E2:
     cp   $03                                      ; $64E2: $FE $03
     jr   nz, jr_003_64EB                          ; $64E4: $20 $05
 
-    ld   hl, $6DCC                                ; $64E6: $21 $CC $6D
+    ld   hl, Data_00A_6DCC                        ; $64E6: $21 $CC $6D
     jr   jr_003_6500                              ; $64E9: $18 $15
 
 jr_003_64EB:
     cp   $04                                      ; $64EB: $FE $04
     jr   nz, jr_003_64F4                          ; $64ED: $20 $05
 
-    ld   hl, $6F4C                                ; $64EF: $21 $4C $6F
+    ld   hl, Data_00A_6F4C                        ; $64EF: $21 $4C $6F
     jr   jr_003_6500                              ; $64F2: $18 $0C
 
 jr_003_64F4:
     cp   $05                                      ; $64F4: $FE $05
     jr   nz, jr_003_64FD                          ; $64F6: $20 $05
 
-    ld   hl, $70CC                                ; $64F8: $21 $CC $70
+    ld   hl, Data_00A_70CC                        ; $64F8: $21 $CC $70
     jr   jr_003_6500                              ; $64FB: $18 $03
 
 jr_003_64FD:
-    ld   hl, Data_003_724C                        ; $64FD: $21 $4C $72
+    ld   hl, Data_00A_724C                        ; $64FD: $21 $4C $72
 
 jr_003_6500:
     ld   bc, $98C0                                ; $6500: $01 $C0 $98
@@ -6584,7 +6584,7 @@ jr_003_68BE:
     cp   $01                                      ; $68BE: $FE $01
     jr   nz, jr_003_68C9                          ; $68C0: $20 $07
 
-    ld   de, $56B4                                ; $68C2: $11 $B4 $56
+    ld   de, Data_00A_56B4                        ; $68C2: $11 $B4 $56
     call Call_003_676A                            ; $68C5: $CD $6A $67
     ret                                           ; $68C8: $C9
 
@@ -6593,7 +6593,7 @@ jr_003_68C9:
     cp   $02                                      ; $68C9: $FE $02
     jr   nz, jr_003_68D4                          ; $68CB: $20 $07
 
-    ld   de, $56B8                                ; $68CD: $11 $B8 $56
+    ld   de, Data_00A_56B8                        ; $68CD: $11 $B8 $56
     call Call_003_676A                            ; $68D0: $CD $6A $67
     ret                                           ; $68D3: $C9
 
@@ -6602,7 +6602,7 @@ jr_003_68D4:
     cp   $03                                      ; $68D4: $FE $03
     jr   nz, jr_003_68DF                          ; $68D6: $20 $07
 
-    ld   de, $56BF                                ; $68D8: $11 $BF $56
+    ld   de, jr_00A_56BF                          ; $68D8: $11 $BF $56
     call Call_003_676A                            ; $68DB: $CD $6A $67
     ret                                           ; $68DE: $C9
 
@@ -6611,7 +6611,7 @@ jr_003_68DF:
     cp   $04                                      ; $68DF: $FE $04
     jr   nz, jr_003_68EA                          ; $68E1: $20 $07
 
-    ld   de, $56C9                                ; $68E3: $11 $C9 $56
+    ld   de, Data_00A_56C9                        ; $68E3: $11 $C9 $56
     call Call_003_676A                            ; $68E6: $CD $6A $67
     ret                                           ; $68E9: $C9
 
@@ -6620,7 +6620,7 @@ jr_003_68EA:
     cp   $05                                      ; $68EA: $FE $05
     jr   nz, jr_003_68F5                          ; $68EC: $20 $07
 
-    ld   de, $56D6                                ; $68EE: $11 $D6 $56
+    ld   de, Data_00A_56D6                        ; $68EE: $11 $D6 $56
     call Call_003_676A                            ; $68F1: $CD $6A $67
     ret                                           ; $68F4: $C9
 
@@ -6629,7 +6629,7 @@ jr_003_68F5:
     cp   $06                                      ; $68F5: $FE $06
     jr   nz, jr_003_6900                          ; $68F7: $20 $07
 
-    ld   de, $56E6                                ; $68F9: $11 $E6 $56
+    ld   de, Data_00A_56E6                        ; $68F9: $11 $E6 $56
     call Call_003_676A                            ; $68FC: $CD $6A $67
     ret                                           ; $68FF: $C9
 
@@ -6638,7 +6638,7 @@ jr_003_6900:
     cp   $07                                      ; $6900: $FE $07
     jr   nz, jr_003_690B                          ; $6902: $20 $07
 
-    ld   de, $56F9                                ; $6904: $11 $F9 $56
+    ld   de, Data_00A_56F9                        ; $6904: $11 $F9 $56
     call Call_003_676A                            ; $6907: $CD $6A $67
     ret                                           ; $690A: $C9
 
@@ -6647,13 +6647,13 @@ jr_003_690B:
     cp   $08                                      ; $690B: $FE $08
     jr   nz, jr_003_6916                          ; $690D: $20 $07
 
-    ld   de, $570F                                ; $690F: $11 $0F $57
+    ld   de, Data_00A_570F                        ; $690F: $11 $0F $57
     call Call_003_676A                            ; $6912: $CD $6A $67
     ret                                           ; $6915: $C9
 
 
 jr_003_6916:
-    ld   de, $5728                                ; $6916: $11 $28 $57
+    ld   de, Data_00A_5728                        ; $6916: $11 $28 $57
     call Call_003_676A                            ; $6919: $CD $6A $67
     ret                                           ; $691C: $C9
 
@@ -7924,7 +7924,9 @@ jr_003_712D:
 
 
 Data_003_7135:
-    DB   $01, $04, $28, $70, $00, $00, $81, $6E, $01, $00, $00, $00, $00, $00, $00, $00
+    DB   $01, $04, $28, $70, $00, $00
+    dw   ObjFrames_004_6E81
+    DB   $01, $00, $00, $00, $00, $00, $00, $00
 
     ld   [bc], a                                  ; $7145: $02
     inc  b                                        ; $7146: $04
@@ -7944,37 +7946,53 @@ Data_003_7135:
     nop                                           ; $7154: $00
 
 Data_003_7155:
-    DB   $05, $04, $28, $70, $00, $00, $85, $6F, $01, $00, $12, $00, $00, $00, $00, $00
+    DB   $05, $04, $28, $70, $00, $00
+    dw   ObjFrames_004_6F85
+    DB   $01, $00, $12, $00, $00, $00, $00, $00
 
 Data_003_7165:
-    DB   $06, $04, $30, $70, $00, $00, $C1, $6F, $01, $00, $10, $00, $00, $00, $00, $00
+    DB   $06, $04, $30, $70, $00, $00
+    dw   ObjFrames_004_6FC1
+    DB   $01, $00, $10, $00, $00, $00, $00, $00
 
 Data_003_7175:
-    DB   $07, $04, $38, $70, $00, $00, $FD, $6F, $01, $00, $0E, $00, $00, $00, $00, $00
+    DB   $07, $04, $38, $70, $00, $00
+    dw   ObjFrames_004_6FFD
+    DB   $01, $00, $0E, $00, $00, $00, $00, $00
 
 Data_003_7185:
-    DB   $08, $04, $40, $70, $00, $00, $39, $70, $01, $00, $0C, $00, $00, $00, $00, $00
+    DB   $08, $04, $40, $70, $00, $00
+    dw   ObjFrames_004_7039
+    DB   $01, $00, $0C, $00, $00, $00, $00, $00
 
 Data_003_7195:
-    DB   $09, $04, $48, $70, $00, $00, $75, $70, $01, $00, $0A, $00, $00, $00, $00, $00
+    DB   $09, $04, $48, $70, $00, $00
+    dw   ObjFrames_004_7075
+    DB   $01, $00, $0A, $00, $00, $00, $00, $00
 
 Data_003_71A5:
-    DB   $0A, $04, $50, $70, $00, $00, $B1, $70, $01, $00, $08, $00, $00, $00, $00, $00
+    DB   $0A, $04, $50, $70, $00, $00
+    dw   ObjFrames_004_70B1
+    DB   $01, $00, $08, $00, $00, $00, $00, $00
 
 Data_003_71B5:
-    DB   $0B, $04, $58, $70, $00, $00, $ED, $70, $01, $00, $06, $00, $00, $00, $00, $00
+    DB   $0B, $04, $58, $70, $00, $00
+    dw   ObjFrames_004_70ED
+    DB   $01, $00, $06, $00, $00, $00, $00, $00
 
 Data_003_71C5:
-    DB   $0C, $04, $1B, $7C, $00, $00, $D1, $6D, $01, $00, $00, $00, $00, $00, $00, $00
+    DB   $0C, $04, $1B, $7C, $00, $00
+    dw   ObjFrames_004_6DD1
+    DB   $01, $00, $00, $00, $00, $00, $00, $00
 
+Data_003_71D5:
     dec  c                                        ; $71D5: $0D
     inc  b                                        ; $71D6: $04
     ld   h, b                                     ; $71D7: $60
     ld   h, b                                     ; $71D8: $60
     nop                                           ; $71D9: $00
     nop                                           ; $71DA: $00
-    pop  de                                       ; $71DB: $D1
-    ld   l, l                                     ; $71DC: $6D
+    dw   ObjFrames_004_6DD1
     inc  b                                        ; $71DD: $04
     nop                                           ; $71DE: $00
     nop                                           ; $71DF: $00
@@ -7983,13 +8001,14 @@ Data_003_71C5:
     nop                                           ; $71E2: $00
     nop                                           ; $71E3: $00
     nop                                           ; $71E4: $00
+
+Data_003_71E5:
     ld   c, $04                                   ; $71E5: $0E $04
     ld   h, b                                     ; $71E7: $60
     ld   h, b                                     ; $71E8: $60
     nop                                           ; $71E9: $00
     nop                                           ; $71EA: $00
-    pop  de                                       ; $71EB: $D1
-    ld   l, l                                     ; $71EC: $6D
+    dw   ObjFrames_004_6DD1
     inc  b                                        ; $71ED: $04
     nop                                           ; $71EE: $00
     nop                                           ; $71EF: $00
@@ -8000,32 +8019,46 @@ Data_003_71C5:
     nop                                           ; $71F4: $00
 
 Data_003_71F5:
-    DB   $0F, $04, $20, $50, $00, $00, $D1, $6D, $04, $00, $00, $00, $00, $00, $00, $00
+    DB   $0F, $04, $20, $50, $00, $00
+    dw   ObjFrames_004_6DD1
+    DB   $04, $00, $00, $00, $00, $00, $00, $00
 
 Data_003_7205:
-    DB   $10, $04, $18, $38, $00, $00, $85, $6F, $05, $00, $0C, $00, $00, $00, $00, $00
+    DB   $10, $04, $18, $38, $00, $00
+    dw   ObjFrames_004_6F85
+    DB   $05, $00, $0C, $00, $00, $00, $00, $00
 
 Data_003_7215:
-    DB   $11, $04, $20, $38, $00, $00, $C1, $6F, $05, $00, $0A, $00, $00, $00, $00, $00
+    DB   $11, $04, $20, $38, $00, $00
+    dw   ObjFrames_004_6FC1
+    DB   $05, $00, $0A, $00, $00, $00, $00, $00
 
 Data_003_7225:
-    DB   $12, $04, $28, $38, $00, $00, $FD, $6F, $05, $00, $08, $00, $00, $00, $00, $00
+    DB   $12, $04, $28, $38, $00, $00
+    dw   ObjFrames_004_6FFD
+    DB   $05, $00, $08, $00, $00, $00, $00, $00
 
 Data_003_7235:
-    DB   $13, $04, $30, $38, $00, $00, $39, $70, $05, $00, $06, $00, $00, $00, $00, $00
+    DB   $13, $04, $30, $38, $00, $00
+    dw   ObjFrames_004_7039
+    DB   $05, $00, $06, $00, $00, $00, $00, $00
 
 Data_003_7245:
-    DB   $14, $04, $38, $38, $00, $00, $75
-
-Data_003_724C:
-    DB   $70, $05, $00, $04, $00, $00, $00, $00, $00
+    DB   $14, $04, $38, $38, $00, $00
+    dw   ObjFrames_004_7075
+    DB   $05, $00, $04, $00, $00, $00, $00, $00
 
 Data_003_7255:
-    DB   $15, $04, $40, $38, $00, $00, $B1, $70, $05, $00, $02, $00, $00, $00, $00, $00
+    DB   $15, $04, $40, $38, $00, $00
+    dw   ObjFrames_004_70B1
+    DB   $05, $00, $02, $00, $00, $00, $00, $00
 
 Data_003_7265:
-    DB   $16, $04, $48, $38, $00, $00, $ED, $70, $05, $00, $00, $00, $00, $00, $00, $00
+    DB   $16, $04, $48, $38, $00, $00
+    dw   ObjFrames_004_70ED
+    DB   $05, $00, $00, $00, $00, $00, $00, $00
 
+Data_003_7275:
     jr   jr_003_727B                              ; $7275: $18 $04
 
     jr   z, jr_003_7291                           ; $7277: $28 $18
@@ -8034,8 +8067,7 @@ Data_003_7265:
     nop                                           ; $727A: $00
 
 jr_003_727B:
-    add  l                                        ; $727B: $85
-    ld   l, a                                     ; $727C: $6F
+    dw   ObjFrames_004_6F85
     dec  b                                        ; $727D: $05
     nop                                           ; $727E: $00
     nop                                           ; $727F: $00
@@ -8045,14 +8077,15 @@ jr_003_727B:
 
 jr_003_7284:
     nop                                           ; $7284: $00
+
+Data_003_7285:
     add  hl, de                                   ; $7285: $19
     inc  b                                        ; $7286: $04
     jr   nc, jr_003_72A1                          ; $7287: $30 $18
 
     nop                                           ; $7289: $00
     nop                                           ; $728A: $00
-    pop  bc                                       ; $728B: $C1
-    ld   l, a                                     ; $728C: $6F
+    dw   ObjFrames_004_6FC1
     dec  b                                        ; $728D: $05
     nop                                           ; $728E: $00
     nop                                           ; $728F: $00
@@ -8063,14 +8096,15 @@ jr_003_7291:
     inc  e                                        ; $7292: $1C
     nop                                           ; $7293: $00
     nop                                           ; $7294: $00
+
+Data_003_7295:
     ld   a, [de]                                  ; $7295: $1A
     inc  b                                        ; $7296: $04
     jr   c, jr_003_72B1                           ; $7297: $38 $18
 
     nop                                           ; $7299: $00
     nop                                           ; $729A: $00
-    DB   $FD                                      ; $729B: $FD
-    ld   l, a                                     ; $729C: $6F
+    dw   ObjFrames_004_6FFD
     dec  b                                        ; $729D: $05
     nop                                           ; $729E: $00
     nop                                           ; $729F: $00
@@ -8082,6 +8116,8 @@ jr_003_72A1:
 
 jr_003_72A4:
     nop                                           ; $72A4: $00
+
+Data_003_72A5:
     dec  de                                       ; $72A5: $1B
     inc  b                                        ; $72A6: $04
     ld   b, b                                     ; $72A7: $40
@@ -8089,8 +8125,7 @@ jr_003_72A4:
 
 jr_003_72AA:
     nop                                           ; $72AA: $00
-    add  hl, sp                                   ; $72AB: $39
-    ld   [hl], b                                  ; $72AC: $70
+    dw   ObjFrames_004_7039
     dec  b                                        ; $72AD: $05
     nop                                           ; $72AE: $00
     nop                                           ; $72AF: $00
@@ -8101,6 +8136,8 @@ jr_003_72B1:
     inc  d                                        ; $72B2: $14
     nop                                           ; $72B3: $00
     nop                                           ; $72B4: $00
+
+Data_003_72B5:
     inc  e                                        ; $72B5: $1C
     inc  b                                        ; $72B6: $04
     ld   c, b                                     ; $72B7: $48
@@ -8108,8 +8145,7 @@ jr_003_72B1:
 
 jr_003_72BA:
     nop                                           ; $72BA: $00
-    ld   [hl], l                                  ; $72BB: $75
-    ld   [hl], b                                  ; $72BC: $70
+    dw   ObjFrames_004_7075
     dec  b                                        ; $72BD: $05
     nop                                           ; $72BE: $00
     nop                                           ; $72BF: $00
@@ -8117,6 +8153,8 @@ jr_003_72BA:
     nop                                           ; $72C1: $00
     stop                                          ; $72C2: $10 $00
     nop                                           ; $72C4: $00
+
+Data_003_72C5:
     dec  e                                        ; $72C5: $1D
     inc  b                                        ; $72C6: $04
     ld   d, b                                     ; $72C7: $50
@@ -8124,8 +8162,7 @@ jr_003_72BA:
 
 jr_003_72CA:
     nop                                           ; $72CA: $00
-    or   c                                        ; $72CB: $B1
-    ld   [hl], b                                  ; $72CC: $70
+    dw   ObjFrames_004_70B1
     dec  b                                        ; $72CD: $05
     nop                                           ; $72CE: $00
     nop                                           ; $72CF: $00
@@ -8134,14 +8171,15 @@ jr_003_72CA:
     inc  c                                        ; $72D2: $0C
     nop                                           ; $72D3: $00
     nop                                           ; $72D4: $00
+
+Data_003_72D5:
     ld   e, $04                                   ; $72D5: $1E $04
     ld   e, b                                     ; $72D7: $58
     jr   jr_003_72DA                              ; $72D8: $18 $00
 
 jr_003_72DA:
     nop                                           ; $72DA: $00
-    DB   $ED                                      ; $72DB: $ED
-    ld   [hl], b                                  ; $72DC: $70
+    dw   ObjFrames_004_70ED
     dec  b                                        ; $72DD: $05
     nop                                           ; $72DE: $00
     nop                                           ; $72DF: $00
@@ -8150,34 +8188,48 @@ jr_003_72DA:
     ld   [$0000], sp                              ; $72E2: $08 $00 $00
 
 Data_003_72E5:
-    DB   $20, $04, $30, $E0, $00, $00, $85, $6F, $07, $00, $0C, $00, $00, $20, $00, $00
+    DB   $20, $04, $30, $E0, $00, $00
+    dw   ObjFrames_004_6F85
+    DB   $07, $00, $0C, $00, $00, $20, $00, $00
 
 Data_003_72F5:
-    DB   $21, $04, $38, $E0, $00, $00, $C1, $6F, $07, $00, $0A, $00, $00, $1C, $00, $00
+    DB   $21, $04, $38, $E0, $00, $00
+    dw   ObjFrames_004_6FC1
+    DB   $07, $00, $0A, $00, $00, $1C, $00, $00
 
 Data_003_7305:
-    DB   $22, $04, $40, $E0, $00, $00, $FD, $6F, $07, $00, $08, $00, $00, $18, $00, $00
+    DB   $22, $04, $40, $E0, $00, $00
+    dw   ObjFrames_004_6FFD
+    DB   $07, $00, $08, $00, $00, $18, $00, $00
 
 Data_003_7315:
-    DB   $23, $04, $48, $E0, $00, $00, $39, $70, $07, $00, $06, $00, $00, $14, $00, $00
+    DB   $23, $04, $48, $E0, $00, $00
+    dw   ObjFrames_004_7039
+    DB   $07, $00, $06, $00, $00, $14, $00, $00
 
 Data_003_7325:
-    DB   $24, $04, $50, $E0, $00, $00, $75, $70, $07, $00, $04, $00, $00, $10, $00, $00
+    DB   $24, $04, $50, $E0, $00, $00
+    dw   ObjFrames_004_7075
+    DB   $07, $00, $04, $00, $00, $10, $00, $00
 
 Data_003_7335:
-    DB   $25, $04, $58, $E0, $00, $00, $B1, $70, $07, $00, $02, $00, $00, $0C, $00, $00
+    DB   $25, $04, $58, $E0, $00, $00
+    dw   ObjFrames_004_70B1
+    DB   $07, $00, $02, $00, $00, $0C, $00, $00
 
 Data_003_7345:
-    DB   $26, $04, $60, $E0, $00, $00, $ED, $70, $07, $00, $00, $00, $00, $08, $00, $00
+    DB   $26, $04, $60, $E0, $00, $00
+    dw   ObjFrames_004_70ED
+    DB   $07, $00, $00, $00, $00, $08, $00, $00
 
+Data_003_7355:
     rla                                           ; $7355: $17
     inc  b                                        ; $7356: $04
     DB   $10                                      ; $7357: $10
     ld   h, b                                     ; $7358: $60
     nop                                           ; $7359: $00
     nop                                           ; $735A: $00
-    add  e                                        ; $735B: $83
-    ld   [hl], d                                  ; $735C: $72
+    dw   ObjFrames_004_7283
     nop                                           ; $735D: $00
     nop                                           ; $735E: $00
     nop                                           ; $735F: $00
@@ -8186,14 +8238,15 @@ Data_003_7345:
     nop                                           ; $7362: $00
     nop                                           ; $7363: $00
     nop                                           ; $7364: $00
+
+Data_003_7365:
     rra                                           ; $7365: $1F
     inc  b                                        ; $7366: $04
     DB   $10                                      ; $7367: $10
     ld   h, b                                     ; $7368: $60
     nop                                           ; $7369: $00
     nop                                           ; $736A: $00
-    and  a                                        ; $736B: $A7
-    ld   [hl], d                                  ; $736C: $72
+    dw   ObjFrames_004_72A7
     nop                                           ; $736D: $00
     nop                                           ; $736E: $00
     nop                                           ; $736F: $00
@@ -8202,14 +8255,15 @@ Data_003_7345:
     nop                                           ; $7372: $00
     nop                                           ; $7373: $00
     nop                                           ; $7374: $00
+
+Data_003_7375:
     daa                                           ; $7375: $27
     inc  b                                        ; $7376: $04
     jr   nc, @+$52                                ; $7377: $30 $50
 
     nop                                           ; $7379: $00
     nop                                           ; $737A: $00
-    xor  l                                        ; $737B: $AD
-    ld   [hl], d                                  ; $737C: $72
+    dw   ObjFrames_004_72AD
     nop                                           ; $737D: $00
     nop                                           ; $737E: $00
     nop                                           ; $737F: $00
@@ -8220,34 +8274,43 @@ Data_003_7345:
     nop                                           ; $7384: $00
 
 Data_003_7385:
-    DB   $28, $04, $60, $70, $00, $00, $29, $71, $01, $00, $04, $00, $00, $00, $00, $00
+    DB   $28, $04, $60, $70, $00, $00
+    dw   ObjFrames_004_7129
+    DB   $01, $00, $04, $00, $00, $00, $00, $00
 
 Data_003_7395:
-    DB   $29, $04, $68, $70, $00, $00, $65, $71, $01, $00, $02, $00, $00, $00, $00, $00
+    DB   $29, $04, $68, $70, $00, $00
+    dw   ObjFrames_004_7165
+    DB   $01, $00, $02, $00, $00, $00, $00, $00
 
 Data_003_73A5:
-    DB   $2A, $04, $70, $70, $00, $00, $A1, $71, $01, $00, $00, $00, $00, $00, $00, $00
+    DB   $2A, $04, $70, $70, $00, $00
+    dw   ObjFrames_004_71A1
+    DB   $01, $00, $00, $00, $00, $00, $00, $00
 
 Data_003_73B5:
-    DB   $2B, $04, $50, $38, $00, $00, $29, $71, $05, $00, $12, $00, $00, $00, $00, $00
+    DB   $2B, $04, $50, $38, $00, $00
+    dw   ObjFrames_004_7129
+    DB   $05, $00, $12, $00, $00, $00, $00, $00
 
 Data_003_73C5:
-    DB   $2C, $04, $58, $38, $00, $00, $65
-
-Data_003_73CC:
-    DB   $71, $05, $00, $10, $00, $00, $00, $00, $00
+    DB   $2C, $04, $58, $38, $00, $00
+    dw   ObjFrames_004_7165
+    DB   $05, $00, $10, $00, $00, $00, $00, $00
 
 Data_003_73D5:
-    DB   $2D, $04, $60, $38, $00, $00, $A1, $71, $05, $00, $0E, $00, $00, $00, $00, $00
+    DB   $2D, $04, $60, $38, $00, $00
+    dw   ObjFrames_004_71A1
+    DB   $05, $00, $0E, $00, $00, $00, $00, $00
 
+Data_003_73E5:
     ld   l, $04                                   ; $73E5: $2E $04
     ld   h, b                                     ; $73E7: $60
     jr   jr_003_73EA                              ; $73E8: $18 $00
 
 jr_003_73EA:
     nop                                           ; $73EA: $00
-    add  hl, hl                                   ; $73EB: $29
-    ld   [hl], c                                  ; $73EC: $71
+    dw   ObjFrames_004_7129
     dec  b                                        ; $73ED: $05
     nop                                           ; $73EE: $00
     nop                                           ; $73EF: $00
@@ -8256,6 +8319,8 @@ jr_003_73EA:
     inc  b                                        ; $73F2: $04
     nop                                           ; $73F3: $00
     nop                                           ; $73F4: $00
+
+Data_003_73F5:
     cpl                                           ; $73F5: $2F
     inc  b                                        ; $73F6: $04
     ld   l, b                                     ; $73F7: $68
@@ -8263,8 +8328,7 @@ jr_003_73EA:
 
 jr_003_73FA:
     nop                                           ; $73FA: $00
-    ld   h, l                                     ; $73FB: $65
-    ld   [hl], c                                  ; $73FC: $71
+    dw   ObjFrames_004_7165
     dec  b                                        ; $73FD: $05
     nop                                           ; $73FE: $00
     nop                                           ; $73FF: $00
@@ -8273,6 +8337,8 @@ jr_003_73FA:
     nop                                           ; $7402: $00
     nop                                           ; $7403: $00
     nop                                           ; $7404: $00
+
+Data_003_7405:
     jr   nc, jr_003_740B                          ; $7405: $30 $04
 
     ld   [hl], b                                  ; $7407: $70
@@ -8282,8 +8348,7 @@ jr_003_740A:
     nop                                           ; $740A: $00
 
 jr_003_740B:
-    and  c                                        ; $740B: $A1
-    ld   [hl], c                                  ; $740C: $71
+    dw   ObjFrames_004_71A1
     dec  b                                        ; $740D: $05
     nop                                           ; $740E: $00
     nop                                           ; $740F: $00
@@ -8294,22 +8359,28 @@ jr_003_740B:
     nop                                           ; $7414: $00
 
 Data_003_7415:
-    DB   $31, $04, $68, $E0, $00, $00, $29, $71, $07, $00, $12, $00, $00, $04, $00, $00
+    DB   $31, $04, $68, $E0, $00, $00
+    dw   ObjFrames_004_7129
+    DB   $07, $00, $12, $00, $00, $04, $00, $00
 
 Data_003_7425:
-    DB   $32, $04, $70, $E0, $00, $00, $65, $71, $07, $00, $10, $00, $00, $00, $00, $00
+    DB   $32, $04, $70, $E0, $00, $00
+    dw   ObjFrames_004_7165
+    DB   $07, $00, $10, $00, $00, $00, $00, $00
 
 Data_003_7435:
-    DB   $33, $04, $30, $E0, $00, $00, $A1, $71, $07, $00, $0C, $00, $00, $20, $00, $00
+    DB   $33, $04, $30, $E0, $00, $00
+    dw   ObjFrames_004_71A1
+    DB   $07, $00, $0C, $00, $00, $20, $00, $00
 
+Data_003_7445:
     inc  [hl]                                     ; $7445: $34
     inc  b                                        ; $7446: $04
     ld   c, b                                     ; $7447: $48
     ld   c, b                                     ; $7448: $48
     nop                                           ; $7449: $00
     nop                                           ; $744A: $00
-    or   a                                        ; $744B: $B7
-    ld   [hl], d                                  ; $744C: $72
+    dw   ObjFrames_004_72B7
     nop                                           ; $744D: $00
     nop                                           ; $744E: $00
     nop                                           ; $744F: $00
@@ -8320,15 +8391,17 @@ Data_003_7435:
     nop                                           ; $7454: $00
 
 Data_003_7455:
-    DB   $35, $04, $48, $48, $00, $00, $B7, $72, $00, $00, $00, $00, $00, $00, $00, $00
+    DB   $35, $04, $48, $48, $00, $00
+    dw   ObjFrames_004_72B7
+    DB   $00, $00, $00, $00, $00, $00, $00, $00
 
+Data_003_7465:
     ld   [hl], $04                                ; $7465: $36 $04
     ld   b, e                                     ; $7467: $43
     ld   d, h                                     ; $7468: $54
     nop                                           ; $7469: $00
     nop                                           ; $746A: $00
-    pop  de                                       ; $746B: $D1
-    ld   l, l                                     ; $746C: $6D
+    dw   ObjFrames_004_6DD1
     inc  b                                        ; $746D: $04
     nop                                           ; $746E: $00
     nop                                           ; $746F: $00
@@ -8337,14 +8410,15 @@ Data_003_7455:
     nop                                           ; $7472: $00
     nop                                           ; $7473: $00
     nop                                           ; $7474: $00
+
+Data_003_7475:
     scf                                           ; $7475: $37
     inc  b                                        ; $7476: $04
     jr   jr_003_74B1                              ; $7477: $18 $38
 
     nop                                           ; $7479: $00
     nop                                           ; $747A: $00
-    add  l                                        ; $747B: $85
-    ld   l, a                                     ; $747C: $6F
+    dw   ObjFrames_004_6F85
     ld   b, $00                                   ; $747D: $06 $00
     ld   [de], a                                  ; $747F: $12
     nop                                           ; $7480: $00
@@ -8352,6 +8426,8 @@ Data_003_7455:
     nop                                           ; $7482: $00
     nop                                           ; $7483: $00
     nop                                           ; $7484: $00
+
+Data_003_7485:
     jr   c, jr_003_748B                           ; $7485: $38 $04
 
     jr   nz, jr_003_74C1                          ; $7487: $20 $38
@@ -8360,36 +8436,37 @@ Data_003_7455:
     nop                                           ; $748A: $00
 
 jr_003_748B:
-    pop  bc                                       ; $748B: $C1
-    ld   l, a                                     ; $748C: $6F
+    dw   ObjFrames_004_6FC1
     ld   b, $00                                   ; $748D: $06 $00
     stop                                          ; $748F: $10 $00
     nop                                           ; $7491: $00
     nop                                           ; $7492: $00
     nop                                           ; $7493: $00
     nop                                           ; $7494: $00
+
+Data_003_7495:
     add  hl, sp                                   ; $7495: $39
     inc  b                                        ; $7496: $04
     jr   z, @+$3A                                 ; $7497: $28 $38
 
     nop                                           ; $7499: $00
     nop                                           ; $749A: $00
-    DB   $FD                                      ; $749B: $FD
-    ld   l, a                                     ; $749C: $6F
+    dw   ObjFrames_004_6FFD
     ld   b, $00                                   ; $749D: $06 $00
     ld   c, $00                                   ; $749F: $0E $00
     nop                                           ; $74A1: $00
     nop                                           ; $74A2: $00
     nop                                           ; $74A3: $00
     nop                                           ; $74A4: $00
+
+Data_003_74A5:
     ld   a, [hl-]                                 ; $74A5: $3A
     inc  b                                        ; $74A6: $04
     jr   nc, jr_003_74E1                          ; $74A7: $30 $38
 
     nop                                           ; $74A9: $00
     nop                                           ; $74AA: $00
-    add  hl, sp                                   ; $74AB: $39
-    ld   [hl], b                                  ; $74AC: $70
+    dw   ObjFrames_004_7039
     ld   b, $00                                   ; $74AD: $06 $00
     inc  c                                        ; $74AF: $0C
     nop                                           ; $74B0: $00
@@ -8399,14 +8476,15 @@ jr_003_74B1:
     nop                                           ; $74B2: $00
     nop                                           ; $74B3: $00
     nop                                           ; $74B4: $00
+
+Data_003_74B5:
     dec  sp                                       ; $74B5: $3B
     inc  b                                        ; $74B6: $04
     jr   c, jr_003_74F1                           ; $74B7: $38 $38
 
     nop                                           ; $74B9: $00
     nop                                           ; $74BA: $00
-    ld   [hl], l                                  ; $74BB: $75
-    ld   [hl], b                                  ; $74BC: $70
+    dw   ObjFrames_004_7075
     ld   b, $00                                   ; $74BD: $06 $00
     ld   a, [bc]                                  ; $74BF: $0A
     nop                                           ; $74C0: $00
@@ -8416,6 +8494,8 @@ jr_003_74C1:
     nop                                           ; $74C2: $00
     nop                                           ; $74C3: $00
     nop                                           ; $74C4: $00
+
+Data_003_74C5:
     inc  a                                        ; $74C5: $3C
     inc  b                                        ; $74C6: $04
     ld   b, b                                     ; $74C7: $40
@@ -8423,13 +8503,14 @@ jr_003_74C1:
 
 jr_003_74CA:
     nop                                           ; $74CA: $00
-    or   c                                        ; $74CB: $B1
-    ld   [hl], b                                  ; $74CC: $70
+    dw   ObjFrames_004_70B1
     ld   b, $00                                   ; $74CD: $06 $00
     ld   [$0000], sp                              ; $74CF: $08 $00 $00
     nop                                           ; $74D2: $00
     nop                                           ; $74D3: $00
     nop                                           ; $74D4: $00
+
+Data_003_74D5:
     dec  a                                        ; $74D5: $3D
     inc  b                                        ; $74D6: $04
     ld   c, b                                     ; $74D7: $48
@@ -8437,8 +8518,7 @@ jr_003_74CA:
 
 jr_003_74DA:
     nop                                           ; $74DA: $00
-    DB   $ED                                      ; $74DB: $ED
-    ld   [hl], b                                  ; $74DC: $70
+    dw   ObjFrames_004_70ED
     ld   b, $00                                   ; $74DD: $06 $00
     ld   b, $00                                   ; $74DF: $06 $00
 
@@ -8447,14 +8527,15 @@ jr_003_74E1:
     nop                                           ; $74E2: $00
     nop                                           ; $74E3: $00
     nop                                           ; $74E4: $00
+
+Data_003_74E5:
     ld   a, $04                                   ; $74E5: $3E $04
     ld   d, b                                     ; $74E7: $50
     jr   c, jr_003_74EA                           ; $74E8: $38 $00
 
 jr_003_74EA:
     nop                                           ; $74EA: $00
-    add  hl, hl                                   ; $74EB: $29
-    ld   [hl], c                                  ; $74EC: $71
+    dw   ObjFrames_004_7129
     ld   b, $00                                   ; $74ED: $06 $00
     inc  b                                        ; $74EF: $04
     nop                                           ; $74F0: $00
@@ -8464,6 +8545,8 @@ jr_003_74F1:
     nop                                           ; $74F2: $00
     nop                                           ; $74F3: $00
     nop                                           ; $74F4: $00
+
+Data_003_74F5:
     ccf                                           ; $74F5: $3F
     inc  b                                        ; $74F6: $04
     ld   e, b                                     ; $74F7: $58
@@ -8471,8 +8554,7 @@ jr_003_74F1:
 
 jr_003_74FA:
     nop                                           ; $74FA: $00
-    ld   h, l                                     ; $74FB: $65
-    ld   [hl], c                                  ; $74FC: $71
+    dw   ObjFrames_004_7165
     ld   b, $00                                   ; $74FD: $06 $00
     ld   [bc], a                                  ; $74FF: $02
     nop                                           ; $7500: $00
@@ -8481,19 +8563,55 @@ jr_003_74FA:
     nop                                           ; $7503: $00
     nop                                           ; $7504: $00
 
-    DB   $01, $04, $20, $38, $00, $00, $AD, $79, $00, $00, $00, $00, $00, $00, $00, $00
-    DB   $02, $04, $70, $58, $00, $00, $C1, $79, $00, $00, $00, $00, $00, $00, $00, $00
-    DB   $03, $04, $58, $28, $00, $00, $89, $74, $00, $00, $00, $00, $00, $00, $00, $00
-    DB   $04, $04, $80, $70, $00, $00, $BD, $75, $00, $00, $00, $00, $00, $00, $00, $00
-    DB   $05, $04, $44, $53, $00, $00, $27
+Data_003_7505:
+    DB   $01, $04, $20, $38, $00, $00
+    dw   ObjFrames_004_79AD
+    DB   $00, $00, $00, $00, $00, $00, $00, $00
 
-Data_003_754C:
-    DB   $76, $00, $00, $00, $00, $00, $00, $00, $00
-    DB   $06, $04, $1E, $35, $00, $00, $43, $76, $01, $00, $00, $00, $00, $00, $00, $00
-    DB   $07, $04, $21, $32, $00, $00, $D3, $72, $00, $00, $00, $00, $00, $00, $00, $00
-    DB   $08, $04, $70, $60, $00, $00, $47, $73, $00, $00, $00, $00, $00, $00, $00, $00
-    DB   $09, $04, $6F, $78, $00, $00, $AB, $73, $00, $00, $00, $00, $00, $00, $00, $00
-    DB   $0A, $04, $50, $40, $00, $00, $E1, $73, $00, $00, $00, $00, $00, $00, $00, $00
+Data_003_7515:
+    DB   $02, $04, $70, $58, $00, $00
+    dw   ObjFrames_004_79C1
+    DB   $00, $00, $00, $00, $00, $00, $00, $00
+
+Data_003_7525:
+    DB   $03, $04, $58, $28, $00, $00
+    dw   ObjFrames_004_7489
+    DB   $00, $00, $00, $00, $00, $00, $00, $00
+
+Data_003_7535:
+    DB   $04, $04, $80, $70, $00, $00
+    dw   ObjFrames_004_75BD
+    DB   $00, $00, $00, $00, $00, $00, $00, $00
+
+Data_003_7545:
+    DB   $05, $04, $44, $53, $00, $00
+    dw   ObjFrames_004_7627
+    DB   $00, $00, $00, $00, $00, $00, $00, $00
+
+Data_003_7555:
+    DB   $06, $04, $1E, $35, $00, $00
+    dw   ObjFrames_004_7643
+    DB   $01, $00, $00, $00, $00, $00, $00, $00
+
+Data_003_7565:
+    DB   $07, $04, $21, $32, $00, $00
+    dw   ObjFrames_004_72D3
+    DB   $00, $00, $00, $00, $00, $00, $00, $00
+
+Data_003_7575:
+    DB   $08, $04, $70, $60, $00, $00
+    dw   ObjFrames_004_7347
+    DB   $00, $00, $00, $00, $00, $00, $00, $00
+
+Data_003_7585:
+    DB   $09, $04, $6F, $78, $00, $00
+    dw   ObjFrames_004_73AB
+    DB   $00, $00, $00, $00, $00, $00, $00, $00
+
+Data_003_7595:
+    DB   $0A, $04, $50, $40, $00, $00
+    dw   ObjFrames_004_73E1
+    DB   $00, $00, $00, $00, $00, $00, $00, $00
 
     dec  bc                                       ; $75A5: $0B
     inc  b                                        ; $75A6: $04
@@ -8512,14 +8630,45 @@ Data_003_754C:
     nop                                           ; $75B3: $00
     nop                                           ; $75B4: $00
 
-    DB   $0C, $04, $20, $20, $00, $00, $CF, $78, $00, $00, $00, $00, $00, $00, $00, $00
-    DB   $0D, $04, $80, $70, $00, $00, $89, $79, $00, $00, $00, $00, $00, $00, $00, $00
-    DB   $0E, $04, $18, $20, $00, $00, $89, $76, $00, $00, $00, $00, $00, $00, $00, $00
-    DB   $0F, $04, $70, $60, $00, $00, $15, $78, $00, $00, $00, $00, $00, $00, $00, $00
-    DB   $10, $04, $22, $56, $00, $00, $2B, $78, $00, $00, $00, $00, $00, $00, $00, $00
-    DB   $11, $04, $29, $4D, $00, $00, $D3, $75, $00, $00, $00, $00, $00, $00, $00, $00
-    DB   $12, $04, $58, $60, $00, $00, $0B, $76, $00, $00, $00, $00, $00, $00, $00, $00
-    DB   $13, $04, $80, $80, $00, $00, $1B, $76, $00, $00, $00, $00, $00, $00, $00, $00
+Data_003_75B5:
+    DB   $0C, $04, $20, $20, $00, $00
+    dw   ObjFrames_004_78CF
+    DB   $00, $00, $00, $00, $00, $00, $00, $00
+
+Data_003_75C5:
+    DB   $0D, $04, $80, $70, $00, $00
+    dw   ObjFrames_004_7989
+    DB   $00, $00, $00, $00, $00, $00, $00, $00
+
+Data_003_75D5:
+    DB   $0E, $04, $18, $20, $00, $00
+    dw   ObjFrames_004_7689
+    DB   $00, $00, $00, $00, $00, $00, $00, $00
+
+Data_003_75E5:
+    DB   $0F, $04, $70, $60, $00, $00
+    dw   ObjFrames_004_7815
+    DB   $00, $00, $00, $00, $00, $00, $00, $00
+
+Data_003_75F5:
+    DB   $10, $04, $22, $56, $00, $00
+    dw   ObjFrames_004_782B
+    DB   $00, $00, $00, $00, $00, $00, $00, $00
+
+Data_003_7605:
+    DB   $11, $04, $29, $4D, $00, $00
+    dw   ObjFrames_004_75D3
+    DB   $00, $00, $00, $00, $00, $00, $00, $00
+
+Data_003_7615:
+    DB   $12, $04, $58, $60, $00, $00
+    dw   ObjFrames_004_760B
+    DB   $00, $00, $00, $00, $00, $00, $00, $00
+
+Data_003_7625:
+    DB   $13, $04, $80, $80, $00, $00
+    dw   ObjFrames_004_761B
+    DB   $00, $00, $00, $00, $00, $00, $00, $00
 
     ld   b, b                                     ; $7635: $40
     inc  b                                        ; $7636: $04
@@ -8539,7 +8688,9 @@ Data_003_754C:
     nop                                           ; $7644: $00
 
 Data_003_7645:
-    DB   $41, $04, $38, $48, $00, $00, $B7, $72, $00, $00, $00, $00, $00, $00, $00, $00
+    DB   $41, $04, $38, $48, $00, $00
+    dw   ObjFrames_004_72B7
+    DB   $00, $00, $00, $00, $00, $00, $00, $00
 
 Data_003_7655:
     DB   $98, $63, $9E, $98, $70, $9E, $FF

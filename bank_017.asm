@@ -5,6 +5,7 @@
 
 SECTION "ROM Bank $017", ROMX[$4000], BANK[$17]
 
+Data_017_4000:
     nop                                           ; $4000: $00
     nop                                           ; $4001: $00
     nop                                           ; $4002: $00
@@ -3786,6 +3787,8 @@ jr_017_4FDC:
     nop                                           ; $4FFD: $00
     nop                                           ; $4FFE: $00
     nop                                           ; $4FFF: $00
+
+Data_017_5000:
     rst  $38                                      ; $5000: $FF
     add  b                                        ; $5001: $80
     sbc  a                                        ; $5002: $9F

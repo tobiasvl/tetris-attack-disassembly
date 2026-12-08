@@ -5,6 +5,7 @@
 
 SECTION "ROM Bank $014", ROMX[$4000], BANK[$14]
 
+Data_014_4000:
     ld   [bc], a                                  ; $4000: $02
     inc  d                                        ; $4001: $14
     inc  bc                                       ; $4002: $03
@@ -2150,6 +2151,8 @@ jr_014_4746:
     ld   a, h                                     ; $487D: $7C
     nop                                           ; $487E: $00
     ld   a, h                                     ; $487F: $7C
+
+Data_014_4880:
     ld   a, [hl+]                                 ; $4880: $2A
     DB   $10                                      ; $4881: $10
     ld   bc, $0110                                ; $4882: $01 $10 $01
@@ -4199,6 +4202,8 @@ jr_014_50CB:
     ld   a, h                                     ; $50FD: $7C
     nop                                           ; $50FE: $00
     ld   a, h                                     ; $50FF: $7C
+
+Data_014_5100:
     ld   h, [hl]                                  ; $5100: $66
     DB   $10                                      ; $5101: $10
 
@@ -6634,6 +6639,8 @@ jr_014_5963:
     ld   a, h                                     ; $597D: $7C
     nop                                           ; $597E: $00
     ld   a, h                                     ; $597F: $7C
+
+Data_014_5980:
     ld   [hl+], a                                 ; $5980: $22
     inc  d                                        ; $5981: $14
     ld   bc, $0214                                ; $5982: $01 $14 $02
@@ -8977,6 +8984,8 @@ jr_014_61B5:
     adc  $20                                      ; $61FA: $CE $20
     adc  $20                                      ; $61FC: $CE $20
     adc  $20                                      ; $61FE: $CE $20
+
+Data_014_6200:
     dec  sp                                       ; $6200: $3B
     DB   $10                                      ; $6201: $10
     dec  sp                                       ; $6202: $3B
@@ -11153,7 +11162,7 @@ jr_014_693B:
     ld   [bc], a                                  ; $6A07: $02
     rrca                                          ; $6A08: $0F
     ld   a, [bc]                                  ; $6A09: $0A
-    jp   z, Jump_000_0501                         ; $6A0A: $CA $01 $05
+    DB   $CA, $01, $05                            ; $6A0A: data, not code
 
     ld   bc, $4CCB                                ; $6A0D: $01 $CB $4C
     jr   jr_014_6A75                              ; $6A10: $18 $63
@@ -11220,7 +11229,7 @@ jr_014_6A47:
     ld   [bc], a                                  ; $6A47: $02
     rrca                                          ; $6A48: $0F
     ld   a, [bc]                                  ; $6A49: $0A
-    jp   z, Jump_000_0501                         ; $6A4A: $CA $01 $05
+    DB   $CA, $01, $05                            ; $6A4A: data, not code
 
     ld   bc, $42F6                                ; $6A4D: $01 $F6 $42
     or   h                                        ; $6A50: $B4
@@ -11272,6 +11281,8 @@ jr_014_6A75:
     dec  [hl]                                     ; $6A7D: $35
     xor  h                                        ; $6A7E: $AC
     dec  [hl]                                     ; $6A7F: $35
+
+Data_014_6A80:
     ld   bc, $0114                                ; $6A80: $01 $14 $01
     inc  d                                        ; $6A83: $14
     ld   bc, $0114                                ; $6A84: $01 $14 $01
@@ -13306,7 +13317,7 @@ jr_014_727F:
     dec  h                                        ; $72B3: $25
     ld   c, h                                     ; $72B4: $4C
     inc  c                                        ; $72B5: $0C
-    call c, Call_000_3525                         ; $72B6: $DC $25 $35
+    DB   $DC, $25, $35                            ; $72B6: data, not code
     dec  c                                        ; $72B9: $0D
     xor  [hl]                                     ; $72BA: $AE
     inc  c                                        ; $72BB: $0C
@@ -13374,6 +13385,8 @@ jr_014_72E1:
     dec  a                                        ; $72FD: $3D
     rst  $28                                      ; $72FE: $EF
     dec  a                                        ; $72FF: $3D
+
+Data_014_7300:
     ld   bc, $0110                                ; $7300: $01 $10 $01
     DB   $10                                      ; $7303: $10
     ld   [bc], a                                  ; $7304: $02
@@ -15208,7 +15221,7 @@ jr_014_784A:
     inc  bc                                       ; $79F4: $03
     inc  d                                        ; $79F5: $14
     add  hl, de                                   ; $79F6: $19
-    call nc, Call_000_10DF                        ; $79F7: $D4 $DF $10
+    DB   $D4, $DF, $10                            ; $79F7: data, not code
     ld   [hl], d                                  ; $79FA: $72
     DB   $10                                      ; $79FB: $10
     ld   [hl], d                                  ; $79FC: $72

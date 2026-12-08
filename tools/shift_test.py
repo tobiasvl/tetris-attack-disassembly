@@ -6,8 +6,10 @@ Builds the normal ROM with `ds N, $00` (default 1) inserted at the start of
 bank BANK's first section (or before line L of its file), so every byte after
 that point moves. Then runs tools/emu_check.py, original vs shifted. It passes
 only if nothing refers to the moved code and data by a raw address, at least
-on the emulator check's route. A pass says nothing about code the route never
-runs (Puzzle levels 3-6, two-player link mode, most difficulty levels, ...):
+on the emulator check's route (screens, tools/emu_check.py --strict) and in
+every song (tools/sound_check.py). A pass says nothing about code the route never
+runs (two-player link mode, passwords, Super Game Boy, Stage Clear and Puzzle
+on other game levels, ...):
 a raw address used only there still breaks when the bank moves. Needs `make` first (assets) and the PyBoy venv.
 """
 import os, re, subprocess, sys, tempfile
@@ -66,4 +68,7 @@ if __name__ == '__main__':
     rom = build(bank, n, line)
     orig = os.path.join(ROOT, 'input', 'Tetris Attack (U) (V1.0) [M][!].gb')
     # Same timing as the original, so every screen must match exactly.
-    subprocess.run([PY, os.path.join(ROOT, 'tools', 'emu_check.py'), orig, rom, '--strict'], cwd=ROOT)
+    r1 = subprocess.run([PY, os.path.join(ROOT, 'tools', 'emu_check.py'), orig, rom, '--strict'], cwd=ROOT)
+    # Screenshots can't hear: also compare every song's sound output.
+    r2 = subprocess.run([PY, os.path.join(ROOT, 'tools', 'sound_check.py'), orig, rom], cwd=ROOT)
+    sys.exit(1 if r1.returncode or r2.returncode else 0)

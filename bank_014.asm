@@ -14638,7 +14638,7 @@ jr_014_7772:
     dec  e                                        ; $77B4: $1D
     ld   d, h                                     ; $77B5: $54
     add  hl, de                                   ; $77B6: $19
-    call nc, Call_000_14B8                        ; $77B7: $D4 $B8 $14
+    call nc, $14B8                        ; $77B7: $D4 $B8 $14
     cp   c                                        ; $77BA: $B9
     inc  d                                        ; $77BB: $14
     rla                                           ; $77BC: $17

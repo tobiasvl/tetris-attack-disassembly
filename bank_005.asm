@@ -159,6 +159,7 @@ SECTION "ROM Bank $005", ROMX[$4000], BANK[$5]
     asset Text_05_7916, "gfx/rle/text_05_7916.bin", $0100, $0E
 
 
+Call_005_7A16:
     ld   a, [$D76D]                               ; $7A16: $FA $6D $D7
     and  a                                        ; $7A19: $A7
     jr   z, jr_005_7A2E                           ; $7A1A: $28 $12

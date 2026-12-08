@@ -9,3 +9,4 @@ __pycache__/
 CLAUDE.md
 game_hack.*
 emu_check/
+tools/codemap.json

@@ -105,6 +105,7 @@ SECTION "ROM Bank $011", ROMX[$4000], BANK[$11]
     asset Gfx_11_7A68, "gfx/rle/gfx_11_7A68.rle", $02C1, $11, $0F
 
 
+Jump_011_7D29:
     ld   a, $07                                   ; $7D29: $3E $07
     ld   [$C0A7], a                               ; $7D2B: $EA $A7 $C0
     ld   a, $08                                   ; $7D2E: $3E $08
@@ -114,6 +115,7 @@ SECTION "ROM Bank $011", ROMX[$4000], BANK[$11]
     jp   Jump_011_7E52                            ; $7D39: $C3 $52 $7E
 
 
+Jump_011_7D3C:
     ld   a, $09                                   ; $7D3C: $3E $09
     ld   [$C0A7], a                               ; $7D3E: $EA $A7 $C0
     ld   a, $0A                                   ; $7D41: $3E $0A
@@ -126,6 +128,7 @@ SECTION "ROM Bank $011", ROMX[$4000], BANK[$11]
     jp   Jump_011_7E52                            ; $7D55: $C3 $52 $7E
 
 
+Jump_011_7D58:
     ld   a, $0B                                   ; $7D58: $3E $0B
     ld   [$C0A7], a                               ; $7D5A: $EA $A7 $C0
     ld   a, $0C                                   ; $7D5D: $3E $0C
@@ -137,6 +140,7 @@ SECTION "ROM Bank $011", ROMX[$4000], BANK[$11]
     jp   Jump_011_7E52                            ; $7D6E: $C3 $52 $7E
 
 
+Jump_011_7D71:
     ld   a, $0D                                   ; $7D71: $3E $0D
     ld   [$C0A7], a                               ; $7D73: $EA $A7 $C0
     ld   a, $0E                                   ; $7D76: $3E $0E
@@ -149,6 +153,7 @@ SECTION "ROM Bank $011", ROMX[$4000], BANK[$11]
     jp   Jump_011_7E52                            ; $7D8A: $C3 $52 $7E
 
 
+Jump_011_7D8D:
     ld   a, $0F                                   ; $7D8D: $3E $0F
     ld   [$C0A7], a                               ; $7D8F: $EA $A7 $C0
     ld   a, $10                                   ; $7D92: $3E $10
@@ -160,6 +165,7 @@ SECTION "ROM Bank $011", ROMX[$4000], BANK[$11]
     jp   Jump_011_7E52                            ; $7DA3: $C3 $52 $7E
 
 
+Jump_011_7DA6:
     ld   a, $11                                   ; $7DA6: $3E $11
     ld   [$C0A7], a                               ; $7DA8: $EA $A7 $C0
     ld   a, $12                                   ; $7DAB: $3E $12
@@ -170,6 +176,7 @@ SECTION "ROM Bank $011", ROMX[$4000], BANK[$11]
     jp   Jump_011_7E52                            ; $7DB9: $C3 $52 $7E
 
 
+Jump_011_7DBC:
     ld   a, $13                                   ; $7DBC: $3E $13
     ld   [$C0A7], a                               ; $7DBE: $EA $A7 $C0
     ld   a, $14                                   ; $7DC1: $3E $14
@@ -180,6 +187,7 @@ SECTION "ROM Bank $011", ROMX[$4000], BANK[$11]
     jp   Jump_011_7E52                            ; $7DCF: $C3 $52 $7E
 
 
+Jump_011_7DD2:
     ld   a, $15                                   ; $7DD2: $3E $15
     ld   [$C0A7], a                               ; $7DD4: $EA $A7 $C0
     ld   a, $16                                   ; $7DD7: $3E $16
@@ -192,6 +200,7 @@ SECTION "ROM Bank $011", ROMX[$4000], BANK[$11]
     jp   Jump_011_7E52                            ; $7DEB: $C3 $52 $7E
 
 
+Jump_011_7DEE:
     ld   a, $17                                   ; $7DEE: $3E $17
     ld   [$C0A7], a                               ; $7DF0: $EA $A7 $C0
     ld   a, $18                                   ; $7DF3: $3E $18
@@ -202,6 +211,7 @@ SECTION "ROM Bank $011", ROMX[$4000], BANK[$11]
     jp   Jump_011_7E52                            ; $7E01: $C3 $52 $7E
 
 
+Jump_011_7E04:
     ld   a, $17                                   ; $7E04: $3E $17
     ld   [$C0A7], a                               ; $7E06: $EA $A7 $C0
     ld   a, $18                                   ; $7E09: $3E $18
@@ -214,6 +224,7 @@ SECTION "ROM Bank $011", ROMX[$4000], BANK[$11]
     jp   Jump_011_7E52                            ; $7E1D: $C3 $52 $7E
 
 
+Jump_011_7E20:
     ld   a, $17                                   ; $7E20: $3E $17
     ld   [$C0A7], a                               ; $7E22: $EA $A7 $C0
     ld   a, $18                                   ; $7E25: $3E $18
@@ -226,6 +237,7 @@ SECTION "ROM Bank $011", ROMX[$4000], BANK[$11]
     jp   Jump_011_7E52                            ; $7E39: $C3 $52 $7E
 
 
+Jump_011_7E3C:
     ld   a, $19                                   ; $7E3C: $3E $19
     ld   [$C0A7], a                               ; $7E3E: $EA $A7 $C0
     ld   a, $1A                                   ; $7E41: $3E $1A
@@ -260,54 +272,67 @@ Call_011_7E6D:
     decompress_ref jp, DecompressPlanarRLE        ; $7E73: $C3 $5E $04
 
 
+Jump_011_7E76:
     ld_hl_asset Gfx_11_4000                       ; $7E76: $21 $00 $40
     jp   Jump_011_7E5B                            ; $7E79: $C3 $5B $7E
 
 
+Jump_011_7E7C:
     ld_hl_asset Gfx_11_42F9                       ; $7E7C: $21 $F9 $42
     jp   Jump_011_7E5B                            ; $7E7F: $C3 $5B $7E
 
 
+Jump_011_7E82:
     ld_hl_asset Gfx_11_4642                       ; $7E82: $21 $42 $46
     jp   Jump_011_7E5B                            ; $7E85: $C3 $5B $7E
 
 
+Jump_011_7E88:
     ld_hl_asset Gfx_11_49DB                       ; $7E88: $21 $DB $49
     jp   Jump_011_7E5B                            ; $7E8B: $C3 $5B $7E
 
 
+Jump_011_7E8E:
     ld_hl_asset Gfx_11_4CCC                       ; $7E8E: $21 $CC $4C
     jp   Jump_011_7E5B                            ; $7E91: $C3 $5B $7E
 
 
+Jump_011_7E94:
     ld_hl_asset Gfx_11_4FA5                       ; $7E94: $21 $A5 $4F
     jp   Jump_011_7E5B                            ; $7E97: $C3 $5B $7E
 
 
+Jump_011_7E9A:
     ld_hl_asset Gfx_11_5356                       ; $7E9A: $21 $56 $53
     jp   Jump_011_7E5B                            ; $7E9D: $C3 $5B $7E
 
 
+Jump_011_7EA0:
     ld_hl_asset Gfx_11_5707                       ; $7EA0: $21 $07 $57
     jp   Jump_011_7E5B                            ; $7EA3: $C3 $5B $7E
 
 
+Jump_011_7EA6:
     ld_hl_asset Gfx_11_5A38                       ; $7EA6: $21 $38 $5A
     jp   Jump_011_7E5B                            ; $7EA9: $C3 $5B $7E
 
 
+Jump_011_7EAC:
     ld_hl_asset Gfx_11_5E01                       ; $7EAC: $21 $01 $5E
     jp   Jump_011_7E5B                            ; $7EAF: $C3 $5B $7E
 
 
+Jump_011_7EB2:
     ld_hl_asset Gfx_11_61DA                       ; $7EB2: $21 $DA $61
     jp   Jump_011_7E5B                            ; $7EB5: $C3 $5B $7E
 
 
+Jump_011_7EB8:
     ld_hl_asset Gfx_11_65B3                       ; $7EB8: $21 $B3 $65
     jp   Jump_011_7E5B                            ; $7EBB: $C3 $5B $7E
 
 
+Jump_011_7EBE:
     ld   a, $07                                   ; $7EBE: $3E $07
     ld   [$C0A7], a                               ; $7EC0: $EA $A7 $C0
     ld   a, $08                                   ; $7EC3: $3E $08
@@ -317,6 +342,7 @@ Call_011_7E6D:
     jp   Jump_000_14B9                            ; $7ECE: $C3 $B9 $14
 
 
+Jump_011_7ED1:
     ld   a, $09                                   ; $7ED1: $3E $09
     ld   [$C0A7], a                               ; $7ED3: $EA $A7 $C0
     ld   a, $0A                                   ; $7ED6: $3E $0A
@@ -328,6 +354,7 @@ Call_011_7E6D:
     jp   Jump_000_14B9                            ; $7EE7: $C3 $B9 $14
 
 
+Jump_011_7EEA:
     ld   a, $0B                                   ; $7EEA: $3E $0B
     ld   [$C0A7], a                               ; $7EEC: $EA $A7 $C0
     ld   a, $0C                                   ; $7EEF: $3E $0C
@@ -339,6 +366,7 @@ Call_011_7E6D:
     jp   Jump_000_14B9                            ; $7F00: $C3 $B9 $14
 
 
+Jump_011_7F03:
     ld   a, $0D                                   ; $7F03: $3E $0D
     ld   [$C0A7], a                               ; $7F05: $EA $A7 $C0
     ld   a, $0E                                   ; $7F08: $3E $0E
@@ -350,6 +378,7 @@ Call_011_7E6D:
     jp   Jump_000_14B9                            ; $7F19: $C3 $B9 $14
 
 
+Jump_011_7F1C:
     ld   a, $0F                                   ; $7F1C: $3E $0F
     ld   [$C0A7], a                               ; $7F1E: $EA $A7 $C0
     ld   a, $10                                   ; $7F21: $3E $10
@@ -361,6 +390,7 @@ Call_011_7E6D:
     jp   Jump_000_14B9                            ; $7F32: $C3 $B9 $14
 
 
+Jump_011_7F35:
     ld   a, $11                                   ; $7F35: $3E $11
     ld   [$C0A7], a                               ; $7F37: $EA $A7 $C0
     ld   a, $12                                   ; $7F3A: $3E $12
@@ -372,6 +402,7 @@ Call_011_7E6D:
     jp   Jump_000_14B9                            ; $7F4B: $C3 $B9 $14
 
 
+Jump_011_7F4E:
     ld   a, $13                                   ; $7F4E: $3E $13
     ld   [$C0A7], a                               ; $7F50: $EA $A7 $C0
     ld   a, $14                                   ; $7F53: $3E $14
@@ -383,6 +414,7 @@ Call_011_7E6D:
     jp   Jump_000_14B9                            ; $7F64: $C3 $B9 $14
 
 
+Jump_011_7F67:
     ld   a, $15                                   ; $7F67: $3E $15
     ld   [$C0A7], a                               ; $7F69: $EA $A7 $C0
     ld   a, $16                                   ; $7F6C: $3E $16
@@ -394,6 +426,7 @@ Call_011_7E6D:
     jp   Jump_000_14B9                            ; $7F7D: $C3 $B9 $14
 
 
+Jump_011_7F80:
     ld   a, $17                                   ; $7F80: $3E $17
     ld   [$C0A7], a                               ; $7F82: $EA $A7 $C0
     ld   a, $18                                   ; $7F85: $3E $18
@@ -405,6 +438,7 @@ Call_011_7E6D:
     jp   Jump_000_14B9                            ; $7F96: $C3 $B9 $14
 
 
+Jump_011_7F99:
     ld   a, $17                                   ; $7F99: $3E $17
     ld   [$C0A7], a                               ; $7F9B: $EA $A7 $C0
     ld   a, $18                                   ; $7F9E: $3E $18
@@ -416,6 +450,7 @@ Call_011_7E6D:
     jp   Jump_000_14B9                            ; $7FAF: $C3 $B9 $14
 
 
+Jump_011_7FB2:
     ld   a, $17                                   ; $7FB2: $3E $17
     ld   [$C0A7], a                               ; $7FB4: $EA $A7 $C0
     ld   a, $18                                   ; $7FB7: $3E $18
@@ -427,6 +462,7 @@ Call_011_7E6D:
     jp   Jump_000_14B9                            ; $7FC8: $C3 $B9 $14
 
 
+Jump_011_7FCB:
     ld   a, $19                                   ; $7FCB: $3E $19
     ld   [$C0A7], a                               ; $7FCD: $EA $A7 $C0
     ld   a, $1A                                   ; $7FD0: $3E $1A

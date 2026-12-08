@@ -5,6 +5,7 @@
 
 SECTION "ROM Bank $01d", ROMX[$4000], BANK[$1d]
 
+Call_01D_4000:
     ld   a, [$D2CE]                               ; $4000: $FA $CE $D2
     and  a                                        ; $4003: $A7
     ret  nz                                       ; $4004: $C0
@@ -36,6 +37,7 @@ jr_01D_402B:
     ret                                           ; $402B: $C9
 
 
+Call_01D_402C:
     ld   a, [$D2CE]                               ; $402C: $FA $CE $D2
     and  a                                        ; $402F: $A7
     jr   z, jr_01D_404D                           ; $4030: $28 $1B
@@ -59,15 +61,15 @@ jr_01D_402B:
 jr_01D_404D:
     ld   a, [$D29C]                               ; $404D: $FA $9C $D2
     rst  $28                                      ; $4050: $EF
-    ld   e, e                                     ; $4051: $5B
-    ld   b, b                                     ; $4052: $40
-    sub  h                                        ; $4053: $94
-    ld   b, b                                     ; $4054: $40
-    jp   $D840                                    ; $4055: $C3 $40 $D8
+    dw   Jump_01D_405B                            ; $4051
+    dw   Jump_01D_4094                            ; $4053
+    dw   Jump_01D_40C3                            ; $4055
 
 
-    ld   b, c                                     ; $4058: $41
-    ld   l, $42                                   ; $4059: $2E $42
+    dw   Jump_01D_41D8                            ; $4057
+    dw   Jump_01D_422E                            ; $4059
+
+Jump_01D_405B:
     ld   a, $9B                                   ; $405B: $3E $9B
     ld   [$D29F], a                               ; $405D: $EA $9F $D2
     ld   a, $02                                   ; $4060: $3E $02
@@ -94,6 +96,7 @@ jr_01D_404D:
     ret                                           ; $4093: $C9
 
 
+Jump_01D_4094:
     ld   a, [$D29F]                               ; $4094: $FA $9F $D2
     ld   h, a                                     ; $4097: $67
     ld   a, [$D2C0]                               ; $4098: $FA $C0 $D2
@@ -131,6 +134,7 @@ jr_01D_40B2:
     ret                                           ; $40C2: $C9
 
 
+Jump_01D_40C3:
     ld   a, [$D2CD]                               ; $40C3: $FA $CD $D2
     and  a                                        ; $40C6: $A7
     jr   nz, jr_01D_40FA                          ; $40C7: $20 $31
@@ -329,6 +333,7 @@ Jump_01D_41CD:
     ret                                           ; $41D7: $C9
 
 
+Jump_01D_41D8:
     ld   a, [$D29F]                               ; $41D8: $FA $9F $D2
     ld   h, a                                     ; $41DB: $67
     ld   a, [$D2C0]                               ; $41DC: $FA $C0 $D2
@@ -387,6 +392,7 @@ jr_01D_4225:
     ret                                           ; $422D: $C9
 
 
+Jump_01D_422E:
     ld   a, [$D2C3]                               ; $422E: $FA $C3 $D2
     and  a                                        ; $4231: $A7
     jr   nz, jr_01D_4235                          ; $4232: $20 $01

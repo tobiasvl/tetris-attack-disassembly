@@ -5,6 +5,7 @@
 
 SECTION "ROM Bank $004", ROMX[$4000], BANK[$4]
 
+Call_004_4000:
     ld   a, $40                                   ; $4000: $3E $40
     ld   [$D2AD], a                               ; $4002: $EA $AD $D2
     ld   a, [$CF66]                               ; $4005: $FA $66 $CF

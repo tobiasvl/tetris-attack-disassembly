@@ -156,7 +156,7 @@ jr_000_0157:
     dec  c                                        ; $0158: $0D
     jr   nz, jr_000_0157                          ; $0159: $20 $FC
 
-    ld   hl, $0185                                ; $015B: $21 $85 $01
+    ld   hl, Data_000_0185                        ; $015B: $21 $85 $01
     ld   de, $CF00                                ; $015E: $11 $00 $CF
     ld   c, $30                                   ; $0161: $0E $30
 
@@ -180,6 +180,7 @@ jr_000_0163:
 Jump_000_0183:
     jr   jr_000_01B5                              ; $0183: $18 $30
 
+Data_000_0185:
     DB   $00, $02, $00, $00, $00, $34, $2A, $3D, $00, $01, $05, $00, $00, $42, $2A, $36
     DB   $00, $01, $03, $00, $00, $37, $2A, $34, $00, $01, $00, $00, $00, $3D, $2A, $33
     DB   $00, $00, $08, $00, $00, $36, $2A, $3D, $00, $05, $00, $00, $00, $00, $00, $00
@@ -283,7 +284,7 @@ Call_000_0226:
 
     ld   c, $B6                                   ; $0228: $0E $B6
     ld   b, $0A                                   ; $022A: $06 $0A
-    ld   hl, $0431                                ; $022C: $21 $31 $04
+    ld   hl, Data_000_0431                        ; $022C: $21 $31 $04
 
 jr_000_022F:
     ld   a, [hl+]                                 ; $022F: $2A
@@ -383,49 +384,58 @@ Call_000_02B3:
     ld   a, [$C0A0]                               ; $02B7: $FA $A0 $C0
     rst  $28                                      ; $02BA: $EF
 
-    DB   $01, $20, $D9, $02, $EA, $02, $01, $03, $14, $03, $27, $03
+    dw   Jump_000_2001                            ; $02BB
+    dw   Jump_000_02D9                            ; $02BD
+    dw   Jump_000_02EA                            ; $02BF
+    dw   Jump_000_0301                            ; $02C1
+    dw   Jump_000_0314                            ; $02C3
+    dw   Jump_000_0327                            ; $02C5
 
-    inc  a                                        ; $02C7: $3C
-    inc  bc                                       ; $02C8: $03
+    dw   Jump_000_033C                            ; $02C7
 
-    DB   $00, $18
+    dw   Jump_000_1800                            ; $02C9
 
-    sub  e                                        ; $02CB: $93
-    DB   $06                                      ; $02CC: $06
+    dw   Jump_000_0693                            ; $02CB
 
-    DB   $12, $05, $5B, $12
+    dw   Jump_000_0512                            ; $02CD
+    dw   Jump_000_125B                            ; $02CF
 
-    ld   a, [hl-]                                 ; $02D1: $3A
-    inc  de                                       ; $02D2: $13
-    ld   a, [hl-]                                 ; $02D3: $3A
-    inc  de                                       ; $02D4: $13
+    dw   Jump_000_133A                            ; $02D1
+    dw   Jump_000_133A                            ; $02D3
 
 Call_000_02D5:
-    adc  d                                        ; $02D5: $8A
-    inc  de                                       ; $02D6: $13
-    ld   h, $13                                   ; $02D7: $26 $13
+    dw   Jump_000_138A                            ; $02D5
+    dw   Jump_000_1326                            ; $02D7
 
+Jump_000_02D9:
     xor  a                                        ; $02D9: $AF
     ldh  [$FFA5], a                               ; $02DA: $E0 $A5
     ld   a, [$C0A1]                               ; $02DC: $FA $A1 $C0
     rst  $28                                      ; $02DF: $EF
 
-    DB   $94, $06, $A8, $06, $C5, $06, $22, $07
+    dw   Jump_000_0694                            ; $02E0
+    dw   Jump_000_06A8                            ; $02E2
+    dw   Jump_000_06C5                            ; $02E4
+    dw   Jump_000_0722                            ; $02E6
 
-    ld   [hl], $07                                ; $02E8: $36 $07
+    dw   Jump_000_0736                            ; $02E8
 
+Jump_000_02EA:
     xor  a                                        ; $02EA: $AF
     ldh  [$FFA5], a                               ; $02EB: $E0 $A5
     ld   a, [$C0A1]                               ; $02ED: $FA $A1 $C0
     rst  $28                                      ; $02F0: $EF
 
-    DB   $94, $06, $AB, $07, $BB, $07
+    dw   Jump_000_0694                            ; $02F1
+    dw   Jump_000_07AB                            ; $02F3
+    dw   Jump_000_07BB                            ; $02F5
 
-    ld   [hl+], a                                 ; $02F7: $22
-    rlca                                          ; $02F8: $07
-    ld   [hl], $07                                ; $02F9: $36 $07
+    dw   Jump_000_0722                            ; $02F7
+    dw   Jump_000_0736                            ; $02F9
 
-    DB   $18, $08, $2C, $08, $63, $08
+    dw   Jump_000_0818                            ; $02FB
+    dw   Jump_000_082C                            ; $02FD
+    dw   Jump_000_0863                            ; $02FF
 
 Jump_000_0301:
     xor  a                                        ; $0301: $AF
@@ -435,110 +445,152 @@ Call_000_0302:
     ld   a, [$C0A1]                               ; $0304: $FA $A1 $C0
     rst  $28                                      ; $0307: $EF
 
-    DB   $7B, $08, $A8, $06, $8F, $08, $E0, $08, $F4, $08, $08, $09
+    dw   Jump_000_087B                            ; $0308
+    dw   Jump_000_06A8                            ; $030A
+    dw   Jump_000_088F                            ; $030C
+    dw   Jump_000_08E0                            ; $030E
+    dw   Jump_000_08F4                            ; $0310
+    dw   Jump_000_0908                            ; $0312
 
+Jump_000_0314:
     xor  a                                        ; $0314: $AF
     ldh  [$FFA5], a                               ; $0315: $E0 $A5
     ld   a, [$C0A1]                               ; $0317: $FA $A1 $C0
     rst  $28                                      ; $031A: $EF
 
-    DB   $33, $09, $47, $09, $5C, $09, $13, $0A, $36, $07, $FF, $09
+    dw   Jump_000_0933                            ; $031B
+    dw   Jump_000_0947                            ; $031D
+    dw   Jump_000_095C                            ; $031F
+    dw   Jump_000_0A13                            ; $0321
+    dw   Jump_000_0736                            ; $0323
+    dw   Jump_000_09FF                            ; $0325
 
+Jump_000_0327:
     xor  a                                        ; $0327: $AF
     ldh  [$FFA5], a                               ; $0328: $E0 $A5
     ld   a, [$C0A1]                               ; $032A: $FA $A1 $C0
     rst  $28                                      ; $032D: $EF
 
-    DB   $27, $0A, $A8, $06, $3B, $0A, $BC, $0A, $36, $07, $BC, $0A, $D0, $0A
+    dw   Jump_000_0A27                            ; $032E
+    dw   Jump_000_06A8                            ; $0330
+    dw   Jump_000_0A3B                            ; $0332
+    dw   Jump_000_0ABC                            ; $0334
+    dw   Jump_000_0736                            ; $0336
+    dw   Jump_000_0ABC                            ; $0338
+    dw   Jump_000_0AD0                            ; $033A
 
+Jump_000_033C:
     xor  a                                        ; $033C: $AF
     ldh  [$FFA5], a                               ; $033D: $E0 $A5
 
 Call_000_033F:
     ld   a, [$C0A1]                               ; $033F: $FA $A1 $C0
     rst  $28                                      ; $0342: $EF
-    DB   $E4                                      ; $0343: $E4
-    ld   a, [bc]                                  ; $0344: $0A
-    xor  b                                        ; $0345: $A8
-    ld   b, $F8                                   ; $0346: $06 $F8
-    ld   a, [bc]                                  ; $0348: $0A
-    ld   h, l                                     ; $0349: $65
-    dec  bc                                       ; $034A: $0B
-    ld   [hl], $07                                ; $034B: $36 $07
-    ld   h, l                                     ; $034D: $65
-    dec  bc                                       ; $034E: $0B
-    ld   h, l                                     ; $034F: $65
-    dec  bc                                       ; $0350: $0B
+    dw   Jump_000_0AE4                            ; $0343
+    dw   Jump_000_06A8                            ; $0345
+    dw   Jump_000_0AF8                            ; $0347
+    dw   Jump_000_0B65                            ; $0349
+    dw   Jump_000_0736                            ; $034B
+    dw   Jump_000_0B65                            ; $034D
+    dw   Jump_000_0B65                            ; $034F
 
 Call_000_0351:
     ld   a, [$C0A0]                               ; $0351: $FA $A0 $C0
     rst  $28                                      ; $0354: $EF
 
-    DB   $60, $22, $73, $03, $84, $03, $98, $03, $A8, $03, $B8, $03
+    dw   Call_000_2260                            ; $0355
+    dw   Jump_000_0373                            ; $0357
+    dw   Jump_000_0384                            ; $0359
+    dw   Jump_000_0398                            ; $035B
+    dw   Jump_000_03A8                            ; $035D
+    dw   Jump_000_03B8                            ; $035F
 
-    DB   $CA                                      ; $0361: $CA
-    inc  bc                                       ; $0362: $03
+    dw   Jump_000_03CA                            ; $0361
 
-    DB   $2D, $18, $89, $06, $4C, $06, $75, $12
+    dw   Jump_000_182D                            ; $0363
+    dw   Jump_000_0689                            ; $0365
+    dw   Jump_000_064C                            ; $0367
+    dw   Jump_000_1275                            ; $0369
 
-    ld   b, h                                     ; $036B: $44
-    inc  de                                       ; $036C: $13
-    ld   b, h                                     ; $036D: $44
-    inc  de                                       ; $036E: $13
-    sub  h                                        ; $036F: $94
-    inc  de                                       ; $0370: $13
-    add  e                                        ; $0371: $83
-    inc  bc                                       ; $0372: $03
+    dw   Jump_000_1344                            ; $036B
+    dw   Jump_000_1344                            ; $036D
+    dw   Jump_000_1394                            ; $036F
+    dw   Jump_000_0383                            ; $0371
 
+Jump_000_0373:
     ld   a, [$C0A1]                               ; $0373: $FA $A1 $C0
 
 Call_000_0376:
     rst  $28                                      ; $0376: $EF
 
-    DB   $83, $03, $E7, $59, $4A, $5A, $3B, $5C
+    dw   Jump_000_0383                            ; $0377
+    dw   Jump_001_59E7                            ; $0379
+    dw   jr_001_5A4A                              ; $037B
+    dw   Jump_001_5C3B                            ; $037D
 
-    ld   l, $5C                                   ; $037F: $2E $5C
-    dec  sp                                       ; $0381: $3B
-    ld   e, h                                     ; $0382: $5C
+    dw   Jump_001_5C2E                            ; $037F
+    dw   Jump_001_5C3B                            ; $0381
 
 Jump_000_0383:
     ret                                           ; $0383: $C9
 
 
+Jump_000_0384:
     ld   a, [$C0A1]                               ; $0384: $FA $A1 $C0
 
 Call_000_0387:
     rst  $28                                      ; $0387: $EF
 
-    DB   $83, $03, $E0, $59, $FC, $58
+    dw   Jump_000_0383                            ; $0388
+    dw   Jump_001_59E0                            ; $038A
+    dw   Jump_001_58FC                            ; $038C
 
-    dec  sp                                       ; $038E: $3B
-    ld   e, h                                     ; $038F: $5C
-    ld   l, $5C                                   ; $0390: $2E $5C
+    dw   Jump_001_5C3B                            ; $038E
+    dw   Jump_001_5C2E                            ; $0390
 
-    DB   $73, $5C, $42, $08, $2D, $59
+    dw   jr_001_5C73                              ; $0392
+    dw   Jump_000_0842                            ; $0394
+    dw   Jump_001_592D                            ; $0396
 
+Jump_000_0398:
     ld   a, [$C0A1]                               ; $0398: $FA $A1 $C0
     rst  $28                                      ; $039B: $EF
 
-    DB   $83, $03, $4A, $59, $93, $59, $3B, $5C, $3B, $5C, $2E, $5C
+    dw   Jump_000_0383                            ; $039C
+    dw   Jump_001_594A                            ; $039E
+    dw   Jump_001_5993                            ; $03A0
+    dw   Jump_001_5C3B                            ; $03A2
+    dw   Jump_001_5C3B                            ; $03A4
+    dw   Jump_001_5C2E                            ; $03A6
 
+Jump_000_03A8:
     ld   a, [$C0A1]                               ; $03A8: $FA $A1 $C0
     rst  $28                                      ; $03AB: $EF
 
-    DB   $83, $03, $E7, $59, $22, $5A, $3B, $5C, $2E, $5C, $3B, $5C
+    dw   Jump_000_0383                            ; $03AC
+    dw   Jump_001_59E7                            ; $03AE
+    dw   Jump_001_5A22                            ; $03B0
+    dw   Jump_001_5C3B                            ; $03B2
+    dw   Jump_001_5C2E                            ; $03B4
+    dw   Jump_001_5C3B                            ; $03B6
 
+Jump_000_03B8:
     ld   a, [$C0A1]                               ; $03B8: $FA $A1 $C0
     rst  $28                                      ; $03BB: $EF
 
-    DB   $83, $03, $1F, $58, $76, $58, $3B, $5C, $2E, $5C, $3B, $5C, $83, $03
+    dw   Jump_000_0383                            ; $03BC
+    dw   Jump_001_581F                            ; $03BE
+    dw   Jump_001_5876                            ; $03C0
+    dw   Jump_001_5C3B                            ; $03C2
+    dw   Jump_001_5C2E                            ; $03C4
+    dw   Jump_001_5C3B                            ; $03C6
+    dw   Jump_000_0383                            ; $03C8
 
+Jump_000_03CA:
     ld   a, [$C0A1]                               ; $03CA: $FA $A1 $C0
     rst  $28                                      ; $03CD: $EF
-    add  e                                        ; $03CE: $83
-    inc  bc                                       ; $03CF: $03
-    rra                                           ; $03D0: $1F
-    ld   e, b                                     ; $03D1: $58
+    dw   Jump_000_0383                            ; $03CE
+    dw   Jump_001_581F                            ; $03D0
     cp   h                                        ; $03D2: $BC
     ld   e, b                                     ; $03D3: $58
     dec  sp                                       ; $03D4: $3B
@@ -622,6 +674,7 @@ Call_000_0408:
     ret                                           ; $0430: $C9
 
 
+Data_000_0431:
     DB   $3E, $C0, $E0, $46, $3E, $28, $3D, $20, $FD, $C9
 
 DecompressRLE::
@@ -867,6 +920,7 @@ jr_000_0506:
     ret                                           ; $0511: $C9
 
 
+Jump_000_0512:
     ld   a, [$CFD0]                               ; $0512: $FA $D0 $CF
     and  a                                        ; $0515: $A7
     jr   nz, jr_000_0548                          ; $0516: $20 $30
@@ -1104,6 +1158,7 @@ jr_000_063C:
     ret                                           ; $064B: $C9
 
 
+Jump_000_064C:
     ld   a, [$D2B8]                               ; $064C: $FA $B8 $D2
     and  a                                        ; $064F: $A7
     jr   z, jr_000_0674                           ; $0650: $28 $22
@@ -1148,19 +1203,23 @@ Call_000_0686:
     ret                                           ; $0688: $C9
 
 
+Jump_000_0689:
     ld   a, [$C18B]                               ; $0689: $FA $8B $C1
     ld   [$D501], a                               ; $068C: $EA $01 $D5
     xor  a                                        ; $068F: $AF
     ld   [$C0A0], a                               ; $0690: $EA $A0 $C0
+
+Jump_000_0693:
     ret                                           ; $0693: $C9
 
 
+Jump_000_0694:
     ldh  a, [$FFFD]                               ; $0694: $F0 $FD
     push af                                       ; $0696: $F5
     ld   a, $02                                   ; $0697: $3E $02
     ldh  [$FFFD], a                               ; $0699: $E0 $FD
     ld   [$2100], a                               ; $069B: $EA $00 $21
-    call $6D97                                    ; $069E: $CD $97 $6D
+    call Call_002_6D97                            ; $069E: $CD $97 $6D
     pop  af                                       ; $06A1: $F1
     ldh  [$FFFD], a                               ; $06A2: $E0 $FD
     ld   [$2100], a                               ; $06A4: $EA $00 $21
@@ -1168,19 +1227,20 @@ Call_000_0686:
 
 
 Jump_000_06A8:
-    call $4495                                    ; $06A8: $CD $95 $44
-    call $4E16                                    ; $06AB: $CD $16 $4E
-    call $62CA                                    ; $06AE: $CD $CA $62
+    call Call_001_4495                            ; $06A8: $CD $95 $44
+    call Call_001_4E16                            ; $06AB: $CD $16 $4E
+    call Call_001_62CA                            ; $06AE: $CD $CA $62
     ld   a, [$C0A0]                               ; $06B1: $FA $A0 $C0
     cp   $05                                      ; $06B4: $FE $05
-    call z, $5719                                 ; $06B6: $CC $19 $57
+    call z, Call_001_5719                         ; $06B6: $CC $19 $57
     ld   a, [$C0A0]                               ; $06B9: $FA $A0 $C0
     cp   $05                                      ; $06BC: $FE $05
-    call nc, $6617                                ; $06BE: $D4 $17 $66
-    call $5078                                    ; $06C1: $CD $78 $50
+    call nc, Call_001_6617                        ; $06BE: $D4 $17 $66
+    call Call_001_5078                            ; $06C1: $CD $78 $50
     ret                                           ; $06C4: $C9
 
 
+Jump_000_06C5:
     ldh  a, [$FF81]                               ; $06C5: $F0 $81
     bit  3, a                                     ; $06C7: $CB $5F
     jr   nz, jr_000_0711                          ; $06C9: $20 $46
@@ -1195,21 +1255,21 @@ Call_000_06CC:
     ld   [$C0D2], a                               ; $06D8: $EA $D2 $C0
     ld   [$C0C7], a                               ; $06DB: $EA $C7 $C0
     ld   [$C1F0], a                               ; $06DE: $EA $F0 $C1
-    call $40B2                                    ; $06E1: $CD $B2 $40
-    call $43D7                                    ; $06E4: $CD $D7 $43
-    call $448F                                    ; $06E7: $CD $8F $44
-    call $46E2                                    ; $06EA: $CD $E2 $46
-    call $48BE                                    ; $06ED: $CD $BE $48
-    call $498A                                    ; $06F0: $CD $8A $49
-    call $4AAD                                    ; $06F3: $CD $AD $4A
-    call $4E16                                    ; $06F6: $CD $16 $4E
-    call $5371                                    ; $06F9: $CD $71 $53
-    call $541B                                    ; $06FC: $CD $1B $54
+    call Call_001_40B2                            ; $06E1: $CD $B2 $40
+    call Call_001_43D7                            ; $06E4: $CD $D7 $43
+    call Call_001_448F                            ; $06E7: $CD $8F $44
+    call Call_001_46E2                            ; $06EA: $CD $E2 $46
+    call Call_001_48BE                            ; $06ED: $CD $BE $48
+    call Call_001_498A                            ; $06F0: $CD $8A $49
+    call Call_001_4AAD                            ; $06F3: $CD $AD $4A
+    call Call_001_4E16                            ; $06F6: $CD $16 $4E
+    call Call_001_5371                            ; $06F9: $CD $71 $53
+    call Call_001_541B                            ; $06FC: $CD $1B $54
 
 Jump_000_06FF:
-    call $5386                                    ; $06FF: $CD $86 $53
-    call $511A                                    ; $0702: $CD $1A $51
-    call $62CA                                    ; $0705: $CD $CA $62
+    call Call_001_5386                            ; $06FF: $CD $86 $53
+    call jr_001_511A                              ; $0702: $CD $1A $51
+    call Call_001_62CA                            ; $0705: $CD $CA $62
     ld   a, [$C1F0]                               ; $0708: $FA $F0 $C1
     and  a                                        ; $070B: $A7
     ret  z                                        ; $070C: $C8
@@ -1229,22 +1289,24 @@ jr_000_0711:
     ret                                           ; $0721: $C9
 
 
+Jump_000_0722:
     ldh  a, [$FFFD]                               ; $0722: $F0 $FD
     push af                                       ; $0724: $F5
     ld   a, $12                                   ; $0725: $3E $12
     ldh  [$FFFD], a                               ; $0727: $E0 $FD
     ld   [$2100], a                               ; $0729: $EA $00 $21
-    call $6D49                                    ; $072C: $CD $49 $6D
+    call Call_012_6D49                            ; $072C: $CD $49 $6D
     pop  af                                       ; $072F: $F1
     ldh  [$FFFD], a                               ; $0730: $E0 $FD
     ld   [$2100], a                               ; $0732: $EA $00 $21
     ret                                           ; $0735: $C9
 
 
-    call $5551                                    ; $0736: $CD $51 $55
-    call $557E                                    ; $0739: $CD $7E $55
-    call $562D                                    ; $073C: $CD $2D $56
-    call $56F4                                    ; $073F: $CD $F4 $56
+Jump_000_0736:
+    call Call_001_5551                            ; $0736: $CD $51 $55
+    call Call_001_557E                            ; $0739: $CD $7E $55
+    call Call_001_562D                            ; $073C: $CD $2D $56
+    call Call_001_56F4                            ; $073F: $CD $F4 $56
     ret                                           ; $0742: $C9
 
 
@@ -1254,10 +1316,10 @@ Call_000_0743:
     ld   a, $02                                   ; $0746: $3E $02
     ldh  [$FFFD], a                               ; $0748: $E0 $FD
     ld   [$2100], a                               ; $074A: $EA $00 $21
-    call $75FB                                    ; $074D: $CD $FB $75
-    call $768C                                    ; $0750: $CD $8C $76
-    call $76FF                                    ; $0753: $CD $FF $76
-    call $7756                                    ; $0756: $CD $56 $77
+    call Call_002_75FB                            ; $074D: $CD $FB $75
+    call Call_002_768C                            ; $0750: $CD $8C $76
+    call Call_002_76FF                            ; $0753: $CD $FF $76
+    call Call_002_7756                            ; $0756: $CD $56 $77
     pop  af                                       ; $0759: $F1
     ldh  [$FFFD], a                               ; $075A: $E0 $FD
     ld   [$2100], a                               ; $075C: $EA $00 $21
@@ -1269,20 +1331,20 @@ Call_000_0743:
     ld   a, [$C0A0]                               ; $0769: $FA $A0 $C0
     cp   $06                                      ; $076C: $FE $06
     call z, Call_000_0EC1                         ; $076E: $CC $C1 $0E
-    call $4000                                    ; $0771: $CD $00 $40
-    call $400D                                    ; $0774: $CD $0D $40
-    call $401A                                    ; $0777: $CD $1A $40
-    call $4E16                                    ; $077A: $CD $16 $4E
+    call Call_001_4000                            ; $0771: $CD $00 $40
+    call Call_001_400D                            ; $0774: $CD $0D $40
+    call Call_001_401A                            ; $0777: $CD $1A $40
+    call Call_001_4E16                            ; $077A: $CD $16 $4E
 
 Jump_000_077D:
-    call $5371                                    ; $077D: $CD $71 $53
-    call $541B                                    ; $0780: $CD $1B $54
+    call Call_001_5371                            ; $077D: $CD $71 $53
+    call Call_001_541B                            ; $0780: $CD $1B $54
     ld   a, [$C0A0]                               ; $0783: $FA $A0 $C0
     cp   $02                                      ; $0786: $FE $02
     jr   z, jr_000_0797                           ; $0788: $28 $0D
 
-    call $5386                                    ; $078A: $CD $86 $53
-    call $5078                                    ; $078D: $CD $78 $50
+    call Call_001_5386                            ; $078A: $CD $86 $53
+    call Call_001_5078                            ; $078D: $CD $78 $50
     pop  af                                       ; $0790: $F1
     ldh  [$FFFD], a                               ; $0791: $E0 $FD
     ld   [$2100], a                               ; $0793: $EA $00 $21
@@ -1294,22 +1356,24 @@ jr_000_0797:
     ld   [$C0B7], a                               ; $0799: $EA $B7 $C0
     ld   a, $02                                   ; $079C: $3E $02
     ld   [$C0B3], a                               ; $079E: $EA $B3 $C0
-    call $5078                                    ; $07A1: $CD $78 $50
+    call Call_001_5078                            ; $07A1: $CD $78 $50
     pop  af                                       ; $07A4: $F1
     ldh  [$FFFD], a                               ; $07A5: $E0 $FD
     ld   [$2100], a                               ; $07A7: $EA $00 $21
     ret                                           ; $07AA: $C9
 
 
+Jump_000_07AB:
     ld   a, [$C0B9]                               ; $07AB: $FA $B9 $C0
     and  a                                        ; $07AE: $A7
     jp   z, Jump_000_06A8                         ; $07AF: $CA $A8 $06
 
-    call $4FF0                                    ; $07B2: $CD $F0 $4F
-    call $4E16                                    ; $07B5: $CD $16 $4E
-    jp   $62CA                                    ; $07B8: $C3 $CA $62
+    call Call_001_4FF0                            ; $07B2: $CD $F0 $4F
+    call Call_001_4E16                            ; $07B5: $CD $16 $4E
+    jp   Call_001_62CA                            ; $07B8: $C3 $CA $62
 
 
+Jump_000_07BB:
     ldh  a, [$FF81]                               ; $07BB: $F0 $81
     bit  3, a                                     ; $07BD: $CB $5F
     jr   nz, jr_000_0807                          ; $07BF: $20 $46
@@ -1322,19 +1386,19 @@ jr_000_0797:
     ld   [$C0D2], a                               ; $07CE: $EA $D2 $C0
     ld   [$C0C7], a                               ; $07D1: $EA $C7 $C0
     ld   [$C1F0], a                               ; $07D4: $EA $F0 $C1
-    call $40B2                                    ; $07D7: $CD $B2 $40
-    call $43D7                                    ; $07DA: $CD $D7 $43
-    call $448F                                    ; $07DD: $CD $8F $44
-    call $46E2                                    ; $07E0: $CD $E2 $46
-    call $47D9                                    ; $07E3: $CD $D9 $47
-    call $498A                                    ; $07E6: $CD $8A $49
-    call $4AAD                                    ; $07E9: $CD $AD $4A
-    call $4E16                                    ; $07EC: $CD $16 $4E
-    call $5371                                    ; $07EF: $CD $71 $53
-    call $541B                                    ; $07F2: $CD $1B $54
-    call $53D5                                    ; $07F5: $CD $D5 $53
-    call $511A                                    ; $07F8: $CD $1A $51
-    call $62CA                                    ; $07FB: $CD $CA $62
+    call Call_001_40B2                            ; $07D7: $CD $B2 $40
+    call Call_001_43D7                            ; $07DA: $CD $D7 $43
+    call Call_001_448F                            ; $07DD: $CD $8F $44
+    call Call_001_46E2                            ; $07E0: $CD $E2 $46
+    call Call_001_47D9                            ; $07E3: $CD $D9 $47
+    call Call_001_498A                            ; $07E6: $CD $8A $49
+    call Call_001_4AAD                            ; $07E9: $CD $AD $4A
+    call Call_001_4E16                            ; $07EC: $CD $16 $4E
+    call Call_001_5371                            ; $07EF: $CD $71 $53
+    call Call_001_541B                            ; $07F2: $CD $1B $54
+    call Call_001_53D5                            ; $07F5: $CD $D5 $53
+    call jr_001_511A                              ; $07F8: $CD $1A $51
+    call Call_001_62CA                            ; $07FB: $CD $CA $62
     ld   a, [$C1F0]                               ; $07FE: $FA $F0 $C1
     and  a                                        ; $0801: $A7
     ret  z                                        ; $0802: $C8
@@ -1354,50 +1418,54 @@ jr_000_0807:
     ret                                           ; $0817: $C9
 
 
+Jump_000_0818:
     ldh  a, [$FFFD]                               ; $0818: $F0 $FD
     push af                                       ; $081A: $F5
     ld   a, $12                                   ; $081B: $3E $12
     ldh  [$FFFD], a                               ; $081D: $E0 $FD
     ld   [$2100], a                               ; $081F: $EA $00 $21
-    call $6DCD                                    ; $0822: $CD $CD $6D
+    call Call_012_6DCD                            ; $0822: $CD $CD $6D
     pop  af                                       ; $0825: $F1
     ldh  [$FFFD], a                               ; $0826: $E0 $FD
     ld   [$2100], a                               ; $0828: $EA $00 $21
     ret                                           ; $082B: $C9
 
 
+Jump_000_082C:
     ldh  a, [$FFFD]                               ; $082C: $F0 $FD
     push af                                       ; $082E: $F5
     ld   a, $12                                   ; $082F: $3E $12
     ldh  [$FFFD], a                               ; $0831: $E0 $FD
     ld   [$2100], a                               ; $0833: $EA $00 $21
-    call $5BBD                                    ; $0836: $CD $BD $5B
+    call Call_012_5BBD                            ; $0836: $CD $BD $5B
     pop  af                                       ; $0839: $F1
     ldh  [$FFFD], a                               ; $083A: $E0 $FD
     ld   [$2100], a                               ; $083C: $EA $00 $21
-    jp   $62CA                                    ; $083F: $C3 $CA $62
+    jp   Call_001_62CA                            ; $083F: $C3 $CA $62
 
 
+Jump_000_0842:
     ldh  a, [$FFFD]                               ; $0842: $F0 $FD
     push af                                       ; $0844: $F5
     ld   a, $12                                   ; $0845: $3E $12
     ldh  [$FFFD], a                               ; $0847: $E0 $FD
     ld   [$2100], a                               ; $0849: $EA $00 $21
-    call $5CC9                                    ; $084C: $CD $C9 $5C
+    call Call_012_5CC9                            ; $084C: $CD $C9 $5C
     pop  af                                       ; $084F: $F1
     ldh  [$FFFD], a                               ; $0850: $E0 $FD
     ld   [$2100], a                               ; $0852: $EA $00 $21
     ld   a, [$C0B9]                               ; $0855: $FA $B9 $C0
     cp   $07                                      ; $0858: $FE $07
-    jp   nz, $5B93                                ; $085A: $C2 $93 $5B
+    jp   nz, Jump_001_5B93                        ; $085A: $C2 $93 $5B
 
     ld   [$C0A1], a                               ; $085D: $EA $A1 $C0
-    jp   $5B93                                    ; $0860: $C3 $93 $5B
+    jp   Jump_001_5B93                            ; $0860: $C3 $93 $5B
 
 
+Jump_000_0863:
     ldh  a, [$FF81]                               ; $0863: $F0 $81
     and  a                                        ; $0865: $A7
-    jp   z, $62CA                                 ; $0866: $CA $CA $62
+    jp   z, Call_001_62CA                         ; $0866: $CA $CA $62
 
     ld   a, $10                                   ; $0869: $3E $10
     ld   [$D501], a                               ; $086B: $EA $01 $D5
@@ -1409,18 +1477,20 @@ jr_000_0807:
     ret                                           ; $087A: $C9
 
 
+Jump_000_087B:
     ldh  a, [$FFFD]                               ; $087B: $F0 $FD
     push af                                       ; $087D: $F5
     ld   a, $02                                   ; $087E: $3E $02
     ldh  [$FFFD], a                               ; $0880: $E0 $FD
     ld   [$2100], a                               ; $0882: $EA $00 $21
-    call $6E3E                                    ; $0885: $CD $3E $6E
+    call Call_002_6E3E                            ; $0885: $CD $3E $6E
     pop  af                                       ; $0888: $F1
     ldh  [$FFFD], a                               ; $0889: $E0 $FD
     ld   [$2100], a                               ; $088B: $EA $00 $21
     ret                                           ; $088E: $C9
 
 
+Jump_000_088F:
     ldh  a, [$FF81]                               ; $088F: $F0 $81
     bit  3, a                                     ; $0891: $CB $5F
     jr   nz, jr_000_08CF                          ; $0893: $20 $3A
@@ -1432,16 +1502,16 @@ jr_000_0807:
     ld   [$C0D2], a                               ; $089F: $EA $D2 $C0
     ld   [$C0C7], a                               ; $08A2: $EA $C7 $C0
     ld   [$C1F0], a                               ; $08A5: $EA $F0 $C1
-    call $40B2                                    ; $08A8: $CD $B2 $40
-    call $43D7                                    ; $08AB: $CD $D7 $43
-    call $4485                                    ; $08AE: $CD $85 $44
-    call $46E2                                    ; $08B1: $CD $E2 $46
-    call $47D9                                    ; $08B4: $CD $D9 $47
-    call $4E16                                    ; $08B7: $CD $16 $4E
-    call $5386                                    ; $08BA: $CD $86 $53
-    call $4B4F                                    ; $08BD: $CD $4F $4B
-    call $50B9                                    ; $08C0: $CD $B9 $50
-    call $62CA                                    ; $08C3: $CD $CA $62
+    call Call_001_40B2                            ; $08A8: $CD $B2 $40
+    call Call_001_43D7                            ; $08AB: $CD $D7 $43
+    call Call_001_4485                            ; $08AE: $CD $85 $44
+    call Call_001_46E2                            ; $08B1: $CD $E2 $46
+    call Call_001_47D9                            ; $08B4: $CD $D9 $47
+    call Call_001_4E16                            ; $08B7: $CD $16 $4E
+    call Call_001_5386                            ; $08BA: $CD $86 $53
+    call Call_001_4B4F                            ; $08BD: $CD $4F $4B
+    call Call_001_50B9                            ; $08C0: $CD $B9 $50
+    call Call_001_62CA                            ; $08C3: $CD $CA $62
     ld   a, [$C1F0]                               ; $08C6: $FA $F0 $C1
     and  a                                        ; $08C9: $A7
     ret  z                                        ; $08CA: $C8
@@ -1460,36 +1530,39 @@ jr_000_08CF:
     ret                                           ; $08DF: $C9
 
 
+Jump_000_08E0:
     ldh  a, [$FFFD]                               ; $08E0: $F0 $FD
     push af                                       ; $08E2: $F5
     ld   a, $12                                   ; $08E3: $3E $12
     ldh  [$FFFD], a                               ; $08E5: $E0 $FD
     ld   [$2100], a                               ; $08E7: $EA $00 $21
-    call $6E3D                                    ; $08EA: $CD $3D $6E
+    call Call_012_6E3D                            ; $08EA: $CD $3D $6E
     pop  af                                       ; $08ED: $F1
     ldh  [$FFFD], a                               ; $08EE: $E0 $FD
     ld   [$2100], a                               ; $08F0: $EA $00 $21
     ret                                           ; $08F3: $C9
 
 
+Jump_000_08F4:
     ldh  a, [$FFFD]                               ; $08F4: $F0 $FD
     push af                                       ; $08F6: $F5
     ld   a, $12                                   ; $08F7: $3E $12
     ldh  [$FFFD], a                               ; $08F9: $E0 $FD
     ld   [$2100], a                               ; $08FB: $EA $00 $21
-    call $6DEB                                    ; $08FE: $CD $EB $6D
+    call Call_012_6DEB                            ; $08FE: $CD $EB $6D
     pop  af                                       ; $0901: $F1
     ldh  [$FFFD], a                               ; $0902: $E0 $FD
     ld   [$2100], a                               ; $0904: $EA $00 $21
     ret                                           ; $0907: $C9
 
 
+Jump_000_0908:
     ld   a, $04                                   ; $0908: $3E $04
     ldh  [$FFA5], a                               ; $090A: $E0 $A5
-    call $5551                                    ; $090C: $CD $51 $55
-    call $557E                                    ; $090F: $CD $7E $55
-    call $562D                                    ; $0912: $CD $2D $56
-    call $56F4                                    ; $0915: $CD $F4 $56
+    call Call_001_5551                            ; $090C: $CD $51 $55
+    call Call_001_557E                            ; $090F: $CD $7E $55
+    call Call_001_562D                            ; $0912: $CD $2D $56
+    call Call_001_56F4                            ; $0915: $CD $F4 $56
     ret                                           ; $0918: $C9
 
 
@@ -1499,37 +1572,40 @@ Call_000_0919:
     ld   a, $01                                   ; $091C: $3E $01
     ldh  [$FFFD], a                               ; $091E: $E0 $FD
     ld   [$2100], a                               ; $0920: $EA $00 $21
-    call $401A                                    ; $0923: $CD $1A $40
-    call $4E16                                    ; $0926: $CD $16 $4E
-    call $5078                                    ; $0929: $CD $78 $50
+    call Call_001_401A                            ; $0923: $CD $1A $40
+    call Call_001_4E16                            ; $0926: $CD $16 $4E
+    call Call_001_5078                            ; $0929: $CD $78 $50
     pop  af                                       ; $092C: $F1
     ldh  [$FFFD], a                               ; $092D: $E0 $FD
     ld   [$2100], a                               ; $092F: $EA $00 $21
     ret                                           ; $0932: $C9
 
 
+Jump_000_0933:
     ldh  a, [$FFFD]                               ; $0933: $F0 $FD
     push af                                       ; $0935: $F5
     ld   a, $02                                   ; $0936: $3E $02
     ldh  [$FFFD], a                               ; $0938: $E0 $FD
     ld   [$2100], a                               ; $093A: $EA $00 $21
-    call $6ECE                                    ; $093D: $CD $CE $6E
+    call Call_002_6ECE                            ; $093D: $CD $CE $6E
     pop  af                                       ; $0940: $F1
     ldh  [$FFFD], a                               ; $0941: $E0 $FD
     ld   [$2100], a                               ; $0943: $EA $00 $21
     ret                                           ; $0946: $C9
 
 
-    call $4495                                    ; $0947: $CD $95 $44
-    call $4E16                                    ; $094A: $CD $16 $4E
-    call $62CA                                    ; $094D: $CD $CA $62
+Jump_000_0947:
+    call Call_001_4495                            ; $0947: $CD $95 $44
+    call Call_001_4E16                            ; $094A: $CD $16 $4E
+    call Call_001_62CA                            ; $094D: $CD $CA $62
     ld   a, [$CF60]                               ; $0950: $FA $60 $CF
     cp   $07                                      ; $0953: $FE $07
-    call z, $6611                                 ; $0955: $CC $11 $66
-    call $5078                                    ; $0958: $CD $78 $50
+    call z, Call_001_6611                         ; $0955: $CC $11 $66
+    call Call_001_5078                            ; $0958: $CD $78 $50
     ret                                           ; $095B: $C9
 
 
+Jump_000_095C:
     ldh  a, [$FF81]                               ; $095C: $F0 $81
     bit  3, a                                     ; $095E: $CB $5F
     jr   nz, jr_000_09B4                          ; $0960: $20 $52
@@ -1542,25 +1618,25 @@ Call_000_0919:
     ld   [$C0D2], a                               ; $096F: $EA $D2 $C0
     ld   [$C0C7], a                               ; $0972: $EA $C7 $C0
     ld   [$C1F0], a                               ; $0975: $EA $F0 $C1
-    call $40B2                                    ; $0978: $CD $B2 $40
-    call $43D7                                    ; $097B: $CD $D7 $43
-    call $448F                                    ; $097E: $CD $8F $44
-    call $46E2                                    ; $0981: $CD $E2 $46
+    call Call_001_40B2                            ; $0978: $CD $B2 $40
+    call Call_001_43D7                            ; $097B: $CD $D7 $43
+    call Call_001_448F                            ; $097E: $CD $8F $44
+    call Call_001_46E2                            ; $0981: $CD $E2 $46
     ld   a, [$C0EF]                               ; $0984: $FA $EF $C0
     and  a                                        ; $0987: $A7
     jr   nz, jr_000_09C5                          ; $0988: $20 $3B
 
-    call $47D9                                    ; $098A: $CD $D9 $47
-    call $4DA9                                    ; $098D: $CD $A9 $4D
-    call $498A                                    ; $0990: $CD $8A $49
-    call $4AAD                                    ; $0993: $CD $AD $4A
-    call $4E16                                    ; $0996: $CD $16 $4E
-    call $5371                                    ; $0999: $CD $71 $53
-    call $541B                                    ; $099C: $CD $1B $54
-    call $5386                                    ; $099F: $CD $86 $53
-    call $4C3E                                    ; $09A2: $CD $3E $4C
-    call $5314                                    ; $09A5: $CD $14 $53
-    call $62CA                                    ; $09A8: $CD $CA $62
+    call Call_001_47D9                            ; $098A: $CD $D9 $47
+    call Call_001_4DA9                            ; $098D: $CD $A9 $4D
+    call Call_001_498A                            ; $0990: $CD $8A $49
+    call Call_001_4AAD                            ; $0993: $CD $AD $4A
+    call Call_001_4E16                            ; $0996: $CD $16 $4E
+    call Call_001_5371                            ; $0999: $CD $71 $53
+    call Call_001_541B                            ; $099C: $CD $1B $54
+    call Call_001_5386                            ; $099F: $CD $86 $53
+    call Call_001_4C3E                            ; $09A2: $CD $3E $4C
+    call Call_001_5314                            ; $09A5: $CD $14 $53
+    call Call_001_62CA                            ; $09A8: $CD $CA $62
     ld   a, [$C1F0]                               ; $09AB: $FA $F0 $C1
     and  a                                        ; $09AE: $A7
     ret  z                                        ; $09AF: $C8
@@ -1580,23 +1656,23 @@ jr_000_09B4:
 
 
 jr_000_09C5:
-    call $6037                                    ; $09C5: $CD $37 $60
-    call $6088                                    ; $09C8: $CD $88 $60
-    call $61DA                                    ; $09CB: $CD $DA $61
-    call $47D9                                    ; $09CE: $CD $D9 $47
-    call $4DA9                                    ; $09D1: $CD $A9 $4D
-    call $498A                                    ; $09D4: $CD $8A $49
-    call $4AAD                                    ; $09D7: $CD $AD $4A
-    call $4E16                                    ; $09DA: $CD $16 $4E
-    call $541B                                    ; $09DD: $CD $1B $54
-    call $5386                                    ; $09E0: $CD $86 $53
-    call $5719                                    ; $09E3: $CD $19 $57
+    call Call_001_6037                            ; $09C5: $CD $37 $60
+    call Call_001_6088                            ; $09C8: $CD $88 $60
+    call Call_001_61DA                            ; $09CB: $CD $DA $61
+    call Call_001_47D9                            ; $09CE: $CD $D9 $47
+    call Call_001_4DA9                            ; $09D1: $CD $A9 $4D
+    call Call_001_498A                            ; $09D4: $CD $8A $49
+    call Call_001_4AAD                            ; $09D7: $CD $AD $4A
+    call Call_001_4E16                            ; $09DA: $CD $16 $4E
+    call Call_001_541B                            ; $09DD: $CD $1B $54
+    call Call_001_5386                            ; $09E0: $CD $86 $53
+    call Call_001_5719                            ; $09E3: $CD $19 $57
     ld   a, [$C0B9]                               ; $09E6: $FA $B9 $C0
     and  a                                        ; $09E9: $A7
-    call nz, $4C6C                                ; $09EA: $C4 $6C $4C
-    call $62CA                                    ; $09ED: $CD $CA $62
-    call $6611                                    ; $09F0: $CD $11 $66
-    call $511A                                    ; $09F3: $CD $1A $51
+    call nz, Call_001_4C6C                        ; $09EA: $C4 $6C $4C
+    call Call_001_62CA                            ; $09ED: $CD $CA $62
+    call Call_001_6611                            ; $09F0: $CD $11 $66
+    call jr_001_511A                              ; $09F3: $CD $1A $51
     ld   a, [$C1F0]                               ; $09F6: $FA $F0 $C1
     and  a                                        ; $09F9: $A7
     ret  z                                        ; $09FA: $C8
@@ -1605,42 +1681,46 @@ jr_000_09C5:
     ret                                           ; $09FE: $C9
 
 
+Jump_000_09FF:
     ldh  a, [$FFFD]                               ; $09FF: $F0 $FD
     push af                                       ; $0A01: $F5
     ld   a, $12                                   ; $0A02: $3E $12
     ldh  [$FFFD], a                               ; $0A04: $E0 $FD
     ld   [$2100], a                               ; $0A06: $EA $00 $21
-    call $6E71                                    ; $0A09: $CD $71 $6E
+    call Call_012_6E71                            ; $0A09: $CD $71 $6E
     pop  af                                       ; $0A0C: $F1
     ldh  [$FFFD], a                               ; $0A0D: $E0 $FD
     ld   [$2100], a                               ; $0A0F: $EA $00 $21
     ret                                           ; $0A12: $C9
 
 
+Jump_000_0A13:
     ldh  a, [$FFFD]                               ; $0A13: $F0 $FD
     push af                                       ; $0A15: $F5
     ld   a, $12                                   ; $0A16: $3E $12
     ldh  [$FFFD], a                               ; $0A18: $E0 $FD
     ld   [$2100], a                               ; $0A1A: $EA $00 $21
-    call $6EC5                                    ; $0A1D: $CD $C5 $6E
+    call Call_012_6EC5                            ; $0A1D: $CD $C5 $6E
     pop  af                                       ; $0A20: $F1
     ldh  [$FFFD], a                               ; $0A21: $E0 $FD
     ld   [$2100], a                               ; $0A23: $EA $00 $21
     ret                                           ; $0A26: $C9
 
 
+Jump_000_0A27:
     ldh  a, [$FFFD]                               ; $0A27: $F0 $FD
     push af                                       ; $0A29: $F5
     ld   a, $02                                   ; $0A2A: $3E $02
     ldh  [$FFFD], a                               ; $0A2C: $E0 $FD
     ld   [$2100], a                               ; $0A2E: $EA $00 $21
-    call $6F9C                                    ; $0A31: $CD $9C $6F
+    call Call_002_6F9C                            ; $0A31: $CD $9C $6F
     pop  af                                       ; $0A34: $F1
     ldh  [$FFFD], a                               ; $0A35: $E0 $FD
     ld   [$2100], a                               ; $0A37: $EA $00 $21
     ret                                           ; $0A3A: $C9
 
 
+Jump_000_0A3B:
     ldh  a, [$FF81]                               ; $0A3B: $F0 $81
     bit  3, a                                     ; $0A3D: $CB $5F
     jr   nz, jr_000_0AAB                          ; $0A3F: $20 $6A
@@ -1655,29 +1735,29 @@ jr_000_09C5:
     ld   [$C130], a                               ; $0A54: $EA $30 $C1
     ld   [$C156], a                               ; $0A57: $EA $56 $C1
     ld   [$C1F0], a                               ; $0A5A: $EA $F0 $C1
-    call $40B2                                    ; $0A5D: $CD $B2 $40
-    call $5F73                                    ; $0A60: $CD $73 $5F
-    call $43D7                                    ; $0A63: $CD $D7 $43
-    call $448F                                    ; $0A66: $CD $8F $44
-    call $46E2                                    ; $0A69: $CD $E2 $46
-    call $6037                                    ; $0A6C: $CD $37 $60
-    call $6088                                    ; $0A6F: $CD $88 $60
-    call $61DA                                    ; $0A72: $CD $DA $61
-    call $625D                                    ; $0A75: $CD $5D $62
-    call $60BB                                    ; $0A78: $CD $BB $60
-    call $47D9                                    ; $0A7B: $CD $D9 $47
-    call $4DA9                                    ; $0A7E: $CD $A9 $4D
-    call $4DD4                                    ; $0A81: $CD $D4 $4D
-    call $498A                                    ; $0A84: $CD $8A $49
-    call $4AAD                                    ; $0A87: $CD $AD $4A
-    call $6195                                    ; $0A8A: $CD $95 $61
-    call $5E2E                                    ; $0A8D: $CD $2E $5E
-    call $4E16                                    ; $0A90: $CD $16 $4E
-    call $5719                                    ; $0A93: $CD $19 $57
-    call $62CA                                    ; $0A96: $CD $CA $62
-    call $6617                                    ; $0A99: $CD $17 $66
-    call $50DB                                    ; $0A9C: $CD $DB $50
-    call $4D29                                    ; $0A9F: $CD $29 $4D
+    call Call_001_40B2                            ; $0A5D: $CD $B2 $40
+    call Call_001_5F73                            ; $0A60: $CD $73 $5F
+    call Call_001_43D7                            ; $0A63: $CD $D7 $43
+    call Call_001_448F                            ; $0A66: $CD $8F $44
+    call Call_001_46E2                            ; $0A69: $CD $E2 $46
+    call Call_001_6037                            ; $0A6C: $CD $37 $60
+    call Call_001_6088                            ; $0A6F: $CD $88 $60
+    call Call_001_61DA                            ; $0A72: $CD $DA $61
+    call Call_001_625D                            ; $0A75: $CD $5D $62
+    call Call_001_60BB                            ; $0A78: $CD $BB $60
+    call Call_001_47D9                            ; $0A7B: $CD $D9 $47
+    call Call_001_4DA9                            ; $0A7E: $CD $A9 $4D
+    call Call_001_4DD4                            ; $0A81: $CD $D4 $4D
+    call Call_001_498A                            ; $0A84: $CD $8A $49
+    call Call_001_4AAD                            ; $0A87: $CD $AD $4A
+    call Call_001_6195                            ; $0A8A: $CD $95 $61
+    call Call_001_5E2E                            ; $0A8D: $CD $2E $5E
+    call Call_001_4E16                            ; $0A90: $CD $16 $4E
+    call Call_001_5719                            ; $0A93: $CD $19 $57
+    call Call_001_62CA                            ; $0A96: $CD $CA $62
+    call Call_001_6617                            ; $0A99: $CD $17 $66
+    call Call_001_50DB                            ; $0A9C: $CD $DB $50
+    call Call_001_4D29                            ; $0A9F: $CD $29 $4D
     ld   a, [$C1F0]                               ; $0AA2: $FA $F0 $C1
     and  a                                        ; $0AA5: $A7
     ret  z                                        ; $0AA6: $C8
@@ -1696,42 +1776,46 @@ jr_000_0AAB:
     ret                                           ; $0ABB: $C9
 
 
+Jump_000_0ABC:
     ldh  a, [$FFFD]                               ; $0ABC: $F0 $FD
     push af                                       ; $0ABE: $F5
     ld   a, $12                                   ; $0ABF: $3E $12
     ldh  [$FFFD], a                               ; $0AC1: $E0 $FD
     ld   [$2100], a                               ; $0AC3: $EA $00 $21
-    call $6EFC                                    ; $0AC6: $CD $FC $6E
+    call Call_012_6EFC                            ; $0AC6: $CD $FC $6E
     pop  af                                       ; $0AC9: $F1
     ldh  [$FFFD], a                               ; $0ACA: $E0 $FD
     ld   [$2100], a                               ; $0ACC: $EA $00 $21
     ret                                           ; $0ACF: $C9
 
 
+Jump_000_0AD0:
     ldh  a, [$FFFD]                               ; $0AD0: $F0 $FD
     push af                                       ; $0AD2: $F5
     ld   a, $12                                   ; $0AD3: $3E $12
     ldh  [$FFFD], a                               ; $0AD5: $E0 $FD
     ld   [$2100], a                               ; $0AD7: $EA $00 $21
-    call $6FC0                                    ; $0ADA: $CD $C0 $6F
+    call Call_012_6FC0                            ; $0ADA: $CD $C0 $6F
     pop  af                                       ; $0ADD: $F1
     ldh  [$FFFD], a                               ; $0ADE: $E0 $FD
     ld   [$2100], a                               ; $0AE0: $EA $00 $21
     ret                                           ; $0AE3: $C9
 
 
+Jump_000_0AE4:
     ldh  a, [$FFFD]                               ; $0AE4: $F0 $FD
     push af                                       ; $0AE6: $F5
     ld   a, $02                                   ; $0AE7: $3E $02
     ldh  [$FFFD], a                               ; $0AE9: $E0 $FD
     ld   [$2100], a                               ; $0AEB: $EA $00 $21
-    call $74CA                                    ; $0AEE: $CD $CA $74
+    call Call_002_74CA                            ; $0AEE: $CD $CA $74
     pop  af                                       ; $0AF1: $F1
     ldh  [$FFFD], a                               ; $0AF2: $E0 $FD
     ld   [$2100], a                               ; $0AF4: $EA $00 $21
     ret                                           ; $0AF7: $C9
 
 
+Jump_000_0AF8:
     ld   a, [$C0C3]                               ; $0AF8: $FA $C3 $C0
     and  a                                        ; $0AFB: $A7
     jr   nz, jr_000_0B59                          ; $0AFC: $20 $5B
@@ -1746,30 +1830,30 @@ jr_000_0AAB:
     ld   [$C130], a                               ; $0B11: $EA $30 $C1
     ld   [$C156], a                               ; $0B14: $EA $56 $C1
     ld   [$C1F0], a                               ; $0B17: $EA $F0 $C1
-    call $40B2                                    ; $0B1A: $CD $B2 $40
-    call $5F73                                    ; $0B1D: $CD $73 $5F
-    call $43D7                                    ; $0B20: $CD $D7 $43
-    call $448F                                    ; $0B23: $CD $8F $44
-    call $46E2                                    ; $0B26: $CD $E2 $46
-    call $6037                                    ; $0B29: $CD $37 $60
-    call $6088                                    ; $0B2C: $CD $88 $60
-    call $61DA                                    ; $0B2F: $CD $DA $61
-    call $60BB                                    ; $0B32: $CD $BB $60
-    call $47D9                                    ; $0B35: $CD $D9 $47
-    call $4DA9                                    ; $0B38: $CD $A9 $4D
-    call $4DD4                                    ; $0B3B: $CD $D4 $4D
-    call $498A                                    ; $0B3E: $CD $8A $49
-    call $4AAD                                    ; $0B41: $CD $AD $4A
-    call $6195                                    ; $0B44: $CD $95 $61
-    call $5E2E                                    ; $0B47: $CD $2E $5E
-    call $4E16                                    ; $0B4A: $CD $16 $4E
-    call $62CA                                    ; $0B4D: $CD $CA $62
-    call $6617                                    ; $0B50: $CD $17 $66
-    call $511A                                    ; $0B53: $CD $1A $51
-    call $623D                                    ; $0B56: $CD $3D $62
+    call Call_001_40B2                            ; $0B1A: $CD $B2 $40
+    call Call_001_5F73                            ; $0B1D: $CD $73 $5F
+    call Call_001_43D7                            ; $0B20: $CD $D7 $43
+    call Call_001_448F                            ; $0B23: $CD $8F $44
+    call Call_001_46E2                            ; $0B26: $CD $E2 $46
+    call Call_001_6037                            ; $0B29: $CD $37 $60
+    call Call_001_6088                            ; $0B2C: $CD $88 $60
+    call Call_001_61DA                            ; $0B2F: $CD $DA $61
+    call Call_001_60BB                            ; $0B32: $CD $BB $60
+    call Call_001_47D9                            ; $0B35: $CD $D9 $47
+    call Call_001_4DA9                            ; $0B38: $CD $A9 $4D
+    call Call_001_4DD4                            ; $0B3B: $CD $D4 $4D
+    call Call_001_498A                            ; $0B3E: $CD $8A $49
+    call Call_001_4AAD                            ; $0B41: $CD $AD $4A
+    call Call_001_6195                            ; $0B44: $CD $95 $61
+    call Call_001_5E2E                            ; $0B47: $CD $2E $5E
+    call Call_001_4E16                            ; $0B4A: $CD $16 $4E
+    call Call_001_62CA                            ; $0B4D: $CD $CA $62
+    call Call_001_6617                            ; $0B50: $CD $17 $66
+    call jr_001_511A                              ; $0B53: $CD $1A $51
+    call Call_001_623D                            ; $0B56: $CD $3D $62
 
 jr_000_0B59:
-    call $77BC                                    ; $0B59: $CD $BC $77
+    call Call_001_77BC                            ; $0B59: $CD $BC $77
     ld   a, [$C1F0]                               ; $0B5C: $FA $F0 $C1
     and  a                                        ; $0B5F: $A7
     ret  z                                        ; $0B60: $C8
@@ -1778,12 +1862,13 @@ jr_000_0B59:
     ret                                           ; $0B64: $C9
 
 
+Jump_000_0B65:
     ldh  a, [$FFFD]                               ; $0B65: $F0 $FD
     push af                                       ; $0B67: $F5
     ld   a, $12                                   ; $0B68: $3E $12
     ldh  [$FFFD], a                               ; $0B6A: $E0 $FD
     ld   [$2100], a                               ; $0B6C: $EA $00 $21
-    call $701D                                    ; $0B6F: $CD $1D $70
+    call Call_012_701D                            ; $0B6F: $CD $1D $70
     pop  af                                       ; $0B72: $F1
     ldh  [$FFFD], a                               ; $0B73: $E0 $FD
     ld   [$2100], a                               ; $0B75: $EA $00 $21
@@ -1796,7 +1881,7 @@ Call_000_0B79:
     ld   a, $01                                   ; $0B7C: $3E $01
     ldh  [$FFFD], a                               ; $0B7E: $E0 $FD
     ld   [$2100], a                               ; $0B80: $EA $00 $21
-    call $62CA                                    ; $0B83: $CD $CA $62
+    call Call_001_62CA                            ; $0B83: $CD $CA $62
     pop  af                                       ; $0B86: $F1
     ldh  [$FFFD], a                               ; $0B87: $E0 $FD
     ld   [$2100], a                               ; $0B89: $EA $00 $21
@@ -1809,7 +1894,7 @@ Call_000_0B8D:
     ld   a, $01                                   ; $0B90: $3E $01
     ldh  [$FFFD], a                               ; $0B92: $E0 $FD
     ld   [$2100], a                               ; $0B94: $EA $00 $21
-    call $6617                                    ; $0B97: $CD $17 $66
+    call Call_001_6617                            ; $0B97: $CD $17 $66
     pop  af                                       ; $0B9A: $F1
     ldh  [$FFFD], a                               ; $0B9B: $E0 $FD
     ld   [$2100], a                               ; $0B9D: $EA $00 $21
@@ -1822,7 +1907,7 @@ Call_000_0BA1:
     ld   a, $01                                   ; $0BA4: $3E $01
     ldh  [$FFFD], a                               ; $0BA6: $E0 $FD
     ld   [$2100], a                               ; $0BA8: $EA $00 $21
-    call $6611                                    ; $0BAB: $CD $11 $66
+    call Call_001_6611                            ; $0BAB: $CD $11 $66
     pop  af                                       ; $0BAE: $F1
     ldh  [$FFFD], a                               ; $0BAF: $E0 $FD
     ld   [$2100], a                               ; $0BB1: $EA $00 $21
@@ -1863,7 +1948,7 @@ Call_000_0BDD:
     ld   a, $10                                   ; $0BE0: $3E $10
     ldh  [$FFFD], a                               ; $0BE2: $E0 $FD
     ld   [$2100], a                               ; $0BE4: $EA $00 $21
-    call $6AF8                                    ; $0BE7: $CD $F8 $6A
+    call Call_010_6AF8                            ; $0BE7: $CD $F8 $6A
     pop  af                                       ; $0BEA: $F1
     ldh  [$FFFD], a                               ; $0BEB: $E0 $FD
     ld   [$2100], a                               ; $0BED: $EA $00 $21
@@ -1876,7 +1961,7 @@ Call_000_0BF1:
     ld   a, $10                                   ; $0BF4: $3E $10
     ldh  [$FFFD], a                               ; $0BF6: $E0 $FD
     ld   [$2100], a                               ; $0BF8: $EA $00 $21
-    call $6B67                                    ; $0BFB: $CD $67 $6B
+    call Call_010_6B67                            ; $0BFB: $CD $67 $6B
     pop  af                                       ; $0BFE: $F1
 
 Jump_000_0BFF:
@@ -1893,7 +1978,7 @@ Call_000_0C05:
 
 Jump_000_0C0C:
     ld   [$2100], a                               ; $0C0C: $EA $00 $21
-    call $6B31                                    ; $0C0F: $CD $31 $6B
+    call Call_010_6B31                            ; $0C0F: $CD $31 $6B
     pop  af                                       ; $0C12: $F1
     ldh  [$FFFD], a                               ; $0C13: $E0 $FD
     ld   [$2100], a                               ; $0C15: $EA $00 $21
@@ -1906,7 +1991,7 @@ Call_000_0C19:
     ld   a, $10                                   ; $0C1C: $3E $10
     ldh  [$FFFD], a                               ; $0C1E: $E0 $FD
     ld   [$2100], a                               ; $0C20: $EA $00 $21
-    call $6BC3                                    ; $0C23: $CD $C3 $6B
+    call Call_010_6BC3                            ; $0C23: $CD $C3 $6B
     pop  af                                       ; $0C26: $F1
     ldh  [$FFFD], a                               ; $0C27: $E0 $FD
     ld   [$2100], a                               ; $0C29: $EA $00 $21
@@ -1919,7 +2004,7 @@ Call_000_0C2D:
     ld   a, $10                                   ; $0C30: $3E $10
     ldh  [$FFFD], a                               ; $0C32: $E0 $FD
     ld   [$2100], a                               ; $0C34: $EA $00 $21
-    call $6C27                                    ; $0C37: $CD $27 $6C
+    call Call_010_6C27                            ; $0C37: $CD $27 $6C
     pop  af                                       ; $0C3A: $F1
     ldh  [$FFFD], a                               ; $0C3B: $E0 $FD
     ld   [$2100], a                               ; $0C3D: $EA $00 $21
@@ -1934,7 +2019,7 @@ Call_000_0C41:
 
 Call_000_0C48:
     ld   [$2100], a                               ; $0C48: $EA $00 $21
-    call $4845                                    ; $0C4B: $CD $45 $48
+    call Call_009_4845                            ; $0C4B: $CD $45 $48
     pop  af                                       ; $0C4E: $F1
     ldh  [$FFFD], a                               ; $0C4F: $E0 $FD
     ld   [$2100], a                               ; $0C51: $EA $00 $21
@@ -1947,7 +2032,7 @@ Call_000_0C55:
     ld   a, $10                                   ; $0C58: $3E $10
     ldh  [$FFFD], a                               ; $0C5A: $E0 $FD
     ld   [$2100], a                               ; $0C5C: $EA $00 $21
-    call $6C8B                                    ; $0C5F: $CD $8B $6C
+    call Call_010_6C8B                            ; $0C5F: $CD $8B $6C
     pop  af                                       ; $0C62: $F1
     ldh  [$FFFD], a                               ; $0C63: $E0 $FD
     ld   [$2100], a                               ; $0C65: $EA $00 $21
@@ -1960,7 +2045,7 @@ Call_000_0C69:
     ld   a, $10                                   ; $0C6C: $3E $10
     ldh  [$FFFD], a                               ; $0C6E: $E0 $FD
     ld   [$2100], a                               ; $0C70: $EA $00 $21
-    call $6D41                                    ; $0C73: $CD $41 $6D
+    call Call_010_6D41                            ; $0C73: $CD $41 $6D
     pop  af                                       ; $0C76: $F1
     ldh  [$FFFD], a                               ; $0C77: $E0 $FD
     ld   [$2100], a                               ; $0C79: $EA $00 $21
@@ -1975,7 +2060,7 @@ Call_000_0C7F:
     ld   a, $10                                   ; $0C80: $3E $10
     ldh  [$FFFD], a                               ; $0C82: $E0 $FD
     ld   [$2100], a                               ; $0C84: $EA $00 $21
-    call $6D78                                    ; $0C87: $CD $78 $6D
+    call Call_010_6D78                            ; $0C87: $CD $78 $6D
     pop  af                                       ; $0C8A: $F1
     ldh  [$FFFD], a                               ; $0C8B: $E0 $FD
     ld   [$2100], a                               ; $0C8D: $EA $00 $21
@@ -1988,7 +2073,7 @@ Call_000_0C91:
     ld   a, $10                                   ; $0C94: $3E $10
     ldh  [$FFFD], a                               ; $0C96: $E0 $FD
     ld   [$2100], a                               ; $0C98: $EA $00 $21
-    call $703B                                    ; $0C9B: $CD $3B $70
+    call Call_010_703B                            ; $0C9B: $CD $3B $70
     pop  af                                       ; $0C9E: $F1
     ldh  [$FFFD], a                               ; $0C9F: $E0 $FD
     ld   [$2100], a                               ; $0CA1: $EA $00 $21
@@ -2001,14 +2086,14 @@ Call_000_0CA5:
     ld   a, $01                                   ; $0CA8: $3E $01
     ldh  [$FFFD], a                               ; $0CAA: $E0 $FD
     ld   [$2100], a                               ; $0CAC: $EA $00 $21
-    call $62CA                                    ; $0CAF: $CD $CA $62
-    call $5B93                                    ; $0CB2: $CD $93 $5B
+    call Call_001_62CA                            ; $0CAF: $CD $CA $62
+    call Jump_001_5B93                            ; $0CB2: $CD $93 $5B
     ld   a, [$C0A0]                               ; $0CB5: $FA $A0 $C0
     cp   $05                                      ; $0CB8: $FE $05
     jr   nz, jr_000_0CC2                          ; $0CBA: $20 $06
 
-    call $5719                                    ; $0CBC: $CD $19 $57
-    call $4DF9                                    ; $0CBF: $CD $F9 $4D
+    call Call_001_5719                            ; $0CBC: $CD $19 $57
+    call Call_001_4DF9                            ; $0CBF: $CD $F9 $4D
 
 jr_000_0CC2:
     pop  af                                       ; $0CC2: $F1
@@ -3136,6 +3221,7 @@ jr_000_1234:
     ld   e, a                                     ; $1259: $5F
     ld   h, b                                     ; $125A: $60
 
+Jump_000_125B:
     ld   a, [$CF50]                               ; $125B: $FA $50 $CF
     and  a                                        ; $125E: $A7
     jr   nz, jr_000_126B                          ; $125F: $20 $0A
@@ -3143,20 +3229,19 @@ jr_000_1234:
     ld   a, [$CFD2]                               ; $1261: $FA $D2 $CF
     rst  $28                                      ; $1264: $EF
 
-    DB   $8F, $12, $A3, $12
+    dw   Jump_000_128F                            ; $1265
+    dw   Jump_000_12A3                            ; $1267
 
-    dec  de                                       ; $1269: $1B
-    inc  de                                       ; $126A: $13
+    dw   Jump_000_131B                            ; $1269
 
 jr_000_126B:
     ld   a, [$CFD2]                               ; $126B: $FA $D2 $CF
     rst  $28                                      ; $126E: $EF
-    or   a                                        ; $126F: $B7
-    ld   [de], a                                  ; $1270: $12
-    rl   d                                        ; $1271: $CB $12
-    dec  de                                       ; $1273: $1B
-    inc  de                                       ; $1274: $13
+    dw   Jump_000_12B7                            ; $126F
+    dw   Jump_000_12CB                            ; $1271
+    dw   Jump_000_131B                            ; $1273
 
+Jump_000_1275:
     ld   a, [$CF50]                               ; $1275: $FA $50 $CF
     and  a                                        ; $1278: $A7
     jr   nz, jr_000_1285                          ; $1279: $20 $0A
@@ -3164,57 +3249,58 @@ jr_000_126B:
     ld   a, [$CFD2]                               ; $127B: $FA $D2 $CF
     rst  $28                                      ; $127E: $EF
 
-    DB   $83, $03, $F3, $12
+    dw   Jump_000_0383                            ; $127F
+    dw   Jump_000_12F3                            ; $1281
 
-    add  e                                        ; $1283: $83
-    inc  bc                                       ; $1284: $03
+    dw   Jump_000_0383                            ; $1283
 
 jr_000_1285:
     ld   a, [$CFD2]                               ; $1285: $FA $D2 $CF
     rst  $28                                      ; $1288: $EF
-    add  e                                        ; $1289: $83
-    inc  bc                                       ; $128A: $03
-    rlca                                          ; $128B: $07
-    inc  de                                       ; $128C: $13
-    add  e                                        ; $128D: $83
-    inc  bc                                       ; $128E: $03
+    dw   Jump_000_0383                            ; $1289
+    dw   Jump_000_1307                            ; $128B
+    dw   Jump_000_0383                            ; $128D
 
+Jump_000_128F:
     ldh  a, [$FFFD]                               ; $128F: $F0 $FD
     push af                                       ; $1291: $F5
     ld   a, $1F                                   ; $1292: $3E $1F
     ldh  [$FFFD], a                               ; $1294: $E0 $FD
     ld   [$2100], a                               ; $1296: $EA $00 $21
-    call $5143                                    ; $1299: $CD $43 $51
+    call Call_01F_5143                            ; $1299: $CD $43 $51
     pop  af                                       ; $129C: $F1
     ldh  [$FFFD], a                               ; $129D: $E0 $FD
     ld   [$2100], a                               ; $129F: $EA $00 $21
     ret                                           ; $12A2: $C9
 
 
+Jump_000_12A3:
     ldh  a, [$FFFD]                               ; $12A3: $F0 $FD
     push af                                       ; $12A5: $F5
     ld   a, $1F                                   ; $12A6: $3E $1F
     ldh  [$FFFD], a                               ; $12A8: $E0 $FD
     ld   [$2100], a                               ; $12AA: $EA $00 $21
-    call $51A9                                    ; $12AD: $CD $A9 $51
+    call Call_01F_51A9                            ; $12AD: $CD $A9 $51
     pop  af                                       ; $12B0: $F1
     ldh  [$FFFD], a                               ; $12B1: $E0 $FD
     ld   [$2100], a                               ; $12B3: $EA $00 $21
     ret                                           ; $12B6: $C9
 
 
+Jump_000_12B7:
     ldh  a, [$FFFD]                               ; $12B7: $F0 $FD
     push af                                       ; $12B9: $F5
     ld   a, $1F                                   ; $12BA: $3E $1F
     ldh  [$FFFD], a                               ; $12BC: $E0 $FD
     ld   [$2100], a                               ; $12BE: $EA $00 $21
-    call $4F12                                    ; $12C1: $CD $12 $4F
+    call Call_01F_4F12                            ; $12C1: $CD $12 $4F
     pop  af                                       ; $12C4: $F1
     ldh  [$FFFD], a                               ; $12C5: $E0 $FD
     ld   [$2100], a                               ; $12C7: $EA $00 $21
     ret                                           ; $12CA: $C9
 
 
+Jump_000_12CB:
     ldh  a, [$FFFD]                               ; $12CB: $F0 $FD
     push af                                       ; $12CD: $F5
     ld   a, $1F                                   ; $12CE: $3E $1F
@@ -3225,7 +3311,7 @@ Call_000_12D2:
 
 Call_000_12D5:
 Jump_000_12D5:
-    call $5065                                    ; $12D5: $CD $65 $50
+    call Call_01F_5065                            ; $12D5: $CD $65 $50
     pop  af                                       ; $12D8: $F1
     ldh  [$FFFD], a                               ; $12D9: $E0 $FD
     ld   [$2100], a                               ; $12DB: $EA $00 $21
@@ -3244,30 +3330,33 @@ Jump_000_12D5:
     ret                                           ; $12F2: $C9
 
 
+Jump_000_12F3:
     ldh  a, [$FFFD]                               ; $12F3: $F0 $FD
     push af                                       ; $12F5: $F5
     ld   a, $1F                                   ; $12F6: $3E $1F
     ldh  [$FFFD], a                               ; $12F8: $E0 $FD
     ld   [$2100], a                               ; $12FA: $EA $00 $21
-    call $60C3                                    ; $12FD: $CD $C3 $60
+    call Call_01F_60C3                            ; $12FD: $CD $C3 $60
     pop  af                                       ; $1300: $F1
     ldh  [$FFFD], a                               ; $1301: $E0 $FD
     ld   [$2100], a                               ; $1303: $EA $00 $21
     ret                                           ; $1306: $C9
 
 
+Jump_000_1307:
     ldh  a, [$FFFD]                               ; $1307: $F0 $FD
     push af                                       ; $1309: $F5
     ld   a, $1F                                   ; $130A: $3E $1F
     ldh  [$FFFD], a                               ; $130C: $E0 $FD
     ld   [$2100], a                               ; $130E: $EA $00 $21
-    call $5CAC                                    ; $1311: $CD $AC $5C
+    call Call_01F_5CAC                            ; $1311: $CD $AC $5C
     pop  af                                       ; $1314: $F1
     ldh  [$FFFD], a                               ; $1315: $E0 $FD
     ld   [$2100], a                               ; $1317: $EA $00 $21
     ret                                           ; $131A: $C9
 
 
+Jump_000_131B:
     ld   a, $FF                                   ; $131B: $3E $FF
     ld   [$CFD1], a                               ; $131D: $EA $D1 $CF
     ld   a, $09                                   ; $1320: $3E $09
@@ -3275,84 +3364,87 @@ Jump_000_12D5:
     ret                                           ; $1325: $C9
 
 
+Jump_000_1326:
     ldh  a, [$FFFD]                               ; $1326: $F0 $FD
     push af                                       ; $1328: $F5
     ld   a, $1F                                   ; $1329: $3E $1F
     ldh  [$FFFD], a                               ; $132B: $E0 $FD
     ld   [$2100], a                               ; $132D: $EA $00 $21
-    call $5398                                    ; $1330: $CD $98 $53
+    call Call_01F_5398                            ; $1330: $CD $98 $53
     pop  af                                       ; $1333: $F1
     ldh  [$FFFD], a                               ; $1334: $E0 $FD
     ld   [$2100], a                               ; $1336: $EA $00 $21
     ret                                           ; $1339: $C9
 
 
+Jump_000_133A:
     ld   a, [$CFD2]                               ; $133A: $FA $D2 $CF
     rst  $28                                      ; $133D: $EF
-    ld   c, [hl]                                  ; $133E: $4E
-    inc  de                                       ; $133F: $13
-    ld   h, d                                     ; $1340: $62
-    inc  de                                       ; $1341: $13
-    dec  de                                       ; $1342: $1B
-    inc  de                                       ; $1343: $13
+    dw   Jump_000_134E                            ; $133E
+    dw   Jump_000_1362                            ; $1340
+    dw   Jump_000_131B                            ; $1342
+
+Jump_000_1344:
     ld   a, [$CFD2]                               ; $1344: $FA $D2 $CF
     rst  $28                                      ; $1347: $EF
-    add  e                                        ; $1348: $83
-    inc  bc                                       ; $1349: $03
-    halt                                          ; $134A: $76
-    inc  de                                       ; $134B: $13
-    add  e                                        ; $134C: $83
-    inc  bc                                       ; $134D: $03
+    dw   Jump_000_0383                            ; $1348
+    dw   Jump_000_1376                            ; $134A
+    dw   Jump_000_0383                            ; $134C
+
+Jump_000_134E:
     ldh  a, [$FFFD]                               ; $134E: $F0 $FD
     push af                                       ; $1350: $F5
     ld   a, $1F                                   ; $1351: $3E $1F
     ldh  [$FFFD], a                               ; $1353: $E0 $FD
     ld   [$2100], a                               ; $1355: $EA $00 $21
-    call $51D3                                    ; $1358: $CD $D3 $51
+    call Call_01F_51D3                            ; $1358: $CD $D3 $51
     pop  af                                       ; $135B: $F1
     ldh  [$FFFD], a                               ; $135C: $E0 $FD
     ld   [$2100], a                               ; $135E: $EA $00 $21
     ret                                           ; $1361: $C9
 
 
+Jump_000_1362:
     ldh  a, [$FFFD]                               ; $1362: $F0 $FD
     push af                                       ; $1364: $F5
     ld   a, $1F                                   ; $1365: $3E $1F
     ldh  [$FFFD], a                               ; $1367: $E0 $FD
     ld   [$2100], a                               ; $1369: $EA $00 $21
-    call $52FC                                    ; $136C: $CD $FC $52
+    call Call_01F_52FC                            ; $136C: $CD $FC $52
     pop  af                                       ; $136F: $F1
     ldh  [$FFFD], a                               ; $1370: $E0 $FD
     ld   [$2100], a                               ; $1372: $EA $00 $21
     ret                                           ; $1375: $C9
 
 
+Jump_000_1376:
     ldh  a, [$FFFD]                               ; $1376: $F0 $FD
     push af                                       ; $1378: $F5
     ld   a, $1F                                   ; $1379: $3E $1F
     ldh  [$FFFD], a                               ; $137B: $E0 $FD
     ld   [$2100], a                               ; $137D: $EA $00 $21
-    call $60CA                                    ; $1380: $CD $CA $60
+    call Call_01F_60CA                            ; $1380: $CD $CA $60
     pop  af                                       ; $1383: $F1
     ldh  [$FFFD], a                               ; $1384: $E0 $FD
     ld   [$2100], a                               ; $1386: $EA $00 $21
     ret                                           ; $1389: $C9
 
 
+Jump_000_138A:
     ld   a, [$CFD2]                               ; $138A: $FA $D2 $CF
     rst  $28                                      ; $138D: $EF
-    sbc  [hl]                                     ; $138E: $9E
-    inc  de                                       ; $138F: $13
-    call Call_000_1B13                            ; $1390: $CD $13 $1B
-    inc  de                                       ; $1393: $13
+    dw   Jump_000_139E                            ; $138E
+    dw   Jump_000_13CD                            ; $1390
+    dw   Jump_000_131B                            ; $1392
+
+Jump_000_1394:
     ld   a, [$CFD2]                               ; $1394: $FA $D2 $CF
     rst  $28                                      ; $1397: $EF
-    add  e                                        ; $1398: $83
-    inc  bc                                       ; $1399: $03
-    DB   $FC                                      ; $139A: $FC
-    inc  de                                       ; $139B: $13
-    add  e                                        ; $139C: $83
-    inc  bc                                       ; $139D: $03
+    dw   Jump_000_0383                            ; $1398
+    dw   Jump_000_13FC                            ; $139A
+    dw   Jump_000_0383                            ; $139C
+
+Jump_000_139E:
     ld   a, [$C0E0]                               ; $139E: $FA $E0 $C0
     cp   $03                                      ; $13A1: $FE $03
     jr   c, jr_000_13B9                           ; $13A3: $38 $14
@@ -3362,7 +3454,7 @@ Jump_000_12D5:
     ld   a, $1F                                   ; $13A8: $3E $1F
     ldh  [$FFFD], a                               ; $13AA: $E0 $FD
     ld   [$2100], a                               ; $13AC: $EA $00 $21
-    call $5308                                    ; $13AF: $CD $08 $53
+    call Call_01F_5308                            ; $13AF: $CD $08 $53
     pop  af                                       ; $13B2: $F1
     ldh  [$FFFD], a                               ; $13B3: $E0 $FD
     ld   [$2100], a                               ; $13B5: $EA $00 $21
@@ -3375,13 +3467,14 @@ jr_000_13B9:
     ld   a, $10                                   ; $13BC: $3E $10
     ldh  [$FFFD], a                               ; $13BE: $E0 $FD
     ld   [$2100], a                               ; $13C0: $EA $00 $21
-    call $6CED                                    ; $13C3: $CD $ED $6C
+    call Call_010_6CED                            ; $13C3: $CD $ED $6C
     pop  af                                       ; $13C6: $F1
     ldh  [$FFFD], a                               ; $13C7: $E0 $FD
     ld   [$2100], a                               ; $13C9: $EA $00 $21
     ret                                           ; $13CC: $C9
 
 
+Jump_000_13CD:
     ld   a, [$C0E0]                               ; $13CD: $FA $E0 $C0
     cp   $03                                      ; $13D0: $FE $03
     jr   c, jr_000_13E8                           ; $13D2: $38 $14
@@ -3391,7 +3484,7 @@ jr_000_13B9:
     ld   a, $1F                                   ; $13D7: $3E $1F
     ldh  [$FFFD], a                               ; $13D9: $E0 $FD
     ld   [$2100], a                               ; $13DB: $EA $00 $21
-    call $538F                                    ; $13DE: $CD $8F $53
+    call Call_01F_538F                            ; $13DE: $CD $8F $53
     pop  af                                       ; $13E1: $F1
     ldh  [$FFFD], a                               ; $13E2: $E0 $FD
     ld   [$2100], a                               ; $13E4: $EA $00 $21
@@ -3404,13 +3497,14 @@ jr_000_13E8:
     ld   a, $10                                   ; $13EB: $3E $10
     ldh  [$FFFD], a                               ; $13ED: $E0 $FD
     ld   [$2100], a                               ; $13EF: $EA $00 $21
-    call $6D78                                    ; $13F2: $CD $78 $6D
+    call Call_010_6D78                            ; $13F2: $CD $78 $6D
     pop  af                                       ; $13F5: $F1
     ldh  [$FFFD], a                               ; $13F6: $E0 $FD
     ld   [$2100], a                               ; $13F8: $EA $00 $21
     ret                                           ; $13FB: $C9
 
 
+Jump_000_13FC:
     ld   a, [$C0E0]                               ; $13FC: $FA $E0 $C0
     cp   $03                                      ; $13FF: $FE $03
     jr   c, jr_000_1417                           ; $1401: $38 $14
@@ -3420,7 +3514,7 @@ jr_000_13E8:
     ld   a, $1F                                   ; $1406: $3E $1F
     ldh  [$FFFD], a                               ; $1408: $E0 $FD
     ld   [$2100], a                               ; $140A: $EA $00 $21
-    call $60DE                                    ; $140D: $CD $DE $60
+    call Call_01F_60DE                            ; $140D: $CD $DE $60
     pop  af                                       ; $1410: $F1
     ldh  [$FFFD], a                               ; $1411: $E0 $FD
     ld   [$2100], a                               ; $1413: $EA $00 $21
@@ -3433,7 +3527,7 @@ jr_000_1417:
     ld   a, $10                                   ; $141A: $3E $10
     ldh  [$FFFD], a                               ; $141C: $E0 $FD
     ld   [$2100], a                               ; $141E: $EA $00 $21
-    call $703B                                    ; $1421: $CD $3B $70
+    call Call_010_703B                            ; $1421: $CD $3B $70
     pop  af                                       ; $1424: $F1
     ldh  [$FFFD], a                               ; $1425: $E0 $FD
     ld   [$2100], a                               ; $1427: $EA $00 $21
@@ -3547,27 +3641,25 @@ Call_000_1495:
     ld   a, [$C0A5]                               ; $149D: $FA $A5 $C0
     rst  $28                                      ; $14A0: $EF
 
-    DB   $29, $7D, $3C, $7D, $58, $7D
+    dw   Jump_011_7D29                            ; $14A1
+    dw   Jump_011_7D3C                            ; $14A3
+    dw   Jump_011_7D58                            ; $14A5
 
-    ld   [hl], c                                  ; $14A7: $71
-    ld   a, l                                     ; $14A8: $7D
+    dw   Jump_011_7D71                            ; $14A7
 
-    DB   $8D, $7D, $A6, $7D
+    dw   Jump_011_7D8D                            ; $14A9
+    dw   Jump_011_7DA6                            ; $14AB
 
-    cp   h                                        ; $14AD: $BC
-    ld   a, l                                     ; $14AE: $7D
+    dw   Jump_011_7DBC                            ; $14AD
 
-    DB   $D2, $7D
+    dw   Jump_011_7DD2                            ; $14AF
 
-    xor  $7D                                      ; $14B1: $EE $7D
-    inc  b                                        ; $14B3: $04
-    ld   a, [hl]                                  ; $14B4: $7E
-    jr   nz, @+$80                                ; $14B5: $20 $7E
+    dw   Jump_011_7DEE                            ; $14B1
+    dw   Jump_011_7E04                            ; $14B3
+    dw   Jump_011_7E20                            ; $14B5
 
-    inc  a                                        ; $14B7: $3C
 
-Call_000_14B8:
-    ld   a, [hl]                                  ; $14B8: $7E
+    dw   Jump_011_7E3C                            ; $14B7
 
 Jump_000_14B9:
     ld   a, [$C0A6]                               ; $14B9: $FA $A6 $C0
@@ -3576,35 +3668,44 @@ Jump_000_14B9:
     ld   a, [$C0A6]                               ; $14C1: $FA $A6 $C0
     rst  $28                                      ; $14C4: $EF
 
-    halt                                          ; $14C5: $76
-    ld   a, [hl]                                  ; $14C6: $7E
+    dw   Jump_011_7E76                            ; $14C5
 
-    DB   $7C, $7E, $82, $7E, $88, $7E, $8E, $7E, $94, $7E, $9A, $7E, $A0, $7E, $A6, $7E
-    DB   $AC, $7E
+    dw   Jump_011_7E7C                            ; $14C7
+    dw   Jump_011_7E82                            ; $14C9
+    dw   Jump_011_7E88                            ; $14CB
+    dw   Jump_011_7E8E                            ; $14CD
+    dw   Jump_011_7E94                            ; $14CF
+    dw   Jump_011_7E9A                            ; $14D1
+    dw   Jump_011_7EA0                            ; $14D3
+    dw   Jump_011_7EA6                            ; $14D5
+    dw   Jump_011_7EAC                            ; $14D7
 
-    or   d                                        ; $14D9: $B2
-    ld   a, [hl]                                  ; $14DA: $7E
-    cp   b                                        ; $14DB: $B8
-    ld   a, [hl]                                  ; $14DC: $7E
+    dw   Jump_011_7EB2                            ; $14D9
+    dw   Jump_011_7EB8                            ; $14DB
 
-    DB   $B8, $7E
+    dw   Jump_011_7EB8                            ; $14DD
 
 Call_000_14DF:
 Jump_000_14DF:
     ld   a, [$C0A6]                               ; $14DF: $FA $A6 $C0
     rst  $28                                      ; $14E2: $EF
 
-    cp   [hl]                                     ; $14E3: $BE
-    ld   a, [hl]                                  ; $14E4: $7E
+    dw   Jump_011_7EBE                            ; $14E3
 
-    DB   $D1, $7E, $EA, $7E, $03, $7F, $1C, $7F, $35, $7F, $4E, $7F, $67, $7F, $80, $7F
-    DB   $99, $7F
+    dw   Jump_011_7ED1                            ; $14E5
+    dw   Jump_011_7EEA                            ; $14E7
+    dw   Jump_011_7F03                            ; $14E9
+    dw   Jump_011_7F1C                            ; $14EB
+    dw   Jump_011_7F35                            ; $14ED
+    dw   Jump_011_7F4E                            ; $14EF
+    dw   Jump_011_7F67                            ; $14F1
+    dw   Jump_011_7F80                            ; $14F3
+    dw   Jump_011_7F99                            ; $14F5
 
-    or   d                                        ; $14F7: $B2
-    ld   a, a                                     ; $14F8: $7F
-    bit  7, a                                     ; $14F9: $CB $7F
+    dw   Jump_011_7FB2                            ; $14F7
+    dw   Jump_011_7FCB                            ; $14F9
 
-    DB   $CB, $7F
+    dw   Jump_011_7FCB                            ; $14FB
 
     rst  $38                                      ; $14FD: $FF
     rst  $38                                      ; $14FE: $FF
@@ -3629,8 +3730,8 @@ Jump_000_1515:
     ld   a, $07                                   ; $1518: $3E $07
     ldh  [$FFFD], a                               ; $151A: $E0 $FD
     ld   [$2100], a                               ; $151C: $EA $00 $21
-    call $4178                                    ; $151F: $CD $78 $41
-    call $4D8E                                    ; $1522: $CD $8E $4D
+    call Call_007_4178                            ; $151F: $CD $78 $41
+    call Call_007_4D8E                            ; $1522: $CD $8E $4D
     pop  af                                       ; $1525: $F1
     ldh  [$FFFD], a                               ; $1526: $E0 $FD
     ld   [$2100], a                               ; $1528: $EA $00 $21
@@ -3650,7 +3751,7 @@ Jump_000_1539:
     ld   a, $08                                   ; $153C: $3E $08
     ldh  [$FFFD], a                               ; $153E: $E0 $FD
     ld   [$2100], a                               ; $1540: $EA $00 $21
-    call $44ED                                    ; $1543: $CD $ED $44
+    call Call_008_44ED                            ; $1543: $CD $ED $44
     pop  af                                       ; $1546: $F1
     ldh  [$FFFD], a                               ; $1547: $E0 $FD
     ld   [$2100], a                               ; $1549: $EA $00 $21
@@ -3662,7 +3763,7 @@ Jump_000_154E:
     ld   a, $07                                   ; $1551: $3E $07
     ldh  [$FFFD], a                               ; $1553: $E0 $FD
     ld   [$2100], a                               ; $1555: $EA $00 $21
-    call $6BC2                                    ; $1558: $CD $C2 $6B
+    call Call_007_6BC2                            ; $1558: $CD $C2 $6B
     pop  af                                       ; $155B: $F1
     ldh  [$FFFD], a                               ; $155C: $E0 $FD
     ld   [$2100], a                               ; $155E: $EA $00 $21
@@ -3725,7 +3826,7 @@ Jump_000_15B6:
     ld   a, $08                                   ; $15B9: $3E $08
     ldh  [$FFFD], a                               ; $15BB: $E0 $FD
     ld   [$2100], a                               ; $15BD: $EA $00 $21
-    call $4214                                    ; $15C0: $CD $14 $42
+    call Call_008_4214                            ; $15C0: $CD $14 $42
     pop  af                                       ; $15C3: $F1
     ldh  [$FFFD], a                               ; $15C4: $E0 $FD
     ld   [$2100], a                               ; $15C6: $EA $00 $21
@@ -3738,7 +3839,7 @@ Jump_000_15CC:
     ld   a, $07                                   ; $15CF: $3E $07
     ldh  [$FFFD], a                               ; $15D1: $E0 $FD
     ld   [$2100], a                               ; $15D3: $EA $00 $21
-    call $68D7                                    ; $15D6: $CD $D7 $68
+    call Call_007_68D7                            ; $15D6: $CD $D7 $68
     pop  af                                       ; $15D9: $F1
     ldh  [$FFFD], a                               ; $15DA: $E0 $FD
     ld   [$2100], a                               ; $15DC: $EA $00 $21
@@ -4262,12 +4363,13 @@ Call_000_16D0:
     rst  $38                                      ; $17FE: $FF
     rst  $38                                      ; $17FF: $FF
 
+Jump_000_1800:
     ldh  a, [$FFFD]                               ; $1800: $F0 $FD
     push af                                       ; $1802: $F5
     ld   a, $1F                                   ; $1803: $3E $1F
     ldh  [$FFFD], a                               ; $1805: $E0 $FD
     ld   [$2100], a                               ; $1807: $EA $00 $21
-    call $4000                                    ; $180A: $CD $00 $40
+    call Call_01F_4000                            ; $180A: $CD $00 $40
     pop  af                                       ; $180D: $F1
     ldh  [$FFFD], a                               ; $180E: $E0 $FD
     ld   [$2100], a                               ; $1810: $EA $00 $21
@@ -4282,7 +4384,7 @@ Call_000_1818:
     ld   a, $0C                                   ; $181C: $3E $0C
     ldh  [$FFFD], a                               ; $181E: $E0 $FD
     ld   [$2100], a                               ; $1820: $EA $00 $21
-    call $529B                                    ; $1823: $CD $9B $52
+    call Call_00C_529B                            ; $1823: $CD $9B $52
 
 Call_000_1826:
     pop  af                                       ; $1826: $F1
@@ -4291,12 +4393,13 @@ Call_000_1826:
     ret                                           ; $182C: $C9
 
 
+Jump_000_182D:
     ldh  a, [$FFFD]                               ; $182D: $F0 $FD
     push af                                       ; $182F: $F5
     ld   a, $1F                                   ; $1830: $3E $1F
     ldh  [$FFFD], a                               ; $1832: $E0 $FD
     ld   [$2100], a                               ; $1834: $EA $00 $21
-    call $59DB                                    ; $1837: $CD $DB $59
+    call Call_01F_59DB                            ; $1837: $CD $DB $59
     pop  af                                       ; $183A: $F1
 
 Call_000_183B:
@@ -4311,7 +4414,7 @@ Call_000_183B:
     ld   a, $0C                                   ; $1849: $3E $0C
     ldh  [$FFFD], a                               ; $184B: $E0 $FD
     ld   [$2100], a                               ; $184D: $EA $00 $21
-    call $646E                                    ; $1850: $CD $6E $64
+    call Call_00C_646E                            ; $1850: $CD $6E $64
     pop  af                                       ; $1853: $F1
     ldh  [$FFFD], a                               ; $1854: $E0 $FD
     ld   [$2100], a                               ; $1856: $EA $00 $21
@@ -4574,7 +4677,7 @@ Call_000_19E1:
     ld   a, $0C                                   ; $19E4: $3E $0C
     ldh  [$FFFD], a                               ; $19E6: $E0 $FD
     ld   [$2100], a                               ; $19E8: $EA $00 $21
-    call $4E61                                    ; $19EB: $CD $61 $4E
+    call Call_00C_4E61                            ; $19EB: $CD $61 $4E
     pop  af                                       ; $19EE: $F1
     ldh  [$FFFD], a                               ; $19EF: $E0 $FD
     ld   [$2100], a                               ; $19F1: $EA $00 $21
@@ -4615,7 +4718,7 @@ Call_000_1A20:
     ld   a, $1D                                   ; $1A23: $3E $1D
     ldh  [$FFFD], a                               ; $1A25: $E0 $FD
     ld   [$2100], a                               ; $1A27: $EA $00 $21
-    call $4000                                    ; $1A2A: $CD $00 $40
+    call Call_01D_4000                            ; $1A2A: $CD $00 $40
     pop  af                                       ; $1A2D: $F1
     ldh  [$FFFD], a                               ; $1A2E: $E0 $FD
     ld   [$2100], a                               ; $1A30: $EA $00 $21
@@ -4628,7 +4731,7 @@ Call_000_1A34:
     ld   a, $1D                                   ; $1A37: $3E $1D
     ldh  [$FFFD], a                               ; $1A39: $E0 $FD
     ld   [$2100], a                               ; $1A3B: $EA $00 $21
-    call $402C                                    ; $1A3E: $CD $2C $40
+    call Call_01D_402C                            ; $1A3E: $CD $2C $40
     pop  af                                       ; $1A41: $F1
     ldh  [$FFFD], a                               ; $1A42: $E0 $FD
     ld   [$2100], a                               ; $1A44: $EA $00 $21
@@ -4950,7 +5053,7 @@ Call_000_1C3A:
     ld   a, $1C                                   ; $1C3D: $3E $1C
     ldh  [$FFFD], a                               ; $1C3F: $E0 $FD
     ld   [$2100], a                               ; $1C41: $EA $00 $21
-    call $4000                                    ; $1C44: $CD $00 $40
+    call Call_01C_4000                            ; $1C44: $CD $00 $40
     pop  af                                       ; $1C47: $F1
     ldh  [$FFFD], a                               ; $1C48: $E0 $FD
     ld   [$2100], a                               ; $1C4A: $EA $00 $21
@@ -4963,7 +5066,7 @@ Call_000_1C4E:
     ld   a, $1C                                   ; $1C51: $3E $1C
     ldh  [$FFFD], a                               ; $1C53: $E0 $FD
     ld   [$2100], a                               ; $1C55: $EA $00 $21
-    call $402C                                    ; $1C58: $CD $2C $40
+    call Call_01C_402C                            ; $1C58: $CD $2C $40
     pop  af                                       ; $1C5B: $F1
     ldh  [$FFFD], a                               ; $1C5C: $E0 $FD
     ld   [$2100], a                               ; $1C5E: $EA $00 $21
@@ -5865,50 +5968,53 @@ ReadCreditsByte:
     rst  $38                                      ; $1FFE: $FF
     rst  $38                                      ; $1FFF: $FF
 
+Jump_000_2000:
     ret                                           ; $2000: $C9
 
 
+Jump_000_2001:
     ld   a, [$D500]                               ; $2001: $FA $00 $D5
     rst  $28                                      ; $2004: $EF
 
-    DB   $11, $20
+    dw   Jump_000_2011                            ; $2005
 
-    dec  h                                        ; $2007: $25
-    jr   nz, jr_000_2043                          ; $2008: $20 $39
+    dw   Jump_000_2025                            ; $2007
 
-    DB   $20                                      ; $200A: $20
+    dw   Jump_000_2039                            ; $2009
 
-    DB   $4D, $20
+    dw   Jump_000_204D                            ; $200B
 
-    ld   h, c                                     ; $200D: $61
-    DB   $20                                      ; $200E: $20
+    dw   Jump_000_2061                            ; $200D
 
-    DB   $75, $20
+    dw   Jump_000_2075                            ; $200F
 
+Jump_000_2011:
     ldh  a, [$FFFD]                               ; $2011: $F0 $FD
     push af                                       ; $2013: $F5
     ld   a, $09                                   ; $2014: $3E $09
     ldh  [$FFFD], a                               ; $2016: $E0 $FD
     ld   [$2100], a                               ; $2018: $EA $00 $21
-    call $4000                                    ; $201B: $CD $00 $40
+    call Call_009_4000                            ; $201B: $CD $00 $40
     pop  af                                       ; $201E: $F1
     ldh  [$FFFD], a                               ; $201F: $E0 $FD
     ld   [$2100], a                               ; $2021: $EA $00 $21
     ret                                           ; $2024: $C9
 
 
+Jump_000_2025:
     ldh  a, [$FFFD]                               ; $2025: $F0 $FD
     push af                                       ; $2027: $F5
     ld   a, $09                                   ; $2028: $3E $09
     ldh  [$FFFD], a                               ; $202A: $E0 $FD
     ld   [$2100], a                               ; $202C: $EA $00 $21
-    call $4072                                    ; $202F: $CD $72 $40
+    call Call_009_4072                            ; $202F: $CD $72 $40
     pop  af                                       ; $2032: $F1
     ldh  [$FFFD], a                               ; $2033: $E0 $FD
     ld   [$2100], a                               ; $2035: $EA $00 $21
     ret                                           ; $2038: $C9
 
 
+Jump_000_2039:
     ldh  a, [$FFFD]                               ; $2039: $F0 $FD
     push af                                       ; $203B: $F5
     ld   a, $09                                   ; $203C: $3E $09
@@ -5916,13 +6022,14 @@ ReadCreditsByte:
     ld   [$2100], a                               ; $2040: $EA $00 $21
 
 jr_000_2043:
-    call $4073                                    ; $2043: $CD $73 $40
+    call Call_009_4073                            ; $2043: $CD $73 $40
     pop  af                                       ; $2046: $F1
     ldh  [$FFFD], a                               ; $2047: $E0 $FD
     ld   [$2100], a                               ; $2049: $EA $00 $21
     ret                                           ; $204C: $C9
 
 
+Jump_000_204D:
     ldh  a, [$FFFD]                               ; $204D: $F0 $FD
     push af                                       ; $204F: $F5
 
@@ -5930,25 +6037,27 @@ jr_000_2050:
     ld   a, $03                                   ; $2050: $3E $03
     ldh  [$FFFD], a                               ; $2052: $E0 $FD
     ld   [$2100], a                               ; $2054: $EA $00 $21
-    call $4000                                    ; $2057: $CD $00 $40
+    call Call_003_4000                            ; $2057: $CD $00 $40
     pop  af                                       ; $205A: $F1
     ldh  [$FFFD], a                               ; $205B: $E0 $FD
     ld   [$2100], a                               ; $205D: $EA $00 $21
     ret                                           ; $2060: $C9
 
 
+Jump_000_2061:
     ldh  a, [$FFFD]                               ; $2061: $F0 $FD
     push af                                       ; $2063: $F5
     ld   a, $09                                   ; $2064: $3E $09
     ldh  [$FFFD], a                               ; $2066: $E0 $FD
     ld   [$2100], a                               ; $2068: $EA $00 $21
-    call $4074                                    ; $206B: $CD $74 $40
+    call Call_009_4074                            ; $206B: $CD $74 $40
     pop  af                                       ; $206E: $F1
     ldh  [$FFFD], a                               ; $206F: $E0 $FD
     ld   [$2100], a                               ; $2071: $EA $00 $21
     ret                                           ; $2074: $C9
 
 
+Jump_000_2075:
     ldh  a, [$FFFD]                               ; $2075: $F0 $FD
     push af                                       ; $2077: $F5
     ld   a, $0C                                   ; $2078: $3E $0C
@@ -5956,7 +6065,7 @@ jr_000_2050:
     ld   [$2100], a                               ; $207C: $EA $00 $21
 
 Jump_000_207F:
-    call $4000                                    ; $207F: $CD $00 $40
+    call Call_00C_4000                            ; $207F: $CD $00 $40
 
 jr_000_2082:
     pop  af                                       ; $2082: $F1
@@ -5971,51 +6080,37 @@ Call_000_2089:
     ld   a, [$D551]                               ; $2089: $FA $51 $D5
     rst  $28                                      ; $208C: $EF
 
-    nop                                           ; $208D: $00
-    jr   nz, jr_000_2090                          ; $208E: $20 $00
+    dw   Jump_000_2000                            ; $208D
 
-jr_000_2090:
-    jr   nz, jr_000_2092                          ; $2090: $20 $00
+    dw   Jump_000_2000                            ; $208F
 
-jr_000_2092:
-    jr   nz, jr_000_2094                          ; $2092: $20 $00
+    dw   Jump_000_2000                            ; $2091
 
-jr_000_2094:
-    DB   $20                                      ; $2094: $20
+    dw   Jump_000_2000                            ; $2093
 
-    DB   $BA, $20
+    dw   Jump_000_20BA                            ; $2095
 
-    pop  de                                       ; $2097: $D1
-    jr   nz, jr_000_2082                          ; $2098: $20 $E8
+    dw   Jump_000_20D1                            ; $2097
 
-    jr   nz, jr_000_209C                          ; $209A: $20 $00
+    dw   Jump_000_20E8                            ; $2099
 
-jr_000_209C:
-    jr   nz, jr_000_209E                          ; $209C: $20 $00
+    dw   Jump_000_2000                            ; $209B
 
-jr_000_209E:
-    jr   nz, jr_000_20A0                          ; $209E: $20 $00
+    dw   Jump_000_2000                            ; $209D
 
-jr_000_20A0:
-    jr   nz, jr_000_20A2                          ; $20A0: $20 $00
+    dw   Jump_000_2000                            ; $209F
 
-jr_000_20A2:
-    jr   nz, jr_000_20A4                          ; $20A2: $20 $00
+    dw   Jump_000_2000                            ; $20A1
 
-jr_000_20A4:
-    jr   nz, jr_000_20A6                          ; $20A4: $20 $00
+    dw   Jump_000_2000                            ; $20A3
 
-jr_000_20A6:
-    jr   nz, jr_000_20A8                          ; $20A6: $20 $00
+    dw   Jump_000_2000                            ; $20A5
 
-jr_000_20A8:
-    jr   nz, jr_000_20AA                          ; $20A8: $20 $00
+    dw   Jump_000_2000                            ; $20A7
 
-jr_000_20AA:
-    jr   nz, jr_000_20AC                          ; $20AA: $20 $00
+    dw   Jump_000_2000                            ; $20A9
 
-jr_000_20AC:
-    DB   $20                                      ; $20AC: $20
+    dw   Jump_000_2000                            ; $20AB
 
 Call_000_20AD:
     ld   a, [$D55E]                               ; $20AD: $FA $5E $D5
@@ -6029,6 +6124,7 @@ Call_000_20AD:
     ret                                           ; $20B9: $C9
 
 
+Jump_000_20BA:
     ldh  a, [$FFFD]                               ; $20BA: $F0 $FD
     push af                                       ; $20BC: $F5
     ld   a, $04                                   ; $20BD: $3E $04
@@ -6044,6 +6140,7 @@ Jump_000_20C1:
     ret                                           ; $20D0: $C9
 
 
+Jump_000_20D1:
     ldh  a, [$FFFD]                               ; $20D1: $F0 $FD
     push af                                       ; $20D3: $F5
     ld   a, $05                                   ; $20D4: $3E $05
@@ -6057,6 +6154,7 @@ Jump_000_20C1:
     ret                                           ; $20E7: $C9
 
 
+Jump_000_20E8:
     ldh  a, [$FFFD]                               ; $20E8: $F0 $FD
     push af                                       ; $20EA: $F5
     ld   a, $06                                   ; $20EB: $3E $06
@@ -6081,22 +6179,22 @@ ENDC
 
 ; indexed by ROM bank number in [$D532]
 FarDecompressPlanarRLE_Table:
-    dw   $2000                                    ; bank $00
-    dw   $2000                                    ; bank $01
-    dw   $2000                                    ; bank $02
-    dw   $2000                                    ; bank $03
+    dw   Jump_000_2000                            ; bank $00
+    dw   Jump_000_2000                            ; bank $01
+    dw   Jump_000_2000                            ; bank $02
+    dw   Jump_000_2000                            ; bank $03
     dw   FarDecompressPlanarRLE_Bank04            ; bank $04
     dw   FarDecompressPlanarRLE_Bank05            ; bank $05
     dw   FarDecompressPlanarRLE_Bank06            ; bank $06
-    dw   $2000                                    ; bank $07
-    dw   $2000                                    ; bank $08
-    dw   $2000                                    ; bank $09
-    dw   $2000                                    ; bank $0A
+    dw   Jump_000_2000                            ; bank $07
+    dw   Jump_000_2000                            ; bank $08
+    dw   Jump_000_2000                            ; bank $09
+    dw   Jump_000_2000                            ; bank $0A
     dw   FarDecompressPlanarRLE_Bank0B            ; bank $0B
     dw   FarDecompressPlanarRLE_Bank0C            ; bank $0C
     dw   FarDecompressPlanarRLE_Bank0D            ; bank $0D
-    dw   $2000                                    ; bank $0E
-    dw   $2000                                    ; bank $0F
+    dw   Jump_000_2000                            ; bank $0E
+    dw   Jump_000_2000                            ; bank $0F
 
 FarDecompressPlanarRLE_Do::
     ld   a, [$D52E]                               ; $2123: $FA $2E $D5
@@ -6195,22 +6293,22 @@ ENDC
 
 ; indexed by ROM bank number in [$D532]
 FarDecompressRLE_Table:
-    dw   $2000                                    ; bank $00
-    dw   $2000                                    ; bank $01
-    dw   $2000                                    ; bank $02
-    dw   $2000                                    ; bank $03
+    dw   Jump_000_2000                            ; bank $00
+    dw   Jump_000_2000                            ; bank $01
+    dw   Jump_000_2000                            ; bank $02
+    dw   Jump_000_2000                            ; bank $03
     dw   FarDecompressRLE_Bank04                  ; bank $04
     dw   FarDecompressRLE_Bank05                  ; bank $05
     dw   FarDecompressRLE_Bank06                  ; bank $06
-    dw   $2000                                    ; bank $07
-    dw   $2000                                    ; bank $08
-    dw   $2000                                    ; bank $09
-    dw   $2000                                    ; bank $0A
+    dw   Jump_000_2000                            ; bank $07
+    dw   Jump_000_2000                            ; bank $08
+    dw   Jump_000_2000                            ; bank $09
+    dw   Jump_000_2000                            ; bank $0A
     dw   FarDecompressRLE_Bank0B                  ; bank $0B
     dw   FarDecompressRLE_Bank0C                  ; bank $0C
     dw   FarDecompressRLE_Bank0D                  ; bank $0D
-    dw   $2000                                    ; bank $0E
-    dw   $2000                                    ; bank $0F
+    dw   Jump_000_2000                            ; bank $0E
+    dw   Jump_000_2000                            ; bank $0F
 
 FarDecompressRLE_Do::
     ld   a, [$D52E]                               ; $21D3: $FA $2E $D5
@@ -6307,7 +6405,7 @@ Call_000_2260:
     ld   a, $0A                                   ; $2263: $3E $0A
     ldh  [$FFFD], a                               ; $2265: $E0 $FD
     ld   [$2100], a                               ; $2267: $EA $00 $21
-    call $4000                                    ; $226A: $CD $00 $40
+    call Call_00A_4000                            ; $226A: $CD $00 $40
     pop  af                                       ; $226D: $F1
     ldh  [$FFFD], a                               ; $226E: $E0 $FD
     ld   [$2100], a                               ; $2270: $EA $00 $21
@@ -6327,16 +6425,16 @@ ENDC
 
 ; indexed by ROM bank number in [$D532]
 FarCopy_Table:
-    dw   $2000                                    ; bank $00
-    dw   $2000                                    ; bank $01
-    dw   $2000                                    ; bank $02
-    dw   $2000                                    ; bank $03
+    dw   Jump_000_2000                            ; bank $00
+    dw   Jump_000_2000                            ; bank $01
+    dw   Jump_000_2000                            ; bank $02
+    dw   Jump_000_2000                            ; bank $03
     dw   FarCopy_Bank04                           ; bank $04
     dw   FarCopy_Bank05                           ; bank $05
     dw   FarCopy_Bank06                           ; bank $06
-    dw   $2000                                    ; bank $07
-    dw   $2000                                    ; bank $08
-    dw   $2000                                    ; bank $09
+    dw   Jump_000_2000                            ; bank $07
+    dw   Jump_000_2000                            ; bank $08
+    dw   Jump_000_2000                            ; bank $09
     dw   FarCopy_Bank0A                           ; bank $0A
 
 FarCopy_Do::
@@ -6444,7 +6542,7 @@ Call_000_2317:
     cp   $01                                      ; $231A: $FE $01
     jr   nz, jr_000_2322                          ; $231C: $20 $04
 
-    call $77CB                                    ; $231E: $CD $CB $77
+    call Call_003_77CB                            ; $231E: $CD $CB $77
     ret                                           ; $2321: $C9
 
 
@@ -6452,7 +6550,7 @@ jr_000_2322:
     cp   $02                                      ; $2322: $FE $02
     jr   nz, jr_000_232A                          ; $2324: $20 $04
 
-    call $77CC                                    ; $2326: $CD $CC $77
+    call Call_003_77CC                            ; $2326: $CD $CC $77
     ret                                           ; $2329: $C9
 
 
@@ -6465,7 +6563,7 @@ jr_000_232A:
     ld   a, $09                                   ; $2331: $3E $09
     ldh  [$FFFD], a                               ; $2333: $E0 $FD
     ld   [$2100], a                               ; $2335: $EA $00 $21
-    call $4B33                                    ; $2338: $CD $33 $4B
+    call Call_009_4B33                            ; $2338: $CD $33 $4B
     pop  af                                       ; $233B: $F1
     ldh  [$FFFD], a                               ; $233C: $E0 $FD
     ld   [$2100], a                               ; $233E: $EA $00 $21
@@ -6476,7 +6574,7 @@ jr_000_2342:
     cp   $04                                      ; $2342: $FE $04
     jr   nz, jr_000_234A                          ; $2344: $20 $04
 
-    call $77CD                                    ; $2346: $CD $CD $77
+    call Call_003_77CD                            ; $2346: $CD $CD $77
     ret                                           ; $2349: $C9
 
 
@@ -6488,7 +6586,7 @@ jr_000_234A:
 jr_000_234F:
     ldh  [$FFFD], a                               ; $234F: $E0 $FD
     ld   [$2100], a                               ; $2351: $EA $00 $21
-    call $482F                                    ; $2354: $CD $2F $48
+    call Call_00C_482F                            ; $2354: $CD $2F $48
     pop  af                                       ; $2357: $F1
     ldh  [$FFFD], a                               ; $2358: $E0 $FD
     ld   [$2100], a                               ; $235A: $EA $00 $21
@@ -6501,7 +6599,7 @@ Call_000_235E:
     ld   a, $09                                   ; $2361: $3E $09
     ldh  [$FFFD], a                               ; $2363: $E0 $FD
     ld   [$2100], a                               ; $2365: $EA $00 $21
-    call $4273                                    ; $2368: $CD $73 $42
+    call Call_009_4273                            ; $2368: $CD $73 $42
     pop  af                                       ; $236B: $F1
     ldh  [$FFFD], a                               ; $236C: $E0 $FD
     ld   [$2100], a                               ; $236E: $EA $00 $21
@@ -6514,19 +6612,19 @@ RunTextRenderer::
 
 ; indexed by the text bank in [$D774]; each entry runs the text renderer in that bank
 RunTextRenderer_Table:
-    dw   $2000                                    ; bank $00
-    dw   $2000                                    ; bank $01
-    dw   $2000                                    ; bank $02
-    dw   $2000                                    ; bank $03
-    dw   $2000                                    ; bank $04
+    dw   Jump_000_2000                            ; bank $00
+    dw   Jump_000_2000                            ; bank $01
+    dw   Jump_000_2000                            ; bank $02
+    dw   Jump_000_2000                            ; bank $03
+    dw   Jump_000_2000                            ; bank $04
     dw   RunTextRenderer_Bank05                   ; bank $05
     dw   RunTextRenderer_Bank09                   ; bank $06
-    dw   $2000                                    ; bank $07
-    dw   $2000                                    ; bank $08
+    dw   Jump_000_2000                            ; bank $07
+    dw   Jump_000_2000                            ; bank $08
     dw   RunTextRenderer_Bank09                   ; bank $09
-    dw   $2000                                    ; bank $0A
+    dw   Jump_000_2000                            ; bank $0A
     dw   RunTextRenderer_None                     ; bank $0B
-    dw   $2000                                    ; bank $0C
+    dw   Jump_000_2000                            ; bank $0C
     dw   RunTextRenderer_Bank0D                   ; bank $0D
     dw   RunTextRenderer_Bank0E                   ; bank $0E
 
@@ -6538,7 +6636,7 @@ RunTextRenderer_Bank05:
     ld   a, $05                                   ; $2398: $3E $05
     ldh  [$FFFD], a                               ; $239A: $E0 $FD
     ld   [$2100], a                               ; $239C: $EA $00 $21
-    call $7A16                                    ; $239F: $CD $16 $7A
+    call Call_005_7A16                            ; $239F: $CD $16 $7A
     pop  af                                       ; $23A2: $F1
     ldh  [$FFFD], a                               ; $23A3: $E0 $FD
     ld   [$2100], a                               ; $23A5: $EA $00 $21
@@ -6550,7 +6648,7 @@ RunTextRenderer_Bank09:
     ld   a, $09                                   ; $23AC: $3E $09
     ldh  [$FFFD], a                               ; $23AE: $E0 $FD
     ld   [$2100], a                               ; $23B0: $EA $00 $21
-    call $4075                                    ; $23B3: $CD $75 $40
+    call Call_009_4075                            ; $23B3: $CD $75 $40
     pop  af                                       ; $23B6: $F1
     ldh  [$FFFD], a                               ; $23B7: $E0 $FD
     ld   [$2100], a                               ; $23B9: $EA $00 $21
@@ -6565,7 +6663,7 @@ RunTextRenderer_Bank0D:
     ld   a, $0D                                   ; $23C1: $3E $0D
     ldh  [$FFFD], a                               ; $23C3: $E0 $FD
     ld   [$2100], a                               ; $23C5: $EA $00 $21
-    call $4000                                    ; $23C8: $CD $00 $40
+    call Call_00D_4000                            ; $23C8: $CD $00 $40
     pop  af                                       ; $23CB: $F1
     ldh  [$FFFD], a                               ; $23CC: $E0 $FD
     ld   [$2100], a                               ; $23CE: $EA $00 $21
@@ -6577,7 +6675,7 @@ RunTextRenderer_Bank0E:
     ld   a, $0E                                   ; $23D5: $3E $0E
     ldh  [$FFFD], a                               ; $23D7: $E0 $FD
     ld   [$2100], a                               ; $23D9: $EA $00 $21
-    call $4000                                    ; $23DC: $CD $00 $40
+    call Call_00E_4000                            ; $23DC: $CD $00 $40
     pop  af                                       ; $23DF: $F1
     ldh  [$FFFD], a                               ; $23E0: $E0 $FD
     ld   [$2100], a                               ; $23E2: $EA $00 $21
@@ -6590,7 +6688,7 @@ Call_000_23E6:
     ld   a, $03                                   ; $23E9: $3E $03
     ldh  [$FFFD], a                               ; $23EB: $E0 $FD
     ld   [$2100], a                               ; $23ED: $EA $00 $21
-    call $664F                                    ; $23F0: $CD $4F $66
+    call Call_003_664F                            ; $23F0: $CD $4F $66
     pop  af                                       ; $23F3: $F1
     ldh  [$FFFD], a                               ; $23F4: $E0 $FD
     ld   [$2100], a                               ; $23F6: $EA $00 $21
@@ -6605,7 +6703,7 @@ Call_000_23FA:
     ld   [$2100], a                               ; $2401: $EA $00 $21
 
 Call_000_2404:
-    call $6695                                    ; $2404: $CD $95 $66
+    call Call_003_6695                            ; $2404: $CD $95 $66
     pop  af                                       ; $2407: $F1
     ldh  [$FFFD], a                               ; $2408: $E0 $FD
     ld   [$2100], a                               ; $240A: $EA $00 $21
@@ -6618,7 +6716,7 @@ Call_000_240E:
     ld   a, $03                                   ; $2411: $3E $03
     ldh  [$FFFD], a                               ; $2413: $E0 $FD
     ld   [$2100], a                               ; $2415: $EA $00 $21
-    call $66E3                                    ; $2418: $CD $E3 $66
+    call Call_003_66E3                            ; $2418: $CD $E3 $66
     pop  af                                       ; $241B: $F1
     ldh  [$FFFD], a                               ; $241C: $E0 $FD
     ld   [$2100], a                               ; $241E: $EA $00 $21
@@ -6631,7 +6729,7 @@ Call_000_2422:
     ld   a, $04                                   ; $2425: $3E $04
     ldh  [$FFFD], a                               ; $2427: $E0 $FD
     ld   [$2100], a                               ; $2429: $EA $00 $21
-    call $4000                                    ; $242C: $CD $00 $40
+    call Call_004_4000                            ; $242C: $CD $00 $40
     pop  af                                       ; $242F: $F1
     ldh  [$FFFD], a                               ; $2430: $E0 $FD
     ld   [$2100], a                               ; $2432: $EA $00 $21
@@ -9741,14 +9839,15 @@ Jump_000_307F:
 Call_000_30BA:
     ldh  a, [$FFAE]                               ; $30BA: $F0 $AE
     rst  $28                                      ; $30BC: $EF
-    swap b                                        ; $30BD: $CB $30
-    ld   d, $31                                   ; $30BF: $16 $31
-    ld   h, c                                     ; $30C1: $61
-    ld   sp, $31AC                                ; $30C2: $31 $AC $31
-    rst  $30                                      ; $30C5: $F7
-    ld   sp, $3242                                ; $30C6: $31 $42 $32
-    adc  l                                        ; $30C9: $8D
-    ld   [hl-], a                                 ; $30CA: $32
+    dw   Jump_000_30CB                            ; $30BD
+    dw   Jump_000_3116                            ; $30BF
+    dw   Jump_000_3161                            ; $30C1
+    dw   Jump_000_31AC                            ; $30C3
+    dw   Jump_000_31F7                            ; $30C5
+    dw   Jump_000_3242                            ; $30C7
+    dw   Jump_000_328D                            ; $30C9
+
+Jump_000_30CB:
     ldh  a, [$FFFD]                               ; $30CB: $F0 $FD
     push af                                       ; $30CD: $F5
     ld   a, $13                                   ; $30CE: $3E $13
@@ -9783,6 +9882,7 @@ Call_000_30BA:
     ret                                           ; $3115: $C9
 
 
+Jump_000_3116:
     ldh  a, [$FFFD]                               ; $3116: $F0 $FD
     push af                                       ; $3118: $F5
     ld   a, $13                                   ; $3119: $3E $13
@@ -9817,6 +9917,7 @@ Call_000_30BA:
     ret                                           ; $3160: $C9
 
 
+Jump_000_3161:
     ldh  a, [$FFFD]                               ; $3161: $F0 $FD
     push af                                       ; $3163: $F5
     ld   a, $15                                   ; $3164: $3E $15
@@ -9851,6 +9952,7 @@ Call_000_30BA:
     ret                                           ; $31AB: $C9
 
 
+Jump_000_31AC:
     ldh  a, [$FFFD]                               ; $31AC: $F0 $FD
     push af                                       ; $31AE: $F5
     ld   a, $15                                   ; $31AF: $3E $15
@@ -9885,6 +9987,7 @@ Call_000_30BA:
     ret                                           ; $31F6: $C9
 
 
+Jump_000_31F7:
     ldh  a, [$FFFD]                               ; $31F7: $F0 $FD
     push af                                       ; $31F9: $F5
     ld   a, $16                                   ; $31FA: $3E $16
@@ -9921,6 +10024,7 @@ Jump_000_3222:
     ret                                           ; $3241: $C9
 
 
+Jump_000_3242:
     ldh  a, [$FFFD]                               ; $3242: $F0 $FD
     push af                                       ; $3244: $F5
     ld   a, $16                                   ; $3245: $3E $16
@@ -9955,6 +10059,7 @@ Jump_000_3222:
     ret                                           ; $328C: $C9
 
 
+Jump_000_328D:
     ldh  a, [$FFFD]                               ; $328D: $F0 $FD
     push af                                       ; $328F: $F5
     ld   a, $17                                   ; $3290: $3E $17
@@ -10102,7 +10207,7 @@ jr_000_3341:
 
 
 Call_000_334A:
-    ld   hl, $33AF                                ; $334A: $21 $AF $33
+    ld   hl, Data_000_33AF                        ; $334A: $21 $AF $33
     call Call_000_3308                            ; $334D: $CD $08 $33
     call Call_000_333E                            ; $3350: $CD $3E $33
     ldh  a, [rP1]                                 ; $3353: $F0 $00
@@ -10136,7 +10241,7 @@ Call_000_337F:
     cp   $03                                      ; $3385: $FE $03
     jr   nz, jr_000_3394                          ; $3387: $20 $0B
 
-    ld   hl, $339F                                ; $3389: $21 $9F $33
+    ld   hl, Data_000_339F                        ; $3389: $21 $9F $33
     call Call_000_3308                            ; $338C: $CD $08 $33
     call Call_000_333E                            ; $338F: $CD $3E $33
     sub  a                                        ; $3392: $97
@@ -10144,14 +10249,17 @@ Call_000_337F:
 
 
 jr_000_3394:
-    ld   hl, $339F                                ; $3394: $21 $9F $33
+    ld   hl, Data_000_339F                        ; $3394: $21 $9F $33
     call Call_000_3308                            ; $3397: $CD $08 $33
     call Call_000_333E                            ; $339A: $CD $3E $33
     scf                                           ; $339D: $37
     ret                                           ; $339E: $C9
 
 
+Data_000_339F:
     DB   $89, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
+
+Data_000_33AF:
     DB   $89, $01, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
 Call_000_33BF:

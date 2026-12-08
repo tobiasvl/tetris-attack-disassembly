@@ -1,6 +1,6 @@
 """Play the same route through two ROMs and compare the screens.
 
-    python tools/emu_check.py [ROM_A] [ROM_B] [--out DIR]
+    python tools/emu_check.py [ROM_A] [ROM_B] [--out DIR] [--strict]
 
 Defaults: the original ROM in input/ and game_hack.gb. Needs PyBoy (see
 tools/emu.py). The route visits the title screen, the menus, every Endless stage,
@@ -20,7 +20,8 @@ matching if all VRAM tile data and the window map are identical and the screen
 differs only left of the window (the playfield), or only in the password on the
 game over screen, or only in where the same sprites are. The credits pick their
 first picture from the divider register too; the route resets it there. With edited graphics, look at
-the saved screenshots instead (--all saves every checkpoint).
+the saved screenshots instead (--all saves every checkpoint). --strict turns
+those allowances off: for builds with the same timing (tools/shift_test.py).
 """
 import io, os, sys
 
@@ -227,7 +228,7 @@ def main():
     for (name, (ia, va)), (_, (ib, vb)) in zip(route(a), route(b)):
         n += 1
         same = ia.tobytes() == ib.tobytes()
-        if not same and (playfield_only(ia, va, ib, vb) or random_area_only(name, ia, va, ib, vb)
+        if not same and '--strict' not in sys.argv and (playfield_only(ia, va, ib, vb) or random_area_only(name, ia, va, ib, vb)
                          or sprite_positions_only(va, vb)):
             random_only.append(name)
             same = True

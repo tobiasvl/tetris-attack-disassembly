@@ -5,6 +5,7 @@
 
 SECTION "ROM Bank $00a", ROMX[$4000], BANK[$a]
 
+Call_00A_4000:
     ld   a, [$D540]                               ; $4000: $FA $40 $D5
     and  a                                        ; $4003: $A7
     ret  z                                        ; $4004: $C8
@@ -521,7 +522,7 @@ jr_00A_4245:
     and  a                                        ; $4261: $A7
     jr   nz, jr_00A_426A                          ; $4262: $20 $06
 
-    ld   de, $4DAC                                ; $4264: $11 $AC $4D
+    ld   de, Data_00A_4DAC                        ; $4264: $11 $AC $4D
     jp   Jump_00A_42F3                            ; $4267: $C3 $F3 $42
 
 
@@ -651,7 +652,7 @@ Jump_00A_42FB:
     and  a                                        ; $4306: $A7
     jr   nz, jr_00A_430F                          ; $4307: $20 $06
 
-    ld   de, $4F61                                ; $4309: $11 $61 $4F
+    ld   de, Data_00A_4F61                        ; $4309: $11 $61 $4F
     jp   Jump_00A_442D                            ; $430C: $C3 $2D $44
 
 
@@ -2198,6 +2199,7 @@ jr_00A_4CF2:
     ld   a, a                                     ; $4DAA: $7F
     rst  $38                                      ; $4DAB: $FF
 
+Data_00A_4DAC:
     DB   $99, $29, $BC, $99, $2A, $BC, $99, $2B, $BC, $99, $2C, $BC, $99, $2D, $BC, $99
     DB   $C9, $BC, $99, $CA, $BC, $99, $CB, $BC, $99, $CC, $BC, $99, $CD, $BC, $FF
 
@@ -2570,6 +2572,7 @@ jr_00A_4CF2:
 jr_00A_4F60:
     rst  $38                                      ; $4F60: $FF
 
+Data_00A_4F61:
     DB   $99, $27, $BC, $99, $28, $BC, $99, $29, $BC, $99, $2A, $BC, $99, $2B, $BC, $99
     DB   $2C, $BC, $99, $2D, $BC, $99, $2E, $BC, $99, $2F, $BC, $99, $30, $BC, $99, $C7
     DB   $BC, $99, $C8, $BC, $99, $C9, $BC, $99, $CA, $BC, $99, $CB, $BC, $99, $CC, $BC

@@ -174,6 +174,7 @@ SECTION "ROM Bank $010", ROMX[$4000], BANK[$10]
     asset Gfx_10_6637, "gfx/rle/gfx_10_6637.rle", $04C1, $10, $1B
 
 
+Call_010_6AF8:
     ld   a, [$C0A5]                               ; $6AF8: $FA $A5 $C0
     cp   $01                                      ; $6AFB: $FE $01
     jr   z, jr_010_6B14                           ; $6AFD: $28 $15
@@ -218,6 +219,7 @@ jr_010_6B2B:
     decompress_ref jp, DecompressRLE              ; $6B2E: $C3 $3B $04
 
 
+Call_010_6B31:
     ld   a, [$CF60]                               ; $6B31: $FA $60 $CF
     dec  a                                        ; $6B34: $3D
     rst  $28                                      ; $6B35: $EF
@@ -251,6 +253,7 @@ jr_010_6B62:
     ld_hl_asset Tilemap_10_5581                   ; $6B62: $21 $81 $55
     jr   jr_010_6B2B                              ; $6B65: $18 $C4
 
+Call_010_6B67:
     ld   a, [$C0A5]                               ; $6B67: $FA $A5 $C0
     rst  $28                                      ; $6B6A: $EF
     dw   jr_010_6B83                              ; $6B6B: $83 $6B
@@ -303,6 +306,7 @@ jr_010_6BBD:
     ld_hl_asset Tilemap_10_4A30                   ; $6BBD: $21 $30 $4A
     jp   Jump_010_6B2B                            ; $6BC0: $C3 $2B $6B
 
+Call_010_6BC3:
     ld   a, [$C0A5]                               ; $6BC3: $FA $A5 $C0
     rst  $28                                      ; $6BC6: $EF
     dw   jr_010_6BDF                              ; $6BC7: $DF $6B
@@ -355,6 +359,7 @@ jr_010_6C21:
     ld_hl_asset Tilemap_10_5154                   ; $6C21: $21 $54 $51
     jp   Jump_010_6B2B                            ; $6C24: $C3 $2B $6B
 
+Call_010_6C27:
     ld   a, [$C0A6]                               ; $6C27: $FA $A6 $C0
     rst  $28                                      ; $6C2A: $EF
     dw   jr_010_6C43                              ; $6C2B: $43 $6C
@@ -409,64 +414,83 @@ jr_010_6C85:
 
 
 
+Call_010_6C8B:
     ld   a, [$C0A6]                               ; $6C8B: $FA $A6 $C0
     rst  $28                                      ; $6C8E: $EF
 
-    and  a                                        ; $6C8F: $A7
-    ld   l, h                                     ; $6C90: $6C
+    dw   Jump_010_6CA7                            ; $6C8F
 
-    DB   $AC, $6C, $B1, $6C, $B6, $6C, $BB, $6C, $C0, $6C, $C5, $6C, $CA, $6C, $CF, $6C
-    DB   $D4, $6C
+    dw   Jump_010_6CAC                            ; $6C91
+    dw   Jump_010_6CB1                            ; $6C93
+    dw   Jump_010_6CB6                            ; $6C95
+    dw   Jump_010_6CBB                            ; $6C97
+    dw   Jump_010_6CC0                            ; $6C99
+    dw   Jump_010_6CC5                            ; $6C9B
+    dw   Jump_010_6CCA                            ; $6C9D
+    dw   Jump_010_6CCF                            ; $6C9F
+    dw   Jump_010_6CD4                            ; $6CA1
 
-    reti                                          ; $6CA3: $D9
 
 
-    ld   l, h                                     ; $6CA4: $6C
-    sbc  $6C                                      ; $6CA5: $DE $6C
+    dw   Jump_010_6CD9                            ; $6CA3
+    dw   Jump_010_6CDE                            ; $6CA5
+
+Jump_010_6CA7:
     ld   hl, Gfx_10_5CE5                          ; $6CA7: $21 $E5 $5C
     ASSERT BANK(Gfx_10_5CE5) == BANK(@), "the copy loop at $6CE1 reads the garbage tiles from its own bank"
     jr   jr_010_6CE1                              ; $6CAA: $18 $35
 
+Jump_010_6CAC:
     ld   hl, Gfx_10_5DA5                          ; $6CAC: $21 $A5 $5D
     ASSERT BANK(Gfx_10_5DA5) == BANK(@), "the copy loop at $6CE1 reads the garbage tiles from its own bank"
     jr   jr_010_6CE1                              ; $6CAF: $18 $30
 
+Jump_010_6CB1:
     ld   hl, Gfx_10_5E65                          ; $6CB1: $21 $65 $5E
     ASSERT BANK(Gfx_10_5E65) == BANK(@), "the copy loop at $6CE1 reads the garbage tiles from its own bank"
     jr   jr_010_6CE1                              ; $6CB4: $18 $2B
 
+Jump_010_6CB6:
     ld   hl, Gfx_10_5F25                          ; $6CB6: $21 $25 $5F
     ASSERT BANK(Gfx_10_5F25) == BANK(@), "the copy loop at $6CE1 reads the garbage tiles from its own bank"
     jr   jr_010_6CE1                              ; $6CB9: $18 $26
 
+Jump_010_6CBB:
     ld   hl, Gfx_10_5FE5                          ; $6CBB: $21 $E5 $5F
     ASSERT BANK(Gfx_10_5FE5) == BANK(@), "the copy loop at $6CE1 reads the garbage tiles from its own bank"
     jr   jr_010_6CE1                              ; $6CBE: $18 $21
 
+Jump_010_6CC0:
     ld   hl, Gfx_10_60A5                          ; $6CC0: $21 $A5 $60
     ASSERT BANK(Gfx_10_60A5) == BANK(@), "the copy loop at $6CE1 reads the garbage tiles from its own bank"
     jr   jr_010_6CE1                              ; $6CC3: $18 $1C
 
+Jump_010_6CC5:
     ld   hl, Gfx_10_6165                          ; $6CC5: $21 $65 $61
     ASSERT BANK(Gfx_10_6165) == BANK(@), "the copy loop at $6CE1 reads the garbage tiles from its own bank"
     jr   jr_010_6CE1                              ; $6CC8: $18 $17
 
+Jump_010_6CCA:
     ld   hl, Gfx_10_6225                          ; $6CCA: $21 $25 $62
     ASSERT BANK(Gfx_10_6225) == BANK(@), "the copy loop at $6CE1 reads the garbage tiles from its own bank"
     jr   jr_010_6CE1                              ; $6CCD: $18 $12
 
+Jump_010_6CCF:
     ld   hl, Gfx_10_62E5                          ; $6CCF: $21 $E5 $62
     ASSERT BANK(Gfx_10_62E5) == BANK(@), "the copy loop at $6CE1 reads the garbage tiles from its own bank"
     jr   jr_010_6CE1                              ; $6CD2: $18 $0D
 
+Jump_010_6CD4:
     ld   hl, Gfx_10_63A5                          ; $6CD4: $21 $A5 $63
     ASSERT BANK(Gfx_10_63A5) == BANK(@), "the copy loop at $6CE1 reads the garbage tiles from its own bank"
     jr   jr_010_6CE1                              ; $6CD7: $18 $08
 
+Jump_010_6CD9:
     ld   hl, Gfx_10_6465                          ; $6CD9: $21 $65 $64
     ASSERT BANK(Gfx_10_6465) == BANK(@), "the copy loop at $6CE1 reads the garbage tiles from its own bank"
     jr   jr_010_6CE1                              ; $6CDC: $18 $03
 
+Jump_010_6CDE:
     ld   hl, Gfx_10_6525                          ; $6CDE: $21 $25 $65
     ASSERT BANK(Gfx_10_6525) == BANK(@), "the copy loop at $6CE1 reads the garbage tiles from its own bank"
 
@@ -484,6 +508,7 @@ jr_010_6CE6:
     ret                                           ; $6CEC: $C9
 
 
+Call_010_6CED:
     call Call_000_03E7                            ; $6CED: $CD $E7 $03
     call Call_000_04EA                            ; $6CF0: $CD $EA $04
     call Call_000_03DC                            ; $6CF3: $CD $DC $03
@@ -556,27 +581,23 @@ jr_010_6D5D:
     ret                                           ; $6D77: $C9
 
 
+Call_010_6D78:
     xor  a                                        ; $6D78: $AF
     ld   [$C0D3], a                               ; $6D79: $EA $D3 $C0
     ld   a, [$C0A1]                               ; $6D7C: $FA $A1 $C0
     rst  $28                                      ; $6D7F: $EF
-    sub  d                                        ; $6D80: $92
-    ld   l, l                                     ; $6D81: $6D
-    xor  h                                        ; $6D82: $AC
-    ld   l, [hl]                                  ; $6D83: $6E
-    sub  d                                        ; $6D84: $92
-    ld   l, l                                     ; $6D85: $6D
-    xor  h                                        ; $6D86: $AC
-    ld   l, [hl]                                  ; $6D87: $6E
-    rst  $20                                      ; $6D88: $E7
-    ld   l, [hl]                                  ; $6D89: $6E
-    xor  h                                        ; $6D8A: $AC
-    ld   l, [hl]                                  ; $6D8B: $6E
-    ld   h, $6F                                   ; $6D8C: $26 $6F
-    ld   h, $6F                                   ; $6D8E: $26 $6F
-    call c, $216F                         ; $6D90: $DC $6F $21
-    and  [hl]                                     ; $6D93: $A6
-    ld   l, [hl]                                  ; $6D94: $6E
+    dw   Jump_010_6D92                            ; $6D80
+    dw   Jump_010_6EAC                            ; $6D82
+    dw   Jump_010_6D92                            ; $6D84
+    dw   Jump_010_6EAC                            ; $6D86
+    dw   Jump_010_6EE7                            ; $6D88
+    dw   Jump_010_6EAC                            ; $6D8A
+    dw   Jump_010_6F26                            ; $6D8C
+    dw   Jump_010_6F26                            ; $6D8E
+    dw   Jump_010_6FDC                            ; $6D90
+
+Jump_010_6D92:
+    ld   hl, Data_010_6EA6                        ; $6D92: $21 $A6 $6E
     ld   a, [$C0D2]                               ; $6D95: $FA $D2 $C0
     ld   b, $00                                   ; $6D98: $06 $00
     ld   c, a                                     ; $6D9A: $4F
@@ -772,12 +793,15 @@ jr_010_6EA0:
     ret                                           ; $6EA5: $C9
 
 
+Data_010_6EA6:
     ld   h, d                                     ; $6EA6: $62
     ld   l, e                                     ; $6EA7: $6B
     and  d                                        ; $6EA8: $A2
     xor  e                                        ; $6EA9: $AB
     ldh  [c], a                                   ; $6EAA: $E2
     DB   $EB                                      ; $6EAB: $EB
+
+Jump_010_6EAC:
     ld   a, [$C0DD]                               ; $6EAC: $FA $DD $C0
     inc  a                                        ; $6EAF: $3C
     ld   [$C0DD], a                               ; $6EB0: $EA $DD $C0
@@ -787,7 +811,7 @@ jr_010_6EA0:
     bit  2, a                                     ; $6EB7: $CB $57
     ret  z                                        ; $6EB9: $C8
 
-    ld   hl, $6EA6                                ; $6EBA: $21 $A6 $6E
+    ld   hl, Data_010_6EA6                        ; $6EBA: $21 $A6 $6E
     ld   a, [$C0D2]                               ; $6EBD: $FA $D2 $C0
     ld   b, $00                                   ; $6EC0: $06 $00
     ld   c, a                                     ; $6EC2: $4F
@@ -815,6 +839,7 @@ jr_010_6ED8:
     ret                                           ; $6EE6: $C9
 
 
+Jump_010_6EE7:
     ld   a, [$C0DD]                               ; $6EE7: $FA $DD $C0
     inc  a                                        ; $6EEA: $3C
     ld   [$C0DD], a                               ; $6EEB: $EA $DD $C0
@@ -857,6 +882,7 @@ jr_010_6F19:
     ret                                           ; $6F25: $C9
 
 
+Jump_010_6F26:
     ld   a, [$C0DD]                               ; $6F26: $FA $DD $C0
     inc  a                                        ; $6F29: $3C
     ld   [$C0DD], a                               ; $6F2A: $EA $DD $C0
@@ -984,6 +1010,7 @@ jr_010_6FD6:
     ret                                           ; $6FDB: $C9
 
 
+Jump_010_6FDC:
     ld   a, [$C0D2]                               ; $6FDC: $FA $D2 $C0
     and  a                                        ; $6FDF: $A7
     jr   nz, jr_010_7006                          ; $6FE0: $20 $24
@@ -995,7 +1022,7 @@ jr_010_6FD6:
     ld   a, $01                                   ; $6FE7: $3E $01
     ld   [$C0D3], a                               ; $6FE9: $EA $D3 $C0
     ld   a, [$C0D4]                               ; $6FEC: $FA $D4 $C0
-    ld   hl, $702B                                ; $6FEF: $21 $2B $70
+    ld   hl, Data_010_702B                        ; $6FEF: $21 $2B $70
     ld   b, $00                                   ; $6FF2: $06 $00
     ld   c, a                                     ; $6FF4: $4F
     add  hl, bc                                   ; $6FF5: $09
@@ -1033,6 +1060,7 @@ jr_010_7006:
     ret                                           ; $702A: $C9
 
 
+Data_010_702B:
     inc  l                                        ; $702B: $2C
     dec  l                                        ; $702C: $2D
     ld   l, $2F                                   ; $702D: $2E $2F
@@ -1047,26 +1075,21 @@ jr_010_7006:
     ld   c, a                                     ; $7038: $4F
     ld   d, b                                     ; $7039: $50
     ld   d, b                                     ; $703A: $50
+
+Call_010_703B:
     ld   a, [$C0A1]                               ; $703B: $FA $A1 $C0
     rst  $28                                      ; $703E: $EF
-    ld   d, c                                     ; $703F: $51
-    ld   [hl], b                                  ; $7040: $70
-    ld   d, c                                     ; $7041: $51
-    ld   [hl], b                                  ; $7042: $70
-    ld   d, c                                     ; $7043: $51
-    ld   [hl], b                                  ; $7044: $70
-    ld   d, c                                     ; $7045: $51
-    ld   [hl], b                                  ; $7046: $70
-    ld   [hl], h                                  ; $7047: $74
-    ld   [hl], b                                  ; $7048: $70
-    ld   d, c                                     ; $7049: $51
-    ld   [hl], b                                  ; $704A: $70
-    ld   d, c                                     ; $704B: $51
-    ld   [hl], b                                  ; $704C: $70
-    ld   d, c                                     ; $704D: $51
-    ld   [hl], b                                  ; $704E: $70
-    push bc                                       ; $704F: $C5
-    ld   [hl], b                                  ; $7050: $70
+    dw   Jump_010_7051                            ; $703F
+    dw   Jump_010_7051                            ; $7041
+    dw   Jump_010_7051                            ; $7043
+    dw   Jump_010_7051                            ; $7045
+    dw   Jump_010_7074                            ; $7047
+    dw   Jump_010_7051                            ; $7049
+    dw   Jump_010_7051                            ; $704B
+    dw   Jump_010_7051                            ; $704D
+    dw   Jump_010_70C5                            ; $704F
+
+Jump_010_7051:
     ld   a, [$C0D3]                               ; $7051: $FA $D3 $C0
     and  a                                        ; $7054: $A7
     ret  z                                        ; $7055: $C8
@@ -1098,6 +1121,7 @@ jr_010_7006:
     ret                                           ; $7073: $C9
 
 
+Jump_010_7074:
     ld   a, [$C0D3]                               ; $7074: $FA $D3 $C0
     and  a                                        ; $7077: $A7
     ret  z                                        ; $7078: $C8
@@ -1172,6 +1196,7 @@ jr_010_70B0:
     ret                                           ; $70C4: $C9
 
 
+Jump_010_70C5:
     ld   a, [$C0D3]                               ; $70C5: $FA $D3 $C0
     and  a                                        ; $70C8: $A7
     ret  z                                        ; $70C9: $C8

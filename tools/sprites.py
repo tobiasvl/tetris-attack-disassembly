@@ -2,6 +2,8 @@
 
     python3 tools/sprites.py extract [--force]
     python3 tools/sprites.py build gfx_BB_AAAA     (a tile set no screen uses)
+    python3 tools/sprites.py sync      (copy a square changed in one place to all its other places,
+                                        and put back stripes drawn over)
 
 Two kinds of pictures share one build:
 
@@ -300,17 +302,88 @@ def overrides(tile_sets):
             for x in range(w):
                 if (x, y) not in covered and grid[y][x] != hatch_px(x, y):
                     sys.exit(f'{png}: drawn outside the sprites at x={x}, y={y}; only the parts the game '
-                             f'draws can change (leave the stripes)')
+                             f'draws can change. Run  python3 tools/sprites.py sync  to put the stripes back.')
         for _, x, y, ts, t, xf, yf in mine:
             images.setdefault((ts, t), {}).setdefault(block(grid, x, y, xf, yf), []).append((png, x, y))
     out = {}
     for key, by_img in images.items():
         if len(by_img) > 1:
-            where = '; '.join(', '.join(f'{png} at x={x}, y={y}' for png, x, y in pos[:3])
-                              for pos in sorted(by_img.values(), key=len, reverse=True))
-            sys.exit(f'These squares show the same 8x8 tile and must look the same, but they differ: {where}')
+            ts, t = key
+            lines = '\n'.join(f'  version {k + 1}: ' + ', '.join(f'{png} at x={x}, y={y}' for png, x, y in pos[:4])
+                              + (f' and {len(pos) - 4} more' if len(pos) > 4 else '')
+                              for k, pos in enumerate(sorted(by_img.values(), key=len, reverse=True)))
+            sys.exit(f'These squares show the same 8x8 tile ({ts} tile {t}) and must look the same, '
+                     f'but they differ:\n{lines}\n'
+                     f'If you changed only one of them, run  python3 tools/sprites.py sync  to copy your '
+                     f'change to the others.')
         out[key] = next(iter(by_img))
     return out
+
+
+# ---------------------------------------------------------------- sync
+
+def reference_tiles(ts):
+    """The tile set as last built (gfx/rle/), else as in the original ROM."""
+    count = tile_counts()[ts]
+    if os.path.exists(screens.ts_out(ts)):
+        return built_tiles(ts, count)
+    return screens.original_tiles(ts, count)
+
+
+def sync():
+    """Copy a square that was changed in one place to every place that shows the same tile,
+    and put back the stripes where something was drawn outside the sprites."""
+    ps, sizes = parts()
+    grids = {png: read_indices(p(png)) for png in sizes}
+    changed = set()
+    covered = {}
+    for png, x, y, *_ in ps:
+        covered.setdefault(png, set()).update((x + i, y + j) for i in range(8) for j in range(8))
+    for png, (w, h) in sizes.items():
+        n = 0
+        for y in range(h):
+            for x in range(w):
+                if (x, y) not in covered.get(png, ()) and grids[png][y][x] != hatch_px(x, y):
+                    grids[png][y][x] = hatch_px(x, y)
+                    n += 1
+        if n:
+            print(f'{png}: put the stripes back on {n} pixels drawn outside the sprites')
+            changed.add(png)
+    images = {}
+    for png, x, y, ts, t, xf, yf in ps:
+        images.setdefault((ts, t), []).append((png, x, y, xf, yf, block(grids[png], x, y, xf, yf)))
+    refs, conflicts = {}, []
+    for (ts, t), occ in sorted(images.items()):
+        variants = {img for *_, img in occ}
+        if len(variants) == 1:
+            continue
+        if ts not in refs:
+            refs[ts] = reference_tiles(ts)
+        edits = variants - {refs[ts][t]}
+        if len(edits) != 1:
+            conflicts.append((ts, t, occ))
+            continue
+        img = edits.pop()
+        for png, x, y, xf, yf, old in occ:
+            if old != img:
+                for ty in range(8):
+                    for tx in range(8):
+                        c = ((img[ty * 2] >> (7 - tx)) & 1) | (((img[ty * 2 + 1] >> (7 - tx)) & 1) << 1)
+                        grids[png][y + (7 - ty if yf else ty)][x + (7 - tx if xf else tx)] = c
+                changed.add(png)
+    from PIL import Image
+    for png in sorted(changed):
+        im = Image.new('P', sizes[png])
+        im.putpalette([v for s in gfx.SHADES for v in (s, s, s)])
+        im.putdata([c for row in grids[png] for c in row])
+        im.save(p(png), optimize=True)
+        print(f'updated {png}')
+    for ts, t, occ in conflicts:
+        print(f'{ts} tile {t} was changed in different ways; make them the same by hand: ' +
+              ', '.join(f'{png} at x={x}, y={y}' for png, x, y, *_ in occ[:6]), file=sys.stderr)
+    if not changed and not conflicts:
+        print('nothing to copy')
+    sys.exit(1 if conflicts else 0)
 
 
 # ---------------------------------------------------------------- extract
@@ -403,6 +476,8 @@ def build(ts):
 def main():
     if len(sys.argv) >= 2 and sys.argv[1] == 'extract':
         extract('--force' in sys.argv)
+    elif len(sys.argv) == 2 and sys.argv[1] == 'sync':
+        sync()
     elif len(sys.argv) == 3 and sys.argv[1] == 'build':
         build(sys.argv[2])
     else:

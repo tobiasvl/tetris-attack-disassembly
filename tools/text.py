@@ -166,7 +166,8 @@ def render_line(f, toks, where):
                 name = t[1] if len(t[1]) == 1 else '{' + t[1] + '}'
                 if t[1] in f.cells:
                     r, c = f.cells[t[1]]
-                    hint = f'draw it in gfx/fonts/{f.name}.png, row {r + 1}, column {c + 1} (the empty cell for it)'
+                    hint = (f'draw it in gfx/fonts/{f.name}.png, row {r + 1}, column {c + 1} '
+                            f'(the empty 8x8 cell at x={c * 8}, y={r * 8})')
                 else:
                     hint = f'add it to a row in gfx/fonts/{f.name}.txt and draw it in the matching cell of {f.name}.png'
                 sys.exit(f'{where}: font "{f.name}" has no glyph {name}; {hint}')
@@ -214,7 +215,7 @@ def build_message(label, pages):
     for page in pages:
         lines = []
         for n, text in page:
-            where = f'{label}, line {n}'
+            where = f'text/dialogue.txt, line {n} ({label})'
             fname, toks = tokenize(text, where)
             f = font(fname)
             # A line that is too long continues on the next line; lines past

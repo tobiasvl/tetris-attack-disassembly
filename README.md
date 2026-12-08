@@ -116,6 +116,16 @@ same everywhere they appear, or the build tells you where they differ. A
 square used both on top and at the bottom is transparent in one place and
 white in the other, so keep that in mind when you use white.
 
+You don't have to copy your changes by hand. Edit a square in one place, then
+run
+
+    python3 tools/sprites.py sync
+
+It copies every square you changed to all the other places that show the same
+square (mirrored where the game mirrors it), and puts back any stripes you drew
+over. It only stops if you changed the same square in two places in different
+ways; then make them the same yourself.
+
 ### Other sprites: `gfx/sprites/*.png`
 
 Everything else the game draws as sprites (moving pictures on top of the
@@ -133,7 +143,8 @@ its pictures come from:
 
 White is **transparent**. The rules are the same as for the characters: draw
 only on the parts that aren't striped, and a square that appears several times
-must look the same everywhere. A few frames (whose sprites overlap) aren't
+must look the same everywhere (`python3 tools/sprites.py sync` copies your
+change to the others, see Characters). A few frames (whose sprites overlap) aren't
 shown; their tiles are still in `gfx/tiles/`.
 
 Some sprite tiles are also part of a screen, like a menu letter. The sprite
@@ -143,9 +154,11 @@ copy of the tile. So to change it everywhere, edit both.
 
 ### Single tile sets: `gfx/tiles/*.png`
 
-These are the raw graphics as the game loads them: sprites, fonts, the
-playfield blocks, character pictures. Edit tiles in place; don't change the
-image size or the order of tiles.
+These are the raw graphics as the game loads them. Most of what you'd want to
+change is easier to edit in the screens, characters and sprite pictures above;
+use these for the rest: the playfield blocks (`gfx_02_4000.png`), the garbage
+blocks, and the tiles the game draws by code. Edit tiles in place; don't change
+the image size or the order of tiles.
 
 Tiles shown with **diagonal stripes** are part of a screen, a character or a
 sprite picture. Edit those in `gfx/screens/`, `gfx/characters/` or
@@ -237,8 +250,8 @@ Differences on screens you didn't edit point to a problem.
 | `… must stay 256x… pixels` | a screen PNG changed size |
 | `… is used by screens; edit it in gfx/screens/*.png instead` | you edited a striped tile in `gfx/tiles/` |
 | `… is used by the poses; edit it in gfx/characters/…` | the same, for a character's tile |
-| `drawn outside the sprites …` | in a character or sprite PNG, you drew on the stripes |
-| `… show the same 8x8 tile and must look the same, but they differ …` | a reused square in a character or sprite PNG was edited differently in different places |
+| `drawn outside the sprites …` | in a character or sprite PNG, you drew on the stripes; `python3 tools/sprites.py sync` puts them back |
+| `… show the same 8x8 tile and must look the same, but they differ …` | a square in a character or sprite PNG appears several times; run `python3 tools/sprites.py sync` to copy your change to the others |
 | `… is used by sprite pictures …` | you edited a striped tile in `gfx/tiles/` that belongs to a sprite picture |
 | `… need about N more different 8x8 tiles …` | too much new detail; simplify, or reuse the same 8×8 patterns |
 | `An 8x8 tile edited differently …` | in a panel, cells that share a tile must match (see above) |

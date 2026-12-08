@@ -5,6 +5,54 @@ gfx/rle/gfx_0B_7B46.rle: gfx/tiles/gfx_0B_7B46.png gfx/sprites/gfx_0B_7B46.png g
 	@mkdir -p gfx/rle
 	python3 tools/sprites.py build gfx_0B_7B46
 
+gfx/rle/gfx_10_5CE5.2bpp: gfx/tiles/gfx_10_5CE5.png gfx/playfield/garbage_00.png gfx/characters/characters.json gfx/sprites/frames.json gfx/assets.mk tools/sprites.py tools/screens.py tools/gfx.py tools/rle.py
+	@mkdir -p gfx/rle
+	python3 tools/sprites.py build gfx_10_5CE5
+
+gfx/rle/gfx_10_5DA5.2bpp: gfx/tiles/gfx_10_5DA5.png gfx/playfield/garbage_01.png gfx/characters/characters.json gfx/sprites/frames.json gfx/assets.mk tools/sprites.py tools/screens.py tools/gfx.py tools/rle.py
+	@mkdir -p gfx/rle
+	python3 tools/sprites.py build gfx_10_5DA5
+
+gfx/rle/gfx_10_5E65.2bpp: gfx/tiles/gfx_10_5E65.png gfx/playfield/garbage_02.png gfx/characters/characters.json gfx/sprites/frames.json gfx/assets.mk tools/sprites.py tools/screens.py tools/gfx.py tools/rle.py
+	@mkdir -p gfx/rle
+	python3 tools/sprites.py build gfx_10_5E65
+
+gfx/rle/gfx_10_5F25.2bpp: gfx/tiles/gfx_10_5F25.png gfx/playfield/garbage_03.png gfx/characters/characters.json gfx/sprites/frames.json gfx/assets.mk tools/sprites.py tools/screens.py tools/gfx.py tools/rle.py
+	@mkdir -p gfx/rle
+	python3 tools/sprites.py build gfx_10_5F25
+
+gfx/rle/gfx_10_5FE5.2bpp: gfx/tiles/gfx_10_5FE5.png gfx/playfield/garbage_04.png gfx/characters/characters.json gfx/sprites/frames.json gfx/assets.mk tools/sprites.py tools/screens.py tools/gfx.py tools/rle.py
+	@mkdir -p gfx/rle
+	python3 tools/sprites.py build gfx_10_5FE5
+
+gfx/rle/gfx_10_60A5.2bpp: gfx/tiles/gfx_10_60A5.png gfx/playfield/garbage_05.png gfx/characters/characters.json gfx/sprites/frames.json gfx/assets.mk tools/sprites.py tools/screens.py tools/gfx.py tools/rle.py
+	@mkdir -p gfx/rle
+	python3 tools/sprites.py build gfx_10_60A5
+
+gfx/rle/gfx_10_6165.2bpp: gfx/tiles/gfx_10_6165.png gfx/playfield/garbage_06.png gfx/characters/characters.json gfx/sprites/frames.json gfx/assets.mk tools/sprites.py tools/screens.py tools/gfx.py tools/rle.py
+	@mkdir -p gfx/rle
+	python3 tools/sprites.py build gfx_10_6165
+
+gfx/rle/gfx_10_6225.2bpp: gfx/tiles/gfx_10_6225.png gfx/playfield/garbage_07.png gfx/characters/characters.json gfx/sprites/frames.json gfx/assets.mk tools/sprites.py tools/screens.py tools/gfx.py tools/rle.py
+	@mkdir -p gfx/rle
+	python3 tools/sprites.py build gfx_10_6225
+
+gfx/rle/gfx_10_62E5.2bpp: gfx/tiles/gfx_10_62E5.png gfx/playfield/garbage_08.png gfx/characters/characters.json gfx/sprites/frames.json gfx/assets.mk tools/sprites.py tools/screens.py tools/gfx.py tools/rle.py
+	@mkdir -p gfx/rle
+	python3 tools/sprites.py build gfx_10_62E5
+
+gfx/rle/gfx_10_63A5.2bpp: gfx/tiles/gfx_10_63A5.png gfx/playfield/garbage_09.png gfx/characters/characters.json gfx/sprites/frames.json gfx/assets.mk tools/sprites.py tools/screens.py tools/gfx.py tools/rle.py
+	@mkdir -p gfx/rle
+	python3 tools/sprites.py build gfx_10_63A5
+
+gfx/rle/gfx_10_6465.2bpp: gfx/tiles/gfx_10_6465.png gfx/playfield/garbage_10.png gfx/characters/characters.json gfx/sprites/frames.json gfx/assets.mk tools/sprites.py tools/screens.py tools/gfx.py tools/rle.py
+	@mkdir -p gfx/rle
+	python3 tools/sprites.py build gfx_10_6465
+
+gfx/rle/gfx_10_6525.2bpp: gfx/tiles/gfx_10_6525.png gfx/playfield/garbage_11.png gfx/characters/characters.json gfx/sprites/frames.json gfx/assets.mk tools/sprites.py tools/screens.py tools/gfx.py tools/rle.py
+	@mkdir -p gfx/rle
+	python3 tools/sprites.py build gfx_10_6525
+
 gfx/rle/gfx_11_4000.rle: gfx/tiles/gfx_11_4000.png gfx/characters/character_00.png gfx/characters/characters.json gfx/sprites/frames.json gfx/assets.mk tools/sprites.py tools/screens.py tools/gfx.py tools/rle.py
 	@mkdir -p gfx/rle
 	python3 tools/sprites.py build gfx_11_4000

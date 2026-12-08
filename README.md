@@ -161,22 +161,40 @@ picture decides how that tile looks. If you edit it in the sprite picture only,
 the screen keeps the old look, and the build quietly gives the screen its own
 copy of the tile. So to change it everywhere, edit both.
 
+### Playfield: `gfx/playfield/*.png`
+
+The blocks and garbage you play with, in every mode.
+
+- `blocks.png`: one row per block (diamond, heart, circle, star, triangle and
+  the "!" block), one column per state:
+  1. normal;
+  2. the face a block makes when it's cleared;
+  3. dark: the new row rising from the bottom, not playable yet;
+  4. squashed: the bounce after a block lands. (The last "!" square is also
+     the filler the game keeps just below the visible playfield.)
+- `garbage_00.png` … `garbage_11.png`: the garbage bars that drop onto your
+  playfield in VS. Com, one style per character, numbered like the character
+  files (01 is the garbage against VS. Com opponent 1). Each shows a two-row
+  bar and a one-row bar. Garbage always spans the whole playfield; taller bars
+  repeat the middle row.
+- `garbage_dark.png`: a dark one-row bar.
+
+Same rules as the sprite pictures: draw only on the squares, not on the
+stripes, and each square must look the same wherever it appears. The one-row
+bar uses the same squares as the top and bottom of the two-row bar, so edit
+one and run `make sync`. White is drawn white here, not transparent.
+
 ### Single tile sets: `gfx/tiles/*.png`
 
-These are the raw graphics as the game loads them. Most of what you'd want to
-change is easier to edit in the screens, characters and sprite pictures above;
-use these for the rest: the playfield blocks (`gfx_02_4000.png`), the garbage
-blocks, and the tiles the game draws by code. Edit tiles in place; don't change
-the image size or the order of tiles.
+These are the raw graphics as the game loads them. Almost everything is easier
+to edit in the pictures above; use these for what's left: the few tiles the
+game draws by code. Edit tiles in place; don't change the image size or the
+order of tiles.
 
-Tiles shown with **diagonal stripes** are part of a screen, a character or a
-sprite picture. Edit those in `gfx/screens/`, `gfx/characters/` or
-`gfx/sprites/` instead and leave the stripes alone, or the build stops and says
-where to edit them.
-
-The garbage blocks (the grey bars that drop onto your playfield in VS. Com)
-are `gfx_10_5CE5.png` (Yoshi) … `gfx_10_6525.png` (Bowser), one style per
-character, in the same order as the character files.
+Tiles shown with **diagonal stripes** are part of a screen, a character, a
+sprite or a playfield picture. Edit those in `gfx/screens/`, `gfx/characters/`,
+`gfx/sprites/` or `gfx/playfield/` instead and leave the stripes alone, or the
+build stops and says where to edit them.
 
 ### Dialogue: `text/dialogue.txt`
 
@@ -259,8 +277,8 @@ Differences on screens you didn't edit point to a problem.
 | `… must stay 256x… pixels` | a screen PNG changed size |
 | `… is used by screens; edit it in gfx/screens/*.png instead` | you edited a striped tile in `gfx/tiles/` |
 | `… is used by the poses; edit it in gfx/characters/…` | the same, for a character's tile |
-| `drawn outside the sprites …` | in a character or sprite PNG, you drew on the stripes; `make sync` puts them back |
-| `… show the same 8x8 tile and must look the same, but they differ …` | a square in a character or sprite PNG appears several times; run `make sync` to copy your change to the others |
+| `drawn outside the sprites …` | in a character, sprite or playfield PNG, you drew on the stripes; `make sync` puts them back |
+| `… show the same 8x8 tile and must look the same, but they differ …` | a square in a character, sprite or playfield PNG appears several times; run `make sync` to copy your change to the others |
 | `… is used by sprite pictures …` | you edited a striped tile in `gfx/tiles/` that belongs to a sprite picture |
 | `… need about N more different 8x8 tiles …` | too much new detail; simplify, or reuse the same 8×8 patterns |
 | `… shares its 8x8 tile with other cells of the in-game panels …` | run `make sync` to copy your panel edit to the other cells (see above) |
@@ -275,6 +293,6 @@ Differences on screens you didn't edit point to a problem.
 
 - New messages, screens or graphics can't be added, only existing ones changed.
 - A screen can't use more different tiles than its tile set has room for.
-- Not everything is editable as a whole picture yet. Only available as tile
-  sets in `gfx/tiles/`: the playfield blocks, the garbage blocks, and the few
-  sprite frames whose sprites overlap.
+- A few sprite frames (those whose sprites overlap) aren't shown as pictures;
+  their tiles are only in `gfx/tiles/`.
+- Blocks and garbage can't get new states, shapes or sizes.

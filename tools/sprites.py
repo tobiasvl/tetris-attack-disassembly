@@ -6,7 +6,7 @@
 sync() (run by `make sync`, tools/sync.py) copies a square changed in one place to
 all its other places and puts back stripes drawn over.
 
-Two kinds of pictures share one build:
+Three kinds of pictures share one build:
 
 gfx/characters/character_NN.png shows every pose of character NN, 7 per row:
 - sprite rows (40x40 cells): the character as a VS. Com opponent, one row per
@@ -21,7 +21,18 @@ once per set of tiles it was seen with, grouped by the tile set most of their
 tiles come from (gfx/sprites/frames.json, written by tools/find_sprites.py from
 an emulator run). Frames whose sprites overlap are left out.
 
-In both, only the pixels the game draws can change; everything else is hatched
+gfx/playfield/blocks.png shows the playfield blocks of gfx_02_4000: one row per
+block type (diamond, heart, circle, star, triangle, "!"), one column per state
+(normal, popping face, dark = the row rising from the bottom, squashed after
+landing). gfx/playfield/garbage_NN.png shows character NN's garbage (a
+two-row bar, then a one-row bar), garbage_dark.png the dark one-row bar
+(gfx_02_4000 tiles $118-$11F). The playfield is background map cells in $8800 mode, and a cell's map
+byte is type * 16 + state * 4 + quadrant (0 1 / 2 3), so type k, state s is
+tiles $100 + 16k + 4s ... + 3 (checked by recording the map during play; types
+0 and 1 hold other tiles). State 3 of "!" is also the filler row the game keeps
+just below the visible field.
+
+In all of them, only the pixels the game draws can change; everything else is hatched
 and must stay so (a picture can't get more tiles). The game reuses tiles in
 several places: every square that shows the same tile must look the same, or
 the build stops and says where. In the tile set PNGs, the tiles the pictures use
@@ -56,6 +67,20 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 DIR = os.path.join(ROOT, 'gfx', 'characters')
 MANIFEST = os.path.join(DIR, 'characters.json')
 SPRITE_DIR = os.path.join(ROOT, 'gfx', 'sprites')
+BLOCKS = 'gfx/playfield/blocks.png'
+BLOCK_SET = 'gfx_02_4000'
+BLOCK_TYPES = range(2, 8)   # diamond, heart, circle, star, triangle, "!"
+BLOCK_STATES = 4            # normal, face, dark, squashed
+# Garbage bars (01:4EBA turns the playfield state into map cells; templates at
+# 01:4F78 ...): always full width, made of the character's 12-tile set at $8C00
+# (gfx_10_*, map bytes $C0-$CB): top row, middle rows, bottom row. 01:4FC0 is a
+# one-row bar made of gfx_02_4000 tiles $118-$11F instead.
+_ROW = lambda l, a, b, r: [l] + [a, b] * 5 + [r]
+BAR_1 = [_ROW(0, 4, 5, 1), _ROW(2, 6, 7, 3)]                          # one-row bar
+BAR_TALL = [_ROW(0, 4, 5, 1), _ROW(8, 9, 10, 11), _ROW(8, 9, 10, 11), _ROW(2, 6, 7, 3)]
+GARBAGE_SETS = [f'gfx_10_{0x5CE5 + n * 0xC0:04X}' for n in range(12)]
+GARBAGE = 'gfx/playfield/garbage_{:02d}.png'
+DARK_BAR = 'gfx/playfield/garbage_dark.png'
 FRAMES = os.path.join(SPRITE_DIR, 'frames.json')
 SHEET_W = 256             # generic sprite PNGs: frames placed in rows up to this width
 
@@ -222,6 +247,19 @@ def parts():
     """Every 8x8 block the pictures show: (png, x, y, tile set, tile, x flip, y flip),
     and each picture's size in pixels."""
     out, sizes = [], {}
+    step = 16 + GAP
+    for row, kind in enumerate(BLOCK_TYPES):
+        for state in range(BLOCK_STATES):
+            for q in range(4):
+                out.append((BLOCKS, state * step + (q & 1) * 8, row * step + (q >> 1) * 8, BLOCK_SET,
+                            0x100 + 16 * kind + 4 * state + q, False, False))
+    sizes[BLOCKS] = (BLOCK_STATES * step - GAP, len(BLOCK_TYPES) * step - GAP)
+    for png, ts, base, rows in [(DARK_BAR, BLOCK_SET, 0x118, BAR_1)] + \
+            [(GARBAGE.format(n), ts, 0, BAR_TALL + [None] + BAR_1) for n, ts in enumerate(GARBAGE_SETS)]:
+        for gy, row in enumerate(rows):
+            for gx, tile in enumerate(row or ()):
+                out.append((png, gx * 8, gy * 8, ts, base + tile, False, False))
+        sizes[png] = (12 * 8, len(rows) * 8)
     if os.path.exists(MANIFEST):
         data = load_manifest()
         for i, ts in enumerate(SETS):
@@ -423,6 +461,7 @@ def screen_sets():
 def extract(force):
     os.makedirs(DIR, exist_ok=True)
     os.makedirs(SPRITE_DIR, exist_ok=True)
+    os.makedirs(os.path.dirname(p(BLOCKS)), exist_ok=True)
     frames, panels = read_frames(), read_panels()
     json.dump({'frames': {str(c): [[list(e) for e in f] for f in poses] for c, poses in frames.items()},
                'panels': {str(s): poses for s, poses in panels.items()}},

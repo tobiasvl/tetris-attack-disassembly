@@ -26,7 +26,8 @@ make hack
 ```
 
 This makes **`game_hack.gb`**, the ROM with your changes. Use this one for your
-hack: graphics that grow are allowed to move to free space in the ROM.
+hack. Graphics and text that get bigger stay where they are if there's room
+nearby, and otherwise move to free space elsewhere in the ROM.
 
 `make` on its own builds `game.gb`. With no changes, `game.gb` is an exact copy
 of the original ROM, which is how the project checks that nothing broke. Edits

@@ -116,7 +116,10 @@ jr_004_4089:
 ; 1bpp 8x8 digits (and more) for the password/number display, 8 bytes each,
 ; read as FontDigits_04 - 3 + 8 * (char - $60) by 04:4043. The first glyph's
 ; three blank top rows are the last three bytes of Gfx_04_5D68's slot: the
-; graphics must leave them $00 (or grow past the slot and move out).
+; graphics must leave them $00 (or grow past the slot).
+    IF ASSET_SIZE_Gfx_04_5D68 > $02B4 && ASSET_INPLACE_Gfx_04_5D68
+        ds 3, 0
+    ENDC
     ASSERT ASSET_SIZE_Gfx_04_5D68 <= $02B4 - 3 || ASSET_SIZE_Gfx_04_5D68 > $02B4, \
         "gfx_04_5D68 must be 3 bytes smaller than its slot: the digit font's first glyph starts there"
 FontDigits_04:

@@ -53,6 +53,10 @@ AssetRef_\1::
 \1::
         INCBIN \2
         ds \3 - ASSET_SIZE_\1, 0
+    ELIF ASSET_INPLACE_\1
+        ; bigger, but the bank has room (tools/gfx.py sizes): the rest of the bank moves down
+\1::
+        INCBIN \2
     ELSE
         ds \3, 0
         PUSHS

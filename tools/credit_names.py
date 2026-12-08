@@ -117,7 +117,8 @@ def build(name, out):
     blocks = picture_blocks()
     if n != blocks:
         sys.exit(f'{rel} has {n} names, but text/credits.asm has {blocks} credits_block_picture '
-                 f'blocks; each picture block shows the next name, so they must match')
+                 f'blocks; each picture block shows the next name, so they must match (name N is the strip '
+                 f'at y = 24 * (N - 1))')
     entries = []
     for k in range(n):
         y0 = k * (H + GAP)

@@ -160,7 +160,7 @@ def route(rom):
                                       ('try_this_c', 14, {0xD2D0: 3}, [240]),
                                       ('try_this_d', 14, {0xD2D0: 4}, [240]),
                                       ('credits', 11, {}, [240, 900, 900, 900, 900, 900]),
-                                      ('credits_kanji', 12, {}, [1140, 900]),
+                                      ('credits_kanji', 12, {}, [1140, 900, 12300]),   # 3: the copyright block at the end
                                       ('credits_katakana', 13, {0xC0E0: 3}, [1140, 900])):
         pb = restore(rom, menu)
         cur['pb'] = pb

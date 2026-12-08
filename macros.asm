@@ -91,6 +91,7 @@ ENDM
 ; $02 = also load the next picture), rows of 16 tiles, and a $00. $03 ends the list.
 DEF CREDITS_BLOCK_OPEN = 0
 DEF CREDITS_PICTURES = 0
+DEF CREDITS_PIC = 0       ; first tile of the current block's picture ($A0 or $C0)
 
 MACRO credits_block
     IF CREDITS_BLOCK_OPEN
@@ -107,6 +108,7 @@ MACRO credits_block_picture
     db $02
     REDEF CREDITS_BLOCK_OPEN = 1
     REDEF CREDITS_PICTURES += 1
+    REDEF CREDITS_PIC = $A0 + ((CREDITS_PICTURES + 1) % 2) * $20
 ENDM
 
 ; One row of 16 tiles: strings (credits charmap) and tile numbers, padded with spaces.
@@ -133,7 +135,7 @@ MACRO credits_picture
         DEF CREDITS_WIDTH = 14
     ENDC
     ASSERT CREDITS_LEFT + CREDITS_WIDTH <= 16, "credits picture is wider than the row"
-    DEF CREDITS_SLOT = $A0 + ((CREDITS_PICTURES + 1) % 2) * $20
+    DEF CREDITS_SLOT = CREDITS_PIC
     FOR CREDITS_Y, 2
         ds CREDITS_LEFT, $FF
         FOR CREDITS_X, CREDITS_WIDTH

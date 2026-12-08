@@ -26,6 +26,9 @@
 ;                            starting at column left (default 2), width
 ;                            tiles wide (default 14, at most 16)
 ;   credits_end              end of the credits
+;   CREDITS_PIC              in a credits_row: the first tile of this block's
+;                            picture (top row; + $10 for the bottom row), for
+;                            rows that mix picture tiles with others
 ;
 ; The pictures are the staff names in Japanese, in gfx/credits/names_*.png
 ; (one PNG per version of the credits, one name per picture block, in order;
@@ -342,9 +345,12 @@ Credits::
     credits_row
     credits_row
     credits_row
-    ; Raw numbers are tiles: $80-$FF of gfx/tiles/gfx_1E_6C10.png, or this block's picture
-    credits_row "  ", $C0, $C1, $C2, $C3, $C4, $C5, $C6, $97, $C8, $C9, $CA, $CB, $CC, $CD
-    credits_row "  ", $D0, $D1, $D2, $D3, $D4, $D5, $D6, $97, $F7, $D9, $DA, $DB, $DC, $DD
+    ; This block's picture is the last strip of gfx/credits/names_*.png (the
+    ; copyright line): CREDITS_PIC + n is tile n of its top row, CREDITS_PIC +
+    ; $10 + n of its bottom row. Other numbers are tiles $80-$FF of
+    ; gfx/tiles/gfx_1E_6C10.png (here pieces of the font that patch the picture).
+    credits_row "  ", CREDITS_PIC + 0, CREDITS_PIC + 1, CREDITS_PIC + 2, CREDITS_PIC + 3, CREDITS_PIC + 4, CREDITS_PIC + 5, CREDITS_PIC + 6, $97, CREDITS_PIC + 8, CREDITS_PIC + 9, CREDITS_PIC + 10, CREDITS_PIC + 11, CREDITS_PIC + 12, CREDITS_PIC + 13
+    credits_row "  ", CREDITS_PIC + $10, CREDITS_PIC + $11, CREDITS_PIC + $12, CREDITS_PIC + $13, CREDITS_PIC + $14, CREDITS_PIC + $15, CREDITS_PIC + $16, $97, $F7, CREDITS_PIC + $19, CREDITS_PIC + $1A, CREDITS_PIC + $1B, CREDITS_PIC + $1C, CREDITS_PIC + $1D
     credits_row "     ", $9A, $9B, $9C, $9D, $9E, $9F, $FC, $FD, $FE, $90, $F0
 
     credits_block

@@ -79,14 +79,16 @@ Rules:
 These are the boxes on the right side of the screen during play (score, time,
 speed, level, Puzzle's COUNT sign, the HP/PW gauges against the computer). Only
 the left 64×144 pixels of each PNG are shown. There is one panel per mode and
-stage, and each stage has its own frame style:
+stage, and each stage has its own frame style. Each file is `panel_10_` + the code below + `.png`:
 
-- `panel_10_4000` … `42FE`: Endless and Time Trial, one per stage
-- `panel_10_4395` … `4A30`: Puzzle, one per level
-- `panel_10_51ED` … `5581`: Stage Clear, rounds 1–7 (`5581` is Bowser's last stage)
-- `panel_10_56A8` … `5C52`: VS. Com, one per opponent
-- `panel_10_4ACD` … `5154`: two-player VS over the link cable (not checked in
-  an emulator, so test edits to these on real hardware or a linked emulator)
+| Mode | Files, in order |
+|---|---|
+| Endless and Time Trial, stages 1–6 (in the stage select order) | `4000`, `4098`, `412F`, `41C4`, `4261`, `42FE` |
+| Puzzle, levels 1–6 | `4395`, `4432`, `44CB`, `4564`, `4601`, `469E` |
+| Puzzle, levels 1–6 of a second set (picked by a game setting not identified yet) | `473B`, `47D8`, `4873`, `48FC`, `4999`, `4A30` |
+| Stage Clear, rounds 1–7 (7 is Bowser) | `51ED`, `5284`, `531B`, `53AF`, `544C`, `54E9`, `5581` |
+| VS. Com, opponents 1–11 | `56A8`, `5739`, `57CB`, `585E`, `58F1`, `5984`, `5A17`, `5AAA`, `5B32`, `5BC5`, `5C52` |
+| Two-player VS over the link cable | `4ACD` … `5154` (not checked in an emulator; test edits on real hardware or a linked emulator) |
 
 **The panels have no room for extra tiles.** You can restyle them (redraw a
 frame, change a label), but every cell that shares a tile must look the same
@@ -115,8 +117,10 @@ character's poses, 7 per row:
   the panel. White is **transparent** here. Bowser's file has a second row: his
   version in the last Stage Clear round.
 - **The bottom row:** the character above the panel in Endless, Time Trial,
-  Puzzle and Stage Clear, for the stage with the same number. Here white is
-  drawn white.
+  Puzzle and Stage Clear. Here white is drawn white. Which character appears
+  there depends on the stage: Endless and Time Trial stages 1–6 and Stage
+  Clear rounds 1–6 show characters 0, 1, 2, 4, 5 and 7; Puzzle level N shows
+  character N − 1 (N + 5 in the second set).
 
 Only the 8×8 squares the game draws can change. Everything striped must stay
 striped: a pose can't grow or get more squares. The game reuses some squares
@@ -260,8 +264,10 @@ Each file has one 128×16 strip per `credits_block_picture` block, in the same
 order, with an 8-pixel striped gap between strips. The last strip is the
 "©1995 NINTENDO" line. To add a name, make the image 24 pixels taller and draw
 the new strip where its block is in `text/credits.asm`, in all three files;
-to remove one, cut its strip and a gap. The build stops if the number of names
-doesn't match the number of picture blocks.
+to remove one, cut its strip and a gap. Name number N (counting the picture
+blocks from the top of `text/credits.asm`) is the strip at y = 24 × (N − 1),
+e.g. name 20 at y = 456. The build stops if the number of names doesn't match
+the number of picture blocks.
 
 - Draw within the strip; white squares at the right end aren't stored.
 - An 8×8 square whose top pixel row is all black stops the build (the game
@@ -280,7 +286,8 @@ every Endless stage, Time Trial, Puzzle, every Stage Clear round (intro and
 play), the story dialogue, each VS. Com opponent's select screen and match,
 the game over screen, the Time Trial result, the RESULT box, the
 congratulations screen, the four "TRY THIS" pages and all three versions of
-the staff credits, and compares 88 screens with the original game. It needs the PyBoy emulator (once:
+the staff credits, and compares 89 screens with the original game. It needs
+the PyBoy emulator (once:
 `python3 -m venv ~/venvs/pyboy && ~/venvs/pyboy/bin/pip install pyboy pillow`):
 
 ```

@@ -1,6 +1,9 @@
 """Shift test: move everything in a bank and see whether the game still works.
 
-    python3 tools/shift_test.py BANK [N] [--line L]
+    python3 tools/shift_test.py BANK [N] [--line L] [--v11]
+
+--v11 does the same for version 1.1: builds with -DV11 and compares with the
+v1.1 ROM in input/.
 
 Builds the normal ROM with `ds N, $00` (default 1) inserted at the start of
 bank BANK's first section (or before line L of its file), so every byte after
@@ -21,7 +24,7 @@ ROOT = linemap.ROOT
 PY = os.path.expanduser('~/venvs/pyboy/bin/python')
 
 
-def build(bank, n, line=None, out=None):
+def build(bank, n, line=None, out=None, v11=False):
     f = f'bank_{bank:03x}.asm'
     tmp = tempfile.mkdtemp()
     for g in linemap.bank_files():
@@ -49,9 +52,10 @@ def build(bank, n, line=None, out=None):
     game = re.sub(r'INCLUDE "(bank_[^"]+)"', lambda m: f'INCLUDE "{tmp}/{m[1]}"', game)
     open(os.path.join(tmp, 'game.asm'), 'w').write(game)
     out = out or os.path.join(tmp, 'shifted.gb')
-    subprocess.run(['rgbasm', '-p', '255', '-o', f'{tmp}/g.o', f'{tmp}/game.asm'], cwd=ROOT, check=True)
+    subprocess.run(['rgbasm', '-p', '255'] + (['-DV11'] if v11 else []) + ['-o', f'{tmp}/g.o', f'{tmp}/game.asm'],
+                   cwd=ROOT, check=True)
     subprocess.run(['rgblink', '-p', '255', '-o', out, f'{tmp}/g.o'], cwd=ROOT, check=True)
-    subprocess.run(['rgbfix', '-t', 'TETRIS ATTACK', '-j', '-n', '0', '-r', '0', '-s', '-l', '0x33', '-k', '01',
+    subprocess.run(['rgbfix', '-t', 'TETRIS ATTACK', '-j', '-n', '1' if v11 else '0', '-r', '0', '-s', '-l', '0x33', '-k', '01',
                     '-m', 'MBC1', '-v', '-p', '0xFF', out], cwd=ROOT, check=True)
     return out
 
@@ -65,8 +69,9 @@ if __name__ == '__main__':
     line = int(sys.argv[sys.argv.index('--line') + 1]) if '--line' in sys.argv else None
     if line:
         args = args[:2]
-    rom = build(bank, n, line)
-    orig = os.path.join(ROOT, 'input', 'Tetris Attack (U) (V1.0) [M][!].gb')
+    v11 = '--v11' in sys.argv
+    rom = build(bank, n, line, v11=v11)
+    orig = os.path.join(ROOT, 'input', 'Tetris Attack (U) (V1.1) [S].gb' if v11 else 'Tetris Attack (U) (V1.0) [M][!].gb')
     # Same timing as the original, so every screen must match exactly.
     r1 = subprocess.run([PY, os.path.join(ROOT, 'tools', 'emu_check.py'), orig, rom, '--strict'], cwd=ROOT)
     # Screenshots can't hear: also compare every song's sound output.

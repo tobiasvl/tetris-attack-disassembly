@@ -2917,7 +2917,7 @@ jr_004_729A:
     DB   $28, $04                                 ; $729C: data, not code
 
     stop                                          ; $729E: $10 $00
-    jr   nc, $72A8                          ; $72A0: $30 $06
+    DB   $30, $06                                 ; $72A0: data, not code
 
 jr_004_72A2:
     stop                                          ; $72A2: $10 $00

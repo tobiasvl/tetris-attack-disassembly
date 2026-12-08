@@ -2198,9 +2198,16 @@ Call_012_6EC5:
 
     ld   a, [$C0D8]                               ; $6EF2: $FA $D8 $C0
     and  a                                        ; $6EF5: $A7
+IF DEF(V11)
+    jp   z, jr_012_6D88                           ; v1.1 $6EF6
+    ld   a, $03                                   ; v1.1 $6EF9
+    ld   [$D500], a                               ; v1.1 $6EFB
+    jp   Jump_012_6D7E                            ; v1.1 $6EFE
+ELSE
     jp   nz, Jump_012_6D7E                        ; $6EF6: $C2 $7E $6D
 
     jp   Jump_012_6D88                            ; $6EF9: $C3 $88 $6D
+ENDC
 
 
 Call_012_6EFC:
@@ -2255,6 +2262,17 @@ jr_012_6F4D:
     ld_hl_asset Tilemap_12_6C15                   ; $6F56: $21 $15 $6C
     ld   bc, $9800                                ; $6F59: $01 $00 $98
     decompress_ref call, DecompressRLE            ; $6F5C: $CD $3B $04
+IF DEF(V11)
+    ld   a, [$C1F2]                               ; v1.1 $6F64
+    and  a                                        ; v1.1 $6F67
+    jr   z, V11_012_6F76                          ; v1.1 $6F68
+    ld   a, $79                                   ; v1.1 $6F6A
+    ld   [$9812], a                               ; v1.1 $6F6C
+    ld   a, $79                                   ; v1.1 $6F6F
+    ld   [$9813], a                               ; v1.1 $6F71
+    jr   jr_012_6F79                              ; v1.1 $6F74
+ENDC
+V11_012_6F76:
     ld   b, $00                                   ; $6F5F: $06 $00
     ld   a, [$C15F]                               ; $6F61: $FA $5F $C1
     dec  a                                        ; $6F64: $3D
@@ -2273,6 +2291,7 @@ jr_012_6F6E:
     ld   a, b                                     ; $6F73: $78
     add  $70                                      ; $6F74: $C6 $70
     ld   [$9812], a                               ; $6F76: $EA $12 $98
+jr_012_6F79:
     ld   hl, $9968                                ; $6F79: $21 $68 $99
     ld   de, $D2A0                                ; $6F7C: $11 $A0 $D2
     ld   bc, $2008                                ; $6F7F: $01 $08 $20
@@ -3120,6 +3139,25 @@ jr_012_762A:
     jr   nz, jr_012_7661                          ; $763A: $20 $25
 
     jp   Jump_012_75BC                            ; $763C: $C3 $BC $75
+IF DEF(V11)
+jr_012_763F:
+    xor  a                                        ; v1.1 $7656
+    ld   [$C0C3], a                               ; v1.1 $7657
+    ret                                           ; v1.1 $765A
+jr_012_7650:
+    ld   a, [$C0D8]                               ; v1.1 $765B
+    and  a                                        ; v1.1 $765E
+    jp   z, Jump_012_75BC                         ; v1.1 $765F
+    xor  a                                        ; v1.1 $7662
+    ld   [$C0D8], a                               ; v1.1 $7663
+    ld   a, $39                                   ; v1.1 $7666
+    ld   [$D360], a                               ; v1.1 $7668
+    jp   Jump_012_75BC                            ; v1.1 $766B
+jr_012_7661:
+    ld   a, [$C0D8]                               ; v1.1 $766E
+    and  a                                        ; v1.1 $7671
+    jp   nz, Jump_012_75BC                        ; v1.1 $7672
+ELSE
 
 
 jr_012_763F:
@@ -3152,6 +3190,7 @@ jr_012_7661:
     ld   a, [$C0D8]                               ; $7661: $FA $D8 $C0
     and  a                                        ; $7664: $A7
     ret  nz                                       ; $7665: $C0
+ENDC
 
     ld   a, $30                                   ; $7666: $3E $30
     ld   [$C0D8], a                               ; $7668: $EA $D8 $C0

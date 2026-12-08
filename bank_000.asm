@@ -591,15 +591,11 @@ Jump_000_03CA:
     rst  $28                                      ; $03CD: $EF
     dw   Jump_000_0383                            ; $03CE
     dw   Jump_001_581F                            ; $03D0
-    cp   h                                        ; $03D2: $BC
-    ld   e, b                                     ; $03D3: $58
-    dec  sp                                       ; $03D4: $3B
-    ld   e, h                                     ; $03D5: $5C
-    ld   l, $5C                                   ; $03D6: $2E $5C
-    dec  sp                                       ; $03D8: $3B
-    ld   e, h                                     ; $03D9: $5C
-    dec  sp                                       ; $03DA: $3B
-    ld   e, h                                     ; $03DB: $5C
+    dw   Jump_001_58BC                            ; $03D2
+    dw   Jump_001_5C3B                            ; $03D4
+    dw   Jump_001_5C2E                            ; $03D6
+    dw   Jump_001_5C3B                            ; $03D8
+    dw   Jump_001_5C3B                            ; $03DA
 
 Call_000_03DC:
     xor  a                                        ; $03DC: $AF
@@ -3323,7 +3319,7 @@ Jump_000_12D5:
     ld   a, $1F                                   ; $12E2: $3E $1F
     ldh  [$FFFD], a                               ; $12E4: $E0 $FD
     ld   [$2100], a                               ; $12E6: $EA $00 $21
-    call $5398                                    ; $12E9: $CD $98 $53
+    call Call_01F_5398                                ; $12E9: $CD $98 $53
     pop  af                                       ; $12EC: $F1
     ldh  [$FFFD], a                               ; $12ED: $E0 $FD
     ld   [$2100], a                               ; $12EF: $EA $00 $21
@@ -4689,7 +4685,7 @@ Call_000_19E1:
     ld   a, $0C                                   ; $19F8: $3E $0C
     ldh  [$FFFD], a                               ; $19FA: $E0 $FD
     ld   [$2100], a                               ; $19FC: $EA $00 $21
-    call $6451                                    ; $19FF: $CD $51 $64
+    call Call_00C_6451                                ; $19FF: $CD $51 $64
     pop  af                                       ; $1A02: $F1
     ldh  [$FFFD], a                               ; $1A03: $E0 $FD
     ld   [$2100], a                               ; $1A05: $EA $00 $21

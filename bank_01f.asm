@@ -145,10 +145,20 @@ Jump_01F_411D:
     call Call_000_04D0                            ; $411D: $CD $D0 $04
     ld   a, $E4                                   ; $4120: $3E $E4
     ldh  [rBGP], a                                ; $4122: $E0 $47
+IF DEF(V11)
+    ldh  [$FFAD], a                               ; v1.1 $4124
+    ld   a, $90                                   ; v1.1 $4126
+    ldh  [$FF48], a                               ; v1.1 $4128
+    ldh  [$FFAB], a                               ; v1.1 $412A
+    ld   a, $D0                                   ; v1.1 $412C
+    ldh  [$FF49], a                               ; v1.1 $412E
+    ldh  [$FFAC], a                               ; v1.1 $4130
+ELSE
     ld   a, $90                                   ; $4124: $3E $90
     ldh  [rOBP0], a                               ; $4126: $E0 $48
     ld   a, $D0                                   ; $4128: $3E $D0
     ldh  [rOBP1], a                               ; $412A: $E0 $49
+ENDC
 
 Jump_01F_412C:
     call Call_000_19E1                            ; $412C: $CD $E1 $19
@@ -901,9 +911,18 @@ Jump_01F_45F5:
     call Call_000_04D0                            ; $4693: $CD $D0 $04
     ld   a, $E4                                   ; $4696: $3E $E4
     ldh  [rBGP], a                                ; $4698: $E0 $47
+IF DEF(V11)
+    ldh  [$FFAD], a                               ; v1.1 $46A0
+    ldh  [$FF48], a                               ; v1.1 $46A2
+    ldh  [$FFAB], a                               ; v1.1 $46A4
+    ld   a, $D0                                   ; v1.1 $46A6
+    ldh  [$FF49], a                               ; v1.1 $46A8
+    ldh  [$FFAC], a                               ; v1.1 $46AA
+ELSE
     ldh  [rOBP0], a                               ; $469A: $E0 $48
     ld   a, $D0                                   ; $469C: $3E $D0
     ldh  [rOBP1], a                               ; $469E: $E0 $49
+ENDC
     ld   a, $C7                                   ; $46A0: $3E $C7
     ldh  [rLCDC], a                               ; $46A2: $E0 $40
     ld   hl, $D270                                ; $46A4: $21 $70 $D2
@@ -1723,10 +1742,20 @@ Jump_01F_4BBE:
     call Call_000_1500                            ; $4C05: $CD $00 $15
     ld   a, $E4                                   ; $4C08: $3E $E4
     ldh  [rBGP], a                                ; $4C0A: $E0 $47
+IF DEF(V11)
+    ldh  [$FFAD], a                               ; v1.1 $4C18
+    ld   a, $90                                   ; v1.1 $4C1A
+    ldh  [$FF48], a                               ; v1.1 $4C1C
+    ldh  [$FFAB], a                               ; v1.1 $4C1E
+    ld   a, $D0                                   ; v1.1 $4C20
+    ldh  [$FF49], a                               ; v1.1 $4C22
+    ldh  [$FFAC], a                               ; v1.1 $4C24
+ELSE
     ld   a, $90                                   ; $4C0C: $3E $90
     ldh  [rOBP0], a                               ; $4C0E: $E0 $48
     ld   a, $D0                                   ; $4C10: $3E $D0
     ldh  [rOBP1], a                               ; $4C12: $E0 $49
+ENDC
     ld   a, $C7                                   ; $4C14: $3E $C7
     ldh  [rLCDC], a                               ; $4C16: $E0 $40
     ld   hl, $D270                                ; $4C18: $21 $70 $D2
@@ -2291,10 +2320,20 @@ Call_01F_4F12:
     call Call_000_1500                            ; $5024: $CD $00 $15
     ld   a, $E4                                   ; $5027: $3E $E4
     ldh  [rBGP], a                                ; $5029: $E0 $47
+IF DEF(V11)
+    ldh  [$FFAD], a                               ; v1.1 $503D
+    ld   a, $90                                   ; v1.1 $503F
+    ldh  [$FF48], a                               ; v1.1 $5041
+    ldh  [$FFAB], a                               ; v1.1 $5043
+    ld   a, $D0                                   ; v1.1 $5045
+    ldh  [$FF49], a                               ; v1.1 $5047
+    ldh  [$FFAC], a                               ; v1.1 $5049
+ELSE
     ld   a, $90                                   ; $502B: $3E $90
     ldh  [rOBP0], a                               ; $502D: $E0 $48
     ld   a, $D0                                   ; $502F: $3E $D0
     ldh  [rOBP1], a                               ; $5031: $E0 $49
+ENDC
     ld   a, $00                                   ; $5033: $3E $00
     ldh  [rWY], a                                 ; $5035: $E0 $4A
     ld   a, $07                                   ; $5037: $3E $07
@@ -2309,6 +2348,10 @@ Call_01F_4F12:
     ld   [$D368], a                               ; $504C: $EA $68 $D3
     ld   a, $48                                   ; $504F: $3E $48
     ld   [$D2C4], a                               ; $5051: $EA $C4 $D2
+IF DEF(V11)
+    ld   a, $A0                                   ; v1.1 $506C
+    ld   [$D29D], a                               ; v1.1 $506E
+ENDC
     ld   hl, CreditNamesKanji                     ; $5054: $21 $3F $42
     ASSERT DEF(HACK) || BANK(CreditNamesKanji) == $1D  ; read by the credits code in bank $1D
     ld   a, h                                     ; $5057: $7C
@@ -2473,9 +2516,18 @@ Call_01F_5143:
     call Call_000_1500                            ; $518C: $CD $00 $15
     ld   a, $E4                                   ; $518F: $3E $E4
     ldh  [rBGP], a                                ; $5191: $E0 $47
+IF DEF(V11)
+    ldh  [$FFAD], a                               ; v1.1 $51B0
+    ldh  [$FF48], a                               ; v1.1 $51B2
+    ldh  [$FFAB], a                               ; v1.1 $51B4
+    ld   a, $D0                                   ; v1.1 $51B6
+    ldh  [$FF49], a                               ; v1.1 $51B8
+    ldh  [$FFAC], a                               ; v1.1 $51BA
+ELSE
     ldh  [rOBP0], a                               ; $5193: $E0 $48
     ld   a, $D0                                   ; $5195: $3E $D0
     ldh  [rOBP1], a                               ; $5197: $E0 $49
+ENDC
     ld   a, $C3                                   ; $5199: $3E $C3
     ldh  [rLCDC], a                               ; $519B: $E0 $40
     ldh  a, [rIE]                                 ; $519D: $F0 $FF
@@ -2612,9 +2664,18 @@ jr_01F_5287:
     ld   [$D2D3], a                               ; $5297: $EA $D3 $D2
     ld   a, $E4                                   ; $529A: $3E $E4
     ldh  [rBGP], a                                ; $529C: $E0 $47
+IF DEF(V11)
+    ldh  [$FFAD], a                               ; v1.1 $52C1
+    ldh  [$FF48], a                               ; v1.1 $52C3
+    ldh  [$FFAB], a                               ; v1.1 $52C5
+    ld   a, $D0                                   ; v1.1 $52C7
+    ldh  [$FF49], a                               ; v1.1 $52C9
+    ldh  [$FFAC], a                               ; v1.1 $52CB
+ELSE
     ldh  [rOBP0], a                               ; $529E: $E0 $48
     ld   a, $D0                                   ; $52A0: $3E $D0
     ldh  [rOBP1], a                               ; $52A2: $E0 $49
+ENDC
     ld   a, $00                                   ; $52A4: $3E $00
     ldh  [rWY], a                                 ; $52A6: $E0 $4A
     ld   a, $07                                   ; $52A8: $3E $07
@@ -2629,7 +2690,11 @@ jr_01F_5287:
     ld   a, $E3                                   ; $52BA: $3E $E3
     ldh  [rLCDC], a                               ; $52BC: $E0 $40
     call Call_000_04D0                            ; $52BE: $CD $D0 $04
+IF DEF(V11)
+    ld   a, $A0                                   ; v1.1 $52EA
+ELSE
     ld   a, $05                                   ; $52C1: $3E $05
+ENDC
     ld   [$D29D], a                               ; $52C3: $EA $9D $D2
     ld   a, $48                                   ; $52C6: $3E $48
     ld   [$D2C4], a                               ; $52C8: $EA $C4 $D2
@@ -2697,6 +2762,10 @@ Call_01F_5308:
     ld   [$D281], a                               ; $532E: $EA $81 $D2
     ld   a, $FF                                   ; $5331: $3E $FF
     ld   [$D2D3], a                               ; $5333: $EA $D3 $D2
+IF DEF(V11)
+    ld   a, $A0                                   ; v1.1 $535F
+    ld   [$D29D], a                               ; v1.1 $5361
+ENDC
     ld   a, $01                                   ; $5336: $3E $01
     ld   [$CFD2], a                               ; $5338: $EA $D2 $CF
     ld   a, $04                                   ; $533B: $3E $04
@@ -2707,10 +2776,20 @@ Call_01F_5308:
     call Call_000_1500                            ; $5348: $CD $00 $15
     ld   a, $E4                                   ; $534B: $3E $E4
     ldh  [rBGP], a                                ; $534D: $E0 $47
+IF DEF(V11)
+    ldh  [$FFAD], a                               ; v1.1 $537D
+    ld   a, $90                                   ; v1.1 $537F
+    ldh  [$FF48], a                               ; v1.1 $5381
+    ldh  [$FFAB], a                               ; v1.1 $5383
+    ld   a, $D0                                   ; v1.1 $5385
+    ldh  [$FF49], a                               ; v1.1 $5387
+    ldh  [$FFAC], a                               ; v1.1 $5389
+ELSE
     ld   a, $90                                   ; $534F: $3E $90
     ldh  [rOBP0], a                               ; $5351: $E0 $48
     ld   a, $D0                                   ; $5353: $3E $D0
     ldh  [rOBP1], a                               ; $5355: $E0 $49
+ENDC
     ld   a, $00                                   ; $5357: $3E $00
     ldh  [rWY], a                                 ; $5359: $E0 $4A
     ld   a, $07                                   ; $535B: $3E $07
@@ -2812,9 +2891,18 @@ jr_01F_53EB:
     call Call_000_1500                            ; $5407: $CD $00 $15
     ld   a, $E4                                   ; $540A: $3E $E4
     ldh  [rBGP], a                                ; $540C: $E0 $47
+IF DEF(V11)
+    ldh  [$FFAD], a                               ; v1.1 $5442
+    ldh  [$FF48], a                               ; v1.1 $5444
+    ldh  [$FFAB], a                               ; v1.1 $5446
+    ld   a, $D0                                   ; v1.1 $5448
+    ldh  [$FF49], a                               ; v1.1 $544A
+    ldh  [$FFAC], a                               ; v1.1 $544C
+ELSE
     ldh  [rOBP0], a                               ; $540E: $E0 $48
     ld   a, $D0                                   ; $5410: $3E $D0
     ldh  [rOBP1], a                               ; $5412: $E0 $49
+ENDC
     ld   a, $C3                                   ; $5414: $3E $C3
     ldh  [rLCDC], a                               ; $5416: $E0 $40
     ldh  a, [rIE]                                 ; $5418: $F0 $FF
@@ -3038,9 +3126,18 @@ Jump_01F_55F5:
     call Call_000_04D0                            ; $55F5: $CD $D0 $04
     ld   a, $E4                                   ; $55F8: $3E $E4
     ldh  [rBGP], a                                ; $55FA: $E0 $47
+IF DEF(V11)
+    ldh  [$FFAD], a                               ; v1.1 $5636
+    ldh  [$FF48], a                               ; v1.1 $5638
+    ldh  [$FFAB], a                               ; v1.1 $563A
+    ld   a, $D0                                   ; v1.1 $563C
+    ldh  [$FF49], a                               ; v1.1 $563E
+    ldh  [$FFAC], a                               ; v1.1 $5640
+ELSE
     ldh  [rOBP0], a                               ; $55FC: $E0 $48
     ld   a, $D0                                   ; $55FE: $3E $D0
     ldh  [rOBP1], a                               ; $5600: $E0 $49
+ENDC
     ld   a, $40                                   ; $5602: $3E $40
     ld   a, [$D27F]                               ; $5604: $FA $7F $D2
     pop  bc                                       ; $5607: $C1

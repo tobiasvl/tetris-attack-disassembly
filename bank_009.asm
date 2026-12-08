@@ -436,6 +436,11 @@ jr_009_426A:
 
 
 Call_009_4273:
+IF DEF(V11)
+    ld   a, [$D763]                               ; v1.1 $4273
+    and  a                                        ; v1.1 $4276
+    ret  nz                                       ; v1.1 $4277
+ENDC
     ldh  a, [$FF81]                               ; $4273: $F0 $81
     and  a                                        ; $4275: $A7
     ret  z                                        ; $4276: $C8
@@ -496,6 +501,14 @@ jr_009_42AD:
     ld   a, [hl]                                  ; $42C6: $7E
     call Call_009_4564                            ; $42C7: $CD $64 $45
 
+IF DEF(V11)
+    ld   a, [$D760]                               ; v1.1 $42CF
+    ld   [$D7A0], a                               ; v1.1 $42D2
+    ld   a, [$D761]                               ; v1.1 $42D5
+    ld   [$D7A1], a                               ; v1.1 $42D8
+    ld   a, [$D762]                               ; v1.1 $42DB
+    ld   [$D7A2], a                               ; v1.1 $42DE
+ENDC
 jr_009_42CA:
     ld   a, [$D762]                               ; $42CA: $FA $62 $D7
     cp   $07                                      ; $42CD: $FE $07
@@ -547,8 +560,11 @@ Call_009_42F7:
     and  a                                        ; $4313: $A7
     jr   z, jr_009_431D                           ; $4314: $28 $07
 
+IF DEF(V11)
+ELSE
     xor  a                                        ; $4316: $AF
     ld   [$D763], a                               ; $4317: $EA $63 $D7
+ENDC
     jp   Jump_009_444B                            ; $431A: $C3 $4B $44
 
 
@@ -606,8 +622,11 @@ jr_009_4378:
     and  a                                        ; $4389: $A7
     jr   z, jr_009_4393                           ; $438A: $28 $07
 
+IF DEF(V11)
+ELSE
     xor  a                                        ; $438C: $AF
     ld   [$D763], a                               ; $438D: $EA $63 $D7
+ENDC
     jp   Jump_009_444B                            ; $4390: $C3 $4B $44
 
 
@@ -650,8 +669,11 @@ jr_009_43DB:
     and  a                                        ; $43E9: $A7
     jr   z, jr_009_43F3                           ; $43EA: $28 $07
 
+IF DEF(V11)
+ELSE
     xor  a                                        ; $43EC: $AF
     ld   [$D763], a                               ; $43ED: $EA $63 $D7
+ENDC
     jp   Jump_009_444B                            ; $43F0: $C3 $4B $44
 
 
@@ -700,6 +722,24 @@ Jump_009_4454:
     bit  1, a                                     ; $4454: $CB $4F
     jr   z, jr_009_4496                           ; $4456: $28 $3E
 
+IF DEF(V11)
+    ld   a, [$D760]                               ; v1.1 $4463
+    cp   $88                                      ; v1.1 $4466
+    jr   nz, V11_009_4489                         ; v1.1 $4468
+    ld   a, [$D761]                               ; v1.1 $446A
+    cp   $80                                      ; v1.1 $446D
+    jr   nz, V11_009_4489                         ; v1.1 $446F
+    ld   a, [$D7A0]                               ; v1.1 $4471
+    ld   [$D760], a                               ; v1.1 $4474
+    ld   a, [$D7A1]                               ; v1.1 $4477
+    ld   [$D761], a                               ; v1.1 $447A
+    ld   a, [$D7A2]                               ; v1.1 $447D
+    ld   [$D762], a                               ; v1.1 $4480
+    ld   a, $39                                   ; v1.1 $4483
+    ld   [$D360], a                               ; v1.1 $4485
+    ret                                           ; v1.1 $4488
+ENDC
+V11_009_4489:
     ld   a, [$D762]                               ; $4458: $FA $62 $D7
     and  a                                        ; $445B: $A7
     jr   z, jr_009_4468                           ; $445C: $28 $0A
@@ -717,6 +757,9 @@ jr_009_4468:
     call Call_009_4675                            ; $446D: $CD $75 $46
     xor  a                                        ; $4470: $AF
     ld   [$D762], a                               ; $4471: $EA $62 $D7
+IF DEF(V11)
+    ld   [$D7A2], a                               ; v1.1 $44A5
+ENDC
     ld   [$D2A7], a                               ; $4474: $EA $A7 $D2
     ld   [$D2A6], a                               ; $4477: $EA $A6 $D2
     ld   [$D2A5], a                               ; $447A: $EA $A5 $D2
@@ -725,6 +768,12 @@ jr_009_4468:
     ld   [$D2A2], a                               ; $4483: $EA $A2 $D2
     ld   [$D2A1], a                               ; $4486: $EA $A1 $D2
     ld   [$D2A0], a                               ; $4489: $EA $A0 $D2
+IF DEF(V11)
+    ld   a, $88                                   ; v1.1 $44C0
+    ld   [$D7A0], a                               ; v1.1 $44C2
+    ld   a, $80                                   ; v1.1 $44C5
+    ld   [$D7A1], a                               ; v1.1 $44C7
+ENDC
     ld   a, [$D501]                               ; $448C: $FA $01 $D5
     add  $07                                      ; $448F: $C6 $07
     ld   [$D501], a                               ; $4491: $EA $01 $D5

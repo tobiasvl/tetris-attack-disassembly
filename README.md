@@ -35,6 +35,20 @@ that grow a lot may not fit in `game.gb`, so always use `make hack` for hacks.
 
 `make clean` deletes everything the build made.
 
+### Version 1.1
+
+There are two versions of the US cartridge. The project is based on 1.0. The
+differences in 1.1 are in the source too, inside `IF DEF(V11)` blocks.
+
+```
+make v11
+```
+
+builds **`game_v11.gb`**, an exact copy of 1.1 (it prints the MD5; 1.1's is
+`8517ac370fc46971d8a8c106bde4d4c4`). It doesn't need a 1.1 ROM. Edited graphics and text
+go into the 1.1 build too, but make your hacks with `make hack`: the hack
+build is 1.0, and only it has been tested with edits.
+
 ## What you can edit
 
 ### Whole screens: `gfx/screens/*.png`

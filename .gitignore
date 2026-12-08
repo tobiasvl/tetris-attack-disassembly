@@ -11,3 +11,4 @@ game_hack.*
 emu_check/
 tools/codemap.json
 tools/rawlog.json
+game_v11.*

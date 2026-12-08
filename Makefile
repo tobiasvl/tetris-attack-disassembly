@@ -55,9 +55,10 @@ define assemble
 	if [ $$s -ne 0 ] || grep -qi '^error' $(1).err; then rm -f $(1) $(1).err; exit 1; fi; rm -f $(1).err
 endef
 
+# $(3) = the version byte in the header (0 = v1.0, 1 = v1.1)
 define link
 	rgblink -n $(basename $(1)).sym -m $(basename $(1)).map -p 255 -o $(1) $(2)
-	rgbfix -t "TETRIS ATTACK" -j -n 0 -r 0 -s -l 0x33 -k "01" -m MBC1 -v -p 0xFF $(1)
+	rgbfix -t "TETRIS ATTACK" -j -n $(or $(3),0) -r 0 -s -l 0x33 -k "01" -m MBC1 -v -p 0xFF $(1)
 endef
 
 game.o: $(ASM_DEPS)
@@ -79,14 +80,25 @@ game_hack.o: $(ASM_DEPS)
 game_hack.gb: game_hack.o
 	$(call link,game_hack.gb,game_hack.o)
 
+# Version 1.1 of the game (the same source with IF DEF(V11) blocks). With no
+# changes it matches "input/Tetris Attack (U) (V1.1) [S].gb" byte for byte.
+v11: game_v11.gb
+
+game_v11.o: $(ASM_DEPS)
+	$(call assemble,game_v11.o,-DV11)
+
+game_v11.gb: game_v11.o
+	$(call link,game_v11.gb,game_v11.o,1)
+	@if which md5sum &>/dev/null; then md5sum $@; else md5 $@; fi
+
 # Copy an edit to every place that shows the same 8x8 tile (characters, sprite
 # pictures, in-game panels); see tools/sync.py.
 sync:
 	python3 tools/sync.py
 
-.PHONY: all hack clean sync
+.PHONY: all hack v11 clean sync
 
 clean:
-	rm -f game.o game.gb game.sym game.map game_hack.o game_hack.gb game_hack.sym game_hack.map *.o.err
+	rm -f game.o game.gb game.sym game.map game_hack.o game_hack.gb game_hack.sym game_hack.map game_v11.* *.o.err
 	find . \( -iname '*.1bpp' -o -iname '*.2bpp' \) -exec rm {} +
 	rm -rf gfx/rle

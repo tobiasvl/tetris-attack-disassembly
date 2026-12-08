@@ -421,10 +421,17 @@ Jump_001_41F9:
     dec  a                                        ; $4200: $3D
     ld   [de], a                                  ; $4201: $12
     jp   Jump_001_412E                            ; $4202: $C3 $2E $41
+IF DEF(V11)
+jr_001_4205:
+    ld   a, [hl]                                  ; v1.1 $4205
+    and  $E0                                      ; v1.1 $4206
+    ld   [hl], a                                  ; v1.1 $4208
+ELSE
 
 
 jr_001_4205:
     ld   [hl], $40                                ; $4205: $36 $40
+ENDC
     jp   Jump_001_412E                            ; $4207: $C3 $2E $41
 
 
@@ -890,6 +897,59 @@ jr_001_4417:
     jr   nz, jr_001_43DF                          ; $4421: $20 $BC
 
     ret                                           ; $4423: $C9
+IF DEF(V11)
+jr_001_444F:
+    bit  3, [hl]                                  ; v1.1 $4426
+    jr   nz, jr_001_4417                          ; v1.1 $4428
+    dec  h                                        ; v1.1 $442A
+    jr   V11_001_445C                             ; v1.1 $442B
+jr_001_4424:
+    ld   a, [hl]                                  ; v1.1 $442D
+    bit  3, a                                     ; v1.1 $442E
+    jr   nz, jr_001_4417                          ; v1.1 $4430
+    bit  0, a                                     ; v1.1 $4432
+    jr   nz, V11_001_4463                         ; v1.1 $4434
+    dec  h                                        ; v1.1 $4436
+    ld   a, [de]                                  ; v1.1 $4437
+    and  $12                                      ; v1.1 $4438
+    jr   z, V11_001_444B                          ; v1.1 $443A
+    ld   a, [hl]                                  ; v1.1 $443C
+    and  $7F                                      ; v1.1 $443D
+    ld   [hl], a                                  ; v1.1 $443F
+V11_001_4440:
+    inc  h                                        ; v1.1 $4440
+    ld   a, [hl]                                  ; v1.1 $4441
+    and  $E0                                      ; v1.1 $4442
+    ld   [hl], a                                  ; v1.1 $4444
+    inc  h                                        ; v1.1 $4445
+    ld   [hl], $00                                ; v1.1 $4446
+    dec  h                                        ; v1.1 $4448
+    jr   jr_001_4417                              ; v1.1 $4449
+V11_001_444B:
+    ld   a, [de]                                  ; v1.1 $444B
+    and  $05                                      ; v1.1 $444C
+    jr   z, V11_001_4457                          ; v1.1 $444E
+    ld   a, [hl]                                  ; v1.1 $4450
+    bit  7, a                                     ; v1.1 $4451
+    jr   nz, jr_001_4475                          ; v1.1 $4453
+    jr   V11_001_4440                             ; v1.1 $4455
+V11_001_4457:
+    ld   a, [de]                                  ; v1.1 $4457
+    bit  5, a                                     ; v1.1 $4458
+    jr   nz, V11_001_447C                         ; v1.1 $445A
+V11_001_445C:
+    ld   a, [hl]                                  ; v1.1 $445C
+    bit  7, a                                     ; v1.1 $445D
+    jr   nz, jr_001_4475                          ; v1.1 $445F
+    inc  h                                        ; v1.1 $4461
+    ld   a, [hl]                                  ; v1.1 $4462
+V11_001_4463:
+    and  $C0                                      ; v1.1 $4463
+    ld   [hl], a                                  ; v1.1 $4465
+    inc  h                                        ; v1.1 $4466
+    ld   [hl], $00                                ; v1.1 $4467
+    dec  h                                        ; v1.1 $4469
+ELSE
 
 
 jr_001_4424:
@@ -962,6 +1022,7 @@ jr_001_4450:
 
 jr_001_4471:
     ld   [hl], $40                                ; $4471: $36 $40
+ENDC
     jr   jr_001_4417                              ; $4473: $18 $A2
 
 jr_001_4475:
@@ -977,6 +1038,13 @@ jr_001_4475:
     dec  h                                        ; $4482: $25
     jr   jr_001_4417                              ; $4483: $18 $92
 
+IF DEF(V11)
+V11_001_447C:
+    ld   a, [hl]                                  ; v1.1 $447C
+    bit  7, a                                     ; v1.1 $447D
+    jr   nz, jr_001_4475                          ; v1.1 $447F
+    jr   V11_001_4440                             ; v1.1 $4481
+ENDC
 Call_001_4485:
     ld   a, [$C0B8]                               ; $4485: $FA $B8 $C0
     and  a                                        ; $4488: $A7
@@ -2605,7 +2673,11 @@ jr_001_4D62:
     ld   [$CF59], a                               ; $4D80: $EA $59 $CF
     ld   a, [$C15F]                               ; $4D83: $FA $5F $C1
     cp   $63                                      ; $4D86: $FE $63
+IF DEF(V11)
+    jr   nc, V11_001_4DA8                         ; v1.1 $4D86
+ELSE
     ret  nc                                       ; $4D88: $D0
+ENDC
 
     inc  a                                        ; $4D89: $3C
     ld   [$C15F], a                               ; $4D8A: $EA $5F $C1
@@ -2629,6 +2701,12 @@ jr_001_4D9B:
     ret                                           ; $4DA8: $C9
 
 
+IF DEF(V11)
+V11_001_4DA8:
+    ld   a, $01                                   ; v1.1 $4DA8
+    ld   [$C1F2], a                               ; v1.1 $4DAA
+    ret                                           ; v1.1 $4DAD
+ENDC
 Call_001_4DA9:
     ld   a, [$C0E8]                               ; $4DA9: $FA $E8 $C0
     cp   $3B                                      ; $4DAC: $FE $3B
@@ -4479,6 +4557,7 @@ jr_001_58B3:
     jp   Jump_001_5ACC                            ; $58B9: $C3 $CC $5A
 
 
+Jump_001_58BC:
     ld   a, [$C0C3]                               ; $58BC: $FA $C3 $C0
     and  a                                        ; $58BF: $A7
     jr   z, jr_001_58D2                           ; $58C0: $28 $10
@@ -6230,6 +6309,27 @@ Call_001_6195:
     and  a                                        ; $6198: $A7
     ret  nz                                       ; $6199: $C0
 
+IF DEF(V11)
+    ld   hl, $C300                                ; v1.1 $619F
+    ld   a, [hl+]                                 ; v1.1 $61A2
+    and  a                                        ; v1.1 $61A3
+    jr   nz, V11_001_61F4                         ; v1.1 $61A4
+    ld   a, [hl+]                                 ; v1.1 $61A6
+    and  a                                        ; v1.1 $61A7
+    jr   nz, V11_001_61F4                         ; v1.1 $61A8
+    ld   a, [hl+]                                 ; v1.1 $61AA
+    and  a                                        ; v1.1 $61AB
+    jr   nz, V11_001_61F4                         ; v1.1 $61AC
+    ld   a, [hl+]                                 ; v1.1 $61AE
+    and  a                                        ; v1.1 $61AF
+    jr   nz, V11_001_61F4                         ; v1.1 $61B0
+    ld   a, [hl+]                                 ; v1.1 $61B2
+    and  a                                        ; v1.1 $61B3
+    jr   nz, V11_001_61F4                         ; v1.1 $61B4
+    ld   a, [hl]                                  ; v1.1 $61B6
+    and  a                                        ; v1.1 $61B7
+    jr   nz, V11_001_61F4                         ; v1.1 $61B8
+ELSE
     ld   a, [$C300]                               ; $619A: $FA $00 $C3
     and  a                                        ; $619D: $A7
     ret  nz                                       ; $619E: $C0
@@ -6237,6 +6337,7 @@ Call_001_6195:
     ld   a, [$C18D]                               ; $619F: $FA $8D $C1
     and  a                                        ; $61A2: $A7
     ret  nz                                       ; $61A3: $C0
+ENDC
 
     ld   a, [$C136]                               ; $61A4: $FA $36 $C1
     and  a                                        ; $61A7: $A7
@@ -6280,6 +6381,11 @@ jr_001_61C0:
     ld   [hl-], a                                 ; $61D6: $32
     ld   [hl-], a                                 ; $61D7: $32
     ld   [hl], a                                  ; $61D8: $77
+IF DEF(V11)
+    ld   a, $01                                   ; v1.1 $61EF
+    ld   [$C18D], a                               ; v1.1 $61F1
+ENDC
+V11_001_61F4:
     ret                                           ; $61D9: $C9
 
 

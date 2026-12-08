@@ -21,7 +21,7 @@ gfx/rle/gfx_06_5A8E.rle gfx/rle/tilemap_06_41EF.rle gfx/rle/tilemap_06_4298.rle 
 	@mkdir -p gfx/rle
 	python3 tools/screens.py build gfx_06_5A8E
 
-gfx/rle/gfx_06_6A07.rle gfx/rle/tilemap_06_43D9.rle gfx/rle/tilemap_06_44A9.rle &: gfx/tiles/gfx_06_6A07.png gfx/screens/round3.png gfx/screens/round3_background.png gfx/tilemaps/tilemap_06_43D9.tilemap gfx/tilemaps/tilemap_06_44A9.tilemap gfx/screens/screens.json gfx/assets.mk tools/screens.py tools/gfx.py tools/rle.py
+gfx/rle/gfx_06_6A07.rle gfx/rle/tilemap_06_43D9.rle gfx/rle/tilemap_06_44A9.rle &: gfx/tiles/gfx_06_6A07.png gfx/screens/round3.png gfx/screens/round3_background.png gfx/tilemaps/tilemap_06_43D9.tilemap gfx/tilemaps/tilemap_06_44A9.tilemap gfx/sprites/gfx_06_6A07.png gfx/characters/characters.json gfx/sprites/frames.json tools/sprites.py gfx/screens/screens.json gfx/assets.mk tools/screens.py tools/gfx.py tools/rle.py
 	@mkdir -p gfx/rle
 	python3 tools/screens.py build gfx_06_6A07
 

@@ -159,8 +159,13 @@ its pictures come from:
 White is **transparent**. The rules are the same as for the characters: draw
 only on the parts that aren't striped, and a square that appears several times
 must look the same everywhere (`make sync` copies your
-change to the others, see Characters). A few frames (whose sprites overlap) aren't
-shown; their tiles are still in `gfx/tiles/`.
+change to the others, see Characters).
+
+A few pictures are made of sprites that overlap, like a Shy Guy with extra
+shading pieces drawn on top. These are shown as two (or more) layers side by
+side, the same size: the game draws them on top of each other. Edit each layer
+on its own; where both layers have a coloured pixel at the same spot, only one
+of them shows in the game, so check the result in an emulator.
 
 Some sprite tiles are also part of a screen, like a menu letter. The sprite
 picture decides how that tile looks. If you edit it in the sprite picture only,
@@ -339,6 +344,4 @@ Differences on screens you didn't edit point to a problem.
 
 - New messages, screens or graphics can't be added, only existing ones changed.
 - A screen can't use more different tiles than its tile set has room for.
-- A few sprite frames (those whose sprites overlap) aren't shown as pictures;
-  their tiles are only in `gfx/tiles/`.
 - Blocks and garbage can't get new states, shapes or sizes.

@@ -19,7 +19,9 @@ gfx/characters/character_NN.png shows every pose of character NN, 7 per row:
 gfx/sprites/gfx_BB_AAAA.png shows the other sprite frames the game draws, each
 once per set of tiles it was seen with, grouped by the tile set most of their
 tiles come from (gfx/sprites/frames.json, written by tools/find_sprites.py from
-an emulator run). Frames whose sprites overlap are left out.
+an emulator run). Frames whose sprites overlap are split into layers
+without overlaps, shown side by side at the same size (layers()); the game draws
+them on top of each other.
 
 gfx/playfield/blocks.png shows the playfield blocks of gfx_02_4000: one row per
 block type (diamond, heart, circle, star, triangle, "!"), one column per state
@@ -194,6 +196,8 @@ def unwrap(values, size):
 
 def coords(d):
     """(x, y) of each entry, unwrapped, the top-left of the frame at (0, 0)."""
+    if 'xy' in d:
+        return d['xy']
     h = 16 if d['tall'] else 8
     xs = unwrap([e[1] for e in d['entries']], 8)
     ys = unwrap([e[0] for e in d['entries']], h)
@@ -207,21 +211,40 @@ def overlapping(entries, tall):
                for i, a in enumerate(pos) for b in pos[i + 1:])
 
 
+def layers(d):
+    """A frame whose sprites overlap, split into layers without overlaps (each
+    sprite goes into the first layer it doesn't overlap), all with the whole
+    frame's coordinates and size so they line up: [frame dict per layer]."""
+    h = 16 if d['tall'] else 8
+    xy = coords(d)
+    out = []   # [[entry index]]
+    for i, (x, y) in enumerate(xy):
+        for lay in out:
+            if all(abs(x - xy[j][0]) >= 8 or abs(y - xy[j][1]) >= h for j in lay):
+                lay.append(i)
+                break
+        else:
+            out.append([i])
+    xs, ys = [x for x, _ in xy], [y for _, y in xy]
+    box = (min(xs), min(ys), max(xs) + 8, max(ys) + h)
+    return [dict(d, entries=[d['entries'][i] for i in lay], xy=[xy[i] for i in lay], box=box, layer=k)
+            for k, lay in enumerate(out)]
+
+
 def instances():
     """Generic picture -> [(frame, {vram tile: (tile set, tile)})], in a stable order."""
     if not os.path.exists(FRAMES):
         return {}
     out = {}
     for d in json.load(open(FRAMES)):
-        if overlapping(d['entries'], d['tall']):
-            continue
+        frames = layers(d) if overlapping(d['entries'], d['tall']) else [d]
         for b in d['bindings']:
             src = {v: (ts, t) for v, ts, t in b['tiles']}
             sets = [ts for ts, _ in src.values()]
             if set(sets) <= set(SETS):
                 continue          # the characters, in gfx/characters/
             main = max(sorted(set(sets)), key=sets.count)
-            out.setdefault(main, []).append((d, src))
+            out.setdefault(main, []).extend((f, src) for f in frames)
     return out
 
 
@@ -232,9 +255,11 @@ def layout(items):
         h = 16 if d['tall'] else 8
         xs = [x for x, _ in coords(d)]
         ys = [y for _, y in coords(d)]
-        w8 = -(-(max(xs) + 8 - min(xs)) // 8) * 8
-        h8 = -(-(max(ys) + h - min(ys)) // 8) * 8
-        if x and x + w8 > SHEET_W:
+        x0, y0, x1, y1 = d.get('box') or (min(xs), min(ys), max(xs) + 8, max(ys) + h)
+        xs, ys = [x0], [y0]
+        w8 = -(-(x1 - x0) // 8) * 8
+        h8 = -(-(y1 - y0) // 8) * 8
+        if x and x + w8 > SHEET_W and not d.get('layer'):   # keep a frame's layers together
             x, y, row_h = 0, y + row_h + GAP, 0
         pos.append((x - min(xs), y - min(ys)))
         x += w8 + GAP
